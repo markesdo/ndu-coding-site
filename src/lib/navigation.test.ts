@@ -43,13 +43,13 @@ describe('NAV', () => {
 });
 
 describe('Werkstatt im Innolab-Menü', () => {
-  it('führt zu „Meine Mappe“, „Claude verbinden“, dem Datenschutzhinweis und dem Spickzettel, nach den Kurstagen (das Blättern durch Tag 1–7 bleibt gleich)', () => {
+  it('führt zu „Meine Mappe“, „Claude verbinden“, dem Datenschutzhinweis und dem Cheat Sheet, nach den Kurstagen (das Blättern durch Tag 1–7 bleibt gleich)', () => {
     const gruppe = NAV.innolab.find((g) => g.h === 'Werkstatt');
     expect(gruppe?.items).toStrictEqual([
       { href: MAPPE_PFAD, t: MAPPE_STUDIERENDE },
       { href: '/innolab/werkstatt/claude', t: 'Claude verbinden' },
       { href: '/innolab/werkstatt/interview-datenschutz', t: 'Datenschutz für Interviewte' },
-      { href: '/innolab/spickzettel', t: 'Spickzettel: Bauen' },
+      { href: '/innolab/cheatsheet', t: 'Cheat Sheet: Bauen' },
     ]);
     expect(NAV.innolab.at(-1)).toBe(gruppe);
   });

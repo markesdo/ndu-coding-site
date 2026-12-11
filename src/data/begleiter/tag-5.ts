@@ -262,15 +262,15 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   'bauen-skizzen': {
     live: [
       'Zuerst „Design-Tokens übernehmen“, gleich mergen.',
-      '/ndu-issue INN-n → Plan → „Okay“ → Handy → /ndu-merge → /clear.',
-      'Fragen: Habt ihr jedes Kriterium am Handy gesehen?',
+      '/ndu-issue INN-n → Plan → „Okay“ → Vorschau im Browser → /ndu-merge → /clear.',
+      'Fragen: Habt ihr jedes Kriterium in der Vorschau gesehen?',
       'Um 15:35: /usage – über 70 % nur noch das laufende Issue.',
     ],
     uebung: { dauer: '55 + 60 min (zwei Bau-Blöcke)', form: 'jede*r am eigenen Produkt' },
     ablauf: {
       achten: [
         'Dreht sich Claude zweimal am selben Fehler: hingehen, nicht weiter probieren lassen.',
-        'Vorschau verlangt Vercel-Anmeldung: Satz aus dem Spickzettel an Claude.',
+        'Vorschau verlangt Vercel-Anmeldung: Satz aus dem Cheat Sheet an Claude.',
         'Push, PR und Merge ohne Rückfrage; „Gesperrt in der Innolab-Vorlage“ → hingehen.',
         'Kein Opus oder Limit: /model, vorgeschlagenes Standardmodell.',
       ],
