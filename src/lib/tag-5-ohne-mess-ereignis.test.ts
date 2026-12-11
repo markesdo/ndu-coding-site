@@ -20,9 +20,9 @@ const DREI = [
 ];
 
 describe('Tag 5 ohne Mess-Ereignis', () => {
-  it('weder Tagesseite noch Backlog-Prompt noch Begleiter nennen ein Mess-Ereignis', () => {
+  it('weder Tagesseite noch Backlog-Prompt noch Beispiel noch Begleiter nennen ein Mess-Ereignis', () => {
     expect(NACH_LINEAR.length).toBeGreaterThan(500);
-    for (const [wo, text] of [['tag-5.astro', TAG5], ['NACH_LINEAR', NACH_LINEAR], ['backlog#vorgehen', folie(BACKLOG, 'vorgehen')], ['Begleiter tag-5', JSON.stringify(NOTIZEN_TAG_5)]]) {
+    for (const [wo, text] of [['tag-5.astro', TAG5], ['NACH_LINEAR', NACH_LINEAR], ['backlog#vorgehen', folie(BACKLOG, 'vorgehen')], ['backlog#beispiel', folie(BACKLOG, 'beispiel')], ['backlog#beispiel-issue', folie(BACKLOG, 'beispiel-issue')], ['Begleiter tag-5', JSON.stringify(NOTIZEN_TAG_5)]]) {
       expect(text.length, wo).toBeGreaterThan(500);
       expect(text, wo).not.toMatch(/mess-?ereignis|mess-issue/i);
     }
@@ -46,7 +46,8 @@ describe('Tag 5 ohne Mess-Ereignis', () => {
 
   it('#datenbank begründet ohne Ereignis und lässt überspringen, wenn Slice 1 nichts speichert', () => {
     const f = folie(TAG5, 'datenbank');
-    expect(f).toContain('<p class="folie-satz">Eine Datenbank braucht ihr nur, wenn Slice 1 etwas speichern muss.</p>');
+    expect(f).toContain('<h2 id="datenbank">Datenbank – nur, wenn Slice 1 etwas speichert</h2>');
+    expect(f).toContain('<p class="folie-satz">Dann ein Supabase-Projekt für euer Produkt, verbunden mit Claude.</p>');
     const erster = f.match(/<(?:li|p)\b[^>]*data-schritt[^>]*>([\s\S]*?)<\/(?:li|p)>/)?.[1] ?? '';
     expect(erster).toBe('<strong>Speichert Slice 1 nichts?</strong> Dann weiter zum Design.');
     expect(f).toContain('<BeamerBilder bilder={DATENBANK_BILDER} />');
