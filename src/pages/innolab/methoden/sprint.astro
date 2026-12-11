@@ -34,7 +34,7 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
       <li data-schritt><strong>Alles</strong> in <code>docs/SPRINTS.md</code>: Ziel, Auswahl, Review, Retro.</li>
     </ul>
     <div class="nur-handout">
-      <p>Die Events kennt ihr aus <a href="/innolab/methoden/scrum#events">Scrum im Team</a>, die Definition of Done habt ihr heute Morgen geschrieben (<a href="/innolab/methoden/scrum#dod">mit dem Mess-Ereignis</a>). Am Ende des Sprints steht ein Inkrement – live, am Handy nutzbar und nach der Definition of Done fertig.</p>
+      <p>Die Events kennt ihr aus <a href="/innolab/methoden/scrum#events">Scrum im Team</a>, die Definition of Done habt ihr heute Morgen festgelegt (<a href="/innolab/tag-5#dod">drei Zeilen</a>). Am Ende des Sprints steht ein Inkrement – live, am Handy nutzbar und nach der Definition of Done fertig.</p>
       <p>Warum der Sprint ein eigenes Review und eine eigene Retro hat: Das Review ist „the second to last event of the Sprint“, die Retro „concludes the Sprint“ ({GUIDE}, S. 9–10). Und das Review ist „a working session and the Scrum Team should avoid limiting it to a presentation“ (S. 9). Ein benoteter Pitch vor Gästen ist genau eine Präsentation. Darum schließt ihr den Sprint an Tag 6 ab und präsentiert am 16. Jänner den Stakeholdern, was dabei herausgekommen ist. Die Belege für den Pitch holt ihr aus <code>docs/SPRINTS.md</code>.</p>
     </div>
   </Folie>
@@ -61,7 +61,7 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
     <p class="folie-satz">Warum, was, wie – für jedes Produkt, in dieser Reihenfolge.</p>
     <ol class="gross">
       <li data-schritt><strong>Warum:</strong> Der Product Owner schlägt ein Sprint-Ziel vor, ihr einigt euch auf einen Satz. <Timer minuten={2} /></li>
-      <li data-schritt><strong>Was:</strong> Die Developers wählen von oben aus dem Backlog – knapp, das Mess-Issue ist dabei. <Timer minuten={4} /></li>
+      <li data-schritt><strong>Was:</strong> Die Developers wählen von oben aus dem Backlog – knapp. <Timer minuten={4} /></li>
       <li data-schritt><strong>Wie:</strong> Wer nimmt was zuerst? Jede*r baut in mindestens einem fremden Produkt. <Timer minuten={2} /></li>
       <li data-schritt><strong>Festhalten:</strong> Label <code>Sprint</code> in Linear, <code>docs/SPRINTS.md</code> anlegen. <Timer minuten={2} /></li>
     </ol>
@@ -81,7 +81,7 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
       <li data-schritt><strong>Issue 5 wartet:</strong> Ohne die Abholnummer ist das Ziel erreicht.</li>
       <li data-schritt><strong>Wer zuerst:</strong> die Product Ownerin 2 und 6, die anderen beiden 1, 3 und 4.</li>
     </ul>
-    <p class="nur-handout">Die Issues aus <a href="/innolab/methoden/backlog#beispiel">Backlog aus Issues</a>: 1 Getränk wählen und bestellen · 2 Abfahrtszeit angeben und Fertig-Zeit sehen · 3 Bar sieht Bestellungen nach Abfahrt sortiert · 4 Zug aus einer Liste der nächsten Abfahrten wählen · 5 Abholnummer am Bildschirm der Ausgabe · 6 Bar markiert Bestellung als abgeholt, das Ereignis wird gespeichert (aus der Definition of Done). Die Zugliste (4) ist dabei, weil der Testbefund U2 bei allen fünf Testpersonen auftrat – darum steht sie im Backlog vor der Abholnummer. Das Mess-Issue (6) ist dabei, weil die Definition of Done es verlangt: Ohne Messung zeigt das Review nur, dass gebaut wurde.</p>
+    <p class="nur-handout">Die Issues aus <a href="/innolab/methoden/backlog#beispiel">Backlog aus Issues</a>: 1 Getränk wählen und bestellen · 2 Abfahrtszeit angeben und Fertig-Zeit sehen · 3 Bar sieht Bestellungen nach Abfahrt sortiert · 4 Zug aus einer Liste der nächsten Abfahrten wählen · 5 Abholnummer am Bildschirm der Ausgabe · 6 Bar markiert Bestellung als abgeholt. Die Zugliste (4) ist dabei, weil der Testbefund U2 bei allen fünf Testpersonen auftrat – darum steht sie im Backlog vor der Abholnummer. Abgeholt (6) ist dabei, weil sonst jede Bestellung in der Liste der Bar stehen bleibt.</p>
   </Folie>
 
   <Folie>
@@ -103,10 +103,10 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
       <li data-schritt><strong>Regel:</strong> Was die Definition of Done nicht erfüllt, wird nicht gezeigt – es steht wieder im Backlog.</li>
       <li data-schritt><strong>Der Product Owner:</strong> das Sprint-Ziel – erreicht oder nicht?</li>
       <li data-schritt><strong>Jemand anderes</strong> zeigt das Inkrement am Handy, entlang der Usage Story; die Stakeholder fragen.</li>
-      <li data-schritt><strong>Tests und Messung</strong> – und was sich deshalb am Backlog ändert.</li>
+      <li data-schritt><strong>Der Backlog danach:</strong> neu, umgeordnet, gestrichen.</li>
     </ol>
     <div class="nur-handout">
-      <p>Zehn Minuten pro Produkt, Stakeholder sind Markus und Louis. Zu 0: „If a Product Backlog item does not meet the Definition of Done, it cannot be released or even presented at the Sprint Review. Instead, it returns to the Product Backlog for future consideration“ ({GUIDE}, S. 12); Jeffries: „Features need to be ‚done‘ or ‚not done‘: there is no middle ground“ ({JEFFRIES}, S. 46). Zu 1–3: Das Review soll „inspect the outcome of the Sprint and determine future adaptations“; „The Product Backlog may also be adjusted to meet new opportunities“ ({GUIDE}, S. 9). Fragen, die das Gespräch öffnen, nennt Krivitsky für das Review: „Was seht ihr hier?“ · „Was fehlt und ist falsch ausgerichtet?“ · „Wie komfortabel wird es für unsere Benutzer sein?“ ({KRIVITSKY}, S. 98). Tests meint die Usability-Tests vom selben Tag (U-IDs in <code>docs/TESTS.md</code>), Messung die Zeilen des Mess-Ereignisses. Was ihr am Backlog ändert, kommt mit Grund in <code>docs/SPRINTS.md</code>.</p>
+      <p>Zehn Minuten pro Produkt, Stakeholder sind Markus und Louis. Zu 0: „If a Product Backlog item does not meet the Definition of Done, it cannot be released or even presented at the Sprint Review. Instead, it returns to the Product Backlog for future consideration“ ({GUIDE}, S. 12); Jeffries: „Features need to be ‚done‘ or ‚not done‘: there is no middle ground“ ({JEFFRIES}, S. 46). Zu 1–3: Das Review soll „inspect the outcome of the Sprint and determine future adaptations“; „The Product Backlog may also be adjusted to meet new opportunities“ ({GUIDE}, S. 9). Fragen, die das Gespräch öffnen, nennt Krivitsky für das Review: „Was seht ihr hier?“ · „Was fehlt und ist falsch ausgerichtet?“ · „Wie komfortabel wird es für unsere Benutzer sein?“ ({KRIVITSKY}, S. 98). Was ihr am Backlog ändert, kommt mit Grund in <code>docs/SPRINTS.md</code>.</p>
     </div>
   </Folie>
 
@@ -167,13 +167,12 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
 
 ## Sprint · 12.12., Planning – 19.12., Review und Retro
 Sprint-Ziel: [ein Satz: was danach jemand kann]
-Auswahl: [Kennung] · [...] · [Mess-Issue] — [Anzahl] Issues
+Auswahl: [Kennung] · [...] — [Anzahl] Issues
 Wer zuerst: [Name: Kennung, ...]
 
 ### Review (19.12.)
 - Ziel erreicht: [ja / teilweise / nein, warum]
 - Fertig nach DoD: [Kennungen, Anzahl] · zurück in den Backlog (kommt in den Pitch als nächster Schritt): [Kennungen]
-- Tests und Messung: [U-IDs; Zahl der Ereignisse, wie viele Personen, seit wann]
 - Backlog danach: [neu, umgeordnet, gestrichen]
 
 ### Retro (19.12., Lightning Decision Jam)

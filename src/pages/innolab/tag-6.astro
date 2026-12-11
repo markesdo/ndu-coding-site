@@ -19,7 +19,7 @@ import FooterNav from '../../components/FooterNav.astro';
     <Block time="11:00–13:00" type="uebung" title="Bauen" href="#bauen">Fertig bauen; was bis 13:00 nicht fertig ist, geht zurück in den Backlog.</Block>
     <Block time="13:00–14:00" type="pause" title="Mittagspause" />
     <Block time="14:00–14:45" type="uebung" title="Usability-Tests über Kreuz" href="#tests">Drei Runden, ein Produkt pro Runde.</Block>
-    <Block time="14:45–15:15" type="plenum" title="Sprint-Review" href="#review-retro">Ziel, Inkrement am Handy, Tests und Messung, Backlog.</Block>
+    <Block time="14:45–15:15" type="plenum" title="Sprint-Review" href="#review-retro">Ziel, Inkrement am Handy, Backlog.</Block>
     <Block time="15:15–15:45" type="uebung" title="Retro: Lightning Decision Jam" href="/innolab/methoden/sprint#retro">Eine Maßnahme, der erste Schritt noch heute.</Block>
     <Block time="15:45–16:00" type="pause" title="Pause" />
     <Block time="16:00–16:45" type="uebung" title="Pitch" href="/innolab/methoden/pitch">Story in vier Teilen, Demo, Belege, Wertkurve und Raster; das Gerüst.</Block>
@@ -46,7 +46,7 @@ import FooterNav from '../../components/FooterNav.astro';
   </ul>
 
   <h2 id="review-retro">Review &amp; Retro</h2>
-  <p><strong>Review (30 Minuten):</strong> Zehn Minuten pro Produkt, wie unter <a href="/innolab/methoden/sprint#review">Sprint Review</a>. Jeder Product Owner sagt, ob das Sprint-Ziel erreicht ist; das Inkrement wird auf der Produktions-URL am Handy gezeigt, gegen die Definition of Done – was sie nicht erfüllt, steht wieder im Backlog. Dazu die Tests von heute und die Messung: wie viele Ereignisse, von wie vielen Personen, seit wann. Teilt dazu den Bildschirm des Handys in Teams, so wie an <a href="/innolab/tag-7#technik">Tag 7</a> – eine gute Probe dafür. Was offen bleibt, gehört in den Pitch: als nächster Schritt.</p>
+  <p><strong>Review (30 Minuten):</strong> Zehn Minuten pro Produkt, wie unter <a href="/innolab/methoden/sprint#review">Sprint Review</a>. Jeder Product Owner sagt, ob das Sprint-Ziel erreicht ist; das Inkrement wird auf der Produktions-URL am Handy gezeigt, gegen die Definition of Done – was sie nicht erfüllt, steht wieder im Backlog. Teilt dazu den Bildschirm des Handys in Teams, so wie an <a href="/innolab/tag-7#technik">Tag 7</a> – eine gute Probe dafür. Was offen bleibt, gehört in den Pitch: als nächster Schritt.</p>
   <p><strong>Retro (30 Minuten):</strong> ein Lightning Decision Jam, wie unter <a href="/innolab/methoden/sprint#retro">Retrospektive</a>; der Scrum Master moderiert. Am Ende steht eine Maßnahme mit erstem Schritt und verantwortlicher Person in <code>docs/SPRINTS.md</code>.</p>
 
   <h2 id="pitch">Pitch</h2>
@@ -62,7 +62,7 @@ import FooterNav from '../../components/FooterNav.astro';
   {/* -v2 (beide Listen): Häkchen je Position; seit 12.11.2026 mit dem Pitch-Gerüst von heute, ohne die Pitch-Probe als Hausaufgabe. */}
   <Checklist id="il-tag6-review-retro-v2" items={[
     'Review und Retro gelaufen, jedes Issue nach der Definition of Done geprüft',
-    '<code>docs/SPRINTS.md</code>: Review (Ziel erreicht, fertig, offen, Tests und Messung) und Retro (Maßnahme, erster Schritt, verantwortlich)',
+    '<code>docs/SPRINTS.md</code>: Review (Ziel erreicht, fertig, offen) und Retro (Maßnahme, erster Schritt, verantwortlich)',
     'Testbefunde in <code>docs/TESTS.md</code>, Belege aus Review und Tests in <code>docs/PITCH.md</code>',
     'Wertkurve und Raster auf Miro; in <code>docs/PITCH.md</code> das Gerüst mit Position, Modell und nächstem Schritt; die „Geschichte“ in der Pitch-Probe erzählt',
     'Committet und gepusht, Produktions-URL läuft am Handy',

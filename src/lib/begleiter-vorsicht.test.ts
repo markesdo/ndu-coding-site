@@ -60,7 +60,6 @@ describe('Begleiter Tag 4: Vorsicht-Hinweise', () => {
       'methoden/scrum#abweichungen | Vorsicht beim Erzählen: Eine Woche ist nach dem Guide erlaub',
       'tag-5#debrief | Vorsicht beim Erzählen: Die drei Bänder mit der Grenze bei e',
       'tag-5#debrief-danach | Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tat',
-      'tag-5#debrief-danach | Nicht behaupten: Bland nenne das Mess-Ereignis die Zeile „Wi',
     ]);
   });
 
@@ -249,10 +248,9 @@ describe('Review #487: Wortlaut und Etiketten', () => {
   });
   // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte als Übung: Der Hinweis zu Blands vier Fragen (S. 52) steht
   // seit 11.12.2026 auf #debrief-danach („Zählen, nicht überreden“); #debrief warnt vor den Bändern als Setzung des Kurses.
-  it('tag-5#debrief-danach: der Hinweis gilt Blands vier Fragen; #debrief: Bänder sind eine Setzung des Kurses; die Brücke ist Kurs', () => {
+  it('tag-5#debrief-danach: der Hinweis gilt Blands vier Fragen; #debrief: Bänder sind eine Setzung des Kurses; seit 11.12. abends ohne Brücke', () => {
     const t = (wo: string) => hinweise().filter((h) => h.wo === wo).map((h) => h.text).join(' ');
     expect(t('tag-5#debrief-danach')).toContain('zu einer Stufe rechnet er sie nicht zusammen');
-    expect(t('tag-5#debrief-danach')).toContain('Die Brücke ist eine Einordnung des Kurses.');
     expect(t('tag-5#debrief')).toContain('sind eine Setzung des Kurses; Bland bindet „Unclear Insight“ nicht an Zahlen');
     expect(t('tag-5#debrief')).not.toMatch(/Lernkarte/);
   });

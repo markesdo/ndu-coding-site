@@ -182,7 +182,7 @@ describe('methoden', () => {
       'story-map-rahmen', 'story-map-schritte', 'story-map-erzaehlbar', 'story-map-alternativen', 'story-map-slice-ziel', 'story-map-slice-durchgehend', 'story-map-kein-software', 'story-map-pains',
       'usage-story-person', 'usage-story-ausloeser', 'usage-story-schritte', 'usage-story-krise', 'usage-story-hoehepunkt', 'usage-story-nach-gipfel', 'usage-story-ende',
       'prototyp-spike-skizzen', 'prototyp-spike-branch', 'prototyp-spike-kriterien', 'prototyp-spike-karte', 'prototyp-spike-aufgabe', 'prototyp-spike-trockenlauf', 'prototyp-spike-protokoll', 'prototyp-spike-lernkarte',
-      'scrum-produkte', 'scrum-rollen', 'scrum-termine', 'scrum-dod', 'scrum-dod-messung', 'scrum-abweichungen', 'scrum-lego',
+      'scrum-produkte', 'scrum-rollen', 'scrum-termine', 'scrum-dod', 'scrum-abweichungen', 'scrum-lego',
       'backlog-herkunft', 'backlog-titel-ziel', 'backlog-senkrecht', 'backlog-nicht-im-umfang', 'backlog-reihenfolge', 'backlog-erzaehlt',
       'akzeptanzkriterien-szenario', 'akzeptanzkriterien-gegeben-zustand', 'akzeptanzkriterien-grenzfall', 'akzeptanzkriterien-kein-bau', 'akzeptanzkriterien-zeigbar', 'akzeptanzkriterien-ki',
       'schneiden-plan-check', 'schneiden-ein-durchgang', 'schneiden-entscheidung', 'schneiden-spike', 'schneiden-gesehen',
@@ -627,7 +627,7 @@ describe('methoden', () => {
     expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 10 * 60 + 10 });
     // Umbau Tag 5 (12.12.2026): Backlog und Akzeptanzkriterien dauern so lange wie ihre Blöcke im Ablauf von Tag 5, und die
     // Übung auf der Folie „So geht ihr vor“ (Summe der Uhren) passt in den Block.
-    for (const [slug, block, uebung] of [['backlog', 40, 33], ['akzeptanzkriterien', 35, 25]] as const) {
+    for (const [slug, block, uebung] of [['backlog', 50, 43], ['akzeptanzkriterien', 35, 25]] as const) {
       const m = METHODEN.find((x) => x.slug === slug)!;
       expect(minuten(5, slug), slug).toBe(block);
       expect(m.dauer, slug).toBe(minuten(5, slug));
@@ -660,8 +660,9 @@ describe('methoden', () => {
     expect(minuten(4, 'scrum')).toBe(40);
     expect(bloecke(4).some((x) => x.href.includes('#lego'))).toBe(false);
     // Seit dem Umbau von Tag 5 (12.12.2026) ohne Teamaufstellung: Scrum steht nur noch an Tag 4 im Ablauf; die Definition of Done
-    // hat an Tag 5 eine eigene Folie (tag-5#dod, 15 min). Die Dauer der Methode (80) beschreibt weiter beide Teile der Seite.
+    // hat an Tag 5 eine eigene Folie (tag-5#dod, 15 min; seit 11.12.2026 abends 5 min ohne Mess-Ereignis, die 10 min hat der
+    // Backlog). Die Dauer der Methode (80) beschreibt weiter beide Teile der Seite.
     expect(minuten(5, 'scrum')).toBe(0);
-    expect(bloecke(5).find((x) => x.href === '#dod')).toMatchObject({ von: 10 * 60 + 10, bis: 10 * 60 + 25 });
+    expect(bloecke(5).find((x) => x.href === '#dod')).toMatchObject({ von: 10 * 60 + 10, bis: 10 * 60 + 15 });
   });
 });
