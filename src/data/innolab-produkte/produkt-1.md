@@ -7,7 +7,7 @@ Käufer*innen einer gestagten Wohnung, nach der Schlüsselübergabe. Zum Beispie
 *(Im Brief von Tag 1 noch breiter: Menschen, die sich zu Hause nicht wohlfühlen oder gerade neu eingezogen sind und nicht wissen, wo sie anfangen sollen.)*
 
 ## 2. Welches Problem?
-„Ich kann mir das gar nicht vorstellen.“ Größenverhältnisse und Deko sind schwierig; ohne Plan wird nachgekauft und später wieder ausgetauscht. Selbst Möbel in einen Grundriss zeichnen hilft nicht: „Ein reiner Grundriss bringt mir gar nix.“
+Sie kann sich die eingerichtete Wohnung nicht vorstellen. Größenverhältnisse und Deko sind schwierig; ohne Plan wird nachgekauft und später wieder ausgetauscht. Selbst Möbel in einen Grundriss zeichnen hilft nicht – ein reiner Grundriss reicht ihr nicht.
 
 Heute gelöst durch: Pinterest, Social Media (DIY), Instagram oder Freund*innen, Möbelhaus (z. B. Ikea, dort gleich nachkaufen), Möbelhausberatung, Interior Designer (teuer).
 
@@ -35,8 +35,5 @@ Wir merken es, wenn Kund*innen ein Strahlen im Gesicht haben und erzählen, wie 
 Outcome Slice 1: Käufer*innen einer gestagten Wohnung öffnen nach der Schlüsselübergabe den Link von der Visitenkarte, sehen den eingerichteten 2D-Grundriss ihrer Wohnung und buchen selbst eine Beratung – ohne dass jemand hilft.
 
 ## 7. Offene Fragen
-- Offen: „Wir lernen, ob …“ für Slice 1 ist auf der Story Map noch leer.
-- Offen: Slice 2 hat noch kein Outcome. Noch nicht einsortiert sind u. a. Registrieren, AR-App, Möbel zum Nachkaufen auswählen und ihre Preise sehen, Möbelauswahl und Grundriss wiederfinden.
-- Offen: Entscheidet sich jemand wegen der Einrichtung für die gestagte Wohnung (A7)? Die Karte E1 dazu ist nicht gelaufen.
-- Offen: Geschäftsmodell-Linie „… führt zu …, weil …“ ist noch leer.
+- Offen: Entscheidet sich jemand wegen der Einrichtung für die gestagte Wohnung (A7)?
 - Aus dem Brief (Tag 1): Was machst du heute, wenn dich etwas an deiner Wohnung stört? Nach welchen Kriterien hast du dein Zuhause eingerichtet? Was bräuchtest du, um dich wohlzufühlen?

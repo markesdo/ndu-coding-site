@@ -1140,6 +1140,15 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeilen „Skizze:�
 // Seit 12.12.2026 (Markus): je Produkt ein fertiger Prompt „Produkt einrichten“, der Brief steht schon darin
 // (innolab-produkte.ts, Briefe in src/data/innolab-produkte/). Vorher: ein Prompt, Brief aus der Mappe darunter einfügen.
 describe('Tag 5 #claude-starten: Produkt einrichten je Produkt', () => {
+  // Review #523 (Markus: Option 2): Das Repo ist öffentlich – in den Briefen keine wörtlichen Interview-Zitate und keine
+  // Notizen, was eine Person noch nicht gemacht hat.
+  it('Briefe ohne Interview-Zitate und ohne Lücken-Notizen', () => {
+    for (const p of INNOLAB_PRODUKTE) {
+      expect(p.brief, `Produkt ${p.produkt}`).not.toContain('„Ich ');
+      expect(p.brief, `Produkt ${p.produkt}`).not.toMatch(/noch leer|nicht gelaufen|noch kein Outcome|nicht fertig einsortiert/);
+    }
+  });
+
   it('drei Prompts aus INNOLAB_PRODUKTE, je mit Produktname und eigenem Brief; kein Einfüge-Hinweis mehr', () => {
     expect(INNOLAB_PRODUKTE.map((p) => [p.produkt, p.name, p.produktName])).toStrictEqual([
       [1, 'grundriss-einrichtung', 'Grundriss & Einrichtungsberatung'],

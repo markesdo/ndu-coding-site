@@ -7,7 +7,7 @@ Nachbar*innen, die für eine einmalige Aufgabe zu Hause ein Gerät brauchen, es 
 *(Im Brief von Tag 1: Menschen, die einen starken Wert auf Nachhaltigkeit legen, und Menschen mit geringem Einkommen, die Dinge benötigen.)*
 
 ## 2. Welches Problem?
-„Ich kenne niemanden, von dem ich so ein Gerät leihen könnte.“ Einen Bohrer im Baumarkt auszuleihen heißt, Öffnungszeiten zu beachten und zusätzliche Wege zurückzulegen. Beim Neukauf ist unsicher, ob das richtige Zubehör dabei ist – und die Anschaffung kostet Geld. Dazu die Sorge um einen nachhaltigen Planeten.
+Sie kennt niemanden, von dem sie so ein Gerät leihen könnte. Einen Bohrer im Baumarkt auszuleihen heißt, Öffnungszeiten zu beachten und zusätzliche Wege zurückzulegen. Beim Neukauf ist unsicher, ob das richtige Zubehör dabei ist – und die Anschaffung kostet Geld. Dazu die Sorge um einen nachhaltigen Planeten.
 
 Heute gelöst durch: Neukaufen, Ausborgen (Baumarkt, Freund*innen und Verwandte mit langen Wegen), Verzichten.
 
@@ -37,7 +37,6 @@ Outcome Slice 1: Nachbar*innen scannen den QR-Code im Haus, finden ein Gerät un
 Wir lernen, ob Nachbar*innen, denen ein Gerät fehlt, am Handy ohne Hilfe ein Gerät in Gehweite finden und in unter einer Minute eine Anfrage abschicken (A11).
 
 ## 7. Offene Fragen
-- Offen: Gibt es genügend Nachbar*innen, die ihre Geräte kurzfristig zum Ausleihen anbieten (A5)? Die Karte E1 dazu ist nicht gelaufen.
+- Offen: Gibt es genügend Nachbar*innen, die ihre Geräte kurzfristig zum Ausleihen anbieten (A5)?
 - Offen: Vertrauen Bewohner*innen unbekannten Nachbar*innen und leihen untereinander aus (A8)?
-- Offen: Slice 2 hat noch kein Outcome und kein „Wir lernen, ob“; die Story Map ist noch nicht fertig einsortiert.
 - Offen: Wo werden Geräte und Anfragen gespeichert, und wie kommt die Zusage zurück zur anfragenden Person? (Prototyp: „Zusage in einem zweiten Tab“, Story Map: „per Mail zusagen“.)

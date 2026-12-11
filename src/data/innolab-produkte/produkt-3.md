@@ -6,7 +6,7 @@
 Berufstätige Frauen zwischen 20 und 45 mit mittlerem Einkommen und Kundenterminen, am Arbeitsmorgen vor dem Kleiderschrank. Sie möchte mühelos stilvoll und professionell (aber nicht zu streng) angezogen in die Arbeit kommen, ihre eigene Individualität zeigen und hat in der Früh wenig Zeit.
 
 ## 2. Welches Problem?
-„Ich trage jeden Tag etwas Ähnliches – langweilig.“ Ein voller Kleiderschrank, aber trotzdem „nichts zum Anziehen“. Outfits zu planen kostet sehr viel Zeit; bei Kundenterminen kann sie nicht einfach irgendwas anziehen.
+Sie trägt jeden Tag etwas Ähnliches und findet das langweilig. Ein voller Kleiderschrank, aber trotzdem „nichts zum Anziehen“. Outfits zu planen kostet sehr viel Zeit; bei Kundenterminen kann sie nicht einfach irgendwas anziehen.
 
 Heute gelöst durch: impulsive Käufe und Überkonsum, Inspiration auf Social Media, Decluttering, Planung.
 
@@ -39,4 +39,3 @@ Wir lernen, ob Leute, die nicht wissen, was sie anziehen sollen, sich ihre Outfi
 - Offen: Fehlt ihr eher das Wissen (Wie kombiniere ich?) oder die Zeit am Morgen?
 - Offen: Würde sie Zeit investieren, ihren Schrank einmal zu erfassen? („Zehn Fotos am Morgen – dauert das zu lange?“)
 - Offen: Was heißt „professionell, aber nicht steif“ an ihrem Arbeitsplatz konkret?
-- Offen: Slice 2 hat noch kein Outcome und kein „Wir lernen, ob“; die Story Map ist noch nicht fertig einsortiert (u. a. Anmeldung, Abo, Stylingtipps, Color Analysis).
