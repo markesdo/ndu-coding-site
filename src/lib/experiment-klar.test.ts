@@ -512,7 +512,8 @@ describe('E1 nur Theorie: Spitzenreiter-Handout, Slice im Baum, Umschwenken', ()
     expect(f).not.toContain('entschieden wird nach den Tests');
     expect(f).toContain('Ihr seid drei, jede*r mit einem eigenen Produkt, und Story Map, Usage Story und Prototyp von heute brauchen eine Idee.');
     expect(f).toContain('entschieden würde nach einem Test');
-    expect(f).toContain('zum Nachlesen an der Karte E1 der Kaffeebar');
+    // Seit 11.12.2026 (Review #520): Die Entscheidung nach dem Test steht auf der Lernkarte, nicht mehr auf tag-5#debrief.
+    expect(f).toContain('zum Nachlesen an der Lernkarte E1 der Kaffeebar (<a href="#lernkarte">');
     expect(f).toContain('(S. 117 PDF)');
     expect(f).toContain('Dazu kommt eine Kursregel: Die riskanteste Annahme jeder anderen Idee steht als eine Zeile unter eurer Karte');
     expect(f).toContain('heißt Lernkarte – bei uns nur für E2, falls ihr mit dem Prototyp testet');
@@ -523,7 +524,7 @@ describe('E1 nur Theorie: Spitzenreiter-Handout, Slice im Baum, Umschwenken', ()
     expect(t4).toContain('<p class="nur-beamer">Spricht nichts gegen die Annahmen, bleibt Slice 1 – an Tag 5 wird er gebaut. Sonst geht ihr zurück in den Baum.</p>');
     expect(t4).not.toMatch(/An Tag 5 sprecht ihr|im Gespräch über E1|Wie würdet ihr testen\?/);
     expect(t4).not.toContain('Nach den Tests');
-    expect(t4).toContain('(<a href="/innolab/tag-5#debrief">Eine Experiment-Karte lesen</a>)');
+    expect(t4).toContain('steht unter <a href="/innolab/tag-5#debrief">Eine Experiment-Karte lesen</a>; was nach dem Zählen käme, unter <a href="/innolab/methoden/experiment#so-liefe-e1">');
     expect(t4).not.toMatch(/Test-Debrief|im Debrief/);
     // Seit Review #483: Die live-Zeile nennt die drei Bänder der Karte E1 statt zwei Ausgänge; der Konjunktiv steht in kern.
     expect(NOTIZEN['/innolab/tag-4']['slice-im-baum'].live).toContain('Theorie: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');

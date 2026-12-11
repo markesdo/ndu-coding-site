@@ -316,13 +316,12 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     const ende = [q.indexOf('<h2 id=', a + 5), q.indexOf('{/* 09:15–10:10 Einrichten', a)].filter((x) => x > 0);
     return a < 0 ? '' : q.slice(a, Math.min(...ende));
   };
-  it('#debrief und #debrief-danach stehen nur im Handout, nicht in der Beamer-Kette', () => {
+  it('#debrief steht nur im Handout, nicht in der Beamer-Kette', () => {
     const t5 = ohneKommentare(seite(T5));
     const ids = folienAus(T5, seite(T5)).map((f) => f.id);
     expect(ids).not.toContain('debrief');
-    expect(ids).not.toContain('debrief-danach');
     expect(t5).toMatch(/<div class="nur-handout">\s*<h2 id="debrief">/);
-    expect(abschnitt('debrief') + abschnitt('debrief-danach')).not.toContain('data-schritt');
+    expect(abschnitt('debrief')).not.toContain('data-schritt');
     expect(Object.keys(NOTIZEN[T5])).not.toContain('debrief');
   });
   it('#debrief: Karte E1 der Kaffeebar lesen – vier Zeilen, dann „Wir entscheiden vorher“ mit drei Bändern; ohne Uhr und Miro', () => {
@@ -340,22 +339,21 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     ]);
     expect(f).toContain('Test Card, S. 44–46');
     expect(f).toContain('({THOMKE}, S. 86)');
-    for (const id of ['debrief', 'debrief-danach']) {
-      expect(abschnitt(id), id).not.toMatch(/<Timer|<MiroLink|<MiroFrame|Höchstens 5 Minuten|Warum ein Gespräch/);
-    }
+    expect(f).not.toMatch(/<Timer|<MiroLink|<MiroFrame|Höchstens 5 Minuten|Warum ein Gespräch/);
   });
 
-  it('#debrief-danach: zählen, Lernkarte, Band – dann ein Satz Ausblick (seit 11.12. abends ohne Messung im Produkt); Handout mit Links', () => {
-    const f = abschnitt('debrief-danach');
-    expect(f).toContain('<h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>');
-    expect([...f.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Zählen, nicht überreden:', 'Lernkarte:', 'Das Band entscheidet:']);
-    // Der Ausblick ist ein Satz, keine Aufgabe.
-    expect(f).toContain('<p class="bruecke">Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.</p>');
-    expect(f).toContain('<Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />');
-    expect(f).not.toContain('<strong>Zu 4:</strong>');
-    expect(f).toContain('href="/innolab/methoden/experiment#so-liefe-e1"');
-    expect(f).toContain('href="/innolab/methoden/experiment#lernkarte"');
-    for (const s of ['S. 52', 'S. 55', 'S. 61', 'S. 63']) expect(f, s).toContain(s);
+  // Seit 11.12.2026 gestrichen (Markus): der Abschnitt „Vom Zählen zur Entscheidung“. Was nach dem Zählen käme, steht auf
+  // experiment#so-liefe-e1 und #lernkarte; kein Link zeigt mehr auf das alte Ziel.
+  it('#debrief-danach ist weg: keine Überschrift auf Tag 5, kein Link aus src/pages', () => {
+    expect(seite(T5)).not.toContain('id="debrief-danach"');
+    const alle = import.meta.glob('/src/pages/**/*.{astro,md,mdx,ts}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+    expect(Object.keys(alle).length).toBeGreaterThan(10);
+    const verlinkt = Object.entries(alle).filter(([, q]) => q.includes('#debrief-danach')).map(([d]) => d);
+    expect(verlinkt).toStrictEqual([]);
+    // Wer „nach dem Zählen“ oder die Entscheidung nach dem Test (S. 61–63) nachlesen will, landet nicht mehr auf tag-5#debrief.
+    expect(seite(T4)).toContain('was nach dem Zählen käme, unter <a href="/innolab/methoden/experiment#so-liefe-e1">So würde E1 laufen</a>');
+    expect(seite(T4)).not.toContain('was nach dem Zählen käme, könnt ihr nachlesen (<a href="/innolab/tag-5#debrief">');
+    expect(seite('/innolab/methoden/experiment')).toContain('weitermachen, umschwenken, verwerfen ({BLAND}, S. 61–63) – zum Nachlesen an der Lernkarte E1 der Kaffeebar (<a href="#lernkarte">So sähe die Lernkarte aus</a>)');
   });
 
   it('Puffer 11:20: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {

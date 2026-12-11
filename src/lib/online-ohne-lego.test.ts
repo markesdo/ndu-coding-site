@@ -87,7 +87,7 @@ describe('Lego4Scrum dieses Kursjahr stillgelegt (NDU-72)', () => {
     expect(stoer).not.toMatch(/scrum#nachbesprechung|Markus hat/);
     expect(t5).not.toContain('Ein Testbefund aus dem Debrief');
     const theorie = t5.slice(t5.indexOf('<h2 id="debrief">'), t5.indexOf('<h2 id="claude-pro-jetzt">'));
-    expect(theorie).toContain('<h2 id="debrief-danach">');
+    expect(theorie).toContain('<h2 id="debrief">Eine Experiment-Karte lesen</h2>');
     expect(theorie).not.toContain('<Timer');
     // Seit 11.12.2026 spät nur im Handout, ohne eigenen Block im Ablauf.
     expect(t5).not.toContain('title="Eine Experiment-Karte lesen"');

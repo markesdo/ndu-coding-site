@@ -1,7 +1,7 @@
 import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
-// Planning zu dritt. 09:15 Einrichten (die Theorie zur Karte E1, ids debrief und debrief-danach, seit 11.12. spät nur im Handout) (claude-pro-jetzt, was-macht-was, repo,
+// Planning zu dritt. 09:15 Einrichten (die Theorie zur Karte E1, id debrief, seit 11.12. spät nur im Handout) (claude-pro-jetzt, was-macht-was, repo,
 // repo-oeffnen, repo-einladen, claude-starten, vercel, linear-einrichten), 10:10 Definition of Done (5 min, seit 11.12. abends ohne Messung im Produkt), 11:20 Puffer (technik, datenbank; seit 11.12. nachts 55 min), 13:15 Design (design-system,
 // seit 11.12. spät eine Folie; Sprint-Ziel im Backlog), 13:50 Bauen (bauen-skizzen), 14:40 und 15:45 Bauen. Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {

@@ -14,7 +14,7 @@ import Werkzeugkarte from '../../components/Werkzeugkarte.astro';
 import { NotebookText } from '@lucide/astro';
 import Karte from '../../components/bild/Karte.astro';
 import BildText from '../../components/bild/BildText.astro';
-import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
+import { KAFFEEBAR_KARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
 import BeamerBilder from '../../components/BeamerBilder.astro';
 import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, SETUP_MAC_ZEILE } from '../../components/kurs-befehle';
@@ -267,10 +267,10 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <hr />
   {/* Seit 11.12.2026 spät nur im Handout, keine Folie (Markus): Tag 4 hat die Karte schon behandelt (experiment#karte,
       #vorher-entscheiden, #karte-e1, #lernkarte), und E1 läuft nicht. Der Tag beginnt um 09:15 mit dem Einrichten.
-      Vorher: Reine Theorie, zwei Folien (Markus 11.12.): Die Studierenden haben keine eigene Karte E1 geschrieben, getestet wird
-      nicht. Erst die Karte E1 der Kaffeebar lesen (#debrief), dann, was nach dem Zählen käme (#debrief-danach). Seit 11.12.2026
-      abends ohne Messung im Produkt (Markus: den Ablauf für die Studierenden so einfach wie möglich); ein Satz blickt voraus. Kein Timer, kein Miro. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter
-      darauf zeigen. Karte und Lernkarte kommen aus innolab-beispiel.ts, wie auf experiment#karte-e1 und #lernkarte. */}
+      Ein Abschnitt im Handout, reine Theorie: Die Studierenden haben keine eigene Karte E1 geschrieben, getestet wird nicht.
+      Die Karte E1 der Kaffeebar lesen (#debrief); was nach dem Zählen käme, steht auf experiment#so-liefe-e1 und #lernkarte
+      (der Abschnitt „Vom Zählen zur Entscheidung“ ist seit 11.12.2026 gestrichen). Kein Timer, kein Miro. id „debrief“ bleibt,
+      weil tag-4, experiment, pitch und der Begleiter darauf zeigen. Die Karte kommt aus innolab-beispiel.ts, wie auf experiment#karte-e1. */}
   <div class="nur-handout">
     <h2 id="debrief">Eine Experiment-Karte lesen</h2>
     <p class="folie-satz">Vier Zeilen, eine Schwelle – am Beispiel der Kaffeebar.</p>
@@ -289,20 +289,6 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <div class="nur-handout">
       <p><strong>Die vier Zeilen</strong> folgen Blands Test Card: Hypothese, Experiment, Messgröße, Kriterium – und genau festgelegt, wer getestet wird, wo und womit ({BLAND}, Test Card, S. 44–46). Die Zeile „Wir entscheiden vorher“ ist Thomkes Gegenmittel gegen das Nachjustieren: „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ ({THOMKE}, S. 86). Wer die Schwelle erst nach dem Ergebnis setzt, findet immer eine passende.</p>
       <p><strong>Die drei Bänder</strong> sind eine Setzung des Kurses: Die Grenze nach unten liegt bei etwa der halben Schwelle, dazwischen ist das Ergebnis unklar und ihr testet weiter. Ausführlich mit Skala auf der Seite <a href="/innolab/methoden/experiment#vorher-entscheiden">Experiment-Karte</a>; die ganze Karte E1 der Kaffeebar steht unter <a href="/innolab/methoden/experiment#karte-e1">Die Karte E1</a>.</p>
-    </div>
-
-    <h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>
-    <p class="folie-satz">Liefe E1, käme nach drei Morgen eine Zahl – und das Band von vorher sagt, was ihr tut.</p>
-    <ol class="gross dicht danach">
-      <li><strong>Zählen, nicht überreden:</strong> was Menschen tun, nicht was sie sagen – wer die Handlung wählt, und die Gegenseite.<span class="bsp">Einträge am Aufsteller · Strichliste am Automaten</span></li>
-      <li><strong>Lernkarte:</strong> die Zahl gegen die Schwelle.<span class="bsp">„Wir haben beobachtet: 8 von 30 trugen einen Zug ein“ – Schwelle 10 von 30</span></li>
-      <li><strong>Das Band entscheidet:</strong> 8 liegt in 5–9.<span class="bsp">„darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür“</span></li>
-    </ol>
-    <p class="bruecke">Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.</p>
-    <div class="nur-handout">
-      <p><strong>Zu 1:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Gezählt wird beides, wer die Handlung wählt und wer nicht – sonst misst ihr nur, wer sich ohnehin interessiert. <strong>Zu 2:</strong> Die Lernkarte schließt jede Experiment-Karte ab: geglaubt, beobachtet, gelernt, darum – mit einem Feld für die Verlässlichkeit der Daten (S. 55). <strong>Zu 3:</strong> Erst, was der Beleg mit der Annahme gemacht hat – gestützt, widerlegt, unklar, neue Einsicht (S. 63) –, dann, was ihr deshalb tut: weitermachen, umschwenken oder verwerfen (S. 61). Bei 8 von 30 steht die Handlung schon auf der Karte: wiederholen, eine Sache ändern.</p>
-      <Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />
-      <p>Wie E1 Schritt für Schritt liefe und wie die ganze Lernkarte aussieht: <a href="/innolab/methoden/experiment#so-liefe-e1">So würde E1 laufen</a> und <a href="/innolab/methoden/experiment#lernkarte">So sähe die Lernkarte aus</a>.</p>
     </div>
   </div>
 
@@ -692,14 +678,13 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   .teile > li { margin-bottom: .3rem; }
   .oeffnen-folie :global(.prompt) { margin: .4rem 0 .2rem; }
   .oeffnen-folie :global(.prompt pre) { overflow-wrap: anywhere; }
-  /* #debrief und #debrief-danach (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
+  /* #debrief (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
   .bsp { display: block; font-size: .85em; color: var(--muted); margin-top: .1rem; }
   .karte-lesen { padding-left: 1.2rem; }
   .baender-klein { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; font-size: .85em; }
   .baender-klein > span { padding: .1rem .5rem; border: 1px solid var(--border); border-radius: 6px; }
   .baender-klein .b-ueber { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .baender-klein .b-unter { border-style: dashed; }
-  .bruecke { margin: .6rem 0 0; padding: .5rem .8rem; border-left: 4px solid var(--accent); }
   :global(html[data-beamer] .folie:has(> h2#debrief) .karte-lesen > li) { font-size: 1rem; line-height: 1.35; }
   :global(html[data-beamer] .folie:has(> h2#debrief) .karte-lesen > li + li) { margin-top: .4rem; }
   :global(html[data-beamer] .folie:has(> h2#debrief) .baender-klein) { font-size: .8em; gap: .25rem; }
