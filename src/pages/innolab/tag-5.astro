@@ -24,7 +24,7 @@ const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas
   <h2 id="ablauf">Ablauf</h2>
   <div class="schedule" data-kurstag="2026-12-12">
     <Block time="09:00–09:25" type="plenum" title="Test-Debrief" href="#debrief">Karte E1 als Gedankenexperiment (und E2, falls ihr getestet habt): was der Beleg getan hätte, dann die Entscheidung.</Block>
-    <Block time="09:25–09:40" type="plenum" title="Claude Pro, Claude Code und Linear, gemeinsam" href="#claude-pro-jetzt">Alle zugleich: Claude Pro mit demselben Konto neu abschließen und gleich kündigen, Claude Code starten und anmelden, mit Opus (<code>/model opus</code>). Testprompt: Screenshot eures Concept-Story-Frames einfügen – „Sag mir in einem Satz, worum es in meiner Concept Story geht.“ Dann Linear: <code>/ndu-linear</code>, ein Projekt je Produkt.</Block>
+    <Block time="09:25–09:40" type="plenum" title="Claude Pro, Claude Code und Linear, gemeinsam" href="#claude-pro-jetzt">Alle zugleich: Claude Pro mit demselben Konto neu abschließen und gleich kündigen, Claude Code starten und anmelden, mit Opus (<code>/model opus</code>). Testprompt: Screenshot eures Concept-Story-Frames einfügen – „Sag mir in einem Satz, worum es in meiner Concept Story geht.“ Dann Linear: Claude Code verbinden, Start-Check im eigenen Repo.</Block>
     <Block time="09:40–10:20" type="uebung" title="Teamaufstellung & Definition of Done" href="/innolab/methoden/scrum#team">Produktziele, Rollen, Linear-Projekte; „fertig“ aus eurem Papier-Prototyp und mit Mess-Ereignis.</Block>
     <Block time="10:20–10:30" type="pause" title="Pause" />
     <Block time="10:30–11:30" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 als Issues, INVEST, Reihenfolge nach Outcome und Risiko; jede*r erzählt, die anderen fragen, dann nach Linear.</Block>
@@ -38,6 +38,18 @@ const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas
     <Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Issues, Belege, Pull Requests.</Block>
     <Block time="16:45–17:00" type="plenum" title="Abschluss" href="#abschluss">Der Sprint läuft – bis Tag 6.</Block>
   </div>
+
+  <h2 id="alles-da">Habt ihr alles?</h2>
+  <p>Bevor es losgeht, sagt jede*r eine Zeile laut in der Besprechung: „alles grün“ oder „hängt bei …“ – keine Runde im Chat.</p>
+  <Checklist id="il-tag5-alles-da" items={[
+    '<strong>Teams:</strong> Ihr seid in der Besprechung, Mikro und Bildschirm-Teilen gehen.',
+    '<strong>Miro:</strong> Das Board ist offen; ihr findet „T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“ und „T4 · 6 · Prototyp · Produkt n“ mit euren Skizzen-Fotos.',
+    '<strong>Werkstatt:</strong> Eure <a href="/innolab/mappe">Mappe</a> geht auf.',
+    '<strong>Repo:</strong> VS Code zeigt euer Repo, im Terminal läuft <code>claude</code>, im Startbild steht „Claude Pro“, Modell Opus.',
+    '<strong>Linear:</strong> Der <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> zeigt links das Team „Innolab“ und euer Projekt „Produkt n · …“.',
+    '<strong>Start-Check:</strong> Claude meldet „Alles grün“ – diese Zeile sagt ihr laut.',
+    '<strong>Bis zur Mittagspause, für den Nachmittag:</strong> Auf vercel.com ist euer Projekt da; auf supabase.com ist es nicht pausiert (Gratis-Projekte pausieren nach etwa einer Woche ohne Nutzung; Wiederherstellen dauert ein paar Minuten).',
+  ]} />
 
   <hr />
   <Folie>
@@ -123,8 +135,8 @@ Beleg: gestützt → darum: nächste Annahme; Zugliste in Slice 1 (U2).</Prompt>
   </ul>
 
   {/* 9:25–9:40 (Entscheidung Markus 26.11.2026 nachts; Code-Review #459): Claude Code kommt von Tag 4 nach Tag 5. Tag 4
-      lief ohne Claude, auf Papier und Miro. Gebraucht wird Claude Code heute zuerst für Linear (/ndu-linear legt die
-      Projekte an und schreibt docs/LINEAR.md, das die Teamaufstellung und der Backlog-Prompt brauchen), dann im Backlog,
+      lief ohne Claude, auf Papier und Miro. Gebraucht wird Claude Code heute zuerst für Linear (der Start-Check verbindet das
+      Repo mit dem angelegten Projekt, Zeile in docs/BACKLOG.md), dann im Backlog,
       für Grenzfälle, Plan-Check und zum Bauen – darum gleich nach dem Debrief. Drei Folien, damit jede bei 1280 × 720
       passt; → von der letzten weiter nach scrum#team. Schritte wie /setup#claude-pro und #lokal-starten, Linear wie
       konzepte/linear#umzug. */}
@@ -166,17 +178,39 @@ Beleg: gestützt → darum: nächste Annahme; Zugliste in Slice 1 (U2).</Prompt>
 
   <Folie weiter="/innolab/methoden/scrum#team" weiterTitel="Teamaufstellung & Definition of Done">
     <h2 id="linear-einrichten">Dann: Linear einrichten</h2>
-    <p class="folie-satz">Ein Team für euch drei, ein Projekt je Produkt – bevor ihr euch aufstellt.</p>
+    <p class="folie-satz">Team und Projekte stehen schon – ihr verbindet nur noch Claude Code und euer Repo damit.</p>
     <ol class="gross" start="7">
-      <li data-schritt><strong>Team im Browser:</strong> Konten habt ihr aus dem Coding-Kurs. Eine*r legt in Linear ein Team für euch drei an und lädt die anderen beiden ein (<a href="/konzepte/linear#verbinden">wie</a>). <Timer minuten={5} /></li>
-      <li data-schritt><strong>Claude mit Linear verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:linear:linear</em> → <em>Authenticate</em>.</li>
-      <li data-schritt><strong>Jede*r im eigenen Repo:</strong> <code>/ndu-linear</code> – Team wählen, Projekt eures Produkts anlegen.</li>
+      <li data-schritt><strong>Linear im Browser:</strong> Konten habt ihr aus dem Coding-Kurs. <a href="https://linear.app/leihbar-team/team/INN/projects">Team „Innolab“ öffnen</a> – ihr seht euer Projekt „Produkt n · …“.</li>
+      <li data-schritt><strong>Claude mit Linear verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:linear:linear</em> → <em>Authenticate</em>. Workspace: „Leihbar Team“ (<a href="/konzepte/linear#verbinden">wie</a>).</li>
+      <li data-schritt><strong>Start-Check im eigenen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={5} /></li>
     </ol>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet – sagt die Zeile laut. Sonst: „Hängt bei …“ und nur das betroffene Fenster teilen.</p>
     <p class="nur-beamer small">Weiter: Teamaufstellung und Definition of Done.</p>
     <div class="nur-handout">
-      <p><strong>Warum jetzt:</strong> Die Teamaufstellung nennt je Produkt ein Linear-Projekt, und der Prompt „Issues nach Linear“ im Backlog liest <code>docs/LINEAR.md</code> – beides gibt es erst, wenn <code>/ndu-linear</code> gelaufen ist. Bis Tag 4 hattet ihr kein Claude Code, darum richtet ihr Linear erst heute ein.</p>
-      <p><strong>Team:</strong> Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. Eine*r legt in Linear (im Browser, ohne Claude) ein Team für euch drei an und lädt die anderen beiden als Mitglied ein, nicht als Gast. <strong>Verbinden:</strong> in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im Browser mit genau dem Konto, mit dem ihr eingeladen seid (<a href="/konzepte/linear#verbinden">Claude mit Linear verbinden</a>). <strong><code>/ndu-linear</code>:</strong> Claude prüft die Verbindung, fragt nach Team und Projekt und legt erst nach eurem Okay an; dabei entsteht <code>docs/LINEAR.md</code> mit den Regeln für Linear (<a href="/konzepte/linear#umzug">wie</a>). Kennt Claude den Befehl nicht: <a href="/konzepte/linear#ndu-linear-fehlt">so holt ihr ihn nach</a>. Rollen, Produktziel und Sprint-Label folgen in der Teamaufstellung.</p>
-      <Prompt label="In Claude Code">/ndu-linear</Prompt>
+      <p><strong>Warum jetzt:</strong> Die Teamaufstellung nennt je Produkt ein Linear-Projekt, und der Prompt „Issues nach Linear“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay.</p>
+      <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. Das Team LEI aus dem Coding-Kurs bleibt, wie es ist. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten. <strong>Start-Check:</strong> Claude liest zuerst nur, zeigt eine Tabelle und was es in vier Dateien ändern würde, und wartet auf euer Okay. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Rollen, Produktziel und Sprint-Label folgen in der Teamaufstellung.</p>
+      <Prompt label="Start-Check · Claude Code">Mach mit mir den Start-Check für heute. In den Schritten 1 bis 4 liest du nur: keine Datei ändern, in Linear nichts anlegen und nichts ändern, nichts installieren.
+
+1. Repo. Sag mir, in welchem Ordner du bist, ob er ein Git-Repo mit einem „origin“ auf GitHub ist, auf welchem Branch ich bin und ob es Änderungen gibt, die nicht committet sind. Prüf mit git fetch, ob die Verbindung zu GitHub klappt. Gibt es hier weder CLAUDE.md noch den Ordner docs, bin ich im falschen Ordner: Sag das und hör auf.
+
+2. Linear. Lies über den Linear-MCP, womit du verbunden bist: Workspace, mein Benutzername, Teams mit Kürzel. Erwartet sind der Workspace „Leihbar Team“ und das Team „Innolab“ mit dem Kürzel INN. Das Team LEI stammt aus dem Coding-Kurs und ist heute nicht gemeint. Such im Team INN das Projekt, dessen Lead ich bin; sein Name beginnt mit „Produkt“. Findest du keines oder mehrere, zeig mir alle Projekte im Team INN und frag, welches meines ist. Prüf, ob es im Team INN den Status „In Review“ und das Label „Sprint“ gibt. Gibt es keinen Linear-MCP oder bin ich nicht angemeldet, schreib das in die Tabelle und mach weiter.
+
+3. Dateien. Gibt es docs/LINEAR.md? Steht in CLAUDE.md die Zeile „@docs/LINEAR.md“? Steht in docs/BACKLOG.md eine Zeile, die mit „Issues: Linear ·“ beginnt, und was steht sonst dort? Gibt es .env.local mit Einträgen für Supabase? Nenn nur die Namen der Einträge, nie die Werte.
+
+4. Werkstatt. Gibt es den Connector „ndu-werkstatt“, ruf die Übersicht meiner Mappe auf und sag, ob etwas zurückkommt. Fehlt er, schreib das in die Tabelle.
+
+5. Zeig mir eine Tabelle mit einer Zeile je Punkt (Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md, Supabase-Einträge, Werkstatt) und „grün“ oder „rot“ mit einem Halbsatz. Darunter, was du ändern würdest:
+- docs/BACKLOG.md: Die Überschrift bleibt. Darunter genau die Zeile „Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]“ und darunter die Adresse des Projekts. Was sonst in der Datei stand – Issues aus dem Coding-Kurs oder eine alte Zeile mit Team LEI – entfällt; es bleibt im Git-Verlauf. Übertrag nichts davon nach Linear.
+- docs/LINEAR.md: nur wenn die Datei fehlt, holst du sie aus der Kurs-Vorlage: curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md
+- CLAUDE.md: nur wenn die Zeile „@docs/LINEAR.md“ fehlt, setzt du sie zu den anderen Zeilen, die mit „@“ beginnen. Sonst änderst du dort nichts.
+- docs/ENTSCHEIDUNGEN.md: eine Zeile mit dem heutigen Datum: „Issues liegen in Linear, Team INN, Projekt [Name]“.
+Ist die Linear-Verbindung oder mein Projekt rot, schlägst du keine Änderung vor. Dann warte auf mein Okay.
+
+6. Nach meinem Okay: Ändere genau diese Dateien und committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“. In Linear legst du nichts an.
+
+7. Deine letzte Zeile ist entweder „Alles grün: Leihbar Team · INN · [Projekt]“ oder „Hängt bei: [Punkt]“. Diese Zeile lese ich laut vor.
+
+Sprache: Deutsch, einfache Worte.</Prompt>
     </div>
   </Folie>
 
