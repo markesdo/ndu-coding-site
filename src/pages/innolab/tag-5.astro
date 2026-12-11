@@ -12,6 +12,7 @@ import MiroLink from '../../components/MiroLink.astro';
 import MiroFrame from '../../components/MiroFrame.astro';
 import Schritte from '../../components/Schritte.astro';
 import IssueTakt from '../../components/bild/IssueTakt.astro';
+import { NotebookText } from '@lucide/astro';
 import Karte from '../../components/bild/Karte.astro';
 import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
@@ -435,8 +436,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />
       <p>Dann der Prompt: Claude nennt seinen Plan und wartet auf euer Okay; nach ein, zwei Minuten meldet es die Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
       <Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>
-      <p class="small">Klappt der Deploy nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
-      <p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</p>
+      <p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
+      <p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? Klappt das nicht: <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</p>
       <p><strong>Optional: aufs Handy</strong> – geprüft wird im Browser am Mac; wer die App auch am Handy sehen will, nimmt den QR-Code:</p>
       <Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />
       <p class="small">Kein Rechtsklick-Eintrag: Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“. Ohne Chrome: Safari → Teilen → AirDrop ans eigene iPhone, oder die kurze Adresse eintippen.</p>
@@ -508,7 +509,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Euer Mess-Ereignis ist eine Zeile in Supabase – darum braucht jedes Produkt heute eine Datenbank.</p>
     <div class="repo-folie">
       <ol class="gross">
-      <li data-schritt><strong>Neues Projekt</strong> auf supabase.com: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>). <Timer minuten={10} /></li>
+      <li data-schritt><strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>). <Timer minuten={10} /></li>
       <li data-schritt><strong>Supabase-MCP</strong> für dieses Projekt, Claude neu starten (<a href="/neues-projekt#datenbank-mcp">7b</a>).</li>
       </ol>
       <BeamerBilder bilder={DATENBANK_BILDER} />
@@ -617,13 +618,17 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <h2 id="bauen-skizzen">Euer Takt pro Issue</h2>
     <p class="folie-satz">Zwei Befehle, zwei Haltepunkte – den Rest kennt Claude.</p>
     <IssueTakt schritte />
-    <p class="small takt-erstes">Handy-Ansicht: <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>. Erstes Issue mit Oberfläche: <code>/ndu-issue INN-n [Link]</code> mit dem privaten Link aus Claude Design. <code>/ndu-commit</code> und <code>/ndu-review</code> macht <code>/ndu-issue</code> jetzt selbst.</p>
-    <p class="small helfer"><strong>Helfer, die ihr kennt:</strong> <code>/ndu-explain</code> erklärt · <code>/ndu-beratung</code> frischer Blick, wenn ihr festhängt · <code>/ndu-check</code> prüft den Zwischenstand · alles auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>.</p>
+    {/* Markus 11.12.2026: „Keep it simple, genug Weißraum“ – Handy-Ansicht, Link aus Claude Design und Helfer stehen auf dem
+        Cheat Sheet; die Folie zeigt nur noch den Knopf dorthin. */}
+    <div class="takt-cheatsheet">
+      <a class="btn primary mit-icon" href="/innolab/cheatsheet" target="_blank" rel="noopener"><NotebookText size={20} aria-hidden="true" /> Cheat Sheet öffnen</a>
+      <p class="small">Im zweiten Fenster offen lassen – dort steht jeder Befehl zum Kopieren.</p>
+    </div>
     <p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>
     <p class="small">Kein Opus: <code>/model</code>, vorgeschlagenes Standardmodell. Pro-Kontingent aufgebraucht: <code>/usage</code> zeigt, wann es zurückkommt – Markus rufen.</p>
     <div class="nur-handout">
       <p><strong>Reihenfolge:</strong> zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt. Dann das Issue mit eurem Höhepunkt oder dem größten Risiko; das Mess-Ereignis baut ihr mit dem ersten Issue, das seinen Schritt enthält. Kein Wegwerf-Branch: ein Branch je Issue, ein Pull Request. An Tag 4 habt ihr den Ablauf auf Papier gebaut; heute baut Claude Code die echte Version. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185) – bei euch wird daraus Slice 1 selbst.</p>
-      <p><strong>Der Takt:</strong> <code>/ndu-issue INN-n</code> → Claude zeigt den Plan, ihr sagt „Okay“ → Claude baut bis zum Pull Request und nennt die Vorschau-Adresse → ihr prüft die Vorschau im Browser (Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen, 375 px) → <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue. <code>/ndu-merge</code> bedeutet dasselbe wie „Passt, merge“. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>.</p>
+      <p><strong>Der Takt:</strong> <code>/ndu-issue INN-n</code> → Claude zeigt den Plan, ihr sagt „Okay“ → Claude baut bis zum Pull Request und nennt die Vorschau-Adresse → ihr prüft die Vorschau im Browser (Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen, 375 px) → <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue. <code>/ndu-merge</code> bedeutet dasselbe wie „Passt, merge“. <code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>
       <p><strong>Die sieben Schritte im Einzelnen:</strong> 1. Ihr wählt in Linear im Browser die nächste Kennung aus der Zeile „Reihenfolge:“ in der Projektbeschreibung. 2. Nachmittags <code>/model opus</code>. 3. <code>/ndu-issue INN-n</code>, beim ersten Issue mit Oberfläche mit dem privaten Link aus Claude Design dahinter. Claude prüft, ob ihr auf <code>main</code> seid, liest Issue und Projektbeschreibung und zeigt in höchstens sechs Zeilen den Plan: Screens, Knöpfe, wie es jedes Kriterium belegt, offene Fragen. <strong>Halt.</strong> Stimmt der Plan nicht, sagt es – Claude baut erst nach „Okay“. 4. „Okay“: Claude baut auf einem Branch, prüft Lint und Build, macht bei Login, Datenbank oder Formular selbst die strenge Prüfung wie <code>/ndu-review</code>, öffnet den Pull Request, setzt das Issue auf In Review, schreibt die Belege als Kommentar und nennt die Vorschau-Adresse. <strong>Halt.</strong> 5. Ihr öffnet die Vorschau im Browser – Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>, oben ein iPhone wählen (375 px) – und geht die Kriterien einzeln durch. Was nicht stimmt, sagt ihr mit den Worten eurer Screens: „Der Knopf ‚Weiter‘ auf dem Screen ‚Auswahl‘ führt nicht zur Bestätigung – bitte so ändern, sonst nichts.“ 6. <code>/ndu-merge</code>: Claude mergt, wartet auf den Deploy, prüft die Live-Adresse, setzt Done und nennt das nächste Issue. 7. Ihr öffnet die Live-Adresse, dann <code>/clear</code> – das nächste Issue beginnt in einem frischen Gespräch.</p>
       <p><strong>Erlaubnis:</strong> In der Innolab-Vorlage pusht Claude, öffnet den Pull Request und mergt, ohne zu fragen. Kommt doch eine Frage – etwa wenn Claude über den Supabase-MCP etwas in der Datenbank ändern will –, antwortet <em>Yes</em>. Ein paar gefährliche Befehle sind absichtlich gesperrt (etwa <code>--force</code> oder etwas auf GitHub löschen); meldet Claude „Gesperrt in der Innolab-Vorlage“: Markus rufen. In einem Repo aus der älteren Vorlage fragt Claude bei Push, Pull Request und Merge – auch dort „Yes“. Dreht sich Claude zweimal am selben Fehler im Kreis: Markus rufen. <strong>Speichert ein Issue Daten</strong> und ist die Datenbank noch nicht verbunden: erst die Folie <a href="#datenbank">Datenbank</a>.</p>
       <p><strong>Ohne die Befehle</strong> (etwa in einem Repo aus der älteren Vorlage) geht es mit drei kurzen Prompts – Claude kennt den Ablauf aus <code>docs/INNOLAB.md</code>:</p>
@@ -665,9 +670,11 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   .wo-fertig { margin: .6rem 0 0; padding-top: .5rem; border-top: 1px solid var(--border); font-size: .95rem; color: var(--muted); }
   .wo-fertig strong { color: var(--fg); }
   .gross-satz { margin: .5rem 0 0; }
-  .takt-erstes, .helfer { margin: .4rem 0 0; }
-  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .takt-erstes,
-  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .helfer,
+  /* #bauen-skizzen: Luft zwischen Takt, Knopf und „Fertig, wenn“. */
+  .takt-cheatsheet { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; row-gap: .5rem; }
+  .takt-cheatsheet p { margin: 0; color: var(--muted); }
+  :global(.folie:has(> h2#bauen-skizzen)) .wo-fertig { margin-top: 1.5rem; padding-top: 1rem; }
+  :global(.folie:has(> h2#bauen-skizzen)) .wo-fertig + .small { margin-top: .75rem; }
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .wo-fertig,
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .small { max-width: none; }
   /* Einrichten mit Bildern (#repo, #repo-oeffnen, #repo-einladen, #claude-starten, #vercel) im Beamer: links die Schritte,
