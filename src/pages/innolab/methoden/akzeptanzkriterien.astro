@@ -19,18 +19,21 @@ const JEFFRIES = 'Ron Jeffries, „The Nature of Software Development“ (2015)'
 const COHN = 'Mike Cohn, „Agile Estimating and Planning“ (2005)';
 const DUARTE = 'Vasco Duarte, „NoEstimates“ (2016)';
 const EVALS = 'Anthropic, „Define success criteria and build evaluations“ (docs.claude.com)';
-// Seit 12.12.2026 (Umbau Tag 5): kein Story-Workshop zu dritt. Stichworte allein, „Was wäre, wenn?“ zu zweit, dann formuliert
-// Claude die Kriterien und schreibt sie nach dem Okay ins Issue (ersetzt den Prompt „Grenzfälle“).
-const KRITERIEN = `Lies Issue [Kennung] über den Linear-MCP. Unter dieser Nachricht stehen meine Stichworte zum Normalfall und zu den Was-wenn-Fällen aus dem Gespräch. Hatte ich niemanden, der mich gefragt hat, spiel zuerst die Testerin: Frag mich nacheinander „Was, wenn es leer ist, doppelt kommt, zu spät ist?“ und warte jeweils auf meine Antwort.
+// Seit 12.12.2026 (Umbau Tag 5): kein Story-Workshop zu dritt. Seit 11.12.2026 nachts (zwei Studierende, jede*r allein am
+// eigenen Produkt) auch kein Gespräch zu zweit: Claude schreibt Normalfall und mindestens einen, höchstens drei Was-wenn-Fälle aus dem Issue,
+// die Studierenden prüfen jedes Kriterium und schreiben es erst nach dem Okay ins Issue.
+const KRITERIEN = `Lies Issue [Kennung] über den Linear-MCP. Schreib daraus selbst die Akzeptanzkriterien – Stichworte von mir brauchst du nicht:
+- den Normalfall als „Gegeben … wenn … dann …“ mit echten Werten (Uhrzeit, Nummer, Getränk – was in deinem Issue vorkommt),
+- mindestens einen, höchstens drei „Was wäre, wenn“: leer, doppelt, zu spät – nur die, die zu diesem Issue passen.
 
-Formuliere dann daraus die Akzeptanzkriterien: jedes als „Gegeben … wenn … dann …“ mit echten Werten, eine Regel nur mit mindestens einem Beispiel darunter, kein Wort zur technischen Umsetzung. Schlag höchstens drei weitere Fehler- oder Grenzfälle vor, als Vorschlag markiert – ich entscheide, was hineinkommt. Ergänz „Fertig, wenn“ um womit, auf welchem Gerät und mit welchen Daten ich es zeige.
+Jedes Kriterium so, dass ich es in der Vorschau nachmachen kann: Ausgangslage herstellen, einmal tippen, vergleichen. „Gegeben“ ist ein Zustand, kein Klick; eine Regel nur mit mindestens einem Beispiel darunter; kein Wort zur technischen Umsetzung. Ergänz „Fertig, wenn“ um womit, auf welchem Gerät und mit welchen Daten ich es zeige.
 
-Zeig mir alles und warte auf mein Okay. Danach ersetzt du im Issue den Abschnitt „Akzeptanzkriterien“ (bisher „folgt“) und ergänzt „Fertig, wenn“; den Rest des Issues lässt du stehen.`;
+Zeig mir alles und warte auf mein Okay oder meine Korrektur. Danach ersetzt du im Issue den Abschnitt „Akzeptanzkriterien“ (bisher „folgt“) und ergänzt „Fertig, wenn“; den Rest des Issues lässt du stehen.`;
 ---
 <Layout title="Akzeptanzkriterien">
   <span class="eyebrow">Innolab · Tag 5 · Methode</span>
   <h1>Akzeptanzkriterien</h1>
-  <p class="lead">Woran ihr – und Claude – erkennt, dass ein Issue fertig ist: gemeinsam festgelegt, mit echten Werten, mit Fehlerfall und ohne ein Wort zum Wie.</p>
+  <p class="lead">Woran ihr – und Claude – erkennt, dass ein Issue fertig ist: von Claude geschrieben, von euch geprüft, mit echten Werten, mit Fehlerfall und ohne ein Wort zum Wie.</p>
   <Orientierung seite="innolab/methoden/akzeptanzkriterien" leiste={false} />
   <MethodenKarte slug="akzeptanzkriterien" />
 
@@ -42,12 +45,12 @@ Zeig mir alles und warte auf mein Okay. Danach ersetzt du im Issue den Abschnitt
       <ul>
         <li data-schritt>„If we build what we agree to, what will we check to see that we’re done?“ – eine kurze Liste.</li>
         <li data-schritt>„When it comes time to demonstrate this later at a product review, how will we do that?“ – welche Daten, welches Gerät, welcher Weg.</li>
-        <li data-schritt><strong>Gemeinsam</strong> festgelegt, bevor gebaut wird.</li>
-        <li data-schritt><strong>Groß und sichtbar,</strong> während ihr redet.</li>
+        <li data-schritt><strong>Claude schreibt</strong> die Kriterien, ihr prüft jedes.</li>
+        <li data-schritt><strong>Dann steht es im Issue</strong> in Linear – bevor gebaut wird.</li>
       </ul>
     </BildText>
     <div class="nur-handout">
-      <p>Beide Fragen stehen bei {PATTON}, Kap. 6, „3. Confirmation“. Die Antwort auf die erste ist „a short list of things to check. This list is often called acceptance criteria, or story tests.“ Die zweite „often reveals some holes. For example, you could make the software work, but to demonstrate it you’ll need to get your hands on some realistic data.“ Bei euch ist die Antwort auf die zweite Frage die Zeile <strong>Fertig, wenn</strong>: womit, mit welchen Daten, auf welchem Gerät ihr es im Review zeigt – das Review zeigt das Inkrement „am Handy, entlang der Usage Story“ (<a href="/innolab/methoden/sprint#review">Sprint Review</a>). Zur Abbildung: „Keep the acceptance criteria you decide on big and visible during the conversation“ (Kap. 6, „Words and Pictures“) – bei euch in den Stichworten, die ihr beim Erzählen teilt.</p>
+      <p>Beide Fragen stehen bei {PATTON}, Kap. 6, „3. Confirmation“. Die Antwort auf die erste ist „a short list of things to check. This list is often called acceptance criteria, or story tests.“ Die zweite „often reveals some holes. For example, you could make the software work, but to demonstrate it you’ll need to get your hands on some realistic data.“ Bei euch ist die Antwort auf die zweite Frage die Zeile <strong>Fertig, wenn</strong>: womit, mit welchen Daten, auf welchem Gerät ihr es im Review zeigt – das Review zeigt das Inkrement „am Handy, entlang der Usage Story“ (<a href="/innolab/methoden/sprint#review">Sprint Review</a>). Zur Abbildung: „Keep the acceptance criteria you decide on big and visible during the conversation“ (Kap. 6, „Words and Pictures“) – bei euch steht die Liste im Issue in Linear, das ihr beim Prüfen offen habt. Bei Patton legt das Team die Kriterien gemeinsam im Gespräch fest; bei euch schreibt Claude den Entwurf, und ihr prüft jedes Kriterium, bevor es ins Issue kommt. Das ist eine Anpassung des Kurses.</p>
       <p>Vor dem Bauen: „In each cycle, we define the next few features to build and we say how they’ll be tested“ ({JEFFRIES}, S. 44). Wake: „Writing a story card carries an implicit promise: ‚I understand what I want well enough that I could write a test for it.‘“ ({WAKE}). Duarte: Testbare Stories „include, for example, a set of criteria that define when the story is done. These criteria are called Acceptance Criteria and expressed from the point of view of the end-user or customer“ ({DUARTE}, S. 71).</p>
       <p>Akzeptanzkriterien gelten für <strong>ein</strong> Issue, die <strong>Definition of Done</strong> in der Beschreibung eures Projekts in Linear für <strong>alle</strong> (<a href="/innolab/tag-5#dod">Tag 5</a>). Was dort steht – Beleg im Issue, Pull Request geprüft, live –, wiederholt ihr nicht in jedem Issue.</p>
     </div>
@@ -55,41 +58,40 @@ Zeig mir alles und warte auf mein Okay. Danach ersetzt du im Issue den Abschnitt
 
   <Folie>
     <h2 id="formen">Gegeben – wenn – dann, mit echten Werten</h2>
-    <p class="folie-satz">Ein Kriterium ist ein Beispiel mit Zahlen, kein Adjektiv.</p>
-    <Fluss label="Ein Szenario: Gegeben eine Ausgangslage, wenn eine Handlung, dann ein sichtbares Ergebnis" knoten={[
-      { t: 'Gegeben', sub: 'die Ausgangslage – ein Zustand, kein Klick', icon: Flag },
-      { t: 'Wenn', sub: 'die eine Handlung', icon: MousePointerClick },
-      { t: 'Dann', sub: 'was man sieht, wörtlich', icon: CircleCheck },
-    ]} />
-    <ul class="gross">
-      <li data-schritt><strong>Echte Werte:</strong> „Gegeben es ist 7:27 … dann sehe ich ‚Fertig 7:31.‘“</li>
-      <li data-schritt><strong>Eine Regel</strong> nur mit mindestens einem Beispiel darunter.</li>
-      <li data-schritt><strong>Kein Wort zur Technik:</strong> wie es gerechnet oder gespeichert wird, entscheidet, wer baut.</li>
-    </ul>
+    <p class="folie-satz">Ein Kriterium ist ein Beispiel, das ihr in der Vorschau nachmachen könnt.</p>
+    <p class="paar" data-schritt><span class="nicht">Nicht so:</span> „Die Liste der Bar bleibt übersichtlich.“</p>
+    <div data-schritt>
+      <Fluss beispiel label="Ein Kriterium der Kaffeebar: Gegeben 7:38, Cappuccino, Nr. 17 steht in der Liste der Bar, wenn die Barista auf abgeholt tippt, dann ist Nr. 17 aus der Liste verschwunden" knoten={[
+        { t: 'Gegeben', sub: '„7:38 · Cappuccino · Nr. 17“ steht in der Liste der Bar', icon: Flag },
+        { t: 'Wenn', sub: 'die Barista tippt auf „abgeholt“', icon: MousePointerClick },
+        { t: 'Dann', sub: 'Nr. 17 ist aus der Liste verschwunden', icon: CircleCheck },
+      ]} />
+    </div>
+    <div class="beschriftung" data-schritt>Herstellen · einmal tippen · vergleichen</div>
     <div class="nur-handout">
       <p>Die Form stammt aus dem Behaviour-Driven Development: „Given some initial context (the givens), When an event occurs, Then ensure some outcomes.“ Und: „A story’s behaviour is simply its acceptance criteria: if the system fulfils all the acceptance criteria, it’s behaving correctly; if it doesn’t, it isn’t“ ({NORTH}). Norths Beispiel ist der Geldautomat, Szenario „Account is in credit“: „Given the account is in credit And the card is valid And the dispenser contains cash When the customer requests cash Then ensure the account is debited And ensure cash is dispensed And ensure the card is returned“; ein zweites Szenario prüft das überzogene Konto. Mehrere Ausgangslagen oder Ergebnisse verbindet ihr mit „und“.</p>
+      <p>Das Beispiel auf der Folie ist Issue 6 der Kaffeebar; Issue 2 folgt auf der Folie „Am Beispiel“. Die Zeile „7:38 · Cappuccino · Nr. 17“ ist dieselbe wie in der Ansicht für die Bar aus dem <a href="/innolab/methoden/prototyp-spike#beispiel">Prototyp auf Papier</a>, und „abgeholt“ ist der Sticky aus Slice 1, aus dem im <a href="/innolab/methoden/backlog#beispiel">Backlog</a> Issue 6 wurde. Die drei Teile lest ihr als drei Handgriffe in der Vorschau: <strong>Gegeben</strong> heißt herstellen – die Ausgangslage, ein Zustand, kein Klick. <strong>Wenn</strong> ist die eine Handlung, einmal getippt. <strong>Dann</strong> ist, was man danach sieht, wörtlich – ihr vergleicht. Lässt sich ein Kriterium so nicht nachmachen, ist es noch keins. „Die Liste der Bar bleibt übersichtlich“ kann niemand herstellen oder vergleichen.</p>
       <p>Die Ausgangslage ist ein Zustand: „Avoid talking about user interaction in Given’s. If you were creating use cases, Given’s would be your preconditions“ ({GHERKIN}). Also „Gegeben ein Cappuccino liegt in meiner Bestellung“, nicht „Gegeben ich habe einen Cappuccino gewählt“. Eine Regel ist in Gherkin ein eigenes Schlüsselwort: „The purpose of the Rule keyword is to represent one business rule that should be implemented“, und sie gruppiert die Beispiele, die zu ihr gehören. Darum steht bei euch unter jeder Regel mindestens ein Beispiel. Patton sagt dasselbe für das Gespräch: „Speak in examples. Wherever possible, use specific examples of what users do, exactly what data might be entered, exactly what users would see in response“ ({PATTON}, Kap. 16, „Workshopping Stories“); Cohn nennt das „specification by example“ ({COHN}, S. 222).</p>
-      <p>Prüfbar heißt messbar: nicht „schnell“ oder „übersichtlich“, sondern eine Zeit, eine Zahl, ein Text, den man sieht. Und kein Wort zur Technik – Wake: „A good story captures the essence, not the details“; Duarte: Stories, die „do not dictate an implementation strategy“ ({DUARTE}, S. 70–71).</p>
+      <p>Prüfbar heißt messbar: nicht „schnell“ oder „übersichtlich“, sondern eine Zeit, eine Zahl, ein Text, den man sieht. Und kein Wort zur Technik: Wie es gerechnet oder gespeichert wird, entscheidet, wer baut – Wake: „A good story captures the essence, not the details“; Duarte: Stories, die „do not dictate an implementation strategy“ ({DUARTE}, S. 70–71).</p>
     </div>
   </Folie>
 
-  <Folie>
-    <h2 id="drei-rollen">Was wäre, wenn: drei Rollen im Gespräch</h2>
-    <p class="folie-satz">Wertvoll ist die Frage: Was geht schief?</p>
+  {/* Seit 11.12.2026 nachts nur im Handout, keine Folie: Bei zwei Studierenden, jede*r allein am eigenen Produkt, gibt es kein
+      Gespräch in Rollen; Claude schlägt die Was-wenn-Fälle vor. Der Hintergrund bleibt zum Nachlesen. */}
+  <div class="nur-handout">
+    <h2 id="drei-rollen">Hintergrund: drei Rollen im Gespräch</h2>
+    <p>Wertvoll ist die Frage: Was geht schief?</p>
     <BildText>
       <BuchAbbildung src="/quellen/patton/three-amigos.jpg" alt="Zeichnung: oben eine Lupe über Story-Karten, beschriftet Deep-Dive in Story Workshops und Workshop with the Three Amigos; unten drei Figuren an einer Tafel mit who, what, why, how, Pfeile von Tester, Developer und Product Discovery Team Member; rechts kommen kleinere Stories heraus, ein Papierkorb heißt Output Minimizer" quelle={`Die drei Amigos. ${PATTON}, Kap. 12.`} schmal />
       <ul>
-        <li data-schritt><strong>Product Owner</strong> erzählt: Titel, Ziel, Normalfall.</li>
-        <li data-schritt><strong>Developer:</strong> „Was muss ich wissen, um das bauen zu lassen?“</li>
-        <li data-schritt><strong>Tester:</strong> „Was, wenn leer, doppelt, zu spät?“</li>
-        <li data-schritt><strong>Claude erst danach</strong> – höchstens drei Grenzfälle.</li>
+        <li><strong>Product Owner</strong> erzählt: Titel, Ziel, Normalfall.</li>
+        <li><strong>Developer:</strong> „Was muss ich wissen, um das bauen zu lassen?“</li>
+        <li><strong>Tester:</strong> „Was, wenn leer, doppelt, zu spät?“</li>
       </ul>
     </BildText>
-    <div class="nur-handout">
-      <p>Patton nennt das Gespräch den Story-Workshop: „These are our ‚last best conversations‘—the conversations where we really need to agree on confirmation, or the acceptance criteria for the small parts of software we build“ (Kap. 11, „Dive into the Details of Each Story During Delivery“). Dabei sitzen drei Rollen: Developer, Tester und jemand aus dem Discovery-Team. „A tester—the first amigo—will often bring a critical eye into the discussion, spotting things that might go wrong sooner than most. The tester is often the best at playing the ‚What-About‘ game“ (Kap. 12, „The Three Amigos“). „Three to five people is a good size“; und es funktioniert nicht, wenn „one person describes what’s required and everyone else listens“ (Kap. 16, „Workshopping Stories“). Fragen dafür liefert Kap. 7, „A Checklist of What to Really Talk About“: „What happens when things go wrong?“</p>
-      <p>Bei euch baut Claude Code das Issue. Im Gespräch zu zweit erzählt eine*r als Product Owner, die andere fragt als Testerin; dann wechselt ihr. Die Frage des Developers – „Was muss ich wissen?“ – stellt Claude, wenn es vor dem Bauen seinen Plan zeigt. Das ist eine Anpassung des Kurses. Online teilt, wer erzählt, das Issue in Linear auf dem Bildschirm. Claude kommt erst nach dem Gespräch dazu, wie überall im Kurs: erst ihr, dann die KI.</p>
-    </div>
-  </Folie>
+    <p>Patton nennt das Gespräch den Story-Workshop: „These are our ‚last best conversations‘—the conversations where we really need to agree on confirmation, or the acceptance criteria for the small parts of software we build“ (Kap. 11, „Dive into the Details of Each Story During Delivery“). Dabei sitzen drei Rollen: Developer, Tester und jemand aus dem Discovery-Team. „A tester—the first amigo—will often bring a critical eye into the discussion, spotting things that might go wrong sooner than most. The tester is often the best at playing the ‚What-About‘ game“ (Kap. 12, „The Three Amigos“). „Three to five people is a good size“; und es funktioniert nicht, wenn „one person describes what’s required and everyone else listens“ (Kap. 16, „Workshopping Stories“). Fragen dafür liefert Kap. 7, „A Checklist of What to Really Talk About“: „What happens when things go wrong?“</p>
+    <p>Bei euch baut Claude Code das Issue, und jede*r arbeitet am eigenen Produkt. Die Rolle der Testerin übernimmt deshalb Claude: Es schlägt zu jedem Issue mindestens einen, höchstens drei „Was wäre, wenn“ vor – leer, doppelt, zu spät. Die Frage des Developers – „Was muss ich wissen?“ – stellt Claude, wenn es vor dem Bauen seinen Plan zeigt. Das ist eine Anpassung des Kurses. Anders als sonst schreibt hier Claude den ersten Entwurf; eure Arbeit ist das Prüfen: Bei jedem Kriterium fragt ihr, ob ihr es in der Vorschau nachmachen könnt, und sagt Okay oder korrigiert es in euren Worten.</p>
+  </div>
 
   <Folie>
     <h2 id="beispiel">Am Beispiel: Issue 2 der Kaffeebar</h2>
@@ -101,34 +103,32 @@ Zeig mir alles und warte auf mein Okay. Danach ersetzt du im Issue den Abschnitt
       <li data-schritt><strong>Fertig, wenn:</strong> leer und voll am Handy gezeigt – fünf Testbestellungen.</li>
     </ul>
     <div class="nur-handout">
-    <Prompt label="Beispiel · Akzeptanzkriterien Issue 2, nach dem Workshop">Normalfall (Product Ownerin):
+    <Prompt label="Beispiel · Akzeptanzkriterien Issue 2, von Claude entworfen, von der Product Ownerin geprüft">Normalfall:
 - Gegeben es ist 7:27, keine Bestellung ist offen und ein Cappuccino liegt in meiner Bestellung, wenn ich 7:38 als Abfahrt eingebe, dann sehe ich „Fertig 7:31. Dein Zug fährt 7:38.“
 
-Was, wenn (Tester):
+Was, wenn:
 - Gegeben es ist 7:27, fünf Bestellungen sind vor mir offen und ein Cappuccino liegt in meiner Bestellung, wenn ich 7:38 als Abfahrt eingebe, dann sehe ich „Fertig 7:36. Geht sich knapp nicht aus“ und kann abbrechen oder trotzdem bestellen. (Regel: knapp heißt später als 3 Minuten vor der Abfahrt.)
 - Gegeben die eingegebene Uhrzeit ist schon vorbei, wenn ich bestätige, dann erscheint ein Hinweis und nichts wird bestellt.
 
-Regel mit Beispiel (Developer fragte nach dem Format):
+Regel mit Beispiel:
 - Regel: Die Abfahrtszeit akzeptiert nur Uhrzeiten wie 7:38 oder 07:38.
   Beispiel: Gegeben im Feld Abfahrt steht „738“, wenn ich bestätige, dann steht unter dem Feld ein Hinweis und nichts wird bestellt.
 
 Fertig, wenn: mit leerer und mit voller Warteschlange am Handy gezeigt – dafür braucht die Demo fünf offene Testbestellungen.</Prompt>
       <p>Der Normalfall stimmt mit der Usage Story überein: I1 bestellt um 7:27, Zug 7:38, „Fertig 7:31“ – vier Minuten ohne Warteschlange. Mit fünf offenen Bestellungen wären es nach der Regel im Kontext (etwa 1 Minute je offener Bestellung, eine Kurszahl aus A2) neun Minuten, also 7:36: zwei Minuten vor der Abfahrt – „Geht sich knapp nicht aus“. Darum braucht die Demo fünf Testbestellungen; die Demo-Frage hat dieses Loch gefunden.</p>
-      <p>Die 3 Minuten hat die Product Ownerin im Workshop entschieden – das ist das N in INVEST: Die Einzelheiten entstehen im Gespräch. Beleg ist I3-3, ein Ereignis, das der Student I3 erzählt hat: „Einmal stand ich da, der Zug war schon eingefahren, und ich hab gewusst: Das war ein Fehler.“ Kein Kriterium sagt, wie die Fertig-Zeit berechnet oder gespeichert wird; die Regel zum Format kam, weil der Developer fragte, was er Claude über Eingaben sagen muss. Die Uhrzeit, die schon vorbei ist, steht auf der Story Map schon als Fehlerfall unter „Bestellen“.</p>
+      <p>Claudes Entwurf sagte nur „knapp“ – das kann niemand in der Vorschau nachmachen. Die 3 Minuten hat die Product Ownerin beim Prüfen festgelegt – das ist das N in INVEST: Die Einzelheiten sind verhandelbar, bis ihr sie festlegt. Beleg ist I3-3, ein Ereignis, das der Student I3 erzählt hat: „Einmal stand ich da, der Zug war schon eingefahren, und ich hab gewusst: Das war ein Fehler.“ Kein Kriterium sagt, wie die Fertig-Zeit berechnet oder gespeichert wird; die Regel zum Format hat die Product Ownerin beim Prüfen ergänzt, damit Claude beim Bauen weiß, welche Eingaben gelten. Die Uhrzeit, die schon vorbei ist, steht auf der Story Map schon als Fehlerfall unter „Bestellen“.</p>
     </div>
   </Folie>
 
   <Folie>
-    <h2 id="vorgehen">So geht ihr vor (25 min Übung)</h2>
-    <p class="folie-satz">Allein der Normalfall, zu zweit „Was wäre, wenn?“, dann schreibt Claude die Kriterien ins Issue.</p>
-    <ol class="gross">
-      <li data-schritt><strong>Normalfall, allein:</strong> je Issue Stichworte mit echten Werten und „Fertig, wenn“ – die riskanten zuerst.</li>
-      <li data-schritt><strong>Was wäre, wenn? Zu zweit:</strong> A erzählt, B fragt als Testerin „leer, doppelt, zu spät?“, dann Wechsel.</li>
-      <li data-schritt><strong>Prompt „Kriterien ins Issue“:</strong> Claude formuliert, schlägt höchstens drei Grenzfälle vor, schreibt nach eurem Okay.</li>
-    </ol>
+    <h2 id="vorgehen">So geht ihr vor (10 min Übung)</h2>
+    <p class="folie-satz">Claude schreibt die Kriterien, ihr prüft jedes: Kann ich das in der Vorschau nachmachen?</p>
+    <ul class="gross">
+      <li data-schritt><strong>Prompt „Kriterien ins Issue“:</strong> Claude schreibt je Issue den Normalfall mit echten Werten und mindestens einen, höchstens drei „Was wäre, wenn“ (leer, doppelt, zu spät); ihr lest jedes Kriterium und sagt Okay oder korrigiert in euren Worten.</li>
+    </ul>
     <div class="nur-handout">
-      <p>Davor: Theorie 8 Minuten – zusammen 33. <strong>Zu 1:</strong> für jedes Issue aus Slice 1 der Normalfall in Stichworten: Ausgangslage, Handlung, was man sieht – mit echten Werten, nicht „schnell“ oder „übersichtlich“. Dazu „Fertig, wenn“: womit, auf welchem Gerät, mit welchen Daten ihr es zeigt. Fangt mit den Issues oben in eurer Reihenfolge an. <strong>Zu 2:</strong> je fünf Minuten. A erzählt ein Issue (Titel, Ziel, Normalfall); B ist Testerin und fragt: Was, wenn das Feld leer ist? Wenn jemand zweimal tippt? Wenn es zu spät ist? A notiert die Antworten als Stichworte. Dann wechselt ihr. Was B nicht versteht, formuliert A um. Wer allein arbeitet, lässt Claude die Testerin spielen – der Prompt sieht das vor. <strong>Zu 3:</strong> je Issue einmal, Kennung und eure Stichworte darunter. Claude formuliert die Kriterien im Format der Vorlage unten, schlägt höchstens drei Grenzfälle vor und schreibt erst nach eurem Okay ins Issue. Was nicht in die Zeit passt, macht ihr im Puffer um 11:35.</p>
-      <Prompt label="Kriterien ins Issue · Claude Code" note="Statt [Kennung] die Kennung, darunter eure Stichworte. Claude schlägt vor, ihr entscheidet, was ins Issue kommt.">{KRITERIEN}</Prompt>
+      <p>Davor: Theorie 8 Minuten – zusammen 18. Je Issue aus Slice 1 einmal den Prompt, mit der Kennung; Stichworte von euch braucht Claude nicht, es liest das Issue selbst. Fangt mit den Issues oben in eurer Reihenfolge an. Claude zeigt euch den Normalfall und mindestens einen, höchstens drei „Was wäre, wenn“ im Format der Vorlage unten. Ihr lest jedes Kriterium und fragt: Kann ich das in der Vorschau nachmachen – Ausgangslage herstellen, einmal tippen, vergleichen? Passt es, sagt ihr Okay; sonst korrigiert ihr es in euren Worten, etwa eine echte Uhrzeit statt „schnell“. Erst nach eurem Okay schreibt Claude ins Issue. Was nicht in die Zeit passt, macht ihr im Puffer um 11:20.</p>
+      <Prompt label="Kriterien ins Issue · Claude Code" note="Statt [Kennung] die Kennung des Issues. Claude schlägt vor, ihr entscheidet, was ins Issue kommt.">{KRITERIEN}</Prompt>
     </div>
   </Folie>
 
@@ -162,13 +162,14 @@ Eval: [Eingabe] → [erwartet] · ... · Schwelle: [x] von [y]; nie [harte Grenz
   <ClaudePruefung slug="akzeptanzkriterien" pfad="über den Linear-MCP die Issues, die in den Sprint kommen könnten (Team und Projekt aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md)" />
   </div>
 
-  <Folie>
-    <h2 id="uebertrag">Übertrag auf euer Produkt</h2>
-    <p class="folie-satz">Was ist bei euch die „Uhrzeit, die schon vorbei ist“ – der Fall, an den beim Bauen niemand denkt, den echte Menschen aber sicher auslösen?</p>
-    <p class="nur-handout">Sucht ihn auf eurer Story Map unter „Was, wenn …?“ und – falls ihr getestet habt – in euren Testbefunden. Steht er dort nicht, hat die Tester-Rolle im Workshop noch nicht genug gefragt.</p>
-  </Folie>
-
   <p class="small muted">Nach {PATTON}, Kap. 6, 7, 11, 12, 16; {NORTH}; {GHERKIN}; {WAKE}; {JEFFRIES}, S. 44; {COHN}, S. 222; {DUARTE}, S. 70–71; Evals als Ergänzung des Kurses nach {EVALS}.</p>
 
   <FooterNav prev={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }} next={{ href: '/innolab/tag-5#technik', t: 'Tag 5 · Technik-Entscheidung' }} />
 </Layout>
+
+<style>
+  /* Wie auf der Story Map: „Nicht so:“ gedämpft vor dem Gegenbeispiel. */
+  .paar { border-left: 4px solid var(--border); padding: .35rem .75rem; }
+  .paar .nicht { font-weight: 600; color: var(--muted); margin-right: .4rem; }
+  .beschriftung { text-align: center; color: var(--muted); letter-spacing: .04em; }
+</style>

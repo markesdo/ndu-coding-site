@@ -46,9 +46,10 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(f).toContain('<li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert (Ordering: Manual), bei Bedarf ziehen; Definition of Done in der Projektbeschreibung.</li>');
     expect(f).toContain('„Ordering: Manual“');
     expect(f).toContain('zieht es an seinen Platz');
-    // Der Puffer nach den Akzeptanzkriterien liegt seit 11.12.2026 spät um 11:35.
+    // Der Puffer nach den Akzeptanzkriterien liegt seit 11.12.2026 nachts um 11:20 (spät: 11:35).
     const akz = quellen['/src/pages/innolab/methoden/akzeptanzkriterien.astro'] ?? '';
-    expect(akz).toContain('macht ihr im Puffer um 11:35.');
+    expect(akz).toContain('macht ihr im Puffer um 11:20.');
+    expect(akz).not.toContain('11:35');
     expect(akz).not.toContain('11:50');
     expect(f).toContain('<p class="folie-satz">Claude schreibt die Issues aus eurem Slice 1 und schlägt die Reihenfolge vor – ihr entscheidet.</p>');
     // Der Screenshot braucht den Frame: der Miro-Link bleibt.

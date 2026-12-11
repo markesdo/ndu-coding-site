@@ -25,6 +25,7 @@ import { NOTIZEN_PROTOTYP_SPIKE } from './prototyp-spike';
 import { NOTIZEN_SCRUM } from './scrum';
 import { NOTIZEN_PITCH } from './pitch';
 import { NOTIZEN_TAG_5 } from './tag-5';
+import { NOTIZEN_AKZEPTANZKRITERIEN } from './akzeptanzkriterien';
 
 export type { Notiz } from './typen';
 
@@ -58,4 +59,6 @@ export const NOTIZEN: Record<string, Record<string, Notiz>> = {
   '/innolab/methoden/scrum': NOTIZEN_SCRUM,
   '/innolab/methoden/pitch': NOTIZEN_PITCH,
   '/innolab/tag-5': NOTIZEN_TAG_5,
+  // Tag 5, 11:00–11:20: nur die Übungsfolie.
+  '/innolab/methoden/akzeptanzkriterien': NOTIZEN_AKZEPTANZKRITERIEN,
 };

@@ -147,8 +147,8 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
       '10:10–10:15 Definition of Done #dod',
       '10:15–10:25 Pause ',
       '10:25–11:00 Backlog aus Issues /innolab/methoden/backlog',
-      '11:00–11:35 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
-      '11:35–12:15 Technik und Datenbank #technik',
+      '11:00–11:20 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
+      '11:20–12:15 Technik und Datenbank #technik',
       '12:15–13:15 Mittagspause ',
       '13:15–14:25 Design #design-system',
       '14:25–14:30 Sprint-Ziel #sprint',
@@ -170,7 +170,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
       'debrief', 'debrief-danach', 'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
     ]);
     expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
-    expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">');
+    expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#vorgehen">');
     expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie weiter="#abschluss" weiterTitel="Abschluss">');
     for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
     const t5 = seite(T5);
@@ -278,7 +278,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(beamer(T5)).not.toContain('Add New…');
     expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
-    // Der Puffer um 11:35 hat kein Vercel mehr.
+    // Der Puffer um 11:20 hat kein Vercel mehr.
     expect(folie(T5, 'technik')).toContain('<p class="nur-beamer small">Weiter: die Datenbank.</p>');
   });
 
@@ -331,7 +331,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     for (const s of ['S. 52', 'S. 55', 'S. 61', 'S. 63']) expect(f, s).toContain(s);
   });
 
-  it('Puffer 11:35: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
+  it('Puffer 11:20: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
     const t = folie(T5, 'technik');
     expect(t).toContain('<p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>');
     expect(t).toContain('eine freie Wahl gibt es darum nicht');
