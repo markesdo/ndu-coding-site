@@ -477,6 +477,12 @@ describe('public/innolab/INNOLAB.md', () => {
     expect(readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8')).toContain('– oder „Tokens im Issue INN-x“: Dann stehen die Tokens als Tabelle unter Kontext in jenem Issue; das zählt als Entwurf. Fehlt beim ersten Issue mit Oberfläche ein Entwurf, frag');
   });
 
+  it('nennt die Beispieldaten der Vorlage (0038721) vor „Design“', () => {
+    const datei = readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8');
+    expect(datei).toContain('   - **Beispieldaten.** Im Ordner `beispieldaten/` liegen erfundene Daten und Bilder je Produkt');
+    expect(datei.indexOf('**Beispieldaten.**')).toBeLessThan(datei.indexOf('**Design'));
+  });
+
   // Gegen die Vorlage auf GitHub nur auf Wunsch (Netz): PRUEF_VORLAGE=1 npx vitest run src/lib/tag-5-claude-pro.test.ts
   it.skipIf(!process.env.PRUEF_VORLAGE)('ist gleich wie docs/INNOLAB.md der Vorlage, bis auf den ersten Absatz', async () => {
     // Über die API statt raw.githubusercontent.com: Dort liegt die Datei einige Minuten im Cache.
