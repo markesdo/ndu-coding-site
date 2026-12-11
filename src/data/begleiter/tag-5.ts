@@ -2,7 +2,7 @@ import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
 // Planning zu dritt. 09:15 Theorie „Eine Experiment-Karte lesen“ (ids debrief, debrief-danach; seit 11.12. ohne Gespräch), 09:25 Einrichten (claude-pro-jetzt, repo,
-// repo-oeffnen, repo-einladen, claude-starten, vercel, linear-einrichten), 10:10 Definition of Done, 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
+// repo-oeffnen, repo-einladen, claude-starten, vercel, linear-einrichten), 10:10 Definition of Done (5 min, seit 11.12. abends ohne Messung im Produkt), 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
 // design-screen), 14:25 Sprint-Ziel, 14:40 Bauen (bauen-skizzen). Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   debrief: {
@@ -38,7 +38,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Zählen, nicht überreden: was Menschen tun, beide Seiten zählen.',
       'Lernkarte: 8 von 30 gegen die Schwelle 10.',
       'Das Band entscheidet: 5–9 → wiederholen, eine Sache ändern.',
-      '„Euer Mess-Ereignis ist die Zeile ‚Wir messen‘ – eingebaut ins Produkt.“',
+      'Ausblick: später so eine Zählung ins Produkt.',
     ],
     kern: [
       {
@@ -52,10 +52,6 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       {
         text: 'Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tatsache, sagen oder tun, Labor oder echt, kleiner oder großer Einsatz) sind ein Maßstab für die Stärke eines Belegs; zu einer Stufe rechnet er sie nicht zusammen. Schwach, mittel, stark ist unsere Einordnung.',
         quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 52; Einordnung: Kurs',
-      },
-      {
-        text: 'Nicht behaupten: Bland nenne das Mess-Ereignis die Zeile „Wir messen“ im Produkt. Die Brücke ist eine Einordnung des Kurses. Ohne Schwelle ist das Ereignis ein Zähler, kein Test – und es kann eine andere Annahme prüfen als E1.',
-        quelle: 'Einordnung: Kurs; Kursseiten tag-5#dod, scrum#dod (Kaffeebar: abgeholt)',
       },
     ],
     ueberleitung: 'Slice 1 baut ihr ohne diesen Beleg – jetzt richtet ihr ein, womit ihr baut.',
@@ -165,13 +161,11 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   dod: {
     live: [
-      'Vier Zeilen, für jedes Issue gleich; Zeile 4 misst.',
+      '5 min, nur vorlesen: drei Zeilen, für jedes Issue gleich.',
       'Zeile 2: Claude prüft den Pull Request, du siehst ihn danach an.',
-      'Mess-Ereignis als Sticky: Name, Felder, wann ausgelöst.',
-      'Falle: Name oder E-Mail im Ereignis – nie.',
+      'Keine Messung: bis Tag 6 testet niemand mit Menschen.',
+      'Nichts auf Miro – den Block schreibt gleich der Backlog-Prompt.',
     ],
-    uebung: { dauer: '10 min', form: 'jede*r allein auf Miro' },
-    miro: { frame: 'T5 · 0 · Teamaufstellung & DoD', schritte: ['Je Person ein Sticky: Ereignis, Felder, Auslöser.'] },
     ueberleitung: 'In Linear schreibt es gleich der Backlog-Prompt – weiter mit den Issues.',
   },
 
@@ -211,6 +205,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Neues Supabase-Projekt, Name wie das Repo, Frankfurt.',
       'Neue MCP-Verbindung, Claude neu starten, Prüffrage.',
       'Zwei aktive Projekte: altes pausieren, nicht löschen.',
+      'Speichert Slice 1 nichts: Folie überspringen, weiter zum Design.',
       'Nicht fertig: nach dem Mittag, vor dem ersten speichernden Issue.',
       'Bilder zeigen leihbar: Name wie das Repo, Use this MCP server.',
     ],

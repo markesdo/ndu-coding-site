@@ -1,0 +1,54 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { NOTIZEN_TAG_5 } from '../data/begleiter/tag-5';
+
+// Seit 11.12.2026 abends (Markus: „Remove it. We want to simplify the process as much as possible for the students.“): An Tag 5
+// und 6 testet niemand mit Menschen, zwei Studierende bauen allein – ein Mess-Ereignis im Produkt zählte nie etwas. Die
+// Definition of Done hat darum drei Zeilen, auf der Tagesseite wie im Prompt, der sie in Linear schreibt.
+const lies = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const TAG5 = lies('../pages/innolab/tag-5.astro');
+const BACKLOG = lies('../pages/innolab/methoden/backlog.astro');
+const NACH_LINEAR = BACKLOG.match(/const NACH_LINEAR = `([^`]+)`;/)?.[1] ?? '';
+const folie = (q: string, id: string) => {
+  const a = q.indexOf(`<h2 id="${id}">`);
+  return a < 0 ? '' : q.slice(a, q.indexOf('</Folie>', a));
+};
+const DREI = [
+  'Jedes Akzeptanzkriterium in der Vorschau geprüft, Beleg im Issue.',
+  'Pull Request geprüft: Claude prüft ihn, Markus sieht ihn danach an.',
+  'Auf Vercel live.',
+];
+
+describe('Tag 5 ohne Mess-Ereignis', () => {
+  it('weder Tagesseite noch Backlog-Prompt noch Begleiter nennen ein Mess-Ereignis', () => {
+    expect(NACH_LINEAR.length).toBeGreaterThan(500);
+    for (const [wo, text] of [['tag-5.astro', TAG5], ['NACH_LINEAR', NACH_LINEAR], ['backlog#vorgehen', folie(BACKLOG, 'vorgehen')], ['Begleiter tag-5', JSON.stringify(NOTIZEN_TAG_5)]]) {
+      expect(text.length, wo).toBeGreaterThan(500);
+      expect(text, wo).not.toMatch(/mess-?ereignis|mess-issue/i);
+    }
+  });
+
+  it('die Definition of Done auf tag-5#dod hat genau drei Zeilen, ohne Übung', () => {
+    const f = folie(TAG5, 'dod');
+    expect(f).toContain('<h2 id="dod">Definition of Done: drei Zeilen für jedes Issue</h2>');
+    const liste = f.slice(f.indexOf('<ol'), f.indexOf('</ol>'));
+    const zeilen = [...liste.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+    expect(zeilen).toStrictEqual(DREI);
+    expect(f).not.toMatch(/<Timer|<MiroFrame|<MiroLink/);
+  });
+
+  it('der Prompt schreibt genau diese drei Zeilen in die Projektbeschreibung', () => {
+    const a = NACH_LINEAR.indexOf('einen Block „Definition of Done“ mit genau diesen drei Zeilen:\n');
+    expect(a).toBeGreaterThan(0);
+    const block = NACH_LINEAR.slice(a).split('\n').slice(1).filter((z) => /^\d+\. /.test(z));
+    expect(block).toStrictEqual(DREI.map((z, i) => `${i + 1}. ${z}`));
+  });
+
+  it('#datenbank begründet ohne Ereignis und lässt überspringen, wenn Slice 1 nichts speichert', () => {
+    const f = folie(TAG5, 'datenbank');
+    expect(f).toContain('<p class="folie-satz">Eine Datenbank braucht ihr nur, wenn Slice 1 etwas speichern muss.</p>');
+    const erster = f.match(/<(?:li|p)\b[^>]*data-schritt[^>]*>([\s\S]*?)<\/(?:li|p)>/)?.[1] ?? '';
+    expect(erster).toBe('<strong>Speichert Slice 1 nichts?</strong> Dann weiter zum Design.');
+    expect(f).toContain('<BeamerBilder bilder={DATENBANK_BILDER} />');
+  });
+});

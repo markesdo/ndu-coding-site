@@ -9,7 +9,6 @@ import FooterNav from '../../components/FooterNav.astro';
 import Folie from '../../components/Folie.astro';
 import Timer from '../../components/Timer.astro';
 import MiroLink from '../../components/MiroLink.astro';
-import MiroFrame from '../../components/MiroFrame.astro';
 import Schritte from '../../components/Schritte.astro';
 import IssueTakt from '../../components/bild/IssueTakt.astro';
 import { NotebookText } from '@lucide/astro';
@@ -231,9 +230,9 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <div class="schedule" data-kurstag="2026-12-12">
     <Block time="09:15–09:25" type="plenum" title="Eine Experiment-Karte lesen" href="#debrief">Theorie an der Karte E1 der Kaffeebar: vier Zeilen, eine Schwelle – und was nach dem Zählen käme.</Block>
     <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
-    <Block time="10:10–10:25" type="uebung" title="Definition of Done & Mess-Ereignis" href="#dod">Vier feste Zeilen; je Person das eigene Mess-Ereignis auf Miro.</Block>
-    <Block time="10:25–10:35" type="pause" title="Pause" />
-    <Block time="10:35–11:15" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 auf Miro nummerieren, Claude entwirft die Issues, ihr prüft sie in Linear.</Block>
+    <Block time="10:10–10:15" type="uebung" title="Definition of Done" href="#dod">Drei feste Zeilen, für jedes Issue gleich.</Block>
+    <Block time="10:15–10:25" type="pause" title="Pause" />
+    <Block time="10:25–11:15" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 auf Miro nummerieren, Claude entwirft die Issues, ihr prüft sie in Linear.</Block>
     <Block time="11:15–11:50" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Normalfall in Stichworten, „Was wäre, wenn?“ zu zweit, Claude schreibt die Kriterien ins Issue.</Block>
     <Block time="11:50–12:15" type="uebung" title="Technik und Datenbank" href="#technik">Technik-Entscheidung und das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
     <Block time="12:15–13:15" type="pause" title="Mittagspause" />
@@ -259,7 +258,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     '<strong>Start-Check:</strong> Claude meldet „Alles grün“ – diese Zeile sagt ihr laut.',
     '<strong>Cheat Sheet:</strong> Das <a href="/innolab/cheatsheet">Cheat Sheet</a> fürs Bauen ist in einem zweiten Fenster offen.',
     '<strong>Figma:</strong> Habt ihr Screens in Figma, ist die Datei mit Markus geteilt (Leserechte).',
-    '<strong>Bis zur Mittagspause:</strong> Auf supabase.com gibt es ein neues Projekt für euer Produkt (sind beide alten aus dem Oktober aktiv, eins pausieren, nicht löschen).',
+    '<strong>Bis zur Mittagspause, wenn Slice 1 etwas speichert:</strong> Auf supabase.com gibt es ein neues Projekt für euer Produkt (sind beide alten aus dem Oktober aktiv, eins pausieren, nicht löschen).',
   ]} />
 
   <h2 id="faden">Vom Entdecken zum Liefern</h2>
@@ -271,14 +270,14 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <li><a href="/innolab/methoden/backlog">Backlog aus Issues</a> – drei Cs, INVEST, Reihenfolge nach Outcome und Risiko</li>
     <li><a href="/innolab/methoden/akzeptanzkriterien">Akzeptanzkriterien</a> – zwei Fragen, Gegeben/Wenn/Dann mit echten Werten, „Was wäre, wenn?“</li>
     <li><a href="/innolab/methoden/sprint">Sprint</a> – Issue als Spezifikation, Sprint-Ziel, Daily, Review, Retro</li>
-    <li><a href="/innolab/methoden/scrum#dod">Definition of Done</a> – aus „Scrum im Team“, mit Mess-Ereignis</li>
+    <li><a href="/innolab/methoden/scrum#dod">Definition of Done</a> – aus „Scrum im Team“, angepasst an heute</li>
     <li><a href="/innolab/methoden/schneiden">Schneiden statt Schätzen</a> – heute nicht als eigener Block: Den Plan-Check macht Claude bei jedem Issue, bevor es baut</li>
   </ul>
 
   <hr />
   {/* 09:15: Reine Theorie, zwei Folien (Markus 11.12.): Die Studierenden haben keine eigene Karte E1 geschrieben, getestet wird
-      nicht. Erst die Karte E1 der Kaffeebar lesen (#debrief), dann, was nach dem Zählen käme (#debrief-danach) – mit der Brücke
-      zum Mess-Ereignis um 10:10. Kein Timer, kein Miro. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter
+      nicht. Erst die Karte E1 der Kaffeebar lesen (#debrief), dann, was nach dem Zählen käme (#debrief-danach). Seit 11.12.2026
+      abends ohne Messung im Produkt (Markus: den Ablauf für die Studierenden so einfach wie möglich); ein Satz blickt voraus. Kein Timer, kein Miro. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter
       darauf zeigen. Karte und Lernkarte kommen aus innolab-beispiel.ts, wie auf experiment#karte-e1 und #lernkarte. */}
   <Folie>
     <h2 id="debrief">Eine Experiment-Karte lesen</h2>
@@ -309,11 +308,10 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Lernkarte:</strong> die Zahl gegen die Schwelle.<span class="bsp">„Wir haben beobachtet: 8 von 30 trugen einen Zug ein“ – Schwelle 10 von 30</span></li>
       <li data-schritt><strong>Das Band entscheidet:</strong> 8 liegt in 5–9.<span class="bsp">„darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür“</span></li>
     </ol>
-    <p data-schritt class="bruecke"><strong>Euer Mess-Ereignis ist die Zeile „Wir messen“ – eingebaut ins Produkt.</strong> Kaffeebar: E1 zählt Einträge, <em>abgeholt</em> zählt die echte Übergabe.</p>
+    <p data-schritt class="bruecke">Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.</p>
     <div class="nur-handout">
       <p><strong>Zu 1:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Gezählt wird beides, wer die Handlung wählt und wer nicht – sonst misst ihr nur, wer sich ohnehin interessiert. <strong>Zu 2:</strong> Die Lernkarte schließt jede Experiment-Karte ab: geglaubt, beobachtet, gelernt, darum – mit einem Feld für die Verlässlichkeit der Daten (S. 55). <strong>Zu 3:</strong> Erst, was der Beleg mit der Annahme gemacht hat – gestützt, widerlegt, unklar, neue Einsicht (S. 63) –, dann, was ihr deshalb tut: weitermachen, umschwenken oder verwerfen (S. 61). Bei 8 von 30 steht die Handlung schon auf der Karte: wiederholen, eine Sache ändern.</p>
       <Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />
-      <p><strong>Zu 4:</strong> Euer Mess-Ereignis (nach dem Einrichten, Folie „Definition of Done“) zählt, was Menschen in Slice 1 tun. Ohne Schwelle ist es ein Zähler, noch kein Test – und es kann eine andere Annahme prüfen als E1. Beides ist erlaubt; ihr solltet nur wissen, welches von beiden. Dass das Mess-Ereignis die Zeile „Wir messen“ im Produkt ist, ist eine Einordnung des Kurses, nicht Blands.</p>
       <p>Wie E1 Schritt für Schritt liefe und wie die ganze Lernkarte aussieht: <a href="/innolab/methoden/experiment#so-liefe-e1">So würde E1 laufen</a> und <a href="/innolab/methoden/experiment#lernkarte">So sähe die Lernkarte aus</a>.</p>
     </div>
   </Folie>
@@ -468,21 +466,18 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 10:10: DoD aus scrum#dod abgeleitet, Arbeit im Frame „T5 · 0 · Teamaufstellung & DoD“. → führt in den Backlog. */}
+  {/* 10:10–10:15: DoD aus scrum#dod abgeleitet, drei Zeilen. Seit 11.12.2026 abends ohne Messung im Produkt und ohne Arbeit auf
+      Miro (Markus: so einfach wie möglich – an Tag 5 und 6 testet niemand mit Menschen). → führt in den Backlog. */}
   <Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">
-    <h2 id="dod">Definition of Done: vier Zeilen, eine davon misst</h2>
-    <p class="folie-satz">Fertig ist ein Issue erst, wenn alle vier Zeilen stimmen – für jedes Issue gleich.</p>
-    <MiroFrame name="T5 · 0 · Teamaufstellung & DoD" />
+    <h2 id="dod">Definition of Done: drei Zeilen für jedes Issue</h2>
+    <p class="folie-satz">Fertig ist ein Issue erst, wenn alle drei Zeilen stimmen – für jedes Issue gleich.</p>
     <ol class="gross dicht">
       <li><strong>Jedes Akzeptanzkriterium</strong> in der Vorschau geprüft, Beleg im Issue.</li>
       <li><strong>Pull Request geprüft:</strong> Claude prüft ihn, Markus sieht ihn danach an.</li>
       <li><strong>Auf Vercel live.</strong></li>
-      <li><strong>Euer Mess-Ereignis</strong> kommt nach dem Merge an – ohne Name, ohne E-Mail.</li>
     </ol>
-    <p data-schritt class="gross-satz"><strong>Jetzt, allein:</strong> euer Mess-Ereignis als Sticky – Name, Felder, wann es ausgelöst wird. <Timer minuten={10} /></p>
     <div class="nur-handout">
-      <p><strong>Die vier Zeilen</strong> kommen aus der <a href="/innolab/methoden/scrum#dod">Definition of Done in „Scrum im Team“</a>, angepasst an heute: Jede*r baut allein, darum prüft nicht eine andere Person den Pull Request, sondern Claude – berührt ein Issue Login, Datenbank oder ein Formular, macht Claude vor dem Pull Request die strenge Prüfung wie <code>/ndu-review</code> –, und Markus sieht ihn danach an. Die Definition of Done steht nicht in einer Datei, sondern in der Beschreibung eures Projekts in Linear; dort schreibt sie der Prompt im <a href="/innolab/methoden/backlog#vorgehen">Backlog</a> hinein, mit eurem Mess-Ereignis in Zeile 4.</p>
-      <p><strong>Mess-Ereignis:</strong> eine Zeile in einer Tabelle in Supabase, jedes Mal, wenn jemand in Slice 1 den Schritt tut, der zeigt, dass euer Produkt wirkt. Bei der Kaffeebar heißt es <em>abgeholt</em>: Die Bar tippt bei der Übergabe darauf; gespeichert werden Abholzeit, Abfahrtszeit und eine zufällige Kennung pro Gerät (<a href="/innolab/methoden/scrum#dod">Beispiel</a>). Auf euer Sticky im Frame „T5 · 0 · Teamaufstellung &amp; DoD“ schreibt ihr: den Namen des Ereignisses, die Felder (was gespeichert wird – nie Name oder E-Mail) und den Moment, in dem es ausgelöst wird. Gebaut wird es mit dem ersten Screen, der diesen Schritt enthält – ein eigenes Issue braucht es nicht.</p>
+      <p><strong>Die drei Zeilen</strong> kommen aus der <a href="/innolab/methoden/scrum#dod">Definition of Done in „Scrum im Team“</a>, angepasst an heute: Jede*r baut allein, darum prüft nicht eine andere Person den Pull Request, sondern Claude – berührt ein Issue Login, Datenbank oder ein Formular, macht Claude vor dem Pull Request die strenge Prüfung wie <code>/ndu-review</code> –, und Markus sieht ihn danach an. Die Definition of Done steht nicht in einer Datei, sondern in der Beschreibung eures Projekts in Linear; dort schreibt sie der Prompt im <a href="/innolab/methoden/backlog#vorgehen">Backlog</a> hinein. Die vierte Zeile dort, die Messung, lasst ihr weg: Bis Tag 6 testet ihr nicht mit Menschen, eine Zählung bliebe leer.</p>
     </div>
   </Folie>
 
@@ -506,7 +501,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
 
   <Folie>
     <h2 id="datenbank">Datenbank: ein Supabase-Projekt für euer Produkt</h2>
-    <p class="folie-satz">Euer Mess-Ereignis ist eine Zeile in Supabase – darum braucht jedes Produkt heute eine Datenbank.</p>
+    <p class="folie-satz">Eine Datenbank braucht ihr nur, wenn Slice 1 etwas speichern muss.</p>
+    <p data-schritt class="gross-satz"><strong>Speichert Slice 1 nichts?</strong> Dann weiter zum Design.</p>
     <div class="repo-folie">
       <ol class="gross">
       <li data-schritt><strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>). <Timer minuten={10} /></li>
@@ -627,7 +623,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>
     <p class="small">Kein Opus: <code>/model</code>, vorgeschlagenes Standardmodell. Pro-Kontingent aufgebraucht: <code>/usage</code> zeigt, wann es zurückkommt – Markus rufen.</p>
     <div class="nur-handout">
-      <p><strong>Reihenfolge:</strong> zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt. Dann das Issue mit eurem Höhepunkt oder dem größten Risiko; das Mess-Ereignis baut ihr mit dem ersten Issue, das seinen Schritt enthält. Kein Wegwerf-Branch: ein Branch je Issue, ein Pull Request. An Tag 4 habt ihr den Ablauf auf Papier gebaut; heute baut Claude Code die echte Version. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185) – bei euch wird daraus Slice 1 selbst.</p>
+      <p><strong>Reihenfolge:</strong> zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt. Dann das Issue mit eurem Höhepunkt oder dem größten Risiko. Kein Wegwerf-Branch: ein Branch je Issue, ein Pull Request. An Tag 4 habt ihr den Ablauf auf Papier gebaut; heute baut Claude Code die echte Version. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185) – bei euch wird daraus Slice 1 selbst.</p>
       <p><strong>Der Takt:</strong> <code>/ndu-issue INN-n</code> → Claude zeigt den Plan, ihr sagt „Okay“ → Claude baut bis zum Pull Request und nennt die Vorschau-Adresse → ihr prüft die Vorschau im Browser (Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen, 375 px) → <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue. <code>/ndu-merge</code> bedeutet dasselbe wie „Passt, merge“. <code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>
       <p><strong>Die sieben Schritte im Einzelnen:</strong> 1. Ihr wählt in Linear im Browser die nächste Kennung aus der Zeile „Reihenfolge:“ in der Projektbeschreibung. 2. Nachmittags <code>/model opus</code>. 3. <code>/ndu-issue INN-n</code>, beim ersten Issue mit Oberfläche mit dem privaten Link aus Claude Design dahinter. Claude prüft, ob ihr auf <code>main</code> seid, liest Issue und Projektbeschreibung und zeigt in höchstens sechs Zeilen den Plan: Screens, Knöpfe, wie es jedes Kriterium belegt, offene Fragen. <strong>Halt.</strong> Stimmt der Plan nicht, sagt es – Claude baut erst nach „Okay“. 4. „Okay“: Claude baut auf einem Branch, prüft Lint und Build, macht bei Login, Datenbank oder Formular selbst die strenge Prüfung wie <code>/ndu-review</code>, öffnet den Pull Request, setzt das Issue auf In Review, schreibt die Belege als Kommentar und nennt die Vorschau-Adresse. <strong>Halt.</strong> 5. Ihr öffnet die Vorschau im Browser – Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>, oben ein iPhone wählen (375 px) – und geht die Kriterien einzeln durch. Was nicht stimmt, sagt ihr mit den Worten eurer Screens: „Der Knopf ‚Weiter‘ auf dem Screen ‚Auswahl‘ führt nicht zur Bestätigung – bitte so ändern, sonst nichts.“ 6. <code>/ndu-merge</code>: Claude mergt, wartet auf den Deploy, prüft die Live-Adresse, setzt Done und nennt das nächste Issue. 7. Ihr öffnet die Live-Adresse, dann <code>/clear</code> – das nächste Issue beginnt in einem frischen Gespräch.</p>
       <p><strong>Erlaubnis:</strong> In der Innolab-Vorlage pusht Claude, öffnet den Pull Request und mergt, ohne zu fragen. Kommt doch eine Frage – etwa wenn Claude über den Supabase-MCP etwas in der Datenbank ändern will –, antwortet <em>Yes</em>. Ein paar gefährliche Befehle sind absichtlich gesperrt (etwa <code>--force</code> oder etwas auf GitHub löschen); meldet Claude „Gesperrt in der Innolab-Vorlage“: Markus rufen. In einem Repo aus der älteren Vorlage fragt Claude bei Push, Pull Request und Merge – auch dort „Yes“. Dreht sich Claude zweimal am selben Fehler im Kreis: Markus rufen. <strong>Speichert ein Issue Daten</strong> und ist die Datenbank noch nicht verbunden: erst die Folie <a href="#datenbank">Datenbank</a>.</p>
@@ -654,7 +650,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   {/* -v3 seit dem Umbau 12.12.2026: ohne docs/TEAM.md, docs/SPRINTS.md, Störfall-Pflicht und Testpersonen. -v4 (11.12.):
       ohne das Gespräch über Karte E1 – der Einstieg ist reine Theorie. */}
   <Checklist id="il-tag5-sprint-v4" items={[
-    'Linear: Issues mit Akzeptanzkriterien; in der Projektbeschreibung Reihenfolge, Definition of Done mit eurem Mess-Ereignis und Sprint-Ziel',
+    'Linear: Issues mit Akzeptanzkriterien; in der Projektbeschreibung Reihenfolge, Definition of Done und Sprint-Ziel',
     'Technik-Entscheidung in <code>docs/ENTSCHEIDUNGEN.md</code>',
     'Design-System und ein Entwurf bis zum Höhepunkt in Claude Design',
     '„Design-Tokens übernehmen“ gemergt; das nächste Issue als Pull Request mit Vorschau-Link',

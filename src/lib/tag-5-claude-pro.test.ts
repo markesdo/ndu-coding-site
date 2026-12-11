@@ -144,9 +144,9 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(b.map((x) => `${hhmm(x.von)}–${hhmm(x.bis)} ${x.titel} ${x.href ?? ''}`)).toStrictEqual([
       '09:15–09:25 Eine Experiment-Karte lesen #debrief',
       '09:25–10:10 Einrichten #claude-pro-jetzt',
-      '10:10–10:25 Definition of Done & Mess-Ereignis #dod',
-      '10:25–10:35 Pause ',
-      '10:35–11:15 Backlog aus Issues /innolab/methoden/backlog',
+      '10:10–10:15 Definition of Done #dod',
+      '10:15–10:25 Pause ',
+      '10:25–11:15 Backlog aus Issues /innolab/methoden/backlog',
       '11:15–11:50 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
       '11:50–12:15 Technik und Datenbank #technik',
       '12:15–13:15 Mittagspause ',
@@ -321,17 +321,15 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     }
   });
 
-  it('#debrief-danach: zählen, Lernkarte, Band – dann die Brücke zum Mess-Ereignis; Handout mit „Zu 4“ und Links', () => {
+  it('#debrief-danach: zählen, Lernkarte, Band – dann ein Satz Ausblick (seit 11.12. abends ohne Messung im Produkt); Handout mit Links', () => {
     const f = folie(T5, 'debrief-danach');
     expect(f).toContain('<h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>');
     expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Zählen, nicht überreden:', 'Lernkarte:', 'Das Band entscheidet:']);
-    // Die Brücke ist der letzte aufgedeckte Schritt.
+    // Der Ausblick ist der letzte aufgedeckte Schritt – ein Satz, keine Aufgabe.
     const letzter = [...f.matchAll(/<(?:li|p)\b[^>]*data-schritt[^>]*>([\s\S]*?)<\/(?:li|p)>/g)].at(-1)?.[1] ?? '';
-    expect(letzter).toContain('<strong>Euer Mess-Ereignis ist die Zeile „Wir messen“ – eingebaut ins Produkt.</strong>');
-    expect(letzter).toContain('E1 zählt Einträge, <em>abgeholt</em> zählt die echte Übergabe.');
+    expect(letzter).toBe('Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.');
     expect(f).toContain('<Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />');
-    expect(f).toContain('<strong>Zu 4:</strong>');
-    expect(f).toContain('Ohne Schwelle ist es ein Zähler, noch kein Test – und es kann eine andere Annahme prüfen als E1.');
+    expect(f).not.toContain('<strong>Zu 4:</strong>');
     expect(f).toContain('href="/innolab/methoden/experiment#so-liefe-e1"');
     expect(f).toContain('href="/innolab/methoden/experiment#lernkarte"');
     for (const s of ['S. 52', 'S. 55', 'S. 61', 'S. 63']) expect(f, s).toContain(s);

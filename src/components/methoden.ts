@@ -445,11 +445,11 @@ export const METHODEN: Methode[] = [
     quelle: 'Schwaber & Sutherland, Scrum Guide 2020; Manifesto for Agile Software Development (2001); Alexey Krivitsky, lego4scrum (2023); Ron Jeffries, The Nature of Software Development (2015)',
   },
   {
-    slug: 'backlog', name: 'Backlog aus Issues', tag: 5, dauer: 40, prueflisteStand: 4,
+    slug: 'backlog', name: 'Backlog aus Issues', tag: 5, dauer: 50, prueflisteStand: 4,
     frage: 'Welche Issues ergeben sich aus dem ersten Slice – und in welcher Reihenfolge?',
     braucht: ['storymap', 'usage', 'spike', 'experimente', 'team'], ergibt: ['issues'],
     pruefliste: [
-      { id: 'backlog-herkunft', text: 'Jedes Issue kommt aus einem nummerierten Sticky in Slice 1 der Story Map; ein Testbefund steht vorher als Sticky in Slice 1. Das Mess-Ereignis hat kein eigenes Issue, sondern steht als Zeile „Mess-Ereignis: …“ im ersten Issue, dessen Screen den Schritt enthält.' },
+      { id: 'backlog-herkunft', text: 'Jedes Issue kommt aus einem nummerierten Sticky in Slice 1 der Story Map; ein Testbefund steht vorher als Sticky in Slice 1.' },
       { id: 'backlog-titel-ziel', text: 'Jedes Issue hat einen kurzen Titel als Verb-Satz und ein Ziel, das sagt, wer danach was kann und warum.' },
       { id: 'backlog-senkrecht', text: 'Jedes Issue ist ein senkrechter Schnitt: Danach kann jemand etwas, das vorher nicht ging – kein Issue heißt „Datenbank“ oder „Oberfläche“.' },
       { id: 'backlog-nicht-im-umfang', text: 'Unter Nicht im Umfang steht, was ihr bewusst weggelassen habt; offene Fragen stehen unter „Fragen aus dem Gespräch“, nicht als stille Annahmen.' },
@@ -494,7 +494,7 @@ export const METHODEN: Methode[] = [
     braucht: ['geschnitten', 'team', 'brief'], ergibt: ['inkrement', 'sprintlog'],
     pruefliste: [
       { id: 'sprint-ziel', text: 'Jedes Produkt hat ein Sprint-Ziel in einem Satz, der sagt, was danach jemand kann – keine Liste von Issues.' },
-      { id: 'sprint-auswahl', text: 'Die ausgewählten Issues stehen mit Kennung und Anzahl da; das Issue mit dem Mess-Ereignis ist dabei.' },
+      { id: 'sprint-auswahl', text: 'Die ausgewählten Issues stehen mit Kennung und Anzahl da.' },
       { id: 'sprint-beleg', text: 'Jedes als fertig genannte Issue hat einen Beleg je Akzeptanzkriterium, den Link zum Pull Request und den Namen der prüfenden Person.' },
       { id: 'sprint-review', text: 'Das Review hält fest, ob das Sprint-Ziel erreicht ist, was Tests und Messung ergeben haben und welche Issues zurück in den Backlog gehen.' },
       { id: 'sprint-retro', text: 'Die Retro (Lightning Decision Jam) endet mit einer Maßnahme, einem ersten Schritt, der am selben Tag erledigt wurde, einer verantwortlichen Person und dem Datum der Prüfung.' },
