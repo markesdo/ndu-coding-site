@@ -236,29 +236,37 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   'design-system': {
     live: [
       '„Ab jetzt /model opus – bei jedem Neustart wieder.“',
-      'Look in Figma: Weg A. Sonst Weg B, Branding.',
-      'Den Look entscheidet jede*r selbst.',
-      'Falle: Figma bestimmt den Ablauf – nur den Look.',
-      'Bilder zeigen das System Leihbar – bei euch euer Produkt.',
+      'Farben und Schrift in Figma: Weg A, per MCP, ohne Claude Design.',
+      'Sonst Weg B – graue Frames von Tag 4 haben keinen Look.',
+      'Falle bleibt: Figma bestimmt nur den Look, nicht den Ablauf.',
+      'Bilder zeigen Weg B mit dem System Leihbar.',
     ],
-    uebung: { dauer: '30 min', form: 'jede*r allein in Claude Design' },
+    uebung: { dauer: '30 min', form: 'jede*r allein – Figma-MCP oder Claude Design' },
     ablauf: {
       achten: [
-        'Desktop-Frames aus Figma: Claude soll den Look aufs Handy übertragen.',
+        'Seat prüfen lassen: Education = 200 Abrufe am Tag.',
         'Kontingent: ein System, ein Entwurf, Änderungen per Kommentar.',
       ],
     },
-    ueberleitung: 'Das System steht – jetzt der Weg bis zum Höhepunkt.',
+    ueberleitung: 'Der Look steht – jetzt der Weg bis zum Höhepunkt.',
   },
 
   'design-screen': {
     live: [
-      'Neues Design mit dem eigenen System, Bilder von Miro dazu.',
+      'Weg A: Höhepunkt-Frame in Figma, 375 px breit.',
+      'Weg B: neues Design mit eigenem System, Bilder von Miro.',
       'Annahmen am Ende lesen – dort fehlt etwas im Issue.',
-      'Privaten Link kopieren, Issue „Design-Tokens übernehmen“ anlegen.',
+      'Entwürfe verlinken: Tabelle Frame → Issue lesen, dann Okay.',
       'Bilder: eigenes System wählen, Annahmen, Kommentar, privater Link.',
     ],
-    uebung: { dauer: '35 min', form: 'jede*r allein in Claude Design' },
+    uebung: { dauer: '35 min', form: 'jede*r allein in Figma oder Claude Design' },
+    ablauf: {
+      achten: [
+        'Keine Variablen in Figma: Claude schlägt Tokens aus dem Frame vor, Tabelle zuerst.',
+        'Desktop-Frames aus Figma: Claude überträgt den Look aufs Handy.',
+        'Nach „Entwürfe verlinken“ tippen alle nur /ndu-issue INN-n.',
+      ],
+    },
     ueberleitung: 'Der Bauplan steht – noch ein Satz als Sprint-Ziel.',
   },
 

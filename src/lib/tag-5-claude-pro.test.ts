@@ -355,9 +355,9 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
   it('Design ab 13:15 mit Opus: Weg A aus Figma oder Weg B Branding; Entwurf bis zum Höhepunkt; Tokens-Issue zuerst', () => {
     const ds = folie(T5, 'design-system');
     expect(ds).toContain('<code>/model opus</code>');
-    expect(ds).toContain('<strong>Habt ihr in Figma schon einen Look → Weg A:</strong>');
-    expect(ds).toContain('<strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr.');
-    expect(konst(T5, 'DESIGN_FIGMA')).toContain('Figma liefert nur den Look.');
+    expect(ds).toContain('<p class="folie-satz">Ab jetzt mit Opus. Euer Look kommt aus Figma – oder entsteht neu in Claude Design.</p>');
+    expect(ds).toContain('<strong>Farben und Schrift stehen in Figma → Weg A:</strong> Claude liest Figma direkt.');
+    expect(ds).toContain('<strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“.');
     expect(konst(T5, 'BRANDING')).toContain('ein Branding in einer Richtung');
     expect(ds).toContain('rechnet damit, dass es vom selben Pro-Kontingent zehrt');
     const screen = konst(T5, 'DESIGN_SCREEN');
@@ -366,7 +366,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(konst(T5, 'TOKENS_ISSUE')).toContain('Titel: Design-Tokens übernehmen');
     expect(konst(T5, 'TOKENS_ISSUE')).toContain('Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang');
     // Jeder Nachmittags-Prompt in Claude Code nennt Opus; Sprint-Ziel ist kurz und ohne Label.
-    expect(folie(T5, 'design-screen')).toContain('<Prompt label="Issue Design-Tokens · Claude Code, mit Opus">');
+    for (const l of ['Issue Design-Tokens · Figma · Claude Code, mit Opus', 'Issue Design-Tokens · Claude Code, mit Opus', 'Entwürfe verlinken · Claude Code, mit Opus']) expect(folie(T5, 'design-screen')).toContain(`<Prompt label="${l}" `);
     const sprint = folie(T5, 'sprint');
     expect(sprint).not.toMatch(/Label <code>Sprint<\/code>|Label „Sprint“/);
   });
@@ -396,17 +396,17 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(takt).not.toMatch(/data-kopieren|kopierbar|gross/);
     expect(takt).not.toContain('--bg-soft');
     expect(takt).toContain('@media (max-width: 700px)');
-    // Helfer, Link aus Claude Design und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
-    // und auf dem Cheat Sheet (Befehle-Liste, Kasten „Nur beim ersten Issue mit Oberfläche“), nicht mehr im Beamer.
+    // Helfer, Zeile „Entwurf:“ und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
+    // und auf dem Cheat Sheet (Befehle-Liste, Zeile „Entwurf:“ unter Schritt 1), nicht mehr im Beamer.
     expect(f).toContain('<code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>');
-    expect(seite('/innolab/cheatsheet')).toContain('<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span>');
+    expect(seite('/innolab/cheatsheet')).toContain('<p class="entwurf">Der Link zum Entwurf steht im Issue (Zeile „Entwurf:“) – Claude liest ihn selbst.</p>');
     // /usage gehört nicht mehr zum Takt: nur noch die Zeile „Pro-Kontingent aufgebraucht“ auf der Folie.
     expect(f.match(/\/usage/g)).toHaveLength(1);
     expect(f).toContain('→ <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue.');
     expect(f).toContain('7. Ihr öffnet die Live-Adresse, dann <code>/clear</code>');
     expect(seite(T5)).toContain('<Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Nächstes Issue, gleicher Ablauf.</Block>');
     expect(f).toContain('href="/innolab/cheatsheet"');
-    expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>');
+    expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Den Entwurf liest Claude aus der Zeile „Entwurf:“ im Issue.">Setz INN-n um.</Prompt>');
     expect(f).toContain('<Prompt label="2 · nach dem Plan">Okay.</Prompt>');
     expect(f).toContain('<Prompt label="3 · nach dem Prüfen der Vorschau">Passt, merge.</Prompt>');
     // Zwei verschiedene Grenzen: kein Opus → Standardmodell; Pro-Kontingent aufgebraucht → /usage, Markus rufen.
@@ -576,7 +576,7 @@ describe('/innolab/cheatsheet', () => {
     // Was ihr tippt, steht im Kasten mit Kopier-Knopf; /ndu-issue kopiert ohne Nummer.
     expect(st[0]).toContain('<code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-n</code> <span class="notiz">n = Nummer eures Issues in Linear</span>');
     for (const w of ['Okay.', '/ndu-merge', '/clear']) expect(takte(), w).toContain(`<code class="tippen" data-kopieren>${w}</code>`);
-    expect(st[0]).toContain('<p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>');
+    expect(st[0]).toContain('<p class="entwurf">Der Link zum Entwurf steht im Issue (Zeile „Entwurf:“) – Claude liest ihn selbst.</p>');
     expect(st[1]).toContain('<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span>');
     expect(st[3]).toContain('Weiter mit dem nächsten Issue bei Schritt 1.</p>');
     expect(takte()).not.toMatch(/\/usage|Halt \d/);
@@ -669,7 +669,8 @@ describe('/innolab/cheatsheet', () => {
     expect(s).not.toMatch(/Markus holen|Markus fragen/);
     const wo = abschnitt('wo');
     expect(wo).toContain('<li><strong>Miro</strong><span>Story Map, Usage Story, Prototyp (Tag 4/5).</span></li>');
-    expect(wo).toContain('<li><strong>Claude Design</strong><span>Design-System und Entwurf.</span></li>');
+    expect(wo).toContain('<li><strong>Figma</strong><span>Look und Frames; Claude liest per MCP (nur Weg A).</span></li>');
+    expect(wo).toContain('<li><strong>Claude Design</strong><span>Design-System und Entwurf (Weg B).</span></li>');
     expect(wo).toContain('<li><strong>Vercel</strong><span>Live-Adresse <span class="erwaehnung">….vercel.app</span> unter <em>Domains</em>. Aufs Handy: Chrome → Rechtsklick → QR-Code.</span></li>');
     expect(s).toContain(':global(.kopieren-btn)');
   });
@@ -918,8 +919,8 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(folie(T5, 'linear-einrichten')).toContain('<ol class="gross" start="13">');
     expect(schritte(folie(T5, 'datenbank'))).toStrictEqual(['Neues Projekt', 'Supabase-MCP', 'Prüffrage:']);
     expect(folie(T5, 'datenbank')).toContain('<ol class="gross" start="3">');
-    expect(schritte(folie(T5, 'design-system'))).toHaveLength(4);
-    expect(schritte(folie(T5, 'design-screen'))).toHaveLength(4);
+    expect(schritte(folie(T5, 'design-system'))).toStrictEqual(['In Claude Code:', 'Farben und Schrift stehen in Figma → Weg A:', 'Verbinden:', 'Prüfen:', 'Sonst → Weg B:', 'Weg B prüfen:']);
+    expect(schritte(folie(T5, 'design-screen'))).toStrictEqual(['Weg A – Figma:', 'Weg B – Claude Design:', 'Neues Design', 'Annahmen lesen,', 'Share → Copy private link.', 'Prompt „Issue Design-Tokens“', 'Prompt „Entwürfe verlinken“:']);
     expect(folie(T5, 'vercel')).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
     expect(folie(T5, 'vercel')).not.toContain('href="/tag-2#vercel-plugin"');
   });
@@ -961,5 +962,64 @@ describe('tag-5#bauen-skizzen: Beamer nur Takt, Knopf zum Cheat Sheet, „Fertig
   it('vercel.com und supabase.com sind Links aufs Dashboard', () => {
     expect(folie(T5, 'vercel').match(/<a href="https:\/\/vercel\.com\/dashboard" target="_blank" rel="noopener">vercel\.com<\/a>/g)).toHaveLength(2);
     expect(folie(T5, 'datenbank')).toContain('<strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name');
+  });
+});
+
+// Markus 11.12.2026: Weg A liest Figma direkt über den Figma-MCP (ohne Claude Design). Der Link zum Entwurf steht als Zeile
+// „Entwurf:“ im Issue; Claude setzt sie mit dem Prompt „Entwürfe verlinken“. Ihr tippt nur /ndu-issue INN-n.
+describe('tag-5: Design aus Figma oder Claude Design, Zeile „Entwurf:“ im Issue', () => {
+  it('nirgends auf Tag 5 und dem Cheat Sheet ein Link oder [Link] hinter /ndu-issue; kein „privater Link dahinter“', () => {
+    for (const p of [T5, '/innolab/cheatsheet']) {
+      const q = seite(p);
+      expect(q, p).not.toMatch(/\/ndu-issue INN-n\s*(https?:|\[Link)/);
+      expect(q, p).not.toMatch(/privaten Link aus Claude Design dahinter|hinter die Kennung den|Link aus Claude Design anhängen/);
+    }
+    expect(readFileSync(new URL('../components/bild/IssueTakt.astro', import.meta.url), 'utf8')).not.toMatch(/\[Link\]|https:/);
+  });
+
+  it('„Entwürfe verlinken“: Tabelle Frame → Issue, warten auf Okay, erst dann die Zeile „Entwurf:“ anhängen; Figma nur lesen', () => {
+    const v = konst(T5, 'ENTWUERFE_VERLINKEN');
+    expect(v).toContain('get_metadata');
+    expect(v).toContain('https://www.figma.com/design/<fileKey>/…?node-id=<id>');
+    expect(v).toContain('Nur Issues mit eigenem Screen bekommen einen Link.');
+    const okay = v.indexOf('Dann warte auf mein Okay.');
+    expect(okay).toBeGreaterThan(v.indexOf('Tabelle'));
+    expect(okay).toBeGreaterThan(0);
+    // Geschrieben wird erst nach dem Okay – und nur angehängt, nicht neu geschrieben.
+    expect(v.indexOf('Entwurf:')).toBeGreaterThan(okay);
+    expect(v.slice(okay)).toContain('ans Ende der Beschreibung die Zeile „Entwurf:“');
+    expect(v).toContain('den Rest der Beschreibung lässt du stehen');
+    expect(v).toContain('In Figma änderst du nichts.');
+    expect(folie(T5, 'design-screen')).toContain('<Prompt label="Entwürfe verlinken · Claude Code, mit Opus"');
+  });
+
+  it('Tokens-Issue in zwei Fassungen: Figma und Claude Design unterscheiden sich nur in Ziel und Kontext', () => {
+    const cd = konst(T5, 'TOKENS_ISSUE').split('\n');
+    const fi = konst(T5, 'TOKENS_ISSUE_FIGMA').split('\n');
+    expect(fi).toHaveLength(cd.length);
+    const anders = fi.map((z, i) => (z === cd[i] ? null : i)).filter((i) => i !== null);
+    expect(anders.map((i) => fi[i as number].split(':')[0])).toStrictEqual(['Ziel', 'Kontext']);
+    expect(fi).toContain('Ziel: Die App sieht aus wie mein Entwurf in Figma – Farben, Schriften, Abstände und Radien stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx.');
+    expect(fi).toContain('Kontext: Entwurf in Figma: [Link zum Frame]. Lies Variablen und Styles über den Figma-MCP; gibt es keine, lies Farben, Schriften, Abstände und Radien aus dem Frame und zeig mir die Zuordnung zu den Tokens als Tabelle, bevor du etwas änderst. Desktop-Frames überträgst du aufs Handy (375 px).');
+    expect(cd).toContain('Kontext: Entwurf in Claude Design: [privater Link]');
+    expect(folie(T5, 'design-screen')).toContain('{TOKENS_ISSUE_FIGMA}</Prompt>');
+  });
+
+  it('Weg A: verbinden über /mcp, Konto prüfen lassen; keine Screenshots aus Figma mehr in Claude Design', () => {
+    const t5 = seite(T5);
+    expect(t5).not.toContain('DESIGN_FIGMA');
+    expect(t5).not.toMatch(/Upload brand files<\/em> \(2\) mit euren Figma-Screenshots/);
+    expect(konst(T5, 'FIGMA_CHECK')).toBe('Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.');
+    const ds = folie(T5, 'design-system');
+    expect(ds).toContain('<code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>, im Browser <em>Allow Access</em>.');
+    expect(ds).toContain('Steht dort Education: weiter. Sonst Markus rufen.');
+    expect(ds).toContain('<Schritte id="innolab-figma" steps={FIGMA_BILDER} />');
+    expect([...liste('FIGMA_BILDER').matchAll(/img: bild\('([^']+)'\)/g)].map((x) => x[1])).toStrictEqual(['tag2/mcp-5-liste', 'tag2/pl-3-mcp', 'tag2/mcp-9-verbunden']);
+    for (const z of liste('FIGMA_BILDER').split('\n').filter((l) => l.includes('img: bild('))) expect(z).toMatch(/Im Bild (Supabase|Vercel) – bei euch <em>plugin:figma:figma<\/em>/);
+  });
+
+  it('INNOLAB.md: Entwurf-Zeile im Issue, Figma über den MCP nur lesend, aus Figma nur der Look', () => {
+    expect(INNOLAB).toContain('Den Entwurf findest du im Issue in der Zeile `Entwurf:`');
+    expect(INNOLAB).toContain('Aus Figma kommt nur der Look; Screens und Ablauf kommen aus dem Issue.');
   });
 });

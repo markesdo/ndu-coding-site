@@ -70,7 +70,7 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
                 <dt>Ihr tippt</dt>
                 <dd><code class="tippen" data-kopieren>Okay.</code></dd>
               </dl>
-              <p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>
+              <p class="entwurf">Der Link zum Entwurf steht im Issue (Zeile „Entwurf:“) – Claude liest ihn selbst.</p>
             </div>
           </li>
           <li class="station">
@@ -160,7 +160,8 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
               <li><strong>Was macht was</strong><span><a href="/innolab/tag-5#was-macht-was">die Werkzeugkarte</a>: was auf eurem Mac läuft, was im Internet.</span></li>
               <li><strong>Linear</strong><span>Issues; Reihenfolge, Definition of Done und Sprint-Ziel in der Projektbeschreibung.</span></li>
               <li><strong>Miro</strong><span>Story Map, Usage Story, Prototyp (Tag 4/5).</span></li>
-              <li><strong>Claude Design</strong><span>Design-System und Entwurf.</span></li>
+              <li><strong>Figma</strong><span>Look und Frames; Claude liest per MCP (nur Weg A).</span></li>
+              <li><strong>Claude Design</strong><span>Design-System und Entwurf (Weg B).</span></li>
               <li><strong>Vercel</strong><span>Live-Adresse <span class="erwaehnung">….vercel.app</span> unter <em>Domains</em>. Aufs Handy: Chrome → Rechtsklick → QR-Code.</span></li>
               <li><strong>Supabase</strong><span>Datenbank, ein Projekt mit dem Namen des Repos.</span></li>
               <li><strong>Werkstatt</strong><span>eure <a href="/innolab/mappe">Mappe</a>: Produkt-Brief, Interviews.</span></li>
@@ -220,8 +221,7 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
   .pruefen { font-weight: 600; }
   .notiz { font-size: 1rem; color: var(--muted); margin-left: .35rem; }
   .handy { display: block; font-size: 1rem; font-weight: 400; margin-top: .3rem; }
-  .erstes { margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-2); font-size: 1rem; }
-  .beispiel { display: block; margin-top: .35rem; font-family: var(--mono); overflow-wrap: anywhere; }
+  .entwurf { margin: .9rem 0 0; font-size: 1rem; color: var(--muted); }
   .weiter { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 0; font-size: 1.125rem; }
   .sprung { display: none; font-size: 1rem; margin: 1rem 0 0; }
 
@@ -272,7 +272,7 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
     .nr { width: 1.8rem; height: 1.8rem; font-size: 1rem; }
     .station-titel { margin: .1rem 0 .3rem; }
     .rollen { row-gap: .25rem; }
-    .erstes { margin-top: .5rem; padding: .4rem .7rem; }
+    .entwurf { margin-top: .5rem; }
     .weiter { margin-top: .4rem; }
     /* Auf A4 (schmaler als 900 px) trotzdem zwei Spalten wie breit. */
     .spalten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1.5rem; gap: 2rem; }
