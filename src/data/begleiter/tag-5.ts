@@ -122,9 +122,15 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Zeile 2: Claude prüft den Pull Request, du siehst ihn danach an.',
       'Keine Messung: bis Tag 6 testet niemand mit Menschen.',
       'Nichts auf Miro – den Block schreibt gleich der Backlog-Prompt.',
+      '„Was steht an eurem Höhepunkt wörtlich am Bildschirm?“',
     ],
     ablauf: {
-      achten: ['Backlog gleich: Claude schlägt die Reihenfolge vor – lasst sie den Halbsatz je Issue laut lesen und entscheiden.'],
+      achten: [
+        'Backlog gleich: Claude schlägt die Reihenfolge vor – lasst sie den Halbsatz je Issue laut lesen und entscheiden.',
+        'Die Frage zum Höhepunkt vor dem Backlog an jede Person einzeln.',
+        'Kommt eine Funktion statt eines Bildschirms: Station 5 der Usage Story gemeinsam lesen.',
+        'Sprint-Ziel endet am Höhepunkt – daran misst das Review an Tag 6.',
+      ],
     },
     ueberleitung: 'In Linear schreibt es gleich der Backlog-Prompt – weiter mit den Issues.',
   },

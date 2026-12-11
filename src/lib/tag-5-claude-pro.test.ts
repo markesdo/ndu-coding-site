@@ -377,11 +377,15 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(ds).toContain('<p class="folie-satz">Ab jetzt mit Opus. Ihr entscheidet den Look – die Screens kommen von eurem Papier-Prototyp.</p>');
     expect(ds).toContain('<strong>Farben und Schrift stehen in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.');
     expect(ds).toContain('<strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.');
-    expect(ds).toContain('<strong>Screenshot</strong> eures Prototyp-Frames von Miro.');
+    expect(ds).toContain('<strong>Screenshot</strong> eures ganzen Prototyp-Frames von Miro.');
+    expect(ds).toContain('<p class="small hoehepunkt">Euer Höhepunkt: das Sticky bei Station 5 eurer Usage Story – den Satz braucht ihr im Prompt.</p>');
+    expect(ds).toContain('<MiroLink name="T4 · 5 · Usage Story · Produkt 1">');
+    expect(ds).toContain('auch das Feld „Markus · Vorschlag · fehlende Blätter“ – dort liegt das Blatt mit dem Stern.');
+    expect(konst(T5, 'BRANDING')).toContain('[Produkt in einem Satz, für wen. Am Höhepunkt steht am Bildschirm: … Das Gefühl dabei: …]');
     expect(ds).toContain('<strong>Prompt „Design übernehmen“</strong> in Claude Code – Link und Screenshot hinein, Tabelle lesen, „Okay“.');
     expect(ds).toContain('<p class="wo-fertig repo-weiter"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>');
     expect(konst(T5, 'BRANDING')).toContain('ein Branding in einer Richtung');
-    expect(konst(T5, 'BRANDING')).toContain('– den Höhepunkt-Screen unserer App (aus der Usage Story von Tag 4) im neuen Look, auf dem Handy (375 px) – nur diesen einen Screen');
+    expect(konst(T5, 'BRANDING')).toContain('– den Höhepunkt-Screen unserer App, wie oben beschrieben, im neuen Look, auf dem Handy (375 px) – nur diesen einen Screen');
     expect(ds).toContain('rechnet damit, dass es vom selben Pro-Kontingent zehrt');
     expect(ds).toContain('Darum: ein Entwurf in einer Richtung');
     // Jeder Nachmittags-Prompt in Claude Code nennt Opus.
@@ -749,7 +753,7 @@ describe('Vorschau im Browser statt am Handy', () => {
     expect(JSON.stringify(NOTIZEN[T5]['bauen-skizzen'])).toContain('Habt ihr jedes Kriterium in der Vorschau gesehen?');
     // Bleibt: Design fürs Handy und das Sprint-Ziel (seit 11.12.2026 spät im Backlog-Prompt).
     expect(t5).toContain('auf dem Handy (375 px)');
-    expect(seite('/innolab/methoden/backlog')).toContain('wer danach was am Handy kann');
+    expect(seite('/innolab/methoden/backlog')).toContain('der am Höhepunkt endet: wer am Handy was sieht');
   });
 });
 
