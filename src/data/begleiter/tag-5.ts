@@ -147,7 +147,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Team Innolab (INN) und die Projekte stehen schon – niemand legt etwas an.',
       'Link klicken: Seht ihr „Innolab“? Dann /mcp, Authenticate.',
       'Start-Check einfügen, Tabelle lesen, „Okay“.',
-      'Um 10:10: localhost, ….vercel.app am Handy, „Alles grün“ – eine Zeile laut.',
+      'Um 10:10: localhost, ….vercel.app im Browser, „Alles grün“ – eine Zeile laut.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein in Claude Code, eine Zeile laut' },
     ablauf: {
@@ -188,7 +188,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     live: [
       'Zweites Terminal: npm run dev, localhost im eigenen Browser.',
       'Vercel durch Claude: /mcp → plugin:vercel:vercel → Authenticate, dann Deploy-Prompt.',
-      'Adresse aufs Handy: Chrome, Rechtsklick → QR-Code, Kamera.',
+      'Optional aufs Handy: Chrome, Rechtsklick → QR-Code, Kamera.',
       'Dashboard-Import nur, wenn der Prompt hängt.',
     ],
     uebung: { dauer: '5 min', form: 'jede*r allein' },
@@ -197,7 +197,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
         'Falle: Claude will Leihbar deployen – Plan lesen, erst dann „Okay“.',
         'Falle: Vercel-MCP ohne Häkchen „Access to all current and future projects“ – Claude sieht das neue Projekt nicht.',
         'Vercel-CLI nicht angemeldet: im zweiten Terminal npx vercel login.',
-        'Previews ohne Anmeldung: Der Prompt lässt Claude die Deployment Protection für Previews ausschalten, nur in diesem Projekt.',
+        'Previews ohne Anmeldung: Der Prompt lässt Claude die Deployment Protection für Previews ausschalten, nur in diesem Projekt; sonst Dashboard → Settings → Deployment Protection.',
       ],
     },
     ueberleitung: 'Lokal und im Netz – jetzt Linear und der Start-Check.',

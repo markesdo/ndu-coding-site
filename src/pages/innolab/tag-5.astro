@@ -154,7 +154,7 @@ const CLAUDE_BILDER = [
 
 // Adresse aufs Handy (#vercel, Schritt 10): QR-Code aus Chrome (Screenshots 11.12.2026, Chrome englisch, Kurs-Startseite).
 const QR_BILDER = [
-  { img: bild('innolab/qr-1-menue'), alt: 'Rechtsklick-Menü in Chrome, markiert „Create QR Code for this Page“', text: 'Die Adresse in Chrome am Mac öffnen. Rechtsklick auf die Seite → <em>QR-Code für diese Seite erstellen</em> (englisch: <em>Create QR Code for this Page</em>).', kurz: 'Rechtsklick → <em>QR-Code für diese Seite erstellen</em>', marks: [{ x: 838, y: 562, w: 272, h: 26 }], beamer: { x: 820, y: 395, w: 310, h: 210 } },
+  { img: bild('innolab/qr-1-menue'), alt: 'Rechtsklick-Menü in Chrome, markiert „Create QR Code for this Page“', text: 'Die Adresse in Chrome am Mac öffnen. Rechtsklick auf die Seite → <em>QR-Code für diese Seite erstellen</em> (englisch: <em>Create QR Code for this Page</em>).', kurz: 'Optional: Rechtsklick → <em>QR-Code für diese Seite erstellen</em>', marks: [{ x: 838, y: 562, w: 272, h: 26 }], beamer: { x: 820, y: 405, w: 310, h: 190 } },
   { img: bild('innolab/qr-2-code'), alt: 'Chrome-Fenster „Scan QR Code“ mit dem QR-Code der Seite', text: 'Mit der Handy-Kamera scannen, Link antippen.', kurz: 'Mit der Handy-Kamera scannen, Link antippen.', marks: [{ x: 1096, y: 50, w: 252, h: 252 }], beamer: { x: 1062, y: 0, w: 322, h: 430 } },
 ];
 
@@ -197,7 +197,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     '<strong>Miro:</strong> Das Board ist offen; ihr findet „T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“, „T4 · 6 · Prototyp · Produkt n“, „T4 · 3 · Annahmen der Idee“ mit eurer Karte E1 und „T4 · 8 · Lernkarten · Produkt n“.',
     '<strong>Werkstatt:</strong> Eure <a href="/innolab/mappe">Mappe</a> geht auf; den Produkt-Brief braucht ihr beim Einrichten.',
     '<strong>Repo:</strong> Ein neues Repo aus der Vorlage <code>ndu-innolab-projekt</code> für euer Produkt; VS Code zeigt es, Markus ist als Collaborator eingeladen.',
-    '<strong>App:</strong> Sie läuft lokal in eurem Browser und unter ihrer <code>….vercel.app</code>-Adresse am Handy.',
+    '<strong>App:</strong> Sie läuft lokal und unter ihrer <code>….vercel.app</code>-Adresse in eurem Browser; am Handy ist optional.',
     '<strong>Claude Code:</strong> Im Terminal läuft <code>claude</code>, im Startbild steht „Claude Pro“.',
     '<strong>Linear:</strong> Der <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> zeigt links das Team „Innolab“ und euer Projekt „Produkt n · …“.',
     '<strong>Start-Check:</strong> Claude meldet „Alles grün“ – diese Zeile sagt ihr laut.',
@@ -263,7 +263,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   </Folie>
 
   {/* 09:25–10:10 Einrichten: Claude Pro (10) → Repo aus ndu-innolab-projekt (20 für #repo, #repo-oeffnen, #repo-einladen,
-      #claude-starten) → App lokal und auf Vercel durch Claude (5) → Linear mit Start-Check (10). Fertig: localhost im eigenen Browser, ….vercel.app am Handy, „Alles grün“. Technik und
+      #claude-starten) → App lokal und auf Vercel durch Claude (5) → Linear mit Start-Check (10). Fertig: localhost und ….vercel.app im eigenen Browser (Handy optional), „Alles grün“. Technik und
       Datenbank kommen im Puffer um 11:50. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
   <Folie>
     <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen</h2>
@@ -363,7 +363,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <ol class="gross" start="8">
       <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>). <Timer minuten={5} /></li>
       <li data-schritt><strong>Vercel durch Claude:</strong> <code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.</li>
-      <li data-schritt><strong>Am Handy öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet – per QR-Code aus Chrome.</li>
+      <li data-schritt><strong>Im Browser öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>
       </ol>
       <BeamerBilder bilder={QR_BILDER} />
       <p class="nur-beamer small repo-weiter">Weiter: Linear einrichten.</p>
@@ -372,8 +372,9 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <p><strong>Lokal:</strong> Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen, <code>npm run dev</code>, dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code> – wie im Coding-Kurs, <a href="/neues-projekt#starten">Schritt 3 „App starten“</a>. Ihr seht die leere Startseite; nach „Produkt einrichten“ steht dort euer Produktname. Das Terminal mit <code>npm run dev</code> bleibt offen.</p>
       <p><strong>Vercel durch Claude:</strong> Das Setup-Skript hat das Vercel-Plugin installiert. In Claude <code data-kopieren>/mcp</code> → <em>plugin:vercel:vercel</em>. Steht dort „needs authentication“: <em>Authenticate</em>, im Browser euer Team anklicken, Häkchen bei <em>Access to all current and future projects</em>, <em>Authorize</em>, <em>Allow Access</em> (Bilder: <a href="/tag-2#vercel-plugin">Tag 2, Übung 5b</a>). Dann der Prompt: Claude nennt seinen Plan und wartet auf euer Okay; nach ein, zwei Minuten meldet es die Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
       <Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>
-      <p class="small">Klappt das nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
-      <p><strong>Aufs Handy</strong> – so öffnet ihr auch jeden Vorschau-Link:</p>
+      <p class="small">Klappt der Deploy nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
+      <p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</p>
+      <p><strong>Optional: aufs Handy</strong> – geprüft wird im Browser am Mac; wer die App auch am Handy sehen will, nimmt den QR-Code:</p>
       <Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />
       <p class="small">Kein Rechtsklick-Eintrag: Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“. Ohne Chrome: Safari → Teilen → AirDrop ans eigene iPhone, oder die kurze Adresse eintippen.</p>
       <p><strong>Vorschau ohne Anmeldung:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Vorschau-Links eines Pull Requests verlangen sonst eine Anmeldung bei Vercel – darum schaltet Claude mit dem Prompt die Deployment Protection für Previews aus, nur in diesem Projekt. Verlangt eine Vorschau trotzdem eine Anmeldung: der Satz aus dem <a href="/innolab/spickzettel#hakt">Spickzettel</a>.</p>
@@ -388,7 +389,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Claude mit Linear verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:linear:linear</em> → <em>Authenticate</em>. Workspace: „Leihbar Team“ (<a href="/konzepte/linear#verbinden">wie</a>).</li>
       <li data-schritt><strong>Start-Check im neuen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={10} /></li>
     </ol>
-    <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> in eurem Browser und die <code>….vercel.app</code>-Adresse am Handy aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> und die <code>….vercel.app</code>-Adresse in eurem Browser aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
     <div class="nur-handout">
       <p><strong>Warum jetzt:</strong> Der Prompt „Issues aus Slice 1“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay. Die Innolab-Regeln in <code>docs/INNOLAB.md</code> (<a href={INNOLAB_URL}>so sehen sie aus</a>) bringt die Vorlage schon mit: wie Claude ein Issue aus Linear umsetzt, wo es anhält und wann es mergt. Sie gehen vor, wo <code>CLAUDE.md</code> etwas anderes sagt. Der Start-Check meldet sie nur grün; fehlen sie (ein Repo aus der älteren Vorlage), holt er sie nach eurem Okay nach.</p>
       <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten.</p>

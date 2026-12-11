@@ -229,8 +229,8 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(l).toContain('<ol class="gross" start="11">');
     expect(l).toContain('Konten habt ihr aus dem Coding-Kurs.');
     expect(l).toContain('<Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>');
-    // Ende des Einrichtens: lokal, live am Handy und „Alles grün“.
-    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> in eurem Browser und die <code>….vercel.app</code>-Adresse am Handy aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut.');
+    // Ende des Einrichtens: lokal, live im Browser und „Alles grün“ (Markus 12.12.2026: das Handy ist beim Einrichten optional).
+    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> und die <code>….vercel.app</code>-Adresse in eurem Browser aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut.');
     expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
     expect(seite(T5)).not.toMatch(/\/ndu-linear/);
     const check = konst(T5, 'START_CHECK');
@@ -269,7 +269,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
   it('Einrichten endet lokal und auf Vercel: #vercel steht zwischen #repo und #linear-einrichten, Import im Dashboard zuerst', () => {
     const v = folie(T5, 'vercel');
     expect(v).toContain('<h2 id="vercel">Eure App: lokal und im Netz</h2>');
-    expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Lokal starten:', 'Vercel durch Claude:', 'Am Handy öffnen:']);
+    expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Lokal starten:', 'Vercel durch Claude:', 'Im Browser öffnen:']);
     expect(v).toContain('<ol class="gross" start="8">');
     expect(v).toContain('href="/neues-projekt#starten"');
     // Vercel durch Claude (Plugin vercel aus setup-mac.sh, MCP-Server plugin:vercel:vercel wie auf tag-2#vercel-plugin); das
@@ -277,7 +277,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(v).toContain('<code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.');
     expect(v).toContain('<Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>');
     expect(beamer(T5)).not.toContain('Add New…');
-    expect(v).toContain('<p class="small">Klappt das nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
+    expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
     // Zeitplan des Einrichtens: 10 + 20 + 5 + 10 = 45 Minuten (09:25–10:10).
     const uhr = (id: string) => [...folie(T5, id).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
@@ -570,7 +570,7 @@ describe('/innolab/spickzettel', () => {
     ]);
     // Seit 12.12.2026: Vorschau-Links ohne Anmeldung – nicht mehr „am Handy anmelden“, sondern Claude schaltet die
     // Deployment Protection für Previews aus, mit einem Satz zum Kopieren (nur dieses Projekt).
-    expect(hakt).toContain('<li><strong>Vorschau verlangt Vercel-Anmeldung</strong> → Claude sagen: <code data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code></li>');
+    expect(hakt).toContain('<li><strong>Vorschau verlangt Vercel-Anmeldung</strong> → Claude sagen: <code data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</li>');
     expect(s).toContain("const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung am Handy aufgehen – nur in diesem Projekt.';");
     expect(hakt).not.toContain('Vercel-Konto anmelden');
     expect(hakt).toContain('<li><strong>Adresse aufs Handy</strong> → in Chrome Rechtsklick auf die Seite → „QR-Code für diese Seite erstellen“, mit der Kamera scannen.</li>');
@@ -589,7 +589,7 @@ describe('/innolab/spickzettel', () => {
 
 // Entscheidung Markus 12.12.2026: Vorschau-Links gehen am Handy ohne Vercel-Anmeldung auf. Der Innolab-Deploy-Prompt lässt
 // Claude die Deployment Protection für Previews ausschalten – nur weil die Person es verlangt; INNOLAB.md Schritt 7 (beim
-// Bauen eines Issues: „stell selbst nichts um“) bleibt. Der Text aus dem Coding-Kurs (neues-projekt) bleibt unverändert.
+// Bauen eines Issues: „stell von dir aus nichts um“, auf ausdrückliche Bitte schon) passt dazu. Der Text aus dem Coding-Kurs (neues-projekt) bleibt unverändert.
 describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
   it('#vercel: der Deploy-Prompt hängt das Ausschalten an; kein „am Handy anmelden“ mehr; neues-projekt unverändert', () => {
     const v = folie(T5, 'vercel');
@@ -597,7 +597,16 @@ describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
     expect(v).toContain('darum schaltet Claude mit dem Prompt die Deployment Protection für Previews aus, nur in diesem Projekt.');
     expect(seite(T5)).not.toMatch(/mit demselben Vercel-Konto an|stellt ihr beim Einrichten einmal selbst um|Claude stellt das nicht um/);
     expect(DEPLOY_DURCH_CLAUDE).not.toContain('Deployment Protection');
-    expect(INNOLAB).toContain('Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell selbst nichts um.');
+    // INNOLAB.md Schritt 7 (gleich wie die Vorlage, Commit 863cca4): von sich aus nichts umstellen, auf ausdrückliche Bitte schon.
+    expect(INNOLAB).toContain('7. Gib die lokale Adresse und die Vorschau-Adresse von Vercel für diesen Branch. Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell von dir aus nichts um. Bittet die Person ausdrücklich darum, schaltest du die Deployment Protection (Vercel Authentication) für Previews in genau diesem Vercel-Projekt aus; klappt das nicht, nenn ihr den Weg im Dashboard: Settings → Deployment Protection → Vercel Authentication aus → Save.');
+    expect(INNOLAB).not.toContain('stell selbst nichts um');
+    // Rückfall von Hand, falls Claude es nicht schafft: auf #vercel und im Spickzettel.
+    const weg = 'Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.';
+    expect(v).toContain(`<p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? ${weg}</p>`);
+    expect(seite('/innolab/spickzettel')).toContain(`{VORSCHAU_OHNE_LOGIN}</code> ${weg}</li>`);
+    // Handy beim Einrichten optional: Schritt 10 im Browser, QR-Code als Option.
+    expect(v).toContain('<li data-schritt><strong>Im Browser öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>');
+    expect(v).toContain('<p><strong>Optional: aufs Handy</strong>');
   });
 });
 
