@@ -4,26 +4,29 @@
 // dazu: Kopier-Knöpfe (kopier-knopf.ts, sonst nur in Layout.astro), Hinweis „Seite aktualisiert“ (NeuLaden, ndu-build).
 // Das Kurspasswort gilt trotzdem: middleware.ts schützt jeden Pfad außer den freien. /innolab/spickzettel leitet hierher
 // um (astro.config.mjs, redirects).
-// Breit (ab 901 px): Kopfzeile, Takt über die ganze Breite, darunter zwei Spalten – links Befehle und Screenshot, rechts
-// „Wenn etwas hakt“ (einzige Karte) und „Wo liegt was“. Bis 900 px eine Spalte: Takt, Wenn etwas hakt, Befehle,
-// Screenshot, Wo liegt was.
-// Befehle der Innolab-Vorlage markesdo/ndu-innolab-projekt (.claude/commands); /ndu-issue, /ndu-merge, /usage und /clear
-// stehen im Takt. Kopier-Knöpfe nur über <code data-kopieren> (kopier-knopf.ts).
+// Oben der Takt als senkrechte Liste mit vier Schritten (immer, auch breit). Jeder Schritt trennt drei Rollen in Zeilen:
+// „Ihr tippt“ (Kasten mit Akzent-Rand und Kopier-Knopf), „Claude“ (was passiert) und „Ihr prüft“. Seitenweit gilt: Ein
+// Kasten mit Akzent-Rand heißt „das tippt ihr“; Erwähnungen, die man nicht tippt, stehen ohne Kasten (Markus 12.12.2026:
+// „nicht klar, was Befehl und was Erklärung ist“).
+// Darunter ab 901 px zwei Spalten – links Befehle und Screenshot, rechts „Wenn etwas hakt“ (einzige Karte) und „Wo liegt
+// was“. Bis 900 px eine Spalte: Takt, Wenn etwas hakt, Befehle, Screenshot, Wo liegt was.
+// Befehle der Innolab-Vorlage markesdo/ndu-innolab-projekt (.claude/commands); /ndu-issue, /ndu-merge und /clear stehen im
+// Takt, /usage nur unter „Pro-Kontingent aufgebraucht“. Kopier-Knöpfe nur über <code data-kopieren> (kopier-knopf.ts).
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../../styles/global.css';
-import { ArrowLeft, Printer } from '@lucide/astro';
+import { ArrowLeft, Printer, RotateCcw } from '@lucide/astro';
 import FooterNav from '../../components/FooterNav.astro';
 import NeuLaden from '../../components/NeuLaden.astro';
-import IssueTakt from '../../components/bild/IssueTakt.astro';
 import { BUILD } from '../../lib/build';
 import { BEREICHE } from '../../lib/navigation';
 
-type Zeile = { befehl: string; kopieren?: boolean; wann: string };
+type Zeile = { befehl: string; wann: string };
 const HELFER: Zeile[] = [
-  { befehl: '/ndu-check', kopieren: true, wann: 'Zwischenstand: Lint, Build, Schlüssel, Kriterien.' },
-  { befehl: '/ndu-explain', kopieren: true, wann: 'Erklärt Projekt oder Datei ohne Code.' },
-  { befehl: '/ndu-beratung', kopieren: true, wann: 'Festgefahren: ein frischer Blick aufs Problem.' },
+  { befehl: '/ndu-check', wann: 'Zwischenstand: Lint, Build, Schlüssel, Kriterien.' },
+  { befehl: '/ndu-explain', wann: 'Erklärt Projekt oder Datei ohne Code.' },
+  { befehl: '/ndu-beratung', wann: 'Festgefahren: ein frischer Blick aufs Problem.' },
+  { befehl: '/model opus', wann: 'Nachmittags und nach jedem Neustart.' },
 ];
 // Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen (Tag 5, Prompt „Deploy durch Claude“); hakt es trotzdem, sagt ihr es Claude.
 const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.';
@@ -43,40 +46,84 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
   <body>
     <main class="blatt">
       <header class="kopf">
-        <h1>Cheat Sheet</h1>
-        <span class="unterzeile">Bauen mit Claude Code</span>
-        <span class="kopf-aktionen nicht-drucken">
-          <a class="btn sm mit-icon" href="/innolab/tag-5#bauen-skizzen"><ArrowLeft size={16} aria-hidden="true" /> Tag 5</a>
-          <button type="button" class="btn sm mit-icon" data-drucken><Printer size={16} aria-hidden="true" /> Drucken</button>
-        </span>
+        <div class="kopf-zeile">
+          <h1>Cheat Sheet</h1>
+          <span class="kopf-aktionen nicht-drucken">
+            <a class="btn sm mit-icon" href="/innolab/tag-5#bauen-skizzen"><ArrowLeft size={18} aria-hidden="true" /> Tag 5</a>
+            <button type="button" class="btn sm mit-icon" data-drucken><Printer size={18} aria-hidden="true" /> Drucken</button>
+          </span>
+        </div>
+        <p class="unterzeile">Pro Issue vier Schritte. Was im Kasten steht, tippt ihr in Claude Code.</p>
       </header>
 
       <section class="takt-bereich" aria-label="Takt pro Issue">
-        <IssueTakt kopieren gross />
-        <p class="hinweis">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen (375 px). Am echten Handy: optional per QR-Code.</p>
-        <p class="zeile">Erstes Issue mit Oberfläche: hinter die Kennung den privaten Link aus Claude Design.</p>
-        <p class="zeile">Ohne Befehle: <code>Setz INN-n um.</code> · <code data-kopieren>Okay.</code> · <code data-kopieren>Passt, merge.</code></p>
-        <p class="zeile sprung nicht-drucken"><a href="#hakt">Hakt etwas? → Wenn etwas hakt</a></p>
+        <ol class="takt">
+          <li class="station">
+            <span class="nr" aria-hidden="true">1</span>
+            <div class="station-inhalt">
+              <p class="station-titel">Issue starten</p>
+              <dl class="rollen">
+                <dt>Ihr tippt</dt>
+                <dd><code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-5</code> <span class="notiz">INN-5 = eure Kennung aus Linear</span></dd>
+                <dt>Claude</dt>
+                <dd>zeigt den Plan und wartet.</dd>
+                <dt>Ihr tippt</dt>
+                <dd><code class="tippen" data-kopieren>Okay.</code></dd>
+              </dl>
+              <p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-5 https://claude.ai/design/…</span></p>
+            </div>
+          </li>
+          <li class="station">
+            <span class="nr" aria-hidden="true">2</span>
+            <div class="station-inhalt">
+              <p class="station-titel">Vorschau prüfen</p>
+              <dl class="rollen">
+                <dt>Claude</dt>
+                <dd>baut und nennt den Vorschau-Link.</dd>
+                <dt>Ihr prüft</dt>
+                <dd class="pruefen">Link im Browser öffnen. Passt etwas nicht: Claude in euren Worten sagen, was anders sein soll.<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span></dd>
+              </dl>
+            </div>
+          </li>
+          <li class="station">
+            <span class="nr" aria-hidden="true">3</span>
+            <div class="station-inhalt">
+              <p class="station-titel">Live stellen</p>
+              <dl class="rollen">
+                <dt>Ihr tippt</dt>
+                <dd><code class="tippen" data-kopieren>/ndu-merge</code></dd>
+                <dt>Claude</dt>
+                <dd>stellt live und setzt das Issue auf Done.</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="station">
+            <span class="nr" aria-hidden="true">4</span>
+            <div class="station-inhalt">
+              <p class="station-titel">Aufräumen</p>
+              <dl class="rollen">
+                <dt>Ihr tippt</dt>
+                <dd><code class="tippen" data-kopieren>/clear</code></dd>
+              </dl>
+              <p class="weiter"><RotateCcw size={18} aria-hidden="true" /> Weiter mit dem nächsten Issue bei Schritt 1.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="sprung nicht-drucken"><a href="#hakt">Hakt etwas? → Wenn etwas hakt</a></p>
       </section>
 
       <div class="spalten">
         <div class="spalte">
           <section class="abschnitt befehle">
             <h2 id="befehle">Befehle</h2>
-            <h3>Helfer</h3>
             <ul class="liste">
               {HELFER.map((z) => (
-                <li><span class="zelle">{z.kopieren ? <code data-kopieren>{z.befehl}</code> : <code>{z.befehl}</code>}</span><span>{z.wann}</span></li>
+                <li><span class="zelle"><code data-kopieren>{z.befehl}</code></span><span>{z.wann}</span></li>
               ))}
-            </ul>
-            <h3 id="claude-code">Claude Code</h3>
-            <ul class="liste">
-              <li><span class="zelle"><code data-kopieren>/model opus</code></span><span>nachmittags und nach jedem Neustart.</span></li>
               <li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear oder Supabase neu verbinden: <em>Authenticate</em>.</span></li>
               <li><span class="zelle"><kbd>Esc</kbd></span><span>Claude unterbrechen.</span></li>
-              <li><span class="zelle"><kbd>Shift</kbd><kbd>Tab</kbd></span><span>„plan mode on“ aus Versehen: drücken bis „auto mode on“.</span></li>
+              <li><span class="zelle"><kbd>Shift</kbd><kbd>Tab</kbd></span><span>Steht unten „plan mode on“: drücken, bis „auto mode on“.</span></li>
             </ul>
-            <p class="fussnote">Läuft von selbst: <code>/ndu-commit</code>, <code>/ndu-review</code> – selbst nur nach Änderungen außerhalb eines Issues. Im Innolab nicht nötig: <code>/ndu-idee</code>, <code>/ndu-brainstorm</code>, <code>/ndu-linear</code> – Brief, Issues und Linear habt ihr schon.</p>
             <p class="mehr"><a href="/konzepte/coding-agent">mehr: Coding-Agent</a></p>
           </section>
 
@@ -84,24 +131,25 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
             <h2 id="screenshot">Screenshot an Claude geben</h2>
             <ol class="liste">
               <li><span class="zelle"><kbd>⌘ cmd</kbd><kbd>⌃ ctrl</kbd><kbd>⇧ shift</kbd><kbd>4</kbd></span><span>Ausschnitt aufziehen – das Bild liegt in der Zwischenablage.</span></li>
-              <li><span class="zelle"><kbd>⌃ ctrl</kbd><kbd>V</kbd></span><span>im Claude-Code-Terminal einfügen; es erscheint <code>[Image #1]</code>.</span></li>
-              <li class="ganz"><span>Dahinter diesen Satz und dann in euren Worten, was anders sein soll: </span><code data-kopieren data-label="Satz zum Screenshot">Auf dem Screenshot: Ändere nur das, was ich jetzt beschreibe, sonst nichts.</code></li>
+              <li><span class="zelle"><kbd>⌃ ctrl</kbd><kbd>V</kbd></span><span>im Claude-Code-Terminal einfügen; es erscheint <span class="erwaehnung">[Image #1]</span>.</span></li>
+              <li class="ganz"><span>Dahinter diesen Satz und dann in euren Worten, was anders sein soll: </span><code class="satz" data-kopieren data-label="Satz zum Screenshot">Auf dem Screenshot: Ändere nur das, was ich jetzt beschreibe, sonst nichts.</code></li>
             </ol>
-            <p class="fussnote">Am Mac wirklich <kbd>⌃ ctrl</kbd> + <kbd>V</kbd>, nicht <kbd>⌘ cmd</kbd>. Ohne <kbd>⌃ ctrl</kbd> beim Aufnehmen landet das Bild auf dem Schreibtisch – dann die Datei ins Terminal ziehen. Nur den Ausschnitt, um den es geht: spart Kontingent.</p>
+            <p class="fussnote">Ctrl+V, nicht Cmd+V.</p>
           </section>
         </div>
 
         <div class="spalte">
           <section class="abschnitt hakt karte">
             <h2 id="hakt">Wenn etwas hakt</h2>
-            <ul class="liste">
-              <li><strong>„Gesperrt in der Innolab-Vorlage“</strong><span>Markus rufen.</span></li>
-              <li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</span></li>
-              <li><strong>Claude dreht sich zweimal im Kreis</strong><span><code data-kopieren>/ndu-beratung</code> oder diesen Satz: <code data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code> Hilft nichts: Markus rufen.</span></li>
-              <li><strong>Kein Opus</strong><span><code data-kopieren>/model</code>, vorgeschlagenes Standardmodell.</span></li>
-              <li><strong>Pro-Kontingent aufgebraucht</strong><span><code>/usage</code> zeigt, wann es zurückkommt; Markus rufen.</span></li>
-              <li><strong>Supabase richtig verbunden?</strong><span>Fragen: <code data-kopieren data-label="Supabase-Prüffrage">{PRUEFFRAGE}</code></span></li>
+            <ul class="stoerungen">
               <li><strong>Claude fragt um Erlaubnis</strong><span>Lesen, was es vorhat, dann <em>Yes</em>.</span></li>
+              <li><strong>Claude dreht sich zweimal im Kreis</strong><span><code data-kopieren>/ndu-beratung</code> oder diesen Satz: <code class="satz" data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code> Hilft nichts: Markus rufen.</span></li>
+              <li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-5 um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>
+              <li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>
+              <li><strong>Kein Opus</strong><span><code data-kopieren>/model</code>, vorgeschlagenes Standardmodell.</span></li>
+              <li><strong>Pro-Kontingent aufgebraucht</strong><span><code data-kopieren>/usage</code> zeigt, wann es zurückkommt; Markus rufen.</span></li>
+              <li><strong>„Gesperrt in der Innolab-Vorlage“</strong><span>Markus rufen.</span></li>
+              <li><strong>Supabase richtig verbunden?</strong><span>Fragen: <code class="satz" data-kopieren data-label="Supabase-Prüffrage">{PRUEFFRAGE}</code></span></li>
             </ul>
             <p class="mehr"><a href="/innolab/tag-5#datenbank">mehr: Tag 5, Datenbank</a></p>
           </section>
@@ -109,10 +157,10 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
           <section class="abschnitt wo">
             <h2 id="wo">Wo liegt was</h2>
             <ul class="liste">
-              <li><strong>Linear</strong><span>Issues; in der Projektbeschreibung Reihenfolge, Definition of Done, Sprint-Ziel.</span></li>
-              <li><strong>Miro</strong><span>„T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“, „T4 · 6 · Prototyp · Produkt n“.</span></li>
-              <li><strong>Claude Design</strong><span>Design-System und Entwurf; der private Link fürs erste Issue.</span></li>
-              <li><strong>Vercel</strong><span>Live-Adresse <code>….vercel.app</code> unter <em>Domains</em>; Vorschau je Pull Request. Optional aufs Handy: Chrome → Rechtsklick → QR-Code.</span></li>
+              <li><strong>Linear</strong><span>Issues; Reihenfolge, Definition of Done und Sprint-Ziel in der Projektbeschreibung.</span></li>
+              <li><strong>Miro</strong><span>Story Map, Usage Story, Prototyp (Tag 4/5).</span></li>
+              <li><strong>Claude Design</strong><span>Design-System und Entwurf.</span></li>
+              <li><strong>Vercel</strong><span>Live-Adresse <span class="erwaehnung">….vercel.app</span> unter <em>Domains</em>. Aufs Handy: Chrome → Rechtsklick → QR-Code.</span></li>
               <li><strong>Supabase</strong><span>Datenbank, ein Projekt mit dem Namen des Repos.</span></li>
               <li><strong>Werkstatt</strong><span>eure <a href="/innolab/mappe">Mappe</a>: Produkt-Brief, Interviews.</span></li>
             </ul>
@@ -132,43 +180,68 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
 </html>
 
 <style>
-  .blatt { max-width: 1320px; margin: 0 auto; padding: 2.5rem 3rem; font-size: 1rem; }
-  .blatt :is(p, li) a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .blatt { max-width: 1180px; margin: 0 auto; padding: 2.5rem 3rem; font-size: 1.125rem; line-height: 1.5; }
+  .blatt :is(p, li, dd) a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 
-  /* Kopfzeile: Titel, Unterzeile, rechts zurück zu Tag 5 und Drucken. */
-  .kopf { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; row-gap: .5rem; margin-bottom: 1.75rem; }
-  .kopf h1 { font-size: 1.6rem; margin: 0; }
-  .unterzeile { color: var(--muted); }
-  .kopf-aktionen { margin-left: auto; display: flex; gap: .5rem; align-self: center; }
+  /* Größen nur auf dieser Seite: nichts unter .875rem (Markus 12.12.2026: „Schrift zu klein“). */
+  .blatt code { font-size: 1em; }
+  .blatt kbd { font-size: 1rem; padding: .15em .5em; min-width: 1.9em; display: inline-block; text-align: center; }
+  .blatt :global(.kopieren-btn) { width: 2rem; height: 2rem; }
+  .blatt :global(.kopieren-btn svg) { width: 18px; height: 18px; }
+  .blatt :global(.btn.sm) { font-size: 1rem; }
+  .blatt :global(.footer-nav) { font-size: 1rem; }
+  .blatt :global(.footer-nav .fn-cap) { font-size: .875rem; }
+  /* Ein Kasten mit Akzent-Rand heißt: das tippt ihr. Erwähnungen ohne Kasten. */
+  .blatt code.tippen, .blatt code[data-kopieren] { color: var(--fg); background: var(--code-bg); border: 1.5px solid var(--accent); border-radius: 6px; padding: .1em .45em; }
+  .erwaehnung { font-family: var(--mono); }
+  /* Lange Sätze zum Kopieren: ein eigener Kasten in Fließschrift, der Kopier-Knopf rechts daneben. */
+  .blatt code.satz { display: block; font-family: inherit; padding: .4em .7em; line-height: 1.45; }
+  .blatt :global(.kopierbar:has(> code.satz)) { display: flex; align-items: flex-start; gap: .3rem; margin: .4rem 0; white-space: normal; }
 
-  .takt-bereich :global(.takt) { margin-top: 0; }
-  .hinweis, .fussnote { color: var(--muted); font-size: .9rem; }
-  .hinweis { margin: .75rem 0 .3rem; }
-  .zeile { margin: .3rem 0; }
-  .sprung { display: none; font-size: .95rem; }
+  /* Kopf: Titel und Aktionen in einer Zeile, darunter der Satz, wie man die Seite liest. */
+  .kopf { margin-bottom: 2rem; }
+  .kopf-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .kopf h1 { font-size: 2rem; margin: 0; }
+  .kopf-aktionen { margin-left: auto; display: flex; gap: .5rem; }
+  .unterzeile { font-size: 1.125rem; margin: .5rem 0 0; }
+
+  /* Takt: immer senkrecht, vier Schritte. Links die Nummer im Akzent-Kreis, rechts Titel und Rollen-Zeilen. */
+  .takt { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .station { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1.1rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .station:last-child { border-bottom: 1px solid var(--border); }
+  .nr { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.25rem; font-weight: 700; }
+  .station-inhalt { min-width: 0; }
+  .station-titel { font-size: 1.25rem; font-weight: 700; margin: .3rem 0 .6rem; }
+  .rollen { display: grid; grid-template-columns: 6rem 1fr; column-gap: 1rem; row-gap: .6rem; margin: 0; align-items: baseline; }
+  .rollen dt { font-size: .875rem; font-weight: 600; color: var(--muted); }
+  .rollen dd { margin: 0; font-size: 1.125rem; min-width: 0; }
+  .rollen code.tippen { font-size: 1.25rem; font-weight: 600; }
+  .pruefen { font-weight: 600; }
+  .notiz { font-size: 1rem; color: var(--muted); margin-left: .35rem; }
+  .handy { display: block; font-size: 1rem; font-weight: 400; margin-top: .3rem; }
+  .erstes { margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-2); font-size: 1rem; }
+  .beispiel { display: block; margin-top: .35rem; font-family: var(--mono); overflow-wrap: anywhere; }
+  .weiter { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 0; font-size: 1.125rem; }
+  .sprung { display: none; font-size: 1rem; margin: 1rem 0 0; }
 
   /* Zwei Spalten, jede läuft für sich (keine gemeinsamen Zeilen). */
   .spalten { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; margin-top: 3rem; align-items: start; }
   .spalte { display: flex; flex-direction: column; gap: 3rem; min-width: 0; }
 
-  h2 {
-    font-size: 1rem; font-weight: 600; color: var(--muted); letter-spacing: 0;
-    margin: 0 0 .9rem; padding-top: .9rem; border-top: 1px solid var(--border);
-  }
-  h3 { font-size: .95rem; font-weight: 600; letter-spacing: 0; margin: 1.5rem 0 .55rem; }
-  h2 + h3 { margin-top: 0; }
-  .karte { padding: 1.25rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius, 10px); }
-  .karte h2 { border-top: 0; padding-top: 0; }
+  h2 { font-size: 1.25rem; font-weight: 700; color: var(--fg); letter-spacing: 0; margin: 0 0 1rem; }
+  .karte { padding: 1.25rem 1.4rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius, 10px); }
 
   /* Zeilen als Raster: links Befehl oder Stichwort, rechts die Beschreibung – über alle Zeilen einer Liste bündig. */
-  .liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(10.5rem, max-content) 1fr; column-gap: 1.25rem; row-gap: .55rem; }
-  .liste > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; line-height: 1.45; }
+  .liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 13rem 1fr; column-gap: 1.25rem; row-gap: .7rem; }
+  .liste > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
   .liste > li.ganz { display: block; }
-  .zelle { display: flex; flex-wrap: wrap; gap: .25rem; align-items: baseline; }
-  /* Störungen: das Symptom bricht um, damit die Handlung genug Platz bekommt. */
-  .hakt .liste { grid-template-columns: minmax(9rem, 12rem) 1fr; row-gap: .8rem; }
-  .fussnote { margin: 1rem 0 0; line-height: 1.5; }
-  .mehr { margin: .6rem 0 0; font-size: .9rem; }
+  .wo .liste { grid-template-columns: 9rem 1fr; } /* Stichwörter sind kurz: mehr Platz für die Zeile */
+  .zelle { display: flex; flex-wrap: wrap; gap: .3rem; align-items: baseline; }
+  /* Störungen: Symptom fett in eigener Zeile, Handlung darunter. */
+  .stoerungen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+  .stoerungen > li { display: flex; flex-direction: column; gap: .2rem; }
+  .fussnote { margin: 1rem 0 0; font-size: 1rem; color: var(--fg); }
+  .mehr { margin: .8rem 0 0; font-size: 1rem; }
 
   /* Halber Bildschirm neben VS Code: eine Spalte, „Wenn etwas hakt“ gleich unter dem Takt. */
   @media (max-width: 900px) {
@@ -182,13 +255,15 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
     .wo { order: 4; }
   }
   @media (max-width: 480px) {
-    .liste, .hakt .liste { grid-template-columns: 1fr; row-gap: .7rem; }
-    .liste > li { display: flex; flex-direction: column; gap: .1rem; }
+    .liste { grid-template-columns: 1fr; row-gap: .8rem; }
+    .liste > li { display: flex; flex-direction: column; gap: .15rem; }
+    .rollen { grid-template-columns: 1fr; row-gap: .15rem; }
+    .rollen dd + dt { margin-top: .5rem; }
   }
   @media print {
     .nicht-drucken, :global(.kopieren-btn), :global(.footer-nav), :global(.neu-laden) { display: none !important; }
     :global(body) { font-size: 10pt; }
     .blatt { padding: 0; max-width: none; }
-    .abschnitt, .liste > li, .takt-bereich { break-inside: avoid; }
+    .abschnitt, .liste > li, .station { break-inside: avoid; }
   }
 </style>
