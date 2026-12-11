@@ -379,7 +379,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(ds).toContain('<strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.');
     expect(ds).toContain('<strong>Screenshot</strong> eures Prototyp-Frames von Miro.');
     expect(ds).toContain('<strong>Prompt „Design übernehmen“</strong> in Claude Code – Link und Screenshot hinein, Tabelle lesen, „Okay“.');
-    expect(ds).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>');
+    expect(ds).toContain('<p class="wo-fertig repo-weiter"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>');
     expect(konst(T5, 'BRANDING')).toContain('ein Branding in einer Richtung');
     expect(konst(T5, 'BRANDING')).toContain('– den Höhepunkt-Screen unserer App (aus der Usage Story von Tag 4) im neuen Look, auf dem Handy (375 px) – nur diesen einen Screen');
     expect(ds).toContain('rechnet damit, dass es vom selben Pro-Kontingent zehrt');
