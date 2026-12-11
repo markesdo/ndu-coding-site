@@ -98,7 +98,6 @@ export const MIRO_FRAMES: Readonly<Record<string, string>> = {
   'T4 · 8 · Lernkarten · Produkt 2': '3458764691726588597',
   'T4 · 8 · Lernkarten · Produkt 3': '3458764691726588598',
   'T5 · 0 · Teamaufstellung & DoD': '3458764687968670113',
-  'T5 · 1 · Backlog-Reihenfolge': '3458764687968819129',
   // Kopien der Story Maps aus „T4 · 4 · Story Map“, je Produkt ein ganzer Frame (keine Spalte); Slice 1 ist hier geschnitten.
   'T5 · 1 · Story Map · Produkt 1': '3458764693172393920',
   'T5 · 1 · Story Map · Produkt 2': '3458764693172613080',

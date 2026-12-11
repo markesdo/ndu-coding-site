@@ -9,7 +9,6 @@ import Folie from '../../../components/Folie.astro';
 import Timer from '../../../components/Timer.astro';
 import BuchAbbildung from '../../../components/bild/BuchAbbildung.astro';
 import BildText from '../../../components/bild/BildText.astro';
-import MiroFrame from '../../../components/MiroFrame.astro';
 import MiroLink from '../../../components/MiroLink.astro';
 
 const PATTON = 'Jeff Patton, „User Story Mapping“ (O’Reilly 2014)';
@@ -20,7 +19,10 @@ const DUARTE = 'Vasco Duarte, „NoEstimates“ (2016)';
 const GILAD = 'Itamar Gilad, „Evidence-Guided“ (2023)';
 // Seit dem Nachtrag 26.11.2026 liegen Story Map und Testbefunde auf Miro: Claude bekommt Bilder statt der alten
 // Dateien für Story Map und Tests. Befunde gibt es nur, wenn jemand bis Tag 5 getestet hat (freiwillig).
-const NACH_LINEAR = `Lies docs/LINEAR.md. Unter dieser Nachricht stehen Bilder aus Miro: mein Frame „T5 · 1 · Story Map · Produkt n“ mit Slice 1 und, falls ich getestet habe, die Befunde aus meinem Frame „T4 · 6 · Prototyp · Produkt n“. Hier sind meine Issues für Slice 1 in dieser Reihenfolge, je mit Titel, Ziel, Kontext, Nicht im Umfang, Fragen aus dem Gespräch und Fertig wenn: [Liste]. Zeig mir zuerst, wie du sie anlegen würdest; Akzeptanzkriterien als „folgt“. Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge, und schreib die Fragen aus dem Gespräch als ersten Kommentar ins Issue.`;
+// Seit 11.12.2026 ordnen die Product Owner den Backlog direkt in Linear, nicht mehr im Raster auf Miro. Die Reihenfolge, die man
+// in Linear zieht, kann Claude über den Linear-MCP weder lesen noch setzen; darum steht sie zusätzlich als Zeile „Reihenfolge:“
+// in der Projektbeschreibung, und jedes Issue trägt seinen Satz „Warum hier“ unter Kontext (Kommentare liest get_issue nicht).
+const NACH_LINEAR = `Lies docs/LINEAR.md. Unter dieser Nachricht stehen Bilder aus Miro: mein Frame „T5 · 1 · Story Map · Produkt n“ mit Slice 1 und, falls ich getestet habe, die Befunde aus meinem Frame „T4 · 6 · Prototyp · Produkt n“. Hier sind meine Issues für Slice 1 in dieser Reihenfolge, je mit Titel, Ziel, Kontext, Nicht im Umfang, Fragen aus dem Gespräch, Fertig wenn und einem Satz „Warum hier“: [Liste]. Zeig mir zuerst, wie du sie anlegen würdest; Akzeptanzkriterien als „folgt“. Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge: „Warum hier: …“ als erste Zeile unter Kontext, Priorität High nur für Platz 1, für alle anderen Medium, und die Fragen aus dem Gespräch als ersten Kommentar ins Issue. Schreib danach in die Beschreibung meines Projekts eine Zeile „Reihenfolge: INN-x → INN-y → …“ mit den Kennungen in dieser Reihenfolge. Steht dort schon eine Zeile „Reihenfolge:“, ersetzt du sie; den Rest der Beschreibung lässt du stehen.`;
 ---
 <Layout title="Backlog aus Issues">
   <span class="eyebrow">Innolab · Tag 5 · Methode</span>
@@ -137,6 +139,7 @@ const NACH_LINEAR = `Lies docs/LINEAR.md. Unter dieser Nachricht stehen Bilder a
       <p>Die Issues kommen aus Slice 1 der <a href="/innolab/methoden/story-map#beispiel">Story Map</a>: Bestellen (eins aus drei, Abfahrtszeit, „Fertig 7:31“), die Barista (Bestellung sehen, nach Abfahrt sortiert; bereit markieren, dann leuchtet die Nummer) und Abholen (Nummer sehen). Issue 4 kommt aus dem Testbefund U2 – „alle fünf suchten eine Liste der nächsten Abfahrten“ (<a href="/innolab/methoden/prototyp-spike#beispiel">Prototyp auf Papier</a>) –, der „Zug aus der Liste“ von Slice 2 in Slice 1 geschoben hat. Issue 6 kommt aus der <a href="/innolab/methoden/scrum#dod">Definition of Done</a>: Die Bar tippt bei der Übergabe auf „abgeholt“, und das Ereignis <em>abgeholt</em> wird gespeichert. Die Nummern sind die Reihenfolge, in der die Issues entstanden sind; die Plätze sind die Reihenfolge im Backlog.</p>
       <p>Wert und Risiko: 1 und 3 tragen das Skelett, ohne sie gibt es keinen Ablauf (Risiko niedrig). 2 ist der Höhepunkt der Usage Story; offen ist, ob die Fertig-Zeit stimmt (A2: schafft die Bar 40 Bestellungen in 30 Minuten?). 4: Ohne Liste erreicht kaum jemand den Höhepunkt – U2 hatten alle fünf Testpersonen. Ob es Fahrplandaten gibt, die man abfragen darf, ist das größte technische Risiko; weil 4 weit oben steht, kommt es schon beim Plan-Check um 13:15 auf den Tisch (Patton: „put the risky bits first“). Dort wird 4 schmaler – die Liste kommt vorerst aus einer Tabelle, die die Bar füllt (Duarte) –, und die Datenfrage wird ein eigener Spike nach dem Sprint (<a href="/innolab/methoden/schneiden#beispiel">Schneiden statt Schätzen</a>). 6 misst den Outcome; ohne Messung zeigt das Review nur, dass gebaut wurde. 5 ist Komfort: Die Übergabe geht auch mündlich.</p>
       <p>Im Kontext von Issue 4 steht: „Zugliste (4) und Mess-Issue (6) vor der Abholnummer (5): U2 hatten alle fünf Testpersonen, ohne Zug aus der Liste erreichen sie den Höhepunkt kaum, und ohne 6 messen wir nichts. Das Risiko Fahrplandaten wollen wir früh sehen – im Plan-Check, nicht erst im Sprint. Ohne Abholnummer erreichen wir das Sprint-Ziel trotzdem. Beleg: U2, Definition of Done.“ Im <a href="/innolab/methoden/sprint#planning-beispiel">Sprint Planning</a> wählen die Developers von oben: 1, 2, 3, 4 und 6.</p>
+      <p>In Linear steht die Tabelle als Liste des Projekts, von Platz 1 bis 6. Jedes Issue trägt die Spalte „Warum hier“ als erste Zeile unter Kontext – bei Issue 4 steht dort der lange Satz oben –, Issue 1 hat die Priorität High, alle anderen Medium. In der Projektbeschreibung steht die Zeile „Reihenfolge: 1 → 2 → 3 → 4 → 6 → 5“, mit den Kennungen aus Linear statt der Nummern.</p>
     </div>
   </Folie>
 
@@ -156,6 +159,7 @@ const NACH_LINEAR = `Lies docs/LINEAR.md. Unter dieser Nachricht stehen Bilder a
 Pendler*innen geben beim Bestellen ihre Abfahrtszeit ein und sehen sofort, wann ihr Getränk fertig ist – damit sie bestellen, ohne um den Zug zu bangen (P1; I2-5, I3-2; Höhepunkt der Usage Story).
 
 ## Kontext
+Warum hier: der Höhepunkt der Usage Story.
 Slice 1 der Story Map: Die Uhrzeit wird eingetippt, die Liste kommt in Issue 4. Die Bar schafft 40 Bestellungen in 30 Minuten (A2); die Fertig-Zeit rechnet mit 4 Minuten plus etwa 1 Minute je offener Bestellung davor (Kurszahl, aus A2 gerundet).
 
 ## Nicht im Umfang
@@ -178,18 +182,19 @@ mit leerer und mit voller Warteschlange am Handy gezeigt</Prompt>
   <Folie>
     <h2 id="vorgehen">So geht ihr vor (40 min Übung)</h2>
     <p class="folie-satz">Allein schreiben und ordnen, dann erzählt jede*r, dann nach Linear.</p>
-    <MiroFrame name="T5 · 1 · Backlog-Reihenfolge" />
     <p class="small miro-zeile">Story Map auf Miro: <MiroLink name="T5 · 1 · Story Map · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 2">2</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 3">3</MiroLink></p>
     <ol class="gross">
       <li data-schritt><strong>Karten schreiben, allein:</strong> Slice 1 Karte für Karte von Miro, Testbefunde (falls ihr getestet habt), das Mess-Issue. <Timer minuten={15} /></li>
-      <li data-schritt><strong>Ordnen, allein:</strong> Wert und Risiko, Platz 1 bis n. <Timer minuten={5} /></li>
+      <li data-schritt><strong>Ordnen, allein:</strong> je Issue zwei Fragen – Outcome und Risiko –, Platz 1 bis n, je ein Satz „Warum hier“. <Timer minuten={5} /></li>
       <li data-schritt><strong>Erzählen:</strong> je drei Minuten, die anderen fragen. <Timer minuten={9} /></li>
-      <li data-schritt><strong>Nach Linear:</strong> Claude zeigt erst, legt nach eurem Okay an. <Timer minuten={11} /></li>
+      <li data-schritt><strong>Nach Linear:</strong> Claude zeigt erst, legt nach eurem Okay in eurer Reihenfolge an. <Timer minuten={8} /></li>
+      <li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert, bei Bedarf ziehen; danach zieht Claude die Zeile „Reihenfolge:“ nach. <Timer minuten={3} /></li>
     </ol>
     <div class="nur-handout">
-      <p>Davor: Theorie 12 Minuten, Kaffeebar gemeinsam 8 – zusammen 60. Zu 1: Geht Slice 1 eurer Story Map auf Miro (euer Frame „T5 · 1 · Story Map · Produkt n“) von links nach rechts durch. Titel = der Verb-Satz vom Sticky; Ziel = wer, was, warum; dazu – falls ihr bis Tag 5 getestet habt – die Befunde aus eurem Frame „T4 · 6 · Prototyp · Produkt n“, die etwas am Slice ändern (wie sie aussehen: <a href="/innolab/methoden/prototyp-spike#beispiel-befunde">Befunde der Kaffeebar</a>), die Fehlerfälle aus Slice 1 und das Issue für das Mess-Ereignis aus der Definition of Done in <code>docs/TEAM.md</code>. Erst Stichworte, dann das Format (Vorlage unten). „Fertig, wenn“ nennt nur, was für dieses Issue gilt – die Definition of Done gilt ohnehin. Zu 2: Legt die Karten in das Raster von Cohn und nummeriert sie. Wo ihr vom Bauchgefühl abweicht, schreibt ihr den Grund ins Issue, unter Kontext.</p>
-      <p>Zu 3: A erzählt den eigenen Backlog entlang der Map, mit „und dann …“, und sagt, warum diese Reihenfolge. B und C fragen nach Pattons Liste „What to Really Talk About“ ({PATTON}, Kap. 7): Wer genau? Was genau? Warum? Was passiert, wenn etwas schiefgeht? Welche Fragen und Annahmen sind offen? A notiert die Antworten auf der Karte – unter Kontext, Nicht im Umfang oder Fragen aus dem Gespräch. Danach erzählen B und C, wer zuerst bereit ist. Patton hält solche Gespräche in Gruppen von „two to five“ für richtig (Kap. 9, „Build an Oral Tradition of Storytelling“); die drei Minuten pro Person sind eine Kürzung des Kurses. Zu 4: Prompt unten, in Claude Code in eurem Repo, mit Opus (<code>/model opus</code>); die Bilder von Miro fügt ihr darunter ein (Bildschirmfoto mit Cmd+Ctrl+Shift+4, im Terminal mit Ctrl+V).</p>
-      <Prompt label="Issues nach Linear · Claude Code" note="Claude legt nichts an, bevor ihr die Vorschau freigegeben habt. Prüft vor dem Okay Titel und Reihenfolge.">{NACH_LINEAR}</Prompt>
+      <p>Davor: Theorie 12 Minuten, Kaffeebar gemeinsam 8 – zusammen 60. Zu 1: Geht Slice 1 eurer Story Map auf Miro (euer Frame „T5 · 1 · Story Map · Produkt n“) von links nach rechts durch. Titel = der Verb-Satz vom Sticky; Ziel = wer, was, warum; dazu – falls ihr bis Tag 5 getestet habt – die Befunde aus eurem Frame „T4 · 6 · Prototyp · Produkt n“, die etwas am Slice ändern (wie sie aussehen: <a href="/innolab/methoden/prototyp-spike#beispiel-befunde">Befunde der Kaffeebar</a>), die Fehlerfälle aus Slice 1 und das Issue für das Mess-Ereignis aus der Definition of Done in <code>docs/TEAM.md</code>. Erst Stichworte, dann das Format (Vorlage unten). „Fertig, wenn“ nennt nur, was für dieses Issue gilt – die Definition of Done gilt ohnehin. Zu 2: Stellt euch zu jedem Issue zwei Fragen: Wie viel bringt es fürs Outcome? Wie riskant ist es – was wissen wir noch nicht? Daraus folgen die Plätze 1 bis n, nach den Regeln der Folie <a href="#reihenfolge">Reihenfolge</a>. Zu jedem Issue schreibt ihr einen Satz „Warum hier: …“ wie in der rechten Spalte der Kaffeebar; er kommt in Linear als erste Zeile unter Kontext. Wo ihr vom Bauchgefühl abweicht, steht der Grund in diesem Satz.</p>
+      <p>Zu 3: A erzählt den eigenen Backlog entlang der Map, mit „und dann …“, und sagt, warum diese Reihenfolge. B und C fragen nach Pattons Liste „What to Really Talk About“ ({PATTON}, Kap. 7): Wer genau? Was genau? Warum? Was passiert, wenn etwas schiefgeht? Welche Fragen und Annahmen sind offen? A notiert die Antworten auf der Karte – unter Kontext, Nicht im Umfang oder Fragen aus dem Gespräch. Danach erzählen B und C, wer zuerst bereit ist. Patton hält solche Gespräche in Gruppen von „two to five“ für richtig (Kap. 9, „Build an Oral Tradition of Storytelling“); die drei Minuten pro Person sind eine Kürzung des Kurses. Zu 4: Prompt unten, in Claude Code in eurem Repo, mit Opus (<code>/model opus</code>); die Bilder von Miro fügt ihr darunter ein (Bildschirmfoto mit Cmd+Ctrl+Shift+4, im Terminal mit Ctrl+V). Claude legt die Issues in eurer Reihenfolge an, setzt bei Platz 1 die Priorität High, bei allen anderen Medium, und schreibt die Reihenfolge als Zeile „Reihenfolge: INN-x → INN-y → …“ in die Beschreibung eures Projekts.</p>
+      <p>Zu 5: Öffnet in Linear euer Projekt und stellt die Liste in den Anzeigeoptionen auf manuelle Sortierung (meist „Display options“ → „Ordering: Manual“; die Bezeichnungen können abweichen). Steht ein Issue nicht dort, wo ihr es besprochen habt, zieht es an seinen Platz. Die Liste in Linear ist das, was Menschen sehen; Claude sieht sie nicht – über den Linear-MCP liest es Titel, Beschreibungen, Priorität und die Projektbeschreibung, aber nicht die Reihenfolge, die ihr zieht. Darum steht sie auch als Zeile in der Projektbeschreibung. Habt ihr umsortiert, sagt ihr Claude: „Ersetz in der Beschreibung meines Projekts die Zeile ‚Reihenfolge:‘ durch: [Kennungen in der neuen Reihenfolge].“ Welches Issue als nächstes gebaut wird, entscheidet ihr: Die Prompts zum Bauen bekommen die Kennung von euch, Claude nimmt sich nie selbst das nächste.</p>
+      <Prompt label="Issues nach Linear · Claude Code" note="Claude legt nichts an, bevor ihr die Vorschau freigegeben habt. Prüft vor dem Okay Titel, Reihenfolge und die Sätze „Warum hier“.">{NACH_LINEAR}</Prompt>
     </div>
   </Folie>
 
@@ -201,6 +206,7 @@ mit leerer und mit voller Warteschlange am Handy gezeigt</Prompt>
 [Wer] kann danach [was], damit [warum] ([Profil-ID; Zitat-IDs]).
 
 ## Kontext
+Warum hier: [ein Satz – Outcome und Risiko]
 [Quelle: Slice 1 / U-ID / Definition of Done] · [was aus dem Gespräch wichtig ist, mit Annahmen-ID]
 
 ## Nicht im Umfang
@@ -214,7 +220,7 @@ mit leerer und mit voller Warteschlange am Handy gezeigt</Prompt>
 
 ## Fertig, wenn
 [womit und mit welchen Daten ihr es im Review zeigt]</Prompt>
-  <p class="small">In <code>docs/BACKLOG.md</code> steht nur noch eine Zeile: „Issues: Linear · [Team] · [Projekt] · [Datum]“.</p>
+  <p class="small">In <code>docs/BACKLOG.md</code> steht nur noch die Zeile „Issues: Linear · Team [Kürzel] · Projekt [Name]“ und darunter die Adresse des Projekts – beides hat der Start-Check um 09:25 geschrieben. Die Reihenfolge steht in Linear, nicht hier.</p>
 
   <h2 id="pruefen">Prüfen</h2>
   <ClaudePruefung slug="backlog" />
