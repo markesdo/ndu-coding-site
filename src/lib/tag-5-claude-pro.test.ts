@@ -550,7 +550,7 @@ describe('/innolab/cheatsheet', () => {
     expect(kopf).toContain('data-drucken');
     expect(s.indexOf('<IssueTakt kopieren gross />')).toBeGreaterThan(s.indexOf('</header>'));
     expect(s.indexOf('<IssueTakt kopieren gross />')).toBeLessThan(s.indexOf('<div class="spalten">'));
-    expect(s).toContain('<p class="hinweis">Handy-Ansicht: Fenster schmal ziehen. Am echten Handy: optional per QR-Code.</p>');
+    expect(s).toContain('<p class="hinweis">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen (375 px). Am echten Handy: optional per QR-Code.</p>');
     expect(s).toContain('Erstes Issue mit Oberfläche: hinter die Kennung den privaten Link aus Claude Design.');
     expect(s).toContain('Ohne Befehle: <code>Setz INN-n um.</code> · <code data-kopieren>Okay.</code> · <code data-kopieren>Passt, merge.</code>');
     // Nur die Seite bekommt den großen Takt; die Folie behält den kompakten.
@@ -558,6 +558,11 @@ describe('/innolab/cheatsheet', () => {
     expect(takt()).toContain(".takt.gross .takt-station { padding: 1rem 1.1rem;");
     expect(takt()).toContain('.takt.gross code { font-size: 1.05rem; }');
     expect(takt()).toContain('.takt.gross .takt-reihe { gap: 1.75rem; }');
+    // Vier große Stationen nebeneinander passen erst ab ~1100 px; darunter je Station eine Zeile (Code-Review #504).
+    const bis1100 = takt().slice(takt().indexOf('@media (max-width: 1100px)'), takt().indexOf('@media (max-width: 700px)'));
+    expect(bis1100).toContain('.takt.gross .takt-reihe { grid-template-columns: 1fr;');
+    expect(bis1100).toContain('.takt.gross .takt-station { flex-direction: row;');
+    expect(bis1100).toContain('.takt.gross .takt-pfeil { display: none; }');
   });
 
   it('breit zwei Spalten (links Befehle, Screenshot; rechts Wenn etwas hakt als Karte, Wo liegt was), bis 900 px eine Spalte mit „hakt“ zuerst', () => {
@@ -672,8 +677,12 @@ describe('Vorschau im Browser statt am Handy', () => {
     expect(seite('/innolab/methoden/backlog')).toContain('1. Jedes Akzeptanzkriterium in der Vorschau geprüft, Beleg im Issue.');
     expect(seite('/innolab/methoden/backlog')).not.toContain('am Handy geprüft');
     const f = folie(T5, 'bauen-skizzen');
-    expect(f).toContain('→ ihr prüft die Vorschau im Browser (für die Handy-Ansicht das Fenster schmal ziehen) →');
-    expect(f).toContain('5. Ihr öffnet die Vorschau im Browser – für die Handy-Ansicht das Fenster schmal ziehen – und geht die Kriterien einzeln durch.');
+    expect(f).toContain('→ ihr prüft die Vorschau im Browser (Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen, 375 px) →');
+    expect(f).toContain('5. Ihr öffnet die Vorschau im Browser – Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>, oben ein iPhone wählen (375 px) – und geht die Kriterien einzeln durch.');
+    expect(f).toContain('<p class="small takt-erstes">Handy-Ansicht: <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>.');
+    expect(JSON.stringify(NOTIZEN[T5]['bauen-skizzen'])).toContain('Handy-Ansicht: Chrome ⌥⌘I, dann ⇧⌘M');
+    // Ein Fenster lässt sich in Chrome nicht auf 375 px ziehen: Geräte-Ansicht statt „schmal ziehen“.
+    for (const t of [seite(T5), seite('/innolab/cheatsheet'), takt(), JSON.stringify(NOTIZEN[T5])]) expect(t).not.toMatch(/schmal ziehen/);
     expect(t5).toContain('Plan, Bau bis zur Vorschau, Prüfen in der Vorschau, Merge.');
     expect(t5).toContain('Fertig, wenn: die Vorschau die Startseite im neuen Look zeigt.');
     expect(JSON.stringify(NOTIZEN[T5]['bauen-skizzen'])).toContain('Habt ihr jedes Kriterium in der Vorschau gesehen?');

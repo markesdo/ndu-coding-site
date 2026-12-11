@@ -70,13 +70,19 @@ const kopierbar = (wert?: string) => (kopieren ? { 'data-kopieren': '', ...(wert
   .takt.gross code { font-size: 1.05rem; }
   .takt.gross .takt-text { font-size: .95rem; }
   .takt.gross .takt-pfeil { right: -1.45rem; }
+  /* Groß passen vier Stationen nebeneinander erst ab ~1100 px (halber 1440er-Bildschirm = 720 px): darunter je Station eine Zeile. */
+  @media (max-width: 1100px) {
+    .takt.gross .takt-reihe { grid-template-columns: 1fr; gap: .5rem; }
+    .takt.gross .takt-station { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: .75rem; min-height: 44px; padding: .5rem .85rem; }
+    .takt.gross .takt-halt { margin-left: 0; order: 3; }
+    .takt.gross .takt-pfeil { display: none; }
+  }
   /* Halber Bildschirm neben VS Code: eine Spalte, je Station eine Zeile (Nummer und Icon, Befehl, Text). */
   @media (max-width: 700px) {
     .takt-reihe { grid-template-columns: 1fr; gap: .35rem; }
     .takt-station { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: .6rem; min-height: 44px; padding: .35rem .6rem; }
     .takt-halt { margin-left: 0; order: 3; }
     .takt-pfeil { display: none; }
-    .takt.gross .takt-reihe { gap: .5rem; }
     .takt.gross .takt-station { padding: .5rem .75rem; }
   }
   @media print {

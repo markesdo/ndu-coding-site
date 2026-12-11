@@ -263,6 +263,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     live: [
       'Zuerst „Design-Tokens übernehmen“, gleich mergen.',
       '/ndu-issue INN-n → Plan → „Okay“ → Vorschau im Browser → /ndu-merge → /clear.',
+      'Handy-Ansicht: Chrome ⌥⌘I, dann ⇧⌘M, iPhone wählen (375 px).',
       'Fragen: Habt ihr jedes Kriterium in der Vorschau gesehen?',
       'Um 15:35: /usage – über 70 % nur noch das laufende Issue.',
     ],
