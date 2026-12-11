@@ -18,6 +18,7 @@ import { KAFFEEBAR_KARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
 import BeamerBilder from '../../components/BeamerBilder.astro';
 import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, setupMacZeile } from '../../components/kurs-befehle';
+import { INNOLAB_PRODUKTE, produktEinrichten } from '../../components/innolab-produkte';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -26,13 +27,6 @@ const INNOLAB_URL = 'https://ndu.datamonkeys.ai/innolab/INNOLAB.md';
 
 // Umbau 12.12.2026 (Änderungsliste Tag 5, v1–v4): Kein Debrief, keine Teamaufstellung, kein Planning zu dritt. Jede*r baut
 // das eigene Produkt in einem neuen Repo aus der Vorlage; Regeln für Claude stehen in docs/INNOLAB.md (Start-Check).
-const PRODUKT_EINRICHTEN = `Richte dieses neue Repo für mein Produkt ein. Unter dieser Nachricht steht mein Produkt-Brief aus der Werkstatt. Steht dort nichts und gibt es den Connector „ndu-werkstatt“, hol den Produkt-Brief aus meiner Mappe.
-
-1. Schreib docs/PRODUKT.md nach dem Aufbau von docs/PRODUKT-VORLAGE.md – nur aus dem, was im Brief steht. Was fehlt, bleibt als offene Frage in der Datei stehen; erfinde nichts dazu.
-2. Ersetz den Platzhalter „Mein Projekt“ überall durch den Namen meines Produkts aus dem Brief.
-
-Zeig mir zuerst, was du schreibst und wo du ersetzt, und warte auf mein Okay. Kein Brainstorm und keine Issues: Der Backlog entsteht heute in Linear. Wenn du fertig bist, sag mir, dass ich jetzt /ndu-commit eingebe.`;
-
 const START_CHECK = `Mach mit mir den Start-Check für heute. In den Schritten 1 bis 5 liest du nur: keine Datei ändern, in Linear nichts anlegen und nichts ändern, nichts installieren.
 
 1. Repo. Sag mir, in welchem Ordner du bist, wie das Repo auf GitHub heißt (Besitzer und Name aus „origin“), auf welchem Branch ich bin und ob es Änderungen gibt, die nicht committet sind. Prüf mit git fetch, ob die Verbindung zu GitHub klappt. Bin ich nicht auf main, sag das; dann schlägst du in Schritt 6 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main), und ich starte den Check neu. Gibt es hier weder CLAUDE.md noch den Ordner docs, bin ich im falschen Ordner: Sag das und hör auf.
@@ -401,15 +395,21 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       </ol>
       <BeamerBilder bilder={CLAUDE_BILDER} />
       <ol class="gross" start="7">
-      <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
+      <li data-schritt><strong>Prompt „Produkt einrichten“</strong> mit eurer Produktnummer aus dem Handout.</li>
       </ol>
       <p class="nur-beamer small repo-weiter">Weiter: die App lokal und im Netz.</p>
     </div>
     <div class="nur-handout">
       <Schritte id="innolab-claude" nummer="6" steps={CLAUDE_BILDER} />
       <p>Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet. Fehlt Claude Code noch auf eurem Mac: <a href="/setup#lokal-schnellweg">Setup-Skript</a> starten (15–25 Minuten) und es sofort sagen.</p>
-      <p><strong>Produkt einrichten:</strong> In eurer <a href="/innolab/mappe">Mappe</a> den Text des Produkt-Briefs kopieren und unter den Prompt setzen. Nach eurem Okay schreibt Claude <code>docs/PRODUKT.md</code>; danach <code>/ndu-commit</code>.</p>
-      <Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>
+      <p><strong>Produkt einrichten:</strong> den Prompt mit eurer Produktnummer kopieren – euer Produkt-Brief steht schon drin, aus Werkstatt und Miro zusammengeführt. Nach eurem Okay schreibt Claude <code>docs/PRODUKT.md</code>; danach <code>/ndu-commit</code>.</p>
+      {/* Je Produkt ein fertiger Prompt mit dem Brief darin (innolab-produkte.ts); eingeklappt, weil jeder Brief lang ist. */}
+      {INNOLAB_PRODUKTE.map((p) => (
+        <details class="fallback">
+          <summary>Produkt {p.produkt} · {p.produktName}</summary>
+          <Prompt label={`Produkt einrichten · Claude Code · Produkt ${p.produkt}`}>{produktEinrichten(p.produkt)}</Prompt>
+        </details>
+      ))}
     </div>
   </Folie>
 

@@ -6,6 +6,7 @@ import { METHODEN } from '../components/methoden';
 import { NOTIZEN } from '../data/begleiter';
 import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, SETUP_MAC_ZEILE, setupMacZeile } from '../components/kurs-befehle';
 import { TAKT_STATIONEN } from '../components/issue-takt';
+import { INNOLAB_PRODUKTE, produktEinrichten } from '../components/innolab-produkte';
 
 // Entscheidung Markus 26.11.2026 nachts: Tag 4 ganz ohne Claude – der Prototyp entsteht auf Papier. Claude Pro und Claude
 // Code richten alle an Tag 5 gemeinsam ein, als eigener Block vor der ersten Nutzung (Backlog: Issues nach Linear), und am
@@ -230,10 +231,12 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     // Kein /model am Morgen (Vorlage startet mit Sonnet); Opus erst ab 13:15.
     const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik'].map((id) => folie(T5, id)).join('\n');
     expect(morgen).not.toContain('/model opus');
-    const einrichten = konst(T5, 'PRODUKT_EINRICHTEN');
-    expect(einrichten).toContain('Schreib docs/PRODUKT.md nach dem Aufbau von docs/PRODUKT-VORLAGE.md');
-    expect(einrichten).toContain('Zeig mir zuerst, was du schreibst und wo du ersetzt, und warte auf mein Okay.');
-    expect(einrichten).toContain('Kein Brainstorm und keine Issues');
+    for (const r of INNOLAB_REPOS) {
+      const einrichten = produktEinrichten(r.produkt);
+      expect(einrichten).toContain('Schreib docs/PRODUKT.md mit genau diesem Text – nichts weglassen, nichts dazuerfinden.');
+      expect(einrichten).toContain('Zeig mir zuerst, was du schreibst und wo du ersetzt, und warte auf mein Okay.');
+      expect(einrichten).toContain('Kein Brainstorm und keine Issues');
+    }
   });
 
   it('Start-Check: Repo-Name und falsches Repo, Collaborator, INNOLAB.md holen und in CLAUDE.md eintragen; Supabase hält nicht auf', () => {
@@ -961,7 +964,8 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(f).toContain('<li data-schritt><strong>Claude starten:</strong> in VS Code oben <em>Terminal</em> → <em>New Terminal</em>, dann <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>');
     expect(c).toContain('In VS Code oben im Menü <em>Terminal</em> → <em>New Terminal</em>.');
     expect(f).toContain('<ol class="gross" start="7">');
-    expect(f).toContain('<Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>');
+    expect(f).toContain('<li data-schritt><strong>Prompt „Produkt einrichten“</strong> mit eurer Produktnummer aus dem Handout.</li>');
+    expect(f).toContain('<Prompt label={`Produkt einrichten · Claude Code · Produkt ${p.produkt}`}>{produktEinrichten(p.produkt)}</Prompt>');
     expect(f).toContain('Die Vorlage startet mit Sonnet.');
     expect(f).toContain('href="/setup#lokal-schnellweg"');
   });
@@ -1130,5 +1134,41 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeilen „Skizze:�
   it('INNOLAB.md: Entwurf-Zeile im Issue, Screens aus der Zeile „Skizze:“', () => {
     expect(INNOLAB).toContain('Den Entwurf findest du im Issue in der Zeile `Entwurf:`');
     expect(INNOLAB).toContain('Aus dem Entwurf kommt nur der Look; Screens und Ablauf kommen aus dem Issue und seiner Zeile `Skizze:` (der Papier-Prototyp von Tag 4).');
+  });
+});
+
+// Seit 12.12.2026 (Markus): je Produkt ein fertiger Prompt „Produkt einrichten“, der Brief steht schon darin
+// (innolab-produkte.ts, Briefe in src/data/innolab-produkte/). Vorher: ein Prompt, Brief aus der Mappe darunter einfügen.
+describe('Tag 5 #claude-starten: Produkt einrichten je Produkt', () => {
+  it('drei Prompts aus INNOLAB_PRODUKTE, je mit Produktname und eigenem Brief; kein Einfüge-Hinweis mehr', () => {
+    expect(INNOLAB_PRODUKTE.map((p) => [p.produkt, p.name, p.produktName])).toStrictEqual([
+      [1, 'grundriss-einrichtung', 'Grundriss & Einrichtungsberatung'],
+      [2, 'leihdir', 'LeihDir'],
+      [3, 'outfit-schrank', 'Outfit aus dem eigenen Schrank'],
+    ]);
+    for (const p of INNOLAB_PRODUKTE) {
+      const t = produktEinrichten(p.produkt);
+      expect(t.startsWith('Richte dieses neue Repo für mein Produkt ein. Unten steht mein Produkt-Brief.\n'), String(p.produkt)).toBe(true);
+      expect(t).toContain(`2. Ersetz den Platzhalter „Mein Projekt“ überall durch „${p.produktName}“.`);
+      // Der Brief folgt nach der Trennlinie, vollständig und unverändert; seine erste Überschrift trägt denselben Namen.
+      const [, brief] = t.split('\n\n---\n\n');
+      expect(brief).toBe(p.brief);
+      expect(brief.split('\n')[0]).toBe(`# Produkt-Brief — ${p.produktName}`);
+      expect(brief.length, String(p.produkt)).toBeGreaterThan(2500);
+      // Jeder Prompt hat nur seinen eigenen Brief.
+      for (const q of INNOLAB_PRODUKTE) if (q !== p) expect(t).not.toContain(`# Produkt-Brief — ${q.produktName}`);
+    }
+    expect(() => produktEinrichten(4)).toThrow();
+
+    const f = folie(T5, 'claude-starten');
+    expect(f.match(/<Prompt label=\{`Produkt einrichten/g)?.length).toBe(1);
+    expect(f).toContain('{INNOLAB_PRODUKTE.map((p) => (');
+    expect(f).toContain('<summary>Produkt {p.produkt} · {p.produktName}</summary>');
+    expect(f).toContain('den Prompt mit eurer Produktnummer kopieren – euer Produkt-Brief steht schon drin, aus Werkstatt und Miro zusammengeführt.');
+    expect(f).not.toContain('Darunter den Text');
+    expect(f).not.toContain('darunter euer Produkt-Brief');
+    expect(f).not.toContain('den Text des Produkt-Briefs kopieren');
+    expect(seite(T5)).not.toContain('PRODUKT_EINRICHTEN');
+    expect(JSON.stringify(NOTIZEN[T5]['claude-starten'])).not.toContain('aus der Mappe kopieren');
   });
 });

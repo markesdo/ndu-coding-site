@@ -3,11 +3,12 @@
 // Setup-Skript für ein neues Repo auf dem Mac: am Ende „_“ und der Name des Repos (ohne Namen holt das Skript Leihbar).
 export const SETUP_MAC_ZEILE = 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-coding-2026/main/setup-mac.sh)" _ NAME-EURES-REPOS';
 
-// Innolab Tag 5: feste Repo-Namen je Produkt (tag-5#repo zeigt sie als Kopier-Chips, #repo-oeffnen die fertige Setup-Zeile).
+// Innolab Tag 5: feste Repo-Namen je Produkt (tag-5#repo zeigt sie als Kopier-Chips, #repo-oeffnen die fertige Setup-Zeile);
+// produktName ersetzt „Mein Projekt“ im Prompt „Produkt einrichten“ (innolab-produkte.ts).
 export const INNOLAB_REPOS = [
-  { produkt: 1, name: 'grundriss-einrichtung' },
-  { produkt: 2, name: 'leihdir' },
-  { produkt: 3, name: 'outfit-schrank' },
+  { produkt: 1, name: 'grundriss-einrichtung', produktName: 'Grundriss & Einrichtungsberatung' },
+  { produkt: 2, name: 'leihdir', produktName: 'LeihDir' },
+  { produkt: 3, name: 'outfit-schrank', produktName: 'Outfit aus dem eigenen Schrank' },
 ] as const;
 
 // SETUP_MAC_ZEILE mit eingesetztem Repo-Namen (SETUP_MAC_ZEILE selbst bleibt mit Platzhalter, für neues-projekt).
