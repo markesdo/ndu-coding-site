@@ -62,8 +62,11 @@ const letzte = TAKT_STATIONEN.length - 1;
     font-family: var(--mono); font-size: .72em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
   }
   .takt-tippt { position: relative; }
+  /* Der Befehl schrumpft mit der Kartenbreite, statt über den Rand zu laufen: Karteninhalt = (Breite − 3 Lücken à 2em −
+     4 × 2,2em Innenabstand) / 4 − Rand; der Chip braucht 16 Zeichen à .6em plus 1,1em Innenabstand ≈ 10,7 × Schriftgröße.
+     44 statt 42,8 und 15em statt 14,8em als Reserve. cqi bezieht sich auf .takt. */
   .takt-chip {
-    font-size: 1.15em; font-weight: 600; white-space: nowrap; color: var(--fg);
+    font-size: min(1.15em, calc((100cqi - 15em) / 44)); font-weight: 600; white-space: nowrap; color: var(--fg);
     background: var(--code-bg); padding: .25em .55em; border-radius: var(--radius);
   }
   .takt-text { font-size: 1em; color: var(--fg); line-height: 1.35; hyphens: manual; }
@@ -72,17 +75,19 @@ const letzte = TAKT_STATIONEN.length - 1;
   .takt-halt { padding: .5em .6em; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
   .takt-halt .takt-rolle { color: var(--fg); }
   .takt-weiter { flex-direction: row; align-items: center; gap: .4em; color: var(--muted); font-size: 1em; align-self: start; hyphens: manual; }
-  /* Handout mit Seitenleiste (Spalte unter 880 px): zwei mal zwei Karten, sonst passt „/ndu-issue INN-n“ nicht in die Karte.
-     Der Pfeil nach Karte 2 zeigte ins Leere. */
-  @container (max-width: 880px) {
-    .takt-reihe { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25em; }
-    .takt-station:nth-child(2) .takt-pfeil { display: none; }
+  /* Handout mit schmaler Spalte (unter 56em, etwa mit Seitenleiste): zwei mal zwei Karten mit Befehl in voller Größe; der
+     Pfeil nach Karte 2 zeigte ins Leere. Im Beamer bleiben es vier Karten (sonst zu hoch), dort schrumpft der Befehl. */
+  @container (max-width: 56em) {
+    :global(html:not([data-beamer])) .takt-reihe { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25em; }
+    :global(html:not([data-beamer])) .takt-station:nth-child(2) .takt-pfeil { display: none; }
+    :global(html:not([data-beamer])) .takt-chip { font-size: 1.15em; }
   }
   /* Halber Bildschirm neben VS Code: eine Spalte, die Karten untereinander. */
   @media (max-width: 700px) {
     .takt-reihe { grid-template-columns: 1fr; row-gap: .75em; }
     .takt-station { grid-row: auto; grid-template-rows: none; }
     .takt-leer, .takt-pfeil { display: none; }
+    .takt-chip { font-size: 1.15em; }
   }
   @media print {
     .takt-station { break-inside: avoid; }

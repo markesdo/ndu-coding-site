@@ -394,6 +394,10 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(takt).toContain('display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .7em;');
     expect(takt).toContain('.takt-halt { padding: .5em .6em; background: var(--accent-soft); border-left: 3px solid var(--accent);');
     expect(takt).not.toMatch(/takt-zurueck|dashed/);
+    // Code-Review #515: der Befehl schrumpft mit der Kartenbreite (cqi von .takt); zwei mal zwei nur im Handout, Grenze in em.
+    expect(takt).toContain('font-size: min(1.15em, calc((100cqi - 15em) / 44));');
+    expect(takt).toContain('@container (max-width: 56em) {');
+    expect(takt).not.toMatch(/@container \(max-width: \d+px\)/);
     expect(takt).toContain('@media (max-width: 700px)');
     // Helfer, Link aus Claude Design und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
     // und auf dem Cheat Sheet (Befehle-Liste, Kasten „Nur beim ersten Issue mit Oberfläche“), nicht mehr im Beamer.
