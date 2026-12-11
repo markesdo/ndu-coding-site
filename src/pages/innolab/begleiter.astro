@@ -36,6 +36,8 @@ const kurstag = kurstagAus(ablauf ?? '');
 const seitenName = (pfad: string) => seitenLabel(pfad, quellen[pfad] ?? '');
 // Liste: je Seite eine Gruppe; spätere Seiten mit ihrem Kurstag, damit sie sich von Tag 1 abheben.
 const tagVon = (pfad: string) => METHODEN.find((x) => `/innolab/methoden/${x.slug}` === pfad)?.tag ?? null;
+// Markus, 11.12.2026: an Tag 5 und Tag 6 keine Countdowns – auch nicht im Begleiter. Die Dauer steht weiter da, nur ohne Timer-Knopf.
+const ohneUhr = (pfad: string) => pfad === '/innolab/tag-5' || pfad === '/innolab/tag-6' || [5, 6].includes(tagVon(pfad) ?? 0);
 const gruppen = [...new Set(folien.map((f) => f.pfad))].map((pfad) => {
   const tag = TAG_1_SEITEN.includes(pfad) ? null : tagVon(pfad);
   return { pfad, name: tag === null ? seitenName(pfad) : `${seitenName(pfad)} (Tag ${tag})`, folien: folien.map((f, i) => ({ ...f, i })).filter((f) => f.pfad === pfad) };
@@ -156,7 +158,7 @@ const karten = kartenPfade(quellen).map((pfad) => {
                     </div>
                   )}
                   {n.uebung && (n.uebung.dauer || n.uebung.form) && (
-                    minutenJe[i]
+                    minutenJe[i] && !ohneUhr(f.pfad)
                       ? <button type="button" class="sozial" data-timer={minutenJe[i]} title={`Timer ${minutenJe[i]} min starten`}><Timer size={20} aria-hidden="true" /> {[n.uebung.dauer, n.uebung.form].filter(Boolean).join(' · ')} <span class="start"><Play size={16} aria-hidden="true" /> Timer</span></button>
                       : <p class="sozial"><Timer size={20} aria-hidden="true" /> {[n.uebung.dauer, n.uebung.form].filter(Boolean).join(' · ')}</p>
                   )}

@@ -626,14 +626,15 @@ describe('methoden', () => {
     expect(bloecke(4).some((x) => /claude/i.test(x.titel + x.href))).toBe(false);
     expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 10 * 60 + 10 });
     // Umbau Tag 5 (12.12.2026): Backlog und Akzeptanzkriterien dauern so lange wie ihre Blöcke im Ablauf von Tag 5, und die
-    // Übung auf der Folie „So geht ihr vor“ (Summe der Uhren) passt in den Block.
+    // Übung auf der Folie „So geht ihr vor“ (Minuten im Titel; seit 11.12.2026 spät ohne Uhren je Schritt) passt in den Block.
     for (const [slug, block, uebung] of [['backlog', 50, 43], ['akzeptanzkriterien', 35, 25]] as const) {
       const m = METHODEN.find((x) => x.slug === slug)!;
       expect(minuten(5, slug), slug).toBe(block);
       expect(m.dauer, slug).toBe(minuten(5, slug));
       const q = readFileSync(new URL(`../pages/innolab/methoden/${slug}.astro`, import.meta.url), 'utf8');
       const a = q.indexOf('<h2 id="vorgehen">');
-      const uhren = [...q.slice(a, q.indexOf('</Folie>', a)).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].reduce((s, x) => s + Number(x[1]), 0);
+      const titel = /<h2 id="vorgehen">So geht ihr vor \((\d+) min Übung\)<\/h2>/.exec(q.slice(a));
+      const uhren = Number(titel?.[1]);
       expect(uhren, slug).toBe(uebung);
       expect(uhren, slug).toBeLessThanOrEqual(m.dauer);
     }

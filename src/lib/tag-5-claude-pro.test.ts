@@ -195,7 +195,6 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(pro).toContain('21,60 €');
     expect(pro).toContain('Pro läuft trotzdem bis etwa 12. Jänner.');
     expect(pro).toContain('keine Erstattung anfordern');
-    expect([...pro.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => m[1])).toStrictEqual(['10']);
     const repo = folie(T5, 'repo');
     expect(repo).toContain('<ol class="gross" start="3">');
     expect(schritte(repo)).toStrictEqual(['Vorlage:']);
@@ -279,9 +278,6 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(beamer(T5)).not.toContain('Add New…');
     expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
-    // Zeitplan des Einrichtens: 10 + 5 (Was macht was, ohne Timer) + 15 + 5 + 10 = 45 Minuten (09:25–10:10).
-    const uhr = (id: string) => [...folie(T5, id).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
-    expect(['claude-pro-jetzt', 'was-macht-was', 'repo', 'vercel', 'linear-einrichten'].flatMap(uhr)).toStrictEqual([10, 15, 5, 10]);
     // Der Puffer um 11:50 hat kein Vercel mehr.
     expect(folie(T5, 'technik')).toContain('<p class="nur-beamer small">Weiter: die Datenbank.</p>');
   });
@@ -372,7 +368,6 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     // Jeder Nachmittags-Prompt in Claude Code nennt Opus; Sprint-Ziel ist kurz und ohne Label.
     expect(folie(T5, 'design-screen')).toContain('<Prompt label="Issue Design-Tokens · Claude Code, mit Opus">');
     const sprint = folie(T5, 'sprint');
-    expect([...sprint.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => m[1])).toStrictEqual(['5']);
     expect(sprint).not.toMatch(/Label <code>Sprint<\/code>|Label „Sprint“/);
   });
 
@@ -768,7 +763,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
   // Seit 11.12.2026 spät auch Pro, Linear, Datenbank und Claude Design mit Bildern im Beamer (VERCEL_BILDER nur im Handout).
   const LISTEN: Record<string, string[]> = { 'claude-pro-jetzt': ['PRO_BILDER'], repo: ['REPO_BILDER'], 'repo-oeffnen': ['OEFFNEN_BILDER'], 'repo-einladen': ['EINLADEN_BILDER'], 'claude-starten': ['CLAUDE_BILDER'], vercel: ['QR_BILDER'], 'linear-einrichten': ['LINEAR_BILDER'], datenbank: ['DATENBANK_BILDER'], 'design-system': ['DESIGN_SYSTEM_BILDER'], 'design-screen': ['DESIGN_SCREEN_BILDER'] };
 
-  it('Reihenfolge #repo → #repo-oeffnen → #repo-einladen → #claude-starten → #vercel; Timer nur auf #repo', () => {
+  it('Reihenfolge #repo → #repo-oeffnen → #repo-einladen → #claude-starten → #vercel; ohne Timer', () => {
     const ids = folienAus(T5, seite(T5)).map((f) => f.id);
     const a = ids.indexOf('repo');
     expect(ids.slice(a, a + 5)).toStrictEqual(['repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel']);
