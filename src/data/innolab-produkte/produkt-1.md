@@ -13,7 +13,7 @@ Heute gelöst durch: Pinterest, Social Media (DIY), Instagram oder Freund*innen,
 
 ## 3. Was ist das Produkt in einem Satz?
 Eine Website, auf der Käufer*innen einer gestagten Wohnung über den Link auf der Visitenkarte den eingerichteten 2D-Grundriss ihrer Wohnung ansehen und selbst eine Beratung buchen.
-*(Zusammengesetzt aus Usage Story „Kernaufgabe“ und Outcome Slice 1; kein eigener Satz auf Miro.)*
+*(Zusammengesetzt aus Usage Story „Kernaufgabe“ und Outcome Slice 1.)*
 
 ## 4. Was macht es NICHT?
 - Keine 3D-Software, kein Einrichtungsspiel, kein Grundriss-Editor (Möbel selbst verschieben)

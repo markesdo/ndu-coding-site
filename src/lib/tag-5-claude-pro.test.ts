@@ -1145,7 +1145,7 @@ describe('Tag 5 #claude-starten: Produkt einrichten je Produkt', () => {
   it('Briefe ohne Interview-Zitate und ohne Lücken-Notizen', () => {
     for (const p of INNOLAB_PRODUKTE) {
       expect(p.brief, `Produkt ${p.produkt}`).not.toContain('„Ich ');
-      expect(p.brief, `Produkt ${p.produkt}`).not.toMatch(/noch leer|nicht gelaufen|noch kein Outcome|nicht fertig einsortiert/);
+      expect(p.brief, `Produkt ${p.produkt}`).not.toMatch(/noch leer|nicht gelaufen|noch kein Outcome|nicht fertig einsortiert|kein eigener/);
     }
   });
 
