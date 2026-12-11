@@ -1023,6 +1023,12 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeilen „Skizze:�
     expect(d.indexOf('die Zeilen „Skizze:“ und „Entwurf:“')).toBeGreaterThan(okay);
     expect(d).toContain('den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.');
     expect(d).toContain('Letzte Zeile: „Entwurf:“ mit dem Link.');
+    // Ohne Link (CSS-Variablen oder HTML-Export): Tokens als Tabelle im neuen Issue, „Entwurf:“ verweist darauf.
+    expect(d).toContain('Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen.');
+    expect(d).toContain('Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.');
+    expect(d).toContain('– ohne Link heißt sie „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues;');
+    expect(d.indexOf('„Entwurf: Tokens im Issue“ mit der Kennung')).toBeGreaterThan(okay);
+    expect(folie(T5, 'design-system')).toContain('Ohne Link schreibt Claude die Tokens als Tabelle ins Issue „Design-Tokens übernehmen“');
     // Nur eine Lücke zum Ausfüllen: der Link oben.
     expect(d.match(/\[[^\]]+\]/g)).toStrictEqual(['[Link]']);
   });

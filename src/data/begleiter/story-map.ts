@@ -272,7 +272,7 @@ export const NOTIZEN_STORY_MAP: Record<string, Notiz> = {
       },
       {
         frage: 'Was heißt das für unseren Slice 1 heute?',
-        antwort: 'Kursübertrag, nicht aus dem Buch: Slice 1 ist euer dünner Weg durch alle Aktivitäten, links Outcome und „Wir lernen, ob …“. Nach der Pause erzählt ihr ihn als Usage Story, am Nachmittag baut ihr ihn als Prototyp auf Papier. An Tag 5 besprecht ihr im Test-Debrief, was Karte E1 gezeigt hätte (und E2, falls ihr getestet habt); dann werden aus seinen Karten die ersten Issues, die Claude Code nach euren Skizzen baut. Schritte mit * bleiben Handarbeit, etwa bar zahlen.',
+        antwort: 'Kursübertrag, nicht aus dem Buch: Slice 1 ist euer dünner Weg durch alle Aktivitäten, links Outcome und „Wir lernen, ob …“. Nach der Pause erzählt ihr ihn als Usage Story, am Nachmittag baut ihr ihn als Prototyp auf Papier. An Tag 5 werden aus seinen Karten die ersten Issues, die Claude Code nach euren Skizzen baut. Schritte mit * bleiben Handarbeit, etwa bar zahlen.',
       },
     ],
     ueberleitung: 'So sieht das an der Kaffeebar aus.',

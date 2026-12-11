@@ -263,10 +263,13 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
     const v = sichtbar('so-liefe-e1');
     expect(v).toContain('<p class="folie-satz">Ihr lauft E1 nicht – aber so sähe es aus, Schritt für Schritt.</p>');
     expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Vorbereiten:', 'Menschen aus der Zielgruppe, in der echten Situation', 'Zählen, nicht überreden:', 'Erst danach fragen:', 'Lernkarte:']);
-    expect(v).toContain('Genau das beschreibt die Karte E1 – an Tag 5 lest ihr es an der Karte der Kaffeebar.');
+    expect(v).toContain('Genau das beschreibt die Karte E1 – zum Nachlesen an der Karte der Kaffeebar.');
     expect(folie('so-liefe-e1')).toContain('<strong>Kurszusammenfassung</strong>');
     expect(sichtbar('lernkarte')).toContain('<h2 id="lernkarte">So sähe die Lernkarte aus</h2>');
-    expect(sichtbar('lernkarte')).toContain('<strong>Bei uns läuft E1 nicht</strong> – an Tag 5 geht ihr an der Kaffeebar durch, was die Karte gezeigt hätte und was daraus folgt.');
+    expect(sichtbar('lernkarte')).toContain('<strong>Bei uns läuft E1 nicht</strong> – was die Karte gezeigt hätte und was daraus folgt, lest ihr an der Kaffeebar nach.');
+    // Seit 11.12.2026 spät: Tag 5 kündigt kein Gespräch über E1 mehr an – weder auf Seiten noch im Begleiter.
+    for (const p of ['/innolab/methoden/experiment', '/innolab/tag-4', '/innolab/methoden/scrum']) expect(seite(p) || 'fehlt').not.toMatch(/an Tag 5 (lest|geht|besprecht)|Tag 5 im Debrief|besprecht ihr, ob er hält|^fehlt$/);
+    expect(JSON.stringify(NOTIZEN['/innolab/tag-4'])).not.toMatch(/Debrief an Tag 5|der Debrief tut|an Tag 5 durchspielen|beginnt mit einem Gespräch|'Tag 5: ab 10/);
     // Seit PR #502: keine eigenen Karten, kein Test-Debrief mehr – die Experiment-Seite verweist auf die Theorie an Tag 5.
     expect(seite('/innolab/methoden/experiment')).not.toMatch(/Test-Debrief|besprecht ihr, was eure Karte|Gedankenexperiment, was E1/);
     expect(seite(EX)).not.toMatch(/läuft bis|E1 laufen lassen|sobald E1 gelaufen/);
@@ -523,7 +526,7 @@ describe('E1 nur Theorie: Spitzenreiter-Handout, Slice im Baum, Umschwenken', ()
     expect(t4).toContain('(<a href="/innolab/tag-5#debrief">Eine Experiment-Karte lesen</a>)');
     expect(t4).not.toMatch(/Test-Debrief|im Debrief/);
     // Seit Review #483: Die live-Zeile nennt die drei Bänder der Karte E1 statt zwei Ausgänge; der Konjunktiv steht in kern.
-    expect(NOTIZEN['/innolab/tag-4']['slice-im-baum'].live).toContain('Tag 5: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
+    expect(NOTIZEN['/innolab/tag-4']['slice-im-baum'].live).toContain('Theorie: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
   });
   // Seit dem Umbau von Tag 5 (12.12.2026) ohne Pivot-Folie: Umschwenken bleibt Theorie auf der Experiment-Seite.
   it('tag-5 hat keine Folie #umschwenken mehr; die Experiment-Seite erklärt das Umschwenken weiter', () => {

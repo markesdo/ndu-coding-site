@@ -62,7 +62,7 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
       'Wer tut danach was anders? Brief oben, Slice 1 enger.',
       '„Slice 1 ist kein Knoten im Baum – er macht den Spitzenreiter konkret.“',
       'A5 ist die Kaffeebar – bei euch die ID eurer Karte E1.',
-      'Tag 5: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.',
+      'Theorie: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.',
     ],
     kern: [
       {
@@ -86,7 +86,7 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
         quelle: `${TORRES}, S. 130; ${PATTON}, Kap. 5, Six Simple Steps to Story Mapping; Kap. 3, Build to Learn; A5, Map und Karte E1: experiment#beispiel-map`,
       },
       {
-        text: 'Warum „Hätte … gehalten“: E1 läuft in diesem Kurs nicht. Im Debrief an Tag 5 wird die Karte E1 als Gedankenexperiment besprochen: Welches Band hättet ihr erwartet, und was hättet ihr dann getan? Im Baum wird E1 als „nicht gelaufen“ markiert. Was aus jedem Band folgt, steht schon auf der Karte, in der Zeile „Wir entscheiden vorher“. Ab 10 von 30 wäre A5 gestützt: Slice 1 bleibt, der nächste Test wäre ein Concierge. Bei 5 bis 9 ist es unklar: derselbe Test mit einer Änderung, Slice 1 bleibt vorerst. Unter 5 wäre A5 widerlegt: zurück in den Baum zur Geschwister-Idee Wartezeit-Anzeige an der Tür (sie hängt an A6), so steht es in „Wir entscheiden vorher“. Der Kaffeewagen am Bahnsteig ist erst der weitere Ausweg aus der Zeile „Falls E1 scheitert“ unter der Karte. Torres fasst die Wege so zusammen: „Failing faster is what allows us to quickly move on to the next assumption, idea, or opportunity.“ Stärkerer Test oder nächste Annahme heißt, der Slice bleibt. Nächste Idee heißt, eine Geschwister-Lösung unter derselben Ziel-Chance. Nächste Chance heißt, ein anderer Ast.',
+        text: 'Warum „Hätte … gehalten“: E1 läuft in diesem Kurs nicht. Die Karte E1 bleibt Theorie, zum Nachlesen an der Kaffeebar (tag-5#debrief, nur im Handout): Welches Band hättet ihr erwartet, und was hättet ihr dann getan? Im Baum wird E1 als „nicht gelaufen“ markiert. Was aus jedem Band folgt, steht schon auf der Karte, in der Zeile „Wir entscheiden vorher“. Ab 10 von 30 wäre A5 gestützt: Slice 1 bleibt, der nächste Test wäre ein Concierge. Bei 5 bis 9 ist es unklar: derselbe Test mit einer Änderung, Slice 1 bleibt vorerst. Unter 5 wäre A5 widerlegt: zurück in den Baum zur Geschwister-Idee Wartezeit-Anzeige an der Tür (sie hängt an A6), so steht es in „Wir entscheiden vorher“. Der Kaffeewagen am Bahnsteig ist erst der weitere Ausweg aus der Zeile „Falls E1 scheitert“ unter der Karte. Torres fasst die Wege so zusammen: „Failing faster is what allows us to quickly move on to the next assumption, idea, or opportunity.“ Stärkerer Test oder nächste Annahme heißt, der Slice bleibt. Nächste Idee heißt, eine Geschwister-Lösung unter derselben Ziel-Chance. Nächste Chance heißt, ein anderer Ast.',
         quelle: `Kursseiten: experiment (Karte E1, „Wir entscheiden vorher“, „Falls E1 scheitert“), tag-5#debrief; ${TORRES}, S. 139`,
       },
       {
@@ -121,7 +121,7 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
       },
       {
         frage: 'Wenn E1 gar nicht läuft, woher wissen wir dann, ob der Slice bleibt?',
-        antwort: 'Ihr wisst es nicht, und der Debrief tut auch nicht so. Geübt wird die Entscheidung, nicht das Ergebnis: Weil auf der Karte vor dem Test steht, was jedes Band bedeutet („Wir entscheiden vorher“), könnt ihr an Tag 5 durchspielen, was ihr bei 12, 7 oder 3 von 30 getan hättet. Die Entscheidung trifft jede Product Ownerin selbst und hält sie unter der Karte E1 und im Baum fest. Wer mit dem Prototyp getestet hat (E2), bringt dazu einen echten Befund mit.',
+        antwort: 'Ihr wisst es nicht, und der Kurs tut auch nicht so. Geübt wird die Entscheidung, nicht das Ergebnis: Weil auf der Karte vor dem Test steht, was jedes Band bedeutet („Wir entscheiden vorher“), könnt ihr für euch durchspielen, was ihr bei 12, 7 oder 3 von 30 getan hättet. Die Entscheidung trifft jede Product Ownerin selbst und hält sie unter der Karte E1 und im Baum fest. Wer mit dem Prototyp getestet hat (E2), bringt dazu einen echten Befund mit.',
       },
     ],
     ueberleitung: 'Slice 1 steht und hängt am Baum – jetzt erzählt ihr den Weg durch ihn: die Usage Story.',
@@ -192,7 +192,7 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
   // Letzte Folie des Tages: → bleibt stehen (Folie ende).
   'ende-tag-4': {
     live: [
-      '„Tag 5 beginnt mit einem Gespräch: Wie würdet ihr eure Karte E1 testen?“',
+      '„Tag 5 beginnt mit Claude Code – dann baut ihr Slice 1.“',
       'Offene Fragen sammeln, dann Besprechung beenden.',
       'Pfeil → bleibt hier stehen.',
     ],

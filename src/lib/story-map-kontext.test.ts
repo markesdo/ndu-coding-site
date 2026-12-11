@@ -90,7 +90,8 @@ describe('Story Map: Begleiter mit Kontext aus Patton', () => {
     expect(n.lernen.fragen?.map((f) => f.frage)).toStrictEqual(['Ist das laufende Skelett schon das MVP?', 'Warum nicht ein Teil fertig bauen und dann das nächste?', 'Was heißt das für unseren Slice 1 heute?']);
     expect(n.lernen.fragen?.[2].antwort).toMatch(/^Kursübertrag, nicht aus dem Buch: .*Usage Story.*Prototyp auf Papier.*Issues/);
     // E1 läuft nicht: An Tag 5 wird besprochen, was sie gezeigt hätte.
-    expect(n.lernen.fragen?.[2].antwort).toContain('An Tag 5 besprecht ihr im Test-Debrief, was Karte E1 gezeigt hätte (und E2, falls ihr getestet habt)');
+    expect(n.lernen.fragen?.[2].antwort).toContain('An Tag 5 werden aus seinen Karten die ersten Issues');
+    expect(n.lernen.fragen?.[2].antwort).not.toContain('Test-Debrief');
     expect(n.lernen.fragen?.[2].antwort).not.toContain('ob die Annahmen halten');
   });
 

@@ -111,7 +111,7 @@ describe('Begleiter Tag 4: Slice 1 im Baum', () => {
     expect(n.live.length).toBeGreaterThanOrEqual(3);
     expect(n.live.length).toBeLessThanOrEqual(5);
     expect(n.live.filter(zuLang)).toStrictEqual([]);
-    expect(n.live).toContain('Tag 5: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
+    expect(n.live).toContain('Theorie: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
   });
   it('Debrief im Konjunktiv: E1 läuft nicht, die Bänder der Karte E1 mit der Wartezeit-Anzeige als Weg zurück in den Baum', () => {
     const debrief = kern.find((k) => k.text.startsWith('Warum „Hätte … gehalten“'))?.text ?? '';
