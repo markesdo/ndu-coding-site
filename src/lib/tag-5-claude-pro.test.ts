@@ -1,3 +1,4 @@
+import { darfKopierbarSein } from './kopieren';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { bloeckeAus, folienAus, hhmm, quellenAusGlob } from './begleiter';
@@ -473,8 +474,19 @@ describe('/innolab/spickzettel', () => {
     expect(t5.slice(t5.indexOf('<h2 id="alles-da">'), t5.indexOf('<h2 id="faden">'))).toContain('href="/innolab/spickzettel"');
     // Reihenfolge der Abschnitte; Sprung zu „Wenn etwas hakt“ gleich unter dem Takt.
     const ids = [...q().matchAll(/<h2 id="([^"]+)">/g)].map((m) => m[1]);
-    expect(ids).toStrictEqual(['befehle', 'claude-code', 'hakt', 'wo']);
+    expect(ids).toStrictEqual(['befehle', 'claude-code', 'screenshot', 'hakt', 'wo']);
     expect(q().indexOf('<a href="#hakt">')).toBeLessThan(q().indexOf('<h2 id="befehle">'));
+  });
+  it('Screenshot an Claude: ⌘⌃⇧4 in die Zwischenablage, im Terminal ⌃ ctrl + V (nicht ⌘), Satz zum Kopieren ohne Lücken', () => {
+    const s = q();
+    const abschnitt = s.slice(s.indexOf('<h2 id="screenshot">'), s.indexOf('<h2 id="hakt">'));
+    expect(abschnitt).toContain('<kbd>⌘ cmd</kbd><kbd>⌃ ctrl</kbd><kbd>⇧ shift</kbd><kbd>4</kbd>');
+    expect(abschnitt).toContain('<kbd>⌃ ctrl</kbd><kbd>V</kbd>');
+    expect(abschnitt).toContain('nicht <kbd>⌘ cmd</kbd>');
+    expect(abschnitt).toContain('ins Terminal ziehen');
+    const satz = abschnitt.match(/<code data-kopieren data-label="Satz zum Screenshot">([^<]+)<\/code>/);
+    expect(satz?.[1]).toBe('Auf dem Screenshot: Ändere nur das, was ich jetzt beschreibe, sonst nichts.');
+    expect(darfKopierbarSein(satz![1])).toBe(true);
   });
   it('Befehle in Gruppen: Tippt ihr, Helfer, Läuft von selbst, Im Innolab nicht nötig – jeder /ndu-Befehl der Vorlage kommt vor', () => {
     const s = q();
