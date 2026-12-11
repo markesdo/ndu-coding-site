@@ -146,9 +146,9 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
       '09:25–10:10 Einrichten #claude-pro-jetzt',
       '10:10–10:15 Definition of Done #dod',
       '10:15–10:25 Pause ',
-      '10:25–11:15 Backlog aus Issues /innolab/methoden/backlog',
-      '11:15–11:50 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
-      '11:50–12:15 Technik und Datenbank #technik',
+      '10:25–11:00 Backlog aus Issues /innolab/methoden/backlog',
+      '11:00–11:35 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
+      '11:35–12:15 Technik und Datenbank #technik',
       '12:15–13:15 Mittagspause ',
       '13:15–14:25 Design #design-system',
       '14:25–14:30 Sprint-Ziel #sprint',
@@ -278,7 +278,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(beamer(T5)).not.toContain('Add New…');
     expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
-    // Der Puffer um 11:50 hat kein Vercel mehr.
+    // Der Puffer um 11:35 hat kein Vercel mehr.
     expect(folie(T5, 'technik')).toContain('<p class="nur-beamer small">Weiter: die Datenbank.</p>');
   });
 
@@ -331,7 +331,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     for (const s of ['S. 52', 'S. 55', 'S. 61', 'S. 63']) expect(f, s).toContain(s);
   });
 
-  it('Puffer 11:50: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
+  it('Puffer 11:35: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
     const t = folie(T5, 'technik');
     expect(t).toContain('<p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>');
     expect(t).toContain('eine freie Wahl gibt es darum nicht');

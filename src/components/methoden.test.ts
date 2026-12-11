@@ -277,7 +277,7 @@ describe('methoden', () => {
   it('neu geschriebene Prüflisten bekommen eine neue Checklisten-ID – alte Häkchen hängen sonst an neuen Punkten', () => {
     const id = (slug: string) => pruefChecklisteId(METHODEN.find((m) => m.slug === slug)!);
     expect(['experiment', 'prototyp-spike', 'scrum', 'sprint', 'backlog', 'akzeptanzkriterien', 'schneiden', 'pitch'].map(id)).toStrictEqual(
-      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-3', 'il-backlog-4', 'il-akzeptanzkriterien-3', 'il-schneiden-2', 'il-pitch-2'],
+      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-3', 'il-backlog-5', 'il-akzeptanzkriterien-3', 'il-schneiden-2', 'il-pitch-2'],
     );
     const ids = METHODEN.map(pruefChecklisteId);
     expect(new Set(ids).size).toBe(ids.length);
@@ -582,7 +582,7 @@ describe('methoden', () => {
       // Seit 25.11.2026 (NDU-66): Tag 4 beginnt mit dem Nachholen von Value Map & Fit und der Concept Story.
       ['/innolab/tag-4', m('value-map#vorgehen'), m('concept-story'), m('geschaeftsmodell'), m('experiment'), m('story-map'), m('usage-story'), m('prototyp-spike'), m('scrum')],
       // Seit dem Umbau von Tag 5 (12.12.2026): Tagesseite → Backlog → Akzeptanzkriterien → zurück zur Tagesseite (#technik, Puffer
-      // um 11:50). Teamaufstellung, Schneiden und Planning sind nicht mehr im Tag; Schneiden und Sprint bleiben über das Menü
+      // um 11:35). Teamaufstellung, Schneiden und Planning sind nicht mehr im Tag; Schneiden und Sprint bleiben über das Menü
       // erreichbar und behalten ihre Kette.
       ['/innolab/tag-5', m('backlog'), m('akzeptanzkriterien'), '/innolab/tag-5#technik'],
       [m('schneiden'), m('sprint'), '/innolab/tag-5#stoerfall'],
@@ -627,7 +627,7 @@ describe('methoden', () => {
     expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 10 * 60 + 10 });
     // Umbau Tag 5 (12.12.2026): Backlog und Akzeptanzkriterien dauern so lange wie ihre Blöcke im Ablauf von Tag 5, und die
     // Übung auf der Folie „So geht ihr vor“ (Minuten im Titel; seit 11.12.2026 spät ohne Uhren je Schritt) passt in den Block.
-    for (const [slug, block, uebung] of [['backlog', 50, 43], ['akzeptanzkriterien', 35, 25]] as const) {
+    for (const [slug, block, uebung] of [['backlog', 35, 28], ['akzeptanzkriterien', 35, 25]] as const) {
       const m = METHODEN.find((x) => x.slug === slug)!;
       expect(minuten(5, slug), slug).toBe(block);
       expect(m.dauer, slug).toBe(minuten(5, slug));

@@ -28,20 +28,35 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(dateien.filter((p) => readFileSync(new URL(p, src), 'utf8').includes(alt))).toStrictEqual([]);
   });
 
-  // Umbau Tag 5 (12.12.2026): drei Schritte, 33 Minuten – nummerieren auf Miro, Claude schreibt die Issues, Prüfen in Linear.
-  // Seit 11.12.2026 abends 43: Die 10 Minuten vom Mess-Ereignis gehen ans Schreiben der Issues (20 → 30).
-  // Kein Erzählen zu dritt, keine Karten von Hand.
-  it('die Folie „So geht ihr vor“ hat keine Pille, dafür drei Schritte, 43 Minuten im Titel', () => {
+  // Umbau Tag 5 (12.12.2026): Claude schreibt die Issues, Prüfen in Linear. Kein Erzählen zu dritt, keine Karten von Hand.
+  // Seit 11.12.2026 spät (Markus): Auf Miro wird nichts nummeriert und kein „Warum hier“ geschrieben – Claude schlägt die
+  // Reihenfolge mit einem Halbsatz je Issue vor, die Product Ownerin sagt Okay oder ändert sie. Zwei Schritte, 28 Minuten.
+  it('die Folie „So geht ihr vor“ hat genau zwei Schritte, kein Nummerieren und kein „Warum hier“ auf Miro, 28 Minuten im Titel', () => {
     const f = folie('vorgehen');
     expect(f.length).toBeGreaterThan(1000);
     expect(f).not.toContain('<MiroFrame');
     expect(f).not.toMatch(/Raster|Erzählen:|Karten schreiben/);
     expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual([
-      'Slice 1 nummerieren, allein:', 'Issues aus Slice 1:', 'In Linear nachsehen:',
+      'Issues aus Slice 1:', 'In Linear nachsehen:',
     ]);
-    // Seit 11.12.2026 spät ohne Uhren je Schritt (Markus: „Take out all time counters from day 5 and day 6“); die 43 Minuten
+    expect(f.match(/<li data-schritt>/g)?.length).toBe(2);
+    expect(f).not.toMatch(/[Nn]ummer|Warum hier|Stichwort/);
+    expect(f).toContain('<li data-schritt><strong>Issues aus Slice 1:</strong> Screenshot von Backbone und Slice 1 an Claude; Claude schlägt die Issues und ihre Reihenfolge vor – je Issue ein Halbsatz, warum es dort steht. Ihr sagt Okay oder ändert die Reihenfolge; erst dann legt Claude an.</li>');
+    // Folie und Handout sagen dasselbe: Linear-Liste manuell sortiert, bei Bedarf ziehen (Claude kann die Sortierung nicht setzen).
+    expect(f).toContain('<li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert (Ordering: Manual), bei Bedarf ziehen; Definition of Done in der Projektbeschreibung.</li>');
+    expect(f).toContain('„Ordering: Manual“');
+    expect(f).toContain('zieht es an seinen Platz');
+    // Der Puffer nach den Akzeptanzkriterien liegt seit 11.12.2026 spät um 11:35.
+    const akz = quellen['/src/pages/innolab/methoden/akzeptanzkriterien.astro'] ?? '';
+    expect(akz).toContain('macht ihr im Puffer um 11:35.');
+    expect(akz).not.toContain('11:50');
+    expect(f).toContain('<p class="folie-satz">Claude schreibt die Issues aus eurem Slice 1 und schlägt die Reihenfolge vor – ihr entscheidet.</p>');
+    // Der Screenshot braucht den Frame: der Miro-Link bleibt.
+    expect(f).toContain('<MiroLink name="T5 · 1 · Story Map · Produkt 1">');
+    // Seit 11.12.2026 spät ohne Uhren je Schritt (Markus: „Take out all time counters from day 5 and day 6“); die Minuten
     // stehen nur noch im Titel.
-    expect(f).toContain('<h2 id="vorgehen">So geht ihr vor (43 min Übung)</h2>');
+    expect(f).toContain('<h2 id="vorgehen">So geht ihr vor (28 min Übung)</h2>');
+    expect(f).toContain('Davor: Theorie 7 Minuten – zusammen 35.');
     expect(f).not.toContain('<Timer');
     expect(f).toContain('Wie viel bringt es fürs Outcome? Wie riskant ist es – was wissen wir noch nicht?');
     expect(f).toContain('<Prompt label="Issues aus Slice 1 · Claude Code"');
@@ -49,13 +64,24 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(BACKLOG).toContain("<FooterNav prev={{ href: '/innolab/tag-5#dod'");
   });
 
-  it('NACH_LINEAR: erst lesen und kurz entwerfen, dann anlegen; Reihenfolge, „Warum hier“, High nur für Platz 1, Reihenfolge und DoD in der Projektbeschreibung', () => {
+  it('NACH_LINEAR: erst lesen, Issues und Reihenfolge mit Halbsatz vorschlagen, auf Okay warten, dann anlegen; High nur für Platz 1, Reihenfolge und DoD in der Projektbeschreibung', () => {
     expect(nachLinear.length).toBeGreaterThan(500);
     expect(nachLinear).toContain('Backbone und Slice 1 aus meinem Frame „T5 · 1 · Story Map · Produkt n“');
-    expect(nachLinear).toContain('1. Zähl mir zuerst auf, welche Stickys du liest');
-    expect(nachLinear).toContain('Dann warte auf mein Okay; ich korrigiere in meinen Worten.');
+    // Die Stickys tragen keine Nummer und kein Stichwort mehr; der Prompt erwartet sie nicht.
+    expect(nachLinear).not.toMatch(/[Nn]ummer|Stichwort/);
+    expect(nachLinear).toContain('1. Zähl mir zuerst auf, welche Stickys von Slice 1 du liest');
+    expect(nachLinear).toContain('2. Dann schlag mir die Issues und ihre Reihenfolge vor');
+    expect(nachLinear).toContain('dazu je Issue ein Halbsatz, warum es an dieser Stelle steht.');
+    // Gleiche Regel wie backlog#reihenfolge und tag-5#bauen-skizzen; Design-Tokens kommt erst am Nachmittag (TOKENS_ISSUE) nach vorn.
+    expect(nachLinear).toContain('Ordne so: zuerst, was Slice 1 braucht, damit jemand den Höhepunkt der Usage Story erreicht, dann das Issue mit dem Höhepunkt oder dem größten Risiko; bei gleichem Wert entscheidet das Risiko.');
+    expect(nachLinear).toContain('„Design-Tokens übernehmen“ legst du hier nicht an – das Issue kommt am Nachmittag dazu und steht dann ganz vorn.');
+    expect(nachLinear).toContain('Dann warte auf mein Okay; ich sage Okay oder ändere die Reihenfolge.');
+    // Weicht die Product Ownerin ab, steht ihr Grund im Issue (backlog-reihenfolge): eine Frage nach dem Warum, Halbsatz neu.
+    expect(nachLinear).toContain('Ändere ich sie, frag mich in einer Frage, warum, und schreib den Halbsatz jedes verschobenen Issues in meinen Worten neu; zeig mir die neue Liste, bevor du anlegst.');
+    expect(nachLinear.indexOf('verschobenen Issues')).toBeLessThan(nachLinear.indexOf('in Linear an'));
+    expect(nachLinear.indexOf('warte auf mein Okay')).toBeLessThan(nachLinear.indexOf('in Linear an'));
     expect(nachLinear).toContain('Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge');
-    expect(nachLinear).toContain('„Warum hier: …“ als erste Zeile unter Kontext');
+    expect(nachLinear).toContain('„Warum hier: …“ als erste Zeile unter Kontext (dein Halbsatz, wie ich ihn freigegeben habe)');
     expect(nachLinear).toContain('Priorität High nur für Platz 1, für alle anderen Medium');
     expect(nachLinear).toContain('eine Zeile „Reihenfolge: INN-x → INN-y → …“');
     expect(nachLinear).toContain('die Fragen aus dem Gespräch als ersten Kommentar ins Issue');
