@@ -101,7 +101,7 @@ describe('Tag 5: Folie „Was macht was“ und das Cheat Sheet', () => {
 
   it('das Cheat Sheet deckt Figma ab (Weg A): /mcp nennt Figma, „Wenn etwas hakt“ prüft das Konto mit demselben Prompt wie Tag 5', () => {
     const hakt = CHEAT.slice(CHEAT.indexOf('<h2 id="hakt">'), CHEAT.indexOf('</section>', CHEAT.indexOf('<h2 id="hakt">')));
-    expect(CHEAT).toContain('<li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear, Supabase oder Figma neu verbinden: <em>Authenticate</em>.</span></li>');
+    expect(CHEAT).toContain('<li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear, Vercel, Supabase oder Figma neu verbinden: <em>Authenticate</em>.</span></li>');
     expect(hakt).toContain('<li><strong>Claude kann Figma nicht lesen</strong><span>Fragen: <code class="satz" data-kopieren data-label="Figma-Konto prüfen">{FIGMA_CHECK}</code> Steht dort Education: weiter. Sonst Markus rufen.</span></li>');
     // Ein Prompt, eine Quelle: beide Seiten importieren FIGMA_CHECK aus kurs-befehle.ts, keine Seite hat eine eigene Kopie.
     expect(FIGMA_CHECK).toBe('Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.');

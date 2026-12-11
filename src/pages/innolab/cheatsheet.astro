@@ -100,7 +100,7 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
               {HELFER.map((z) => (
                 <li><span class="zelle"><code data-kopieren>{z.befehl}</code></span><span>{z.wann}</span></li>
               ))}
-              <li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear, Supabase oder Figma neu verbinden: <em>Authenticate</em>.</span></li>
+              <li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear, Vercel, Supabase oder Figma neu verbinden: <em>Authenticate</em>.</span></li>
               <li><span class="zelle"><kbd>Esc</kbd></span><span>Claude unterbrechen.</span></li>
               <li><span class="zelle"><kbd>Shift</kbd><kbd>Tab</kbd></span><span>Steht unten „plan mode on“: drücken, bis „auto mode on“.</span></li>
             </ul>
@@ -125,6 +125,7 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
               <li><strong>Claude fragt um Erlaubnis</strong><span>Lesen, was es vorhat, dann <em>Yes</em>.</span></li>
               <li><strong>Claude dreht sich zweimal im Kreis</strong><span><code data-kopieren>/ndu-beratung</code> oder diesen Satz: <code class="satz" data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code> Hilft nichts: Markus rufen.</span></li>
               <li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-n um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>
+              <li><strong>localhost geht nicht auf</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zum lokalen Start">Starte die App und sag mir, wie ich sie im Browser öffne.</code></span></li>
               <li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>
               <li><strong>Kein Opus</strong><span><code data-kopieren>/model</code>, vorgeschlagenes Standardmodell.</span></li>
               <li><strong>Pro-Kontingent aufgebraucht</strong><span><code data-kopieren>/usage</code> zeigt, wann es zurückkommt; Markus rufen.</span></li>

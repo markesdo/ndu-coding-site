@@ -401,7 +401,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <div class="nur-handout">
       <Schritte id="innolab-claude" nummer="6" steps={CLAUDE_BILDER} />
       <p>Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet. Fehlt Claude Code noch auf eurem Mac: <a href="/setup#lokal-schnellweg">Setup-Skript</a> starten (15–25 Minuten) und es sofort sagen.</p>
-      <p><strong>Produkt einrichten:</strong> den Prompt mit eurer Produktnummer kopieren – euer Produkt-Brief steht schon drin, aus Werkstatt und Miro zusammengeführt. Nach eurem Okay schreibt Claude <code>docs/PRODUKT.md</code>; danach <code>/ndu-commit</code>.</p>
+      <p><strong>Produkt einrichten:</strong> den Prompt mit eurer Produktnummer kopieren – euer Produkt-Brief steht schon drin, aus Werkstatt und Miro zusammengeführt. Nach eurem Okay schreibt Claude <code>docs/PRODUKT.md</code>; danach <code data-kopieren>/ndu-commit</code>.</p>
       {/* Je Produkt ein fertiger Prompt mit dem Brief darin (innolab-produkte.ts); eingeklappt, weil jeder Brief lang ist. */}
       {INNOLAB_PRODUKTE.map((p) => (
         <details class="fallback">
@@ -416,26 +416,33 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <h2 id="vercel">Eure App: lokal und im Netz</h2>
     <p class="folie-satz">Solange die App fast leer ist, wisst ihr: Sie läuft bei euch und im Netz, bevor etwas kaputt gehen kann.</p>
     <div class="repo-folie">
-      <ol class="gross" start="8">
-      <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>).</li>
-      <li data-schritt><strong>Vercel durch Claude:</strong> <code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.</li>
-      <li data-schritt><strong>Im Browser öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>
+      {/* Die Kurzfassung nur im Beamer: Das Handout erzählt jeden Schritt unten ausführlich (Markus 12.12.2026). */}
+      <ol class="gross nur-beamer" start="8">
+      <li data-schritt><strong>Lokal starten:</strong> Prompt „App starten“ aus dem Handout – Claude startet die App und nennt die Adresse.</li>
+      <li data-schritt><strong>Vercel durch Claude:</strong> Prompt „Deploy durch Claude“ aus dem Handout. Plan lesen: Steht dort euer Repo, „Okay“.</li>
+      <li data-schritt><strong>Im Browser öffnen:</strong> <code>localhost:3000</code> und die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>
       </ol>
       <BeamerBilder bilder={QR_BILDER} />
       <p class="nur-beamer small repo-weiter">Weiter: Linear einrichten.</p>
     </div>
     <div class="nur-handout">
       <h3>Schritt 8 · Lokal starten</h3>
-      <p>Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen und <code>npm run dev</code> eingeben.</p>
-      <p>Dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code>: Ihr seht die Startseite mit eurem Produktnamen. Dieses Terminal bleibt offen.</p>
+      <p>Den Prompt in Claude einfügen. Claude startet die App und nennt die Adresse.</p>
+      <Prompt label="App starten · Claude Code">Starte die App und sag mir, wie ich sie im Browser öffne.</Prompt>
+      <p>Dann <a href="http://localhost:3000" target="_blank" rel="noopener">localhost:3000</a> öffnen: Ihr seht die Startseite mit eurem Produktnamen. Nennt Claude eine andere Adresse, nehmt die.</p>
+      <details class="fallback">
+        <summary>Ohne Claude starten</summary>
+        <p>Im Terminal von VS Code mit <em>+</em> ein zweites Terminal öffnen und <code data-kopieren>npm run dev</code> eingeben. Dieses Terminal bleibt offen. Dann zurück ins erste Terminal – in der Liste rechts das oberste, dort läuft Claude.</p>
+      </details>
 
       <h3>Schritt 9 · Vercel durch Claude</h3>
-      <p>Den Prompt in Claude einfügen. Claude nennt zuerst seinen Plan. Steht dort der Name eures Repos – nicht <code>leihbar</code> –, antwortet ihr „Okay“.</p>
-      <Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>
+      <p>Den Prompt in Claude einfügen. Claude nennt zuerst seinen Plan. Steht dort der Name eures Repos – nicht <code>leihbar</code> –, antwortet ihr „Okay“. Fragt Claude um Erlaubnis: lesen, dann <em>Yes</em>.</p>
+      <Prompt label="Deploy durch Claude · Claude Code">{DEPLOY_INNOLAB}</Prompt>
       <p>Nach ein, zwei Minuten meldet Claude die Adresse <code>….vercel.app</code> und trägt sie oben in <code>README.md</code> ein. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
       <details class="fallback">
-        <summary>Vercel ist noch nicht verbunden</summary>
-        <p>In Claude <code>/mcp</code>: Steht bei <em>plugin:vercel:vercel</em> „needs authentication“, verbindet ihr es so. Danach den Prompt noch einmal schicken.</p>
+        <summary>Vercel fragt nach einer Anmeldung</summary>
+        <p><strong>Die Vercel-CLI ist nicht angemeldet:</strong> Im Terminal von VS Code mit <em>+</em> ein neues Terminal öffnen, <code data-kopieren>npx vercel login</code> eingeben und im Browser bestätigen. Zurück ins erste Terminal und „weiter“ schreiben.</p>
+        <p><strong>Das Vercel-Plugin ist nicht verbunden</strong> (in <code>/mcp</code> steht bei <em>plugin:vercel:vercel</em> „needs authentication“): so verbinden. Danach den Prompt noch einmal schicken.</p>
         <Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />
       </details>
 
@@ -470,7 +477,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> und die <code>….vercel.app</code>-Adresse in eurem Browser aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
     <div class="nur-handout">
       <p><strong>Warum jetzt:</strong> Der Prompt „Issues aus Slice 1“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay. Die Innolab-Regeln in <code>docs/INNOLAB.md</code> (<a href={INNOLAB_URL}>so sehen sie aus</a>) bringt die Vorlage schon mit: wie Claude ein Issue aus Linear umsetzt, wo es anhält und wann es mergt. Sie gehen vor, wo <code>CLAUDE.md</code> etwas anderes sagt. Der Start-Check meldet sie nur grün; fehlen sie (ein Repo aus der älteren Vorlage), holt er sie nach eurem Okay nach.</p>
-      <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten.</p>
+      <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code data-kopieren>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code data-kopieren>/plugin install linear@claude-plugins-official</code>, Claude neu starten.</p>
       <Schritte id="innolab-linear" nummer="12" steps={LINEAR_BILDER} />
       <p><strong>Start-Check:</strong> Claude liest zuerst nur, nennt den Namen eures Repos, zeigt eine Tabelle und was es ändern würde – bei einem Repo aus der Innolab-Vorlage nur <code>docs/BACKLOG.md</code> und <code>docs/ENTSCHEIDUNGEN.md</code> –, und wartet auf euer Okay. Ist es das falsche Repo (Leihbar, ein anderes aus dem Coding-Kurs oder der Werkstatt-Ordner), ändert es nichts. Für die Prüfung, ob Markus eingeladen ist, fragt Claude um Erlaubnis für <code>gh</code> – „Ja“. Danach committet es nur diese Dateien und pusht sie zu GitHub. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr um 10:10 laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Ein Supabase-Projekt braucht ihr dafür noch nicht.</p>
       <Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>
