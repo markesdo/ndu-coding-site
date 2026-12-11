@@ -2,7 +2,8 @@
 // Läuft nur auf Vercel; lokal (`astro dev`) gibt es kein Passwort.
 // Frei: /start (Startseite vor dem Login), /login und /login/innolab (istLoginSeite), /logout (löscht nur das Cookie), /_astro/* (Schriften, Skripte, Bilder), Favicons, robots.txt,
 // og.png und og-innolab.png (Bilder der Link-Vorschau – WhatsApp & Co. sind nicht angemeldet), version.json (nur die Commit-Kennung, für
-// den Hinweis „Seite aktualisiert“ – sonst bekäme die Abfrage die Login-Seite zurück).
+// den Hinweis „Seite aktualisiert“ – sonst bekäme die Abfrage die Login-Seite zurück) und innolab/INNOLAB.md (Regeln für
+// Claude Code, die der Start-Check an Tag 5 per curl holt; ohne Namen, öffentlich mit Absicht).
 // Frei ist auch die Werkstatt: /api/werkstatt und alles darunter (nicht /api/werkstattx) sowie
 // /.well-known/oauth-authorization-server/api/werkstatt/oauth und /.well-known/oauth-protected-resource/api/werkstatt/mcp
 // sowie /.well-known/oauth-authorization-server und /.well-known/oauth-protected-resource ohne Suffix
@@ -14,7 +15,7 @@ import { next } from '@vercel/functions';
 import { GUELTIG_SEKUNDEN, abmeldenCookies, cookieLesen, istAbmelden, istLoginSeite, istOeffentlich, ohneAnmeldungZiel, passwortStimmt, sichererPfad, tokenErstellen, tokenGueltig, zugangsCookie, zumLogin } from './src/lib/kurszugang.js'; // .js-Endung nötig: ohne sie fand Vercels Middleware-Build das Modul nicht (500)
 
 export const config = {
-  matcher: ['/((?!_astro/|favicon(?:-innolab)?\\.svg$|favicon\\.ico$|robots\\.txt$|og(?:-innolab)?\\.png$|version\\.json$).*)'],
+  matcher: ['/((?!_astro/|favicon(?:-innolab)?\\.svg$|favicon\\.ico$|robots\\.txt$|og(?:-innolab)?\\.png$|version\\.json$|innolab/INNOLAB\\.md$).*)'],
 };
 
 const NOINDEX = { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'private, no-store' };
