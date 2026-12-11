@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { bloeckeAus, folienAus, hhmm, quellenAusGlob } from './begleiter';
 import { METHODEN } from '../components/methoden';
 import { NOTIZEN } from '../data/begleiter';
-import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, SETUP_MAC_ZEILE } from '../components/kurs-befehle';
+import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, SETUP_MAC_ZEILE, setupMacZeile } from '../components/kurs-befehle';
 import { TAKT_STATIONEN } from '../components/issue-takt';
 
 // Entscheidung Markus 26.11.2026 nachts: Tag 4 ganz ohne Claude – der Prototyp entsteht auf Papier. Claude Pro und Claude
@@ -208,9 +208,11 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     // Seit 11.12.2026 feste Repo-Namen je Produkt statt „klein, mit Bindestrich“: als Kopier-Chips im Schritt 3, der im
     // Beamer und im Handout steht (weder nur-beamer noch nur-handout).
     const schritt3 = repo.slice(repo.indexOf('<ol class="gross" start="3">'), repo.indexOf('</ol>', repo.indexOf('<ol class="gross" start="3">')));
-    expect([...schritt3.matchAll(/<li>(Produkt \d): <code data-kopieren>([^<]+)<\/code><\/li>/g)].map((m) => `${m[1]} ${m[2]}`)).toStrictEqual([
+    // Seit 11.12.2026 nachts aus einer Liste (INNOLAB_REPOS in kurs-befehle.ts), dieselbe wie für die Zeilen auf #repo-oeffnen.
+    expect(INNOLAB_REPOS.map((r) => `Produkt ${r.produkt} ${r.name}`)).toStrictEqual([
       'Produkt 1 grundriss-einrichtung', 'Produkt 2 leihdir', 'Produkt 3 outfit-schrank',
     ]);
+    expect(schritt3).toContain('{INNOLAB_REPOS.map((r) => <li>Produkt {r.produkt}: <code data-kopieren>{r.name}</code></li>)}');
     expect(schritt3).not.toMatch(/nur-(beamer|handout)/);
     expect(seite(T5)).not.toContain('klein, mit Bindestrich');
     expect(repo).toContain('<p><strong>Warum feste Namen:</strong> Markus erkennt euer Repo sofort');
@@ -842,21 +844,35 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(k).toContain('Markierung außerhalb des Ausschnitts');
   });
 
-  it('#repo-oeffnen: die Zeile fürs Terminal steht auf der Folie (Beamer und Handout), gleich wie auf neues-projekt', () => {
+  // Seit 11.12.2026 nachts: je Produkt eine fertige Zeile (setupMacZeile mit dem Namen aus INNOLAB_REPOS) statt einer Zeile
+  // mit NAME-EURES-REPOS zum Ersetzen. SETUP_MAC_ZEILE bleibt mit Platzhalter für neues-projekt.
+  it('#repo-oeffnen: drei fertige Zeilen fürs Terminal, eine je Produkt, auf der Folie (Beamer und Handout)', () => {
     const f = folie(T5, 'repo-oeffnen');
     expect(SETUP_MAC_ZEILE).toBe('bash -c "$(curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-coding-2026/main/setup-mac.sh)" _ NAME-EURES-REPOS');
-    expect(SETUP_MAC_ZEILE).toContain('_ NAME-EURES-REPOS');
+    const zeilen = INNOLAB_REPOS.map((r) => setupMacZeile(r.name));
+    expect(zeilen.map((z) => z.slice(z.lastIndexOf('"') + 2))).toStrictEqual(['_ grundriss-einrichtung', '_ leihdir', '_ outfit-schrank']);
+    for (const z of zeilen) expect(z).toBe(SETUP_MAC_ZEILE.replace('_ NAME-EURES-REPOS', z.slice(z.lastIndexOf('_ '))));
     // Im <ol> der Folie, nicht im Handout-Teil: damit im Beamer und im Handout sichtbar.
     const ol = f.slice(f.indexOf('<ol class="gross" start="4">'), f.indexOf('</ol>'));
     // Ein Schritt 4 mit drei Teilen ohne eigene Nummer.
     expect(ol).toContain('<li><strong>Repo auf den Mac holen:</strong>\n        <ul class="teile">');
-    expect([...ol.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Terminal öffnen:', 'Diese Zeile einfügen,', 'VS Code fragt:']);
-    expect(ol).toContain('<Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt>');
-    expect(beamer(T5)).toContain('<Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt>');
+    expect([...ol.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Terminal öffnen:', 'Diese Zeile einfügen', 'VS Code öffnet sich von selbst', 'VS Code fragt:']);
+    // Wie im Bildtext von OEFFNEN_BILDER: derselbe Weg über das Menü, wenn VS Code nicht aufgeht oder Leihbar zeigt.
+    expect(ol).toContain('<li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> → euer Repo → <em>Open</em>.</li>');
+    // Seit Review #521: Ein frisch geklontes Repo steht nie in „Open Recent“ – darum Open Folder, auch in der Bildunterschrift.
+    expect(seite(T5)).not.toContain('Open Recent');
+    expect(liste('OEFFNEN_BILDER')).toContain('Steht dort Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> →');
+    expect(ol).toContain('<strong>Diese Zeile einfügen</strong> – die mit eurer Produktnummer:');
+    const prompt = '{INNOLAB_REPOS.map((r) => <Prompt label={`Terminal (macOS) · Produkt ${r.produkt}`}>{setupMacZeile(r.name)}</Prompt>)}';
+    expect(ol).toContain(prompt);
+    expect(ol.match(/<Prompt\b/g)).toHaveLength(1);
+    expect(beamer(T5)).toContain(prompt);
     expect(ol).toContain('<kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“');
-    expect(ol).toContain('statt <code>NAME-EURES-REPOS</code> der Name aus Schritt 3 – das <code>_</code> bleibt');
     expect(ol).toContain('<em>Yes, I trust the authors</em>');
-    expect(f).toContain('Ohne den Namen am Ende holt das Skript wieder Leihbar.');
+    expect(seite(T5)).not.toContain('NAME-EURES-REPOS');
+    expect(seite(T5)).not.toContain('SETUP_MAC_ZEILE');
+    expect(f).not.toContain('Ohne den Namen am Ende holt das Skript wieder Leihbar.');
+    expect(JSON.stringify(NOTIZEN[T5]['repo-oeffnen'])).not.toContain('NAME-EURES-REPOS');
     const np = readFileSync(new URL('../pages/neues-projekt.astro', import.meta.url), 'utf8');
     expect(np).toContain('<Prompt label="Terminal (macOS)" note="NAME-EURES-REPOS durch den Namen aus Schritt 1 ersetzen. Das _ davor bleibt so stehen.">{SETUP_MAC_ZEILE}</Prompt>');
     expect(np).toContain('>{DEPLOY_DURCH_CLAUDE}</Prompt>');
@@ -894,6 +910,9 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(c).toContain('<code data-kopieren>/login</code>');
     expect(c).toContain('Mit <kbd>↓</kbd> auf <em>Yes, I trust this folder</em>, dann <kbd>Enter</kbd>.');
     const f = folie(T5, 'claude-starten');
+    // Wie im Bildtext von CLAUDE_BILDER: das Terminal in VS Code, nicht das Terminal vom Mac aus Schritt 4.
+    expect(f).toContain('<li data-schritt><strong>Claude starten:</strong> in VS Code oben <em>Terminal</em> → <em>New Terminal</em>, dann <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>');
+    expect(c).toContain('In VS Code oben im Menü <em>Terminal</em> → <em>New Terminal</em>.');
     expect(f).toContain('<ol class="gross" start="7">');
     expect(f).toContain('<Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>');
     expect(f).toContain('Die Vorlage startet mit Sonnet.');

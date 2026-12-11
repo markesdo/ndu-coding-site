@@ -51,13 +51,13 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   'repo-oeffnen': {
     live: [
-      'Zeile aus dem Handout kopieren, Repo-Namen statt NAME-EURES-REPOS.',
-      'Falle: Name vergessen – dann holt das Skript Leihbar.',
+      'Die Zeile mit der eigenen Produktnummer kopieren – der Repo-Name steht schon drin.',
+      'Falle: Zeile eines anderen Produkts – dann holt das Skript das falsche Repo.',
       'Prüfen: links über der Dateiliste das neue Repo.',
     ],
     ablauf: {
       achten: [
-        'Falle: falsches Fenster – VS Code zeigt leihbar oder „2026-…“. File → Open Recent → neues Projekt.',
+        'Falle: falsches Fenster – VS Code zeigt leihbar oder „2026-…“. File → Open Folder… → Ordner code → neues Repo.',
         'Falle: das _ gelöscht oder ohne Leerzeichen davor – dann fehlt der Repo-Name im Skript.',
         'Claude Code fehlt noch: Setup-Skript sofort starten, 15–25 min.',
       ],

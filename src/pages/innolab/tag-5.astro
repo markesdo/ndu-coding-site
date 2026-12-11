@@ -17,7 +17,7 @@ import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
 import BeamerBilder from '../../components/BeamerBilder.astro';
-import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, SETUP_MAC_ZEILE } from '../../components/kurs-befehle';
+import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, setupMacZeile } from '../../components/kurs-befehle';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -117,10 +117,11 @@ const REPO_BILDER = [
   { img: bild('innolab/repo-3-formular'), alt: 'Formular „Create a new repository“: oben die Vorlage markesdo/ndu-innolab-projekt, Name mein-produkt mit „mein-produkt is available“, Sichtbarkeit Public und Button „Create repository“', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto. Den festen Namen eures Produkts von oben eintragen (1) – im Bild steht <code>mein-produkt</code>; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 617, y: 229, w: 316, h: 22, n: 1 }, { x: 855, y: 378, w: 68, h: 20, n: 2 }, { x: 847, y: 467, w: 86, h: 22, n: 3 }], beamer: { x: 600, y: 222, w: 340, h: 272 } },
 ];
 
-// Repo auf den Mac holen (#repo-oeffnen): das Setup-Skript öffnet VS Code mit dem neuen Repo. Bild aus neues-projekt#holen
+// Repo auf den Mac holen (#repo-oeffnen): das Setup-Skript öffnet VS Code mit dem neuen Repo. Die Zeile steht je Produkt fertig
+// da (setupMacZeile und INNOLAB_REPOS aus kurs-befehle.ts), ohne Platzhalter zum Ersetzen. Bild aus neues-projekt#holen
 // (lokal, Beispiel-Repo tischfeedback); hier nur die Markierung über der Dateiliste, damit der Ausschnitt lesbar bleibt.
 const OEFFNEN_BILDER = [
-  { img: bild('lokal/mac-neu-1'), alt: 'VS Code mit dem Projekt tischfeedback: Name über der Dateiliste', text: 'Prüfen: Links über der Dateiliste steht der Name eures <strong>neuen</strong> Repos (hier <code>tischfeedback</code>) – nicht <code>leihbar</code>. Steht dort Leihbar: <em>File → Open Recent</em> → das neue Projekt.', kurz: '<strong>Prüfen:</strong> Hier steht euer neues Repo – nicht <code>leihbar</code>.', marks: [{ x: 68, y: 148, w: 146, h: 28 }], beamer: { x: 56, y: 40, w: 380, h: 200 } },
+  { img: bild('lokal/mac-neu-1'), alt: 'VS Code mit dem Projekt tischfeedback: Name über der Dateiliste', text: 'Prüfen: Links über der Dateiliste steht der Name eures <strong>neuen</strong> Repos (hier <code>tischfeedback</code>) – nicht <code>leihbar</code>. Steht dort Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> → euer Repo → <em>Open</em>.', kurz: '<strong>Prüfen:</strong> Hier steht euer neues Repo – nicht <code>leihbar</code>.', marks: [{ x: 68, y: 148, w: 146, h: 28 }], beamer: { x: 56, y: 40, w: 380, h: 200 } },
 ];
 
 // Markus einladen (#repo-einladen): Bilder aus setup#collaborator (Beispiel-Repo campus-events).
@@ -336,9 +337,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <ol class="gross" start="3">
       <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name:
         <ul class="repo-namen">
-        <li>Produkt 1: <code data-kopieren>grundriss-einrichtung</code></li>
-        <li>Produkt 2: <code data-kopieren>leihdir</code></li>
-        <li>Produkt 3: <code data-kopieren>outfit-schrank</code></li>
+        {INNOLAB_REPOS.map((r) => <li>Produkt {r.produkt}: <code data-kopieren>{r.name}</code></li>)}
         </ul>
       </li>
       </ol>
@@ -361,7 +360,10 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li><strong>Repo auf den Mac holen:</strong>
         <ul class="teile">
         <li data-schritt><strong>Terminal öffnen:</strong> <kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“, <kbd>Enter</kbd>.</li>
-        <li data-schritt><strong>Diese Zeile einfügen,</strong> statt <code>NAME-EURES-REPOS</code> der Name aus Schritt 3 – das <code>_</code> bleibt: <Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt></li>
+        <li data-schritt><strong>Diese Zeile einfügen</strong> – die mit eurer Produktnummer:
+          {INNOLAB_REPOS.map((r) => <Prompt label={`Terminal (macOS) · Produkt ${r.produkt}`}>{setupMacZeile(r.name)}</Prompt>)}
+        </li>
+        <li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> → euer Repo → <em>Open</em>.</li>
         <li data-schritt><strong>VS Code fragt:</strong> <em>Yes, I trust the authors</em>.</li>
         </ul>
       </li>
@@ -370,7 +372,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <p class="nur-beamer small repo-weiter">Weiter: Markus einladen.</p>
     </div>
     <div class="nur-handout">
-      <p>Ohne den Namen am Ende holt das Skript wieder Leihbar. Was schon installiert ist, überspringt es.</p>
+      <p>Jede Zeile endet mit dem Namen eures Repos aus Schritt 3; das Skript holt genau dieses Repo. Was schon installiert ist, überspringt es.</p>
       <Schritte id="innolab-oeffnen" nummer="4" steps={OEFFNEN_BILDER} />
     </div>
   </Folie>
@@ -395,7 +397,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Heute zum ersten Mal mit Claude Pro – im Terminal von VS Code, in eurem neuen Repo.</p>
     <div class="repo-folie">
       <ol class="gross" start="6">
-      <li data-schritt><strong>Claude starten:</strong> <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>
+      <li data-schritt><strong>Claude starten:</strong> in VS Code oben <em>Terminal</em> → <em>New Terminal</em>, dann <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>
       </ol>
       <BeamerBilder bilder={CLAUDE_BILDER} />
       <ol class="gross" start="7">
@@ -678,6 +680,11 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   .teile > li { margin-bottom: .3rem; }
   .oeffnen-folie :global(.prompt) { margin: .4rem 0 .2rem; }
   .oeffnen-folie :global(.prompt pre) { overflow-wrap: anywhere; }
+  /* Im Beamer drei Zeilen (eine je Produkt) untereinander: kompakte Karten, damit Schritt 4 auf die Folie passt. */
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt) { margin: .3rem 0; padding: .35rem .6rem .45rem; }
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt .label) { margin-bottom: .2rem; font-size: .75rem; }
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt .copy) { padding: .1rem .5rem; min-width: 0; font-size: .75rem; }
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt pre) { font-size: .75rem; line-height: 1.35; max-width: none; }
   /* #debrief (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
   .bsp { display: block; font-size: .85em; color: var(--muted); margin-top: .1rem; }
   .karte-lesen { padding-left: 1.2rem; }
