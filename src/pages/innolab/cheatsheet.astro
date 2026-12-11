@@ -4,8 +4,10 @@
 // dazu: Kopier-Knöpfe (kopier-knopf.ts, sonst nur in Layout.astro), Hinweis „Seite aktualisiert“ (NeuLaden, ndu-build).
 // Das Kurspasswort gilt trotzdem: middleware.ts schützt jeden Pfad außer den freien. /innolab/spickzettel leitet hierher
 // um (astro.config.mjs, redirects).
-// Oben der Takt als senkrechte Liste mit vier Schritten (immer, auch breit). Jeder Schritt trennt drei Rollen in Zeilen:
-// „Ihr tippt“ (Kasten mit Akzent-Rand und Kopier-Knopf), „Claude“ (was passiert) und „Ihr prüft“. Seitenweit gilt: Ein
+// Oben der Takt als senkrechte Liste mit vier Schritten (immer, auch breit), aus derselben Quelle wie die Folie
+// tag-5#bauen-skizzen (components/issue-takt.ts). Jeder Schritt trennt die Rollen in Zeilen: „Ihr tippt“ (Kasten mit
+// Akzent-Rand und Kopier-Knopf), „Claude“ (was passiert) und nur in Schritt 1 und 2 „Halt · Ihr prüft“ (getönt, wie die
+// Karten der Folie). Seitenweit gilt: Ein
 // Kasten mit Akzent-Rand heißt „das tippt ihr“; Erwähnungen, die man nicht tippt, stehen ohne Kasten (Markus 12.12.2026:
 // „nicht klar, was Befehl und was Erklärung ist“).
 // Darunter ab 901 px zwei Spalten – links Befehle und Screenshot, rechts „Wenn etwas hakt“ (einzige Karte) und „Wo liegt
@@ -15,7 +17,8 @@
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../../styles/global.css';
-import { ArrowLeft, Printer, RotateCcw } from '@lucide/astro';
+import { ArrowLeft, Hand, Printer, RotateCcw } from '@lucide/astro';
+import { TAKT_ROLLEN, TAKT_STATIONEN, TAKT_WEITER } from '../../components/issue-takt';
 import FooterNav from '../../components/FooterNav.astro';
 import NeuLaden from '../../components/NeuLaden.astro';
 import { BUILD } from '../../lib/build';
@@ -58,56 +61,30 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
 
       <section class="takt-bereich" aria-label="Takt pro Issue">
         <ol class="takt">
-          <li class="station">
-            <span class="nr" aria-hidden="true">1</span>
-            <div class="station-inhalt">
-              <p class="station-titel">Issue starten</p>
-              <dl class="rollen">
-                <dt>Ihr tippt</dt>
-                <dd><code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-n</code> <span class="notiz">n = Nummer eures Issues in Linear</span></dd>
-                <dt>Claude</dt>
-                <dd>zeigt den Plan und wartet.</dd>
-                <dt>Ihr tippt</dt>
-                <dd><code class="tippen" data-kopieren>Okay.</code></dd>
-              </dl>
-              <p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>
-            </div>
-          </li>
-          <li class="station">
-            <span class="nr" aria-hidden="true">2</span>
-            <div class="station-inhalt">
-              <p class="station-titel">Vorschau prüfen</p>
-              <dl class="rollen">
-                <dt>Claude</dt>
-                <dd>baut und nennt den Vorschau-Link.</dd>
-                <dt>Ihr prüft</dt>
-                <dd class="pruefen">Link im Browser öffnen. Passt etwas nicht: Claude in euren Worten sagen, was anders sein soll.<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span></dd>
-              </dl>
-            </div>
-          </li>
-          <li class="station">
-            <span class="nr" aria-hidden="true">3</span>
-            <div class="station-inhalt">
-              <p class="station-titel">Live stellen</p>
-              <dl class="rollen">
-                <dt>Ihr tippt</dt>
-                <dd><code class="tippen" data-kopieren>/ndu-merge</code></dd>
-                <dt>Claude</dt>
-                <dd>stellt live und setzt das Issue auf Done.</dd>
-              </dl>
-            </div>
-          </li>
-          <li class="station">
-            <span class="nr" aria-hidden="true">4</span>
-            <div class="station-inhalt">
-              <p class="station-titel">Aufräumen</p>
-              <dl class="rollen">
-                <dt>Ihr tippt</dt>
-                <dd><code class="tippen" data-kopieren>/clear</code></dd>
-              </dl>
-              <p class="weiter"><RotateCcw size={18} aria-hidden="true" /> Weiter mit dem nächsten Issue bei Schritt 1.</p>
-            </div>
-          </li>
+          {TAKT_STATIONEN.map(({ titel, tippt, claude, prueft }, i) => (
+            <li class="station">
+              <span class="nr" aria-hidden="true">{i + 1}</span>
+              <div class="station-inhalt">
+                <p class="station-titel">{titel}</p>
+                <dl class="rollen">
+                  <dt>{TAKT_ROLLEN.tippt}</dt>
+                  {i === 0
+                    ? <dd><code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">{tippt}</code> <span class="notiz">n = Nummer eures Issues in Linear</span></dd>
+                    : <dd><code class="tippen" data-kopieren>{tippt}</code></dd>}
+                  <dt>{TAKT_ROLLEN.claude}</dt>
+                  <dd>{claude}</dd>
+                  {prueft && (
+                    <div class="halt">
+                      <dt><Hand size={18} aria-hidden="true" /> {TAKT_ROLLEN.prueft}</dt>
+                      <dd class="pruefen">{prueft}{i === 1 && <span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span>}</dd>
+                    </div>
+                  )}
+                </dl>
+                {i === 0 && <p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>}
+                {i === TAKT_STATIONEN.length - 1 && <p class="weiter"><RotateCcw size={18} aria-hidden="true" /> {TAKT_WEITER}</p>}
+              </div>
+            </li>
+          ))}
         </ol>
         <p class="sprung nicht-drucken"><a href="#hakt">Hakt etwas? → Wenn etwas hakt</a></p>
       </section>
@@ -213,9 +190,13 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
   .nr { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.25rem; font-weight: 700; }
   .station-inhalt { min-width: 0; }
   .station-titel { font-size: 1.25rem; font-weight: 700; margin: .3rem 0 .6rem; }
-  .rollen { display: grid; grid-template-columns: 6rem 1fr; column-gap: 1rem; row-gap: .6rem; margin: 0; align-items: baseline; }
+  .rollen { display: grid; grid-template-columns: 9rem 1fr; column-gap: 1rem; row-gap: .6rem; margin: 0; align-items: baseline; }
   .rollen dt { font-size: .875rem; font-weight: 600; color: var(--muted); }
   .rollen dd { margin: 0; font-size: 1.125rem; min-width: 0; }
+  /* Haltepunkt: dt und dd in einem getönten Streifen über beide Spalten, wie die Karten auf der Folie. */
+  .halt { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding: .5rem .7rem; margin-left: -.7rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .halt dt { color: var(--fg); display: flex; align-items: center; gap: .3rem; }
+  .halt dt :global(svg) { flex: none; }
   .rollen code.tippen { font-size: 1.25rem; font-weight: 600; }
   .pruefen { font-weight: 600; }
   .notiz { font-size: 1rem; color: var(--muted); margin-left: .35rem; }
@@ -259,7 +240,8 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
     .liste { grid-template-columns: 1fr; row-gap: .8rem; }
     .liste > li { display: flex; flex-direction: column; gap: .15rem; }
     .rollen { grid-template-columns: 1fr; row-gap: .15rem; }
-    .rollen dd + dt { margin-top: .5rem; }
+    .rollen dd + :is(dt, .halt) { margin-top: .5rem; }
+    .halt { display: block; margin-left: 0; }
   }
   /* Druck: rem-Größen hängen an html – dort verkleinern, damit alles mitschrumpft; Ziel höchstens zwei A4-Seiten. */
   @media print {

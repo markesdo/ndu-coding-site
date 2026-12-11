@@ -5,6 +5,7 @@ import { bloeckeAus, folienAus, hhmm, quellenAusGlob } from './begleiter';
 import { METHODEN } from '../components/methoden';
 import { NOTIZEN } from '../data/begleiter';
 import { DEPLOY_DURCH_CLAUDE, SETUP_MAC_ZEILE } from '../components/kurs-befehle';
+import { TAKT_STATIONEN } from '../components/issue-takt';
 
 // Entscheidung Markus 26.11.2026 nachts: Tag 4 ganz ohne Claude – der Prototyp entsteht auf Papier. Claude Pro und Claude
 // Code richten alle an Tag 5 gemeinsam ein, als eigener Block vor der ersten Nutzung (Backlog: Issues nach Linear), und am
@@ -378,30 +379,28 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(f).toContain('<h2 id="bauen-skizzen">Euer Takt pro Issue</h2>');
     expect(f).toContain('<IssueTakt schritte />');
     const takt = readFileSync(new URL('../components/bild/IssueTakt.astro', import.meta.url), 'utf8');
-    // Vier Stationen: Befehl (oder Titel) und Ergebnis getrennt, „Okay.“ als eure Eingabe, zwei Haltepunkte.
-    expect([...takt.matchAll(/\{ Icon: \w+, (?:befehle: \[([^\]]+)\]|titel: '([^']+)'), text: '([^']+)'(?:, eingabe: '([^']+)')?(?:, halt: '([^']+)')? \}/g)]
-      .map((m) => [m[1] ? [...m[1].matchAll(/zeigt: '([^']+)'/g)].map((x) => x[1]).join(' + ') : m[2], m[3], m[4] ?? '', m[5] ?? ''].join(' | '))).toStrictEqual([
-      '/ndu-issue INN-n | Claude zeigt den Plan → ihr: | Okay. | Halt 1',
-      'Vorschau prüfen | im Browser – Korrektur in euren Worten |  | Halt 2',
-      '/ndu-merge | live, Done |  | ',
-      '/clear | frisches Gespräch fürs nächste Issue |  | ',
-    ]);
-    // Station 4 nur /clear (Markus 12.12.2026): kein /usage im Takt, kein Gauge-Symbol, auch nicht im aria-label.
+    // Seit der Design-Konsultation 11.12.2026: vier Karten aus components/issue-takt.ts (wie das Cheat Sheet), Titel, Befehl
+    // und Halt prüft issue-takt.test.ts gerendert. Station 4 nur /clear (Markus 12.12.2026): kein /usage, kein Gauge-Symbol.
+    expect(takt).toContain("import { TAKT_ROLLEN, TAKT_STATIONEN, TAKT_WEITER } from '../issue-takt';");
     expect(takt).not.toMatch(/\/usage|Gauge/);
-    expect(takt).toContain('{ Icon: Eraser, befehle: [{ zeigt: \'/clear\' }]');
-    expect(takt).toContain('aria-label="Takt pro Issue: /ndu-issue mit Kennung, Plan lesen und „Okay“; Vorschau im Browser prüfen; /ndu-merge; /clear; dann wieder von vorn"');
-    expect(takt).toContain('nächstes Issue: wieder bei 1');
+    expect(takt).toContain('aria-label="Takt pro Issue in vier Schritten: 1 Plan – ihr tippt /ndu-issue mit Kennung, Claude zeigt den Plan und wartet, ihr prüft den Plan; 2 Vorschau – ihr tippt „Okay.“, Claude baut, nennt den Vorschau-Link und wartet, ihr prüft im Browser; 3 Live stellen – /ndu-merge; 4 Aufräumen – /clear; dann weiter bei 1"');
     expect(takt).toContain("const schritt = schritte ? { 'data-schritt': '' } : {};");
     // Die Grafik gibt es nur noch kompakt auf der Folie: keine Kopier-Knöpfe, keine große Fassung; --bg-soft gibt es nicht.
     expect(takt).not.toMatch(/data-kopieren|kopierbar|gross/);
     expect(takt).not.toContain('--bg-soft');
+    // Karten mit gemeinsamen Zeilen (Subgrid); die Halt-Zeile ist die einzige Farbe; kein gestrichelter Rücksprung mehr.
+    expect(takt).toContain('.takt-reihe {\n    list-style: none; margin: 0; padding: 0;\n    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2em;');
+    expect(takt).toContain(':global(html[data-beamer]) .takt { font-size: .8rem;');
+    expect(takt).toContain('display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .7em;');
+    expect(takt).toContain('.takt-halt { padding: .5em .6em; background: var(--accent-soft); border-left: 3px solid var(--accent);');
+    expect(takt).not.toMatch(/takt-zurueck|dashed/);
     expect(takt).toContain('@media (max-width: 700px)');
     // Helfer, Link aus Claude Design und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
     // und auf dem Cheat Sheet (Befehle-Liste, Kasten „Nur beim ersten Issue mit Oberfläche“), nicht mehr im Beamer.
     expect(f).toContain('<code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>');
     expect(seite('/innolab/cheatsheet')).toContain('<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span>');
-    // /usage gehört nicht mehr zum Takt: nur noch die Zeile „Pro-Kontingent aufgebraucht“ auf der Folie.
-    expect(f.match(/\/usage/g)).toHaveLength(1);
+    // /usage und „Kein Opus“ stehen seit der Design-Konsultation 11.12.2026 nur noch auf dem Cheat Sheet („Wenn etwas hakt“).
+    expect(f).not.toMatch(/\/usage|Kein Opus/);
     expect(f).toContain('→ <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue.');
     expect(f).toContain('7. Ihr öffnet die Live-Adresse, dann <code>/clear</code>');
     expect(seite(T5)).toContain('<Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Nächstes Issue, gleicher Ablauf.</Block>');
@@ -409,9 +408,9 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>');
     expect(f).toContain('<Prompt label="2 · nach dem Plan">Okay.</Prompt>');
     expect(f).toContain('<Prompt label="3 · nach dem Prüfen der Vorschau">Passt, merge.</Prompt>');
-    // Zwei verschiedene Grenzen: kein Opus → Standardmodell; Pro-Kontingent aufgebraucht → /usage, Markus rufen.
-    expect(f).toContain('<p class="small">Kein Opus: <code>/model</code>, vorgeschlagenes Standardmodell. Pro-Kontingent aufgebraucht: <code>/usage</code> zeigt, wann es zurückkommt – Markus rufen.</p>');
-    expect(f).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>');
+    // Im Beamer eine Bedingung; der Rückfall „In Review mit Belegen“ steht im Handout.
+    expect(f).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau euren Höhepunkt-Screen im neuen Design zeigt.</p>');
+    expect(f).toContain('<p class="nur-handout">Reicht die Zeit dafür nicht, ist auch das fertig: Das Issue steht mit Belegen auf In Review.</p>');
     expect(f).toContain('zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt');
     expect(konst(T5, 'OHNE_INNOLAB')).toContain('curl -fsSL ${INNOLAB_URL}');
     const b = bloeckeAus(seite(T5)).filter((x) => x.titel === 'Bauen');
@@ -546,8 +545,6 @@ describe('/innolab/cheatsheet', () => {
   // Markus 12.12.2026: „nicht klar, Schrift zu klein, oben besser; unklar, was Befehl und was Erklärung ist; /usage raus“.
   // Oben ein Satz, wie man die Seite liest, und der Takt als senkrechte Liste mit Rollen-Zeilen.
   const takte = () => q().slice(q().indexOf('<ol class="takt">'), q().indexOf('</ol>', q().indexOf('<ol class="takt">')));
-  const stationen = () => takte().split('<li class="station">').slice(1);
-  const rollen = (st: string) => [...st.matchAll(/<dt>([^<]+)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)].map((m) => `${m[1]}: ${m[2].replace(/<span class="(?:notiz|handy)">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim()}`);
 
   it('Kopf: „Cheat Sheet“, Satz zum Lesen der Seite, zurück zu Tag 5 und Drucken; darunter der Takt ohne die alte Grafik', () => {
     const s = q();
@@ -564,24 +561,22 @@ describe('/innolab/cheatsheet', () => {
     expect(folie(T5, 'bauen-skizzen')).toContain('<IssueTakt schritte />');
   });
 
-  it('Takt: vier Schritte mit Rollen „Ihr tippt“, „Claude“, „Ihr prüft“; Schritt 4 nur /clear', () => {
-    const st = stationen();
-    expect(st.map((x) => x.match(/<p class="station-titel">([^<]+)<\/p>/)?.[1])).toStrictEqual(['Issue starten', 'Vorschau prüfen', 'Live stellen', 'Aufräumen']);
-    expect(st.map(rollen)).toStrictEqual([
-      ['Ihr tippt: /ndu-issue INN-n', 'Claude: zeigt den Plan und wartet.', 'Ihr tippt: Okay.'],
-      ['Claude: baut und nennt den Vorschau-Link.', 'Ihr prüft: Link im Browser öffnen. Passt etwas nicht: Claude in euren Worten sagen, was anders sein soll.'],
-      ['Ihr tippt: /ndu-merge', 'Claude: stellt live und setzt das Issue auf Done.'],
-      ['Ihr tippt: /clear'],
-    ]);
+  it('Takt: vier Schritte aus components/issue-takt.ts mit Rollen „Ihr tippt“, „Claude“, „Halt · Ihr prüft“; Schritt 4 nur /clear', () => {
+    // Titel, Befehle und Halt der gerenderten Seite prüft issue-takt.test.ts; hier die Quelle.
+    const t = takte();
+    expect(q()).toContain("import { TAKT_ROLLEN, TAKT_STATIONEN, TAKT_WEITER } from '../../components/issue-takt';");
+    expect(t).toContain('{TAKT_STATIONEN.map(({ titel, tippt, claude, prueft }, i) => (');
     // Was ihr tippt, steht im Kasten mit Kopier-Knopf; /ndu-issue kopiert ohne Nummer.
-    expect(st[0]).toContain('<code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-n</code> <span class="notiz">n = Nummer eures Issues in Linear</span>');
-    for (const w of ['Okay.', '/ndu-merge', '/clear']) expect(takte(), w).toContain(`<code class="tippen" data-kopieren>${w}</code>`);
-    expect(st[0]).toContain('<p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>');
-    expect(st[1]).toContain('<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span>');
-    expect(st[3]).toContain('Weiter mit dem nächsten Issue bei Schritt 1.</p>');
-    expect(takte()).not.toMatch(/\/usage|Halt \d/);
+    expect(t).toContain('<dd><code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">{tippt}</code> <span class="notiz">n = Nummer eures Issues in Linear</span></dd>');
+    expect(t).toContain('<dd><code class="tippen" data-kopieren>{tippt}</code></dd>');
+    expect(t).toContain('<dt><Hand size={18} aria-hidden="true" /> {TAKT_ROLLEN.prueft}</dt>');
+    expect(t).toContain('<p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>');
+    expect(t).toContain('<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span>');
+    expect(t).toContain('<p class="weiter"><RotateCcw size={18} aria-hidden="true" /> {TAKT_WEITER}</p>');
+    expect(t).not.toMatch(/\/usage|Halt \d/);
     // Rollen als Zeilen: Beschriftung links in fester Spalte.
-    expect(stil()).toContain('.rollen { display: grid; grid-template-columns: 6rem 1fr;');
+    expect(stil()).toContain('.rollen { display: grid; grid-template-columns: 9rem 1fr;');
+    expect(stil()).toContain('.halt { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;');
     expect(stil()).toContain('.rollen dt { font-size: .875rem; font-weight: 600; color: var(--muted); }');
     // Die zwei unverständlichen Zeilen und der alte Rücksprung sind weg (Markus 12.12.2026).
     expect(q()).not.toMatch(/hinter die Kennung den privaten Link|Ohne Befehle:|class="zeile|wieder bei 1/);
@@ -702,10 +697,9 @@ describe('Cheat Sheet: Adresse, Links und Menü', () => {
 // Markus 12.12.2026: geprüft wird die Vorschau im Browser (Handy-Ansicht: Fenster schmal ziehen), das Handy ist optional –
 // wie /ndu-issue der Vorlage (863cca4). Die Regeln fürs Design („Handy zuerst, 375 px“) und das Sprint-Ziel bleiben.
 describe('Vorschau im Browser statt am Handy', () => {
-  it('Takt Station 2: MonitorSmartphone, „Vorschau prüfen“, „im Browser – Korrektur in euren Worten“', () => {
-    expect(takt()).toContain("{ Icon: MonitorSmartphone, titel: 'Vorschau prüfen', text: 'im Browser – Korrektur in euren Worten', halt: 'Halt 2' }");
-    expect(takt()).not.toMatch(/(?<!Monitor)Smartphone/);
-    expect(takt()).toContain('Vorschau im Browser prüfen');
+  it('Takt Schritt 2 „Vorschau“: Claude baut und nennt den Vorschau-Link, ihr prüft im Browser – Korrektur in euren Worten', () => {
+    expect(TAKT_STATIONEN[1]).toStrictEqual({ titel: 'Vorschau', tippt: 'Okay.', claude: 'baut, nennt den Vorschau-Link und wartet.', prueft: 'Link im Browser öffnen. Passt etwas nicht: in euren Worten sagen.' });
+    expect(takt()).not.toMatch(/Smartphone/);
   });
   it('kein „am Handy prüfen“ / „Vorschau am Handy“ mehr auf Tag 5, dem Cheat Sheet und im Takt; DoD und Begleiter sagen „in der Vorschau“', () => {
     for (const [name, text] of [['tag-5', seite(T5)], ['cheatsheet', seite('/innolab/cheatsheet')], ['IssueTakt', takt()], ['begleiter', JSON.stringify(NOTIZEN[T5])]] as const) {
@@ -952,7 +946,7 @@ describe('tag-5#bauen-skizzen: Beamer nur Takt, Knopf zum Cheat Sheet, „Fertig
     const b = beamerTeil('bauen-skizzen');
     expect(b).toContain('<IssueTakt schritte />');
     expect(b).toMatch(/<a class="btn primary mit-icon" href="\/innolab\/cheatsheet"[^>]*>[\s\S]*?Cheat Sheet öffnen<\/a>/);
-    expect(b).toContain('<p class="small">Im zweiten Fenster offen lassen – dort steht jeder Befehl zum Kopieren.</p>');
+    expect(b).toContain('<p class="small">Im zweiten Fenster offen lassen.</p>');
     expect(b).not.toContain('/ndu-explain');
     expect(b).not.toContain('/ndu-commit');
     expect(b).not.toContain('Handy-Ansicht');

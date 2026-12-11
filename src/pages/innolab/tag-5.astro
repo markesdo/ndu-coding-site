@@ -624,16 +624,16 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       prototyp-spike, scrum). */}
   <Folie weiter="#abschluss" weiterTitel="Abschluss">
     <h2 id="bauen-skizzen">Euer Takt pro Issue</h2>
-    <p class="folie-satz">Zwei Befehle, zwei Haltepunkte – den Rest kennt Claude.</p>
+    <p class="folie-satz">Vier Schritte, zwei Haltepunkte – dort prüft ihr.</p>
     <IssueTakt schritte />
     {/* Markus 11.12.2026: „Keep it simple, genug Weißraum“ – Handy-Ansicht, Link aus Claude Design und Helfer stehen auf dem
         Cheat Sheet; die Folie zeigt nur noch den Knopf dorthin. */}
     <div class="takt-cheatsheet">
       <a class="btn primary mit-icon" href="/innolab/cheatsheet" target="_blank" rel="noopener"><NotebookText size={20} aria-hidden="true" /> Cheat Sheet öffnen</a>
-      <p class="small">Im zweiten Fenster offen lassen – dort steht jeder Befehl zum Kopieren.</p>
+      <p class="small">Im zweiten Fenster offen lassen.</p>
     </div>
-    <p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>
-    <p class="small">Kein Opus: <code>/model</code>, vorgeschlagenes Standardmodell. Pro-Kontingent aufgebraucht: <code>/usage</code> zeigt, wann es zurückkommt – Markus rufen.</p>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau euren Höhepunkt-Screen im neuen Design zeigt.</p>
+    <p class="nur-handout">Reicht die Zeit dafür nicht, ist auch das fertig: Das Issue steht mit Belegen auf In Review.</p>
     <div class="nur-handout">
       <p><strong>Reihenfolge:</strong> zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt. Dann das Issue mit eurem Höhepunkt oder dem größten Risiko. Kein Wegwerf-Branch: ein Branch je Issue, ein Pull Request. An Tag 4 habt ihr den Ablauf auf Papier gebaut; heute baut Claude Code die echte Version. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185) – bei euch wird daraus Slice 1 selbst.</p>
       <p><strong>Der Takt:</strong> <code>/ndu-issue INN-n</code> → Claude zeigt den Plan, ihr sagt „Okay“ → Claude baut bis zum Pull Request und nennt die Vorschau-Adresse → ihr prüft die Vorschau im Browser (Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen, 375 px) → <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue. <code>/ndu-merge</code> bedeutet dasselbe wie „Passt, merge“. <code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>
@@ -682,9 +682,11 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   .takt-cheatsheet { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; row-gap: .5rem; }
   .takt-cheatsheet p { margin: 0; color: var(--muted); }
   :global(.folie:has(> h2#bauen-skizzen)) .wo-fertig { margin-top: 1.5rem; padding-top: 1rem; }
-  :global(.folie:has(> h2#bauen-skizzen)) .wo-fertig + .small { margin-top: .75rem; }
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .wo-fertig,
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .small { max-width: none; }
+  /* Im Beamer (720p) enden Karten, Knopf und „Fertig, wenn“ über der Seitenpille. */
+  :global(html[data-beamer]) .takt-cheatsheet { margin-top: .75rem; }
+  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .wo-fertig { margin-top: .75rem; padding-top: .5rem; }
   /* Einrichten mit Bildern (#repo, #repo-oeffnen, #repo-einladen, #claude-starten, #vercel) im Beamer: links die Schritte,
      rechts die Klicks (BeamerBilder: jedes Bild über dem vorigen). Ein zweites <ol> (Schritt nach den Bildern) steht unter dem ersten. */
   :global(html[data-beamer]) .repo-folie { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; column-gap: 1.25rem; align-items: start; }
