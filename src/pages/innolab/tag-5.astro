@@ -16,6 +16,8 @@ import Karte from '../../components/bild/Karte.astro';
 import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
+import { cropRect, cropStyle, markStyle } from '../../components/screenshot-steps';
+import { Image } from 'astro:assets';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -116,6 +118,14 @@ Fertig, wenn: die Vorschau am Handy die Startseite im neuen Look zeigt.
 Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang; den Rest der Beschreibung lässt du stehen. Zeig mir das Issue und die neue Zeile zuerst und warte auf mein Okay.`;
 
 const SPRINT_ZIEL = `Schreib in die Beschreibung meines Linear-Projekts (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) die Zeile „Sprint-Ziel (bis Tag 6): [mein Satz]“. Steht dort schon eine Zeile, die mit „Sprint-Ziel“ beginnt, ersetzt du sie; den Rest der Beschreibung lässt du stehen. Zeig mir die neue Beschreibung zuerst und warte auf mein Okay.`;
+
+// „Use this template“ mit der Innolab-Vorlage (Screenshots 11.12.2026, 1456 × 832, dunkles GitHub wie im Coding-Kurs).
+// Eine Quelle für beides: die Schritte im Handout (#innolab-repo) und die Bilder, die im Beamer auf #repo nacheinander erscheinen.
+const REPO_BILDER = [
+  { img: bild('innolab/repo-1-template'), alt: 'Vorlage markesdo/ndu-innolab-projekt auf GitHub, oben rechts der grüne Button „Use this template“', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen. Oben rechts <em>Use this template</em>.', marks: [{ x: 996, y: 66, w: 84, h: 22 }] },
+  { img: bild('innolab/repo-2-menue'), alt: 'Geöffnetes Menü unter „Use this template“ mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 968, y: 91, w: 104, h: 20 }] },
+  { img: bild('innolab/repo-3-formular'), alt: 'Formular „Create a new repository“: oben die Vorlage markesdo/ndu-innolab-projekt, Name mein-produkt mit „mein-produkt is available“, Sichtbarkeit Public und Button „Create repository“', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 617, y: 229, w: 316, h: 22, n: 1 }, { x: 855, y: 378, w: 68, h: 20, n: 2 }, { x: 847, y: 467, w: 86, h: 22, n: 3 }] },
+];
 
 const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, lies sie ganz und halte dich in diesem Gespräch daran, als stünden sie in CLAUDE.md. Leg dafür keine Datei an. Dann: Setz [Kennung] um.`;
 ---
@@ -239,24 +249,46 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="repo">Ein Repo für euer Produkt</h2>
     <p class="folie-satz">Neu aus der Vorlage – nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“.</p>
-    <ol class="gross" start="3">
+    <div class="repo-folie">
+      <ol class="gross" start="3">
       <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
+      </ol>
+      {/* Nur im Beamer: die drei Klicks als Bilder, eines nach dem anderen über dem vorigen; im Handout stehen sie als Schritte. */}
+      <div class="repo-bilder nur-beamer">
+        {REPO_BILDER.map((b) => {
+          // Ausschnitt um die Markierungen wie in Schritte.astro – das ganze Bild wäre bei 1280 × 720 nicht lesbar.
+          const c = cropRect(b.marks, b.img.width, b.img.height)!;
+          return (
+            <figure class="repo-bild" data-schritt>
+              <span class="shot-crop"><span class="shot-crop-box" style={`aspect-ratio: ${c.w} / ${c.h}`}>
+                <span class="shot-frame" style={cropStyle(c, b.img.width, b.img.height)}>
+                  <Image src={b.img} alt={b.alt} widths={[1280, b.img.width]} sizes="1300px" loading="eager" />
+                  {b.marks.map((m) => <span class="mark" style={markStyle(m, b.img.width, b.img.height)} aria-hidden="true">{m.n && <span class="mark-n">{m.n}</span>}</span>)}
+                </span>
+              </span></span>
+            </figure>
+          );
+        })}
+      </div>
+      <ol class="gross" start="4">
       <li data-schritt><strong>Setup-Skript mit dem Repo-Namen</strong> im Terminal (<a href="/neues-projekt#holen">Zeile für den Mac</a>).</li>
       <li data-schritt><strong>Markus einladen:</strong> <em>Settings → Collaborators</em> → <code>markesdo</code> (<a href="/setup#collaborator">wie</a>).</li>
       <li data-schritt><strong>Claude Code:</strong> im Terminal <code>claude</code>, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
       <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
-    </ol>
+      </ol>
+    </div>
     <p class="nur-beamer small">Weiter: die App lokal und im Netz.</p>
     <div class="nur-handout">
       <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Die Vorlage heißt <strong><code>ndu-innolab-projekt</code></strong>: Sie ist die Projekt-Vorlage aus dem Coding-Kurs plus die Innolab-Regeln für Claude (<code>docs/INNOLAB.md</code>) und die Erlaubnisse, die Claude heute braucht.</p>
-      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs; die Bilder stammen von dort und zeigen noch die alte Vorlage <code>ndu-projekt</code>. Achtet auf den Namen: Bei euch steht überall <code>ndu-innolab-projekt</code>.</p>
-      <Schritte id="innolab-repo" nummer="3" steps={[
-        { img: bild('setup/projekt-1-template'), alt: 'Template-Repository auf GitHub mit grünem Button „Use this template“ (im Bild die ältere Vorlage ndu-projekt)', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen – im Bild steht noch <code>ndu-projekt</code>, bei euch <code>ndu-innolab-projekt</code>. Oben rechts <em>Use this template</em>.', marks: [{ x: 1168, y: 104, w: 128, h: 32 }] },
-        { img: bild('setup/projekt-2-menue'), alt: 'Menü mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 1122, y: 143, w: 166, h: 30 }] },
-        { img: bild('setup/projekt-3-formular'), alt: 'Formular „Create a new repository“ mit Name, „… is available“, Sichtbarkeit Public und Button „Create repository“ (im Bild die ältere Vorlage)', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>; steht sie bei euch, zurück zu Schritt 1. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 598, y: 357, w: 466, h: 34, n: 1 }, { x: 946, y: 588, w: 105, h: 34, n: 2 }, { x: 934, y: 653, w: 131, h: 34, n: 3 }] },
-      ]} />
+      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs, nur mit der Vorlage <code>ndu-innolab-projekt</code>:</p>
+      <Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />
       <p><strong>Repo öffnen</strong> wie im Coding-Kurs (<a href="/neues-projekt#holen">das Repo öffnen</a>) mit dem Setup-Skript. Die Zeile braucht am Ende den <strong>Namen eures neuen Repos</strong>; ohne ihn holt das Skript wieder Leihbar. Das Skript erledigt GitHub-Anmeldung, Klonen, Pakete und Plugins und öffnet VS Code mit dem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
       <p><strong>Markus einladen</strong> (<a href="/setup#collaborator">Setup Schritt 8</a>): im neuen Repo <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → <code>markesdo</code>. Damit sieht er eure Pull Requests und kann helfen.</p>
+      <Schritte id="innolab-collab" nummer="5" steps={[
+        { img: bild('setup/collab-1'), alt: 'Repo-Einstellungen, Seite „Collaborators and teams“ mit Button „Add people“', text: 'Im neuen Repo <em>Settings</em> → <em>Collaborators</em>, dann <em>Add people</em>.', marks: [{ x: 829, y: 522, w: 97, h: 34 }] },
+        { img: bild('setup/collab-2'), alt: 'Suche nach markesdo zeigt drei ähnliche Benutzernamen', text: '<code data-kopieren>markesdo</code> eintippen und <strong>genau diesen Namen</strong> wählen – darunter stehen ähnliche Konten. Dann <em>Add markesdo</em>.', marks: [{ x: 494, y: 362, w: 160, h: 36 }] },
+        { img: bild('setup/collab-3'), alt: 'markesdo steht mit „Pending Invite“ in der Liste', text: 'Die Einladung steht auf „Pending Invite“, bis Markus sie annimmt. Fertig.', marks: [{ x: 469, y: 492, w: 823, h: 56 }] },
+      ]} />
       <p><strong>Claude Code:</strong> im Terminal von VS Code <code>claude</code>. Fragt Claude nach der Anmeldung: <em>Claude account with subscription</em>, im Browser mit demselben Konto anmelden, <em>Authorize</em> (<a href="/setup#claude-code-browser">wie</a>). Im Startbild steht „Claude Pro“. Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet, und das schont euer Kontingent. Ab 13:15 stellt ihr auf Opus um. Fehlt Claude Code noch auf eurem Mac, startet das <a href="/setup#lokal-schnellweg">Setup-Skript</a> (15–25 Minuten) und sagt es sofort.</p>
       <p><strong>Produkt einrichten:</strong> Öffnet eure <a href="/innolab/mappe">Mappe</a> in der Werkstatt, kopiert den Text eures Produkt-Briefs und fügt ihn unter den Prompt. Claude schreibt daraus <code>docs/PRODUKT.md</code> und setzt euren Produktnamen statt „Mein Projekt“ ein – erst nach eurem Okay. Danach gebt ihr <code>/ndu-commit</code> ein.</p>
       <Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>
@@ -483,6 +515,17 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .small { max-width: none; }
   /* Bei 1280 × 720: Folien mit fünf Schritten und Leiste passen nur mit etwas kleinerer Liste. */
   :global(html[data-beamer] .folie:has(> h2#repo) ol.gross > li) { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
+  /* #repo im Beamer: links die Schritte, rechts die drei Klicks; jedes Bild liegt über dem vorigen (gleiche Zelle). */
+  .repo-bilder { display: none; }
+  :global(html[data-beamer]) .repo-folie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.5rem; align-items: start; }
+  :global(html[data-beamer]) .repo-folie > ol { grid-column: 1; margin: 0; }
+  :global(html[data-beamer]) .repo-folie > ol[start="3"] { grid-row: 1; }
+  :global(html[data-beamer]) .repo-folie > ol[start="4"] { grid-row: 2; }
+  :global(html[data-beamer]) .repo-bilder { display: grid; grid-column: 2; grid-row: 1 / span 2; width: 100%; max-width: 30rem; justify-self: end; }
+  .repo-bild { grid-area: 1 / 1; margin: 0; background: var(--bg); }
+  .repo-bild .shot-crop { margin: 0; padding: 1.1rem; background: var(--bg); }
+  /* Ist ein späteres Bild aufgedeckt, verschwindet das frühere ganz (samt Markierungen) – sichtbar ist immer nur der aktuelle Klick. */
+  :global(html[data-beamer]) .repo-bild.gezeigt:has(~ .repo-bild.gezeigt) { visibility: hidden; }
   /* #debrief und #debrief-danach (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
   .bsp { display: block; font-size: .85em; color: var(--muted); margin-top: .1rem; }
   .karte-lesen { padding-left: 1.2rem; }
@@ -491,5 +534,12 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   .baender-klein .b-ueber { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .baender-klein .b-unter { border-style: dashed; }
   .bruecke { margin: .6rem 0 0; padding: .5rem .8rem; border-left: 4px solid var(--accent); }
-  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text li) { font-size: 1.05rem; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .karte-lesen > li) { font-size: 1rem; line-height: 1.35; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .karte-lesen > li + li) { margin-top: .4rem; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .baender-klein) { font-size: .8em; gap: .25rem; }
+  /* Die Karte im Beamer klein und nur bis „Wir entscheiden vorher“: Um diese fünf Zeilen geht es; die ganze Karte steht im Handout. */
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text .karte ul) { padding-left: 0; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text .karte li) { font-size: .8rem; line-height: 1.3; margin: .1rem 0; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text .karte li:nth-child(n+6)) { display: none; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text) { margin-top: .5rem; }
 </style>

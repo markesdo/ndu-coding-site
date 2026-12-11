@@ -88,7 +88,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Falle: Werkstatt-Repo „2026-…“ geöffnet – dort nicht bauen.',
-        'Falle: alte Vorlage ndu-projekt gewählt – die Bilder zeigen sie noch; im Formular muss ndu-innolab-projekt stehen.',
+        'Falle: alte Vorlage ndu-projekt gewählt – im Formular muss ndu-innolab-projekt stehen.',
         'Claude Code fehlt noch: Setup-Skript sofort starten, 15–25 min.',
         'Produkt-Brief aus der Mappe kopieren; der Connector ist kein Muss.',
       ],

@@ -193,13 +193,29 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(repo).toContain('<ol class="gross" start="3">');
     expect(schritte(repo)).toStrictEqual(['Vorlage:', 'Setup-Skript mit dem Repo-Namen', 'Markus einladen:', 'Claude Code:', 'Prompt „Produkt einrichten“']);
     for (const a of ['/neues-projekt#holen', '/setup#collaborator', '/setup#claude-code-browser']) expect(repo, a).toContain(`href="${a}"`);
-    // Vorlage seit 11.12.2026 abends: ndu-innolab-projekt (mit docs/INNOLAB.md und Erlaubnissen). Die Bilder stammen aus dem
-    // Coding-Kurs; der Text sagt, dass dort noch ndu-projekt steht.
+    // Vorlage seit 11.12.2026 abends: ndu-innolab-projekt (mit docs/INNOLAB.md und Erlaubnissen). Seit 11.12.2026 nachts eigene
+    // Screenshots der Innolab-Vorlage: eine Liste REPO_BILDER für die Schritte im Handout und die Bilder im Beamer.
     expect(repo).toContain('<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em>');
     expect(repo).not.toContain('href="https://github.com/markesdo/ndu-projekt"');
-    expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={[');
-    for (const b of ['projekt-1-template', 'projekt-2-menue', 'projekt-3-formular']) expect(repo, b).toContain(`bild('setup/${b}')`);
-    expect(repo).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>');
+    expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />');
+    const bilder = seite(T5).slice(seite(T5).indexOf('const REPO_BILDER = ['), seite(T5).indexOf('];', seite(T5).indexOf('const REPO_BILDER = [')));
+    expect([...bilder.matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['innolab/repo-1-template', 'innolab/repo-2-menue', 'innolab/repo-3-formular']);
+    expect(bilder).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto.');
+    expect([...bilder.matchAll(/marks: \[([^\]]*)\]/g)].map((m) => (m[1].match(/\{ x:/g) ?? []).length)).toStrictEqual([1, 1, 3]);
+    // Kein Hinweis mehr, dass die Bilder die alte Vorlage zeigen – weder im Handout noch im Begleiter.
+    expect(seite(T5)).not.toMatch(/im Bild (steht noch|die ältere Vorlage)|zeigen noch die alte Vorlage/);
+    expect(JSON.stringify(NOTIZEN[T5].repo)).not.toContain('Bilder zeigen sie noch');
+    // Beamer: Schritt 3, dann die drei Bilder (nur im Beamer, je ein data-schritt), dann Schritt 4–7.
+    const s3 = repo.indexOf('<ol class="gross" start="3">');
+    const bild = repo.indexOf('<div class="repo-bilder nur-beamer">');
+    const s4 = repo.indexOf('<ol class="gross" start="4">');
+    expect(s3).toBeGreaterThan(-1);
+    expect(bild).toBeGreaterThan(s3);
+    expect(s4).toBeGreaterThan(bild);
+    expect(repo.slice(bild, s4)).toContain('<figure class="repo-bild" data-schritt>');
+    expect(repo.slice(bild, s4)).toContain('{REPO_BILDER.map((b) => {');
+    // Markus einladen: die Bilder aus dem Setup (allgemein, ohne Vorlage).
+    expect([...repo.matchAll(/bild\('(setup\/collab-\d)'\)/g)].map((m) => m[1])).toStrictEqual(['setup/collab-1', 'setup/collab-2', 'setup/collab-3']);
     expect(repo).toContain('nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“');
     // Kein /model am Morgen (Vorlage startet mit Sonnet); Opus erst ab 13:15.
     const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik'].map((id) => folie(T5, id)).join('\n');
