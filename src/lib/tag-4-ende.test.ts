@@ -272,17 +272,18 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
     const weg = route('/innolab/tag-5', 60, '/innolab/methoden/backlog');
     expect(weg.at(-1)).toBe('/innolab/methoden/backlog');
     expect(weg).toStrictEqual([
-      '/innolab/tag-5#debrief', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#repo', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
+      '/innolab/tag-5#debrief', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#repo', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
       '/innolab/methoden/backlog',
     ]);
     expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);
   });
 
-  it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Vercel, Datenbank, Design, Sprint-Ziel, Bauen, dann der Abschluss', () => {
+  // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer um 11:50 hat Technik und Datenbank.
+  it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Datenbank, Design, Sprint-Ziel, Bauen, dann der Abschluss', () => {
     // route folgt nur Pfaden mit Seite; das letzte weiter="#abschluss" (Anker auf derselben Seite, kein Folie) prüft die Zeile danach.
     const weg = route('/innolab/methoden/akzeptanzkriterien#uebertrag', 60);
     expect(weg.slice(0, -1)).toStrictEqual([
-      '/innolab/methoden/akzeptanzkriterien#uebertrag', '/innolab/tag-5#technik', '/innolab/tag-5#vercel', '/innolab/tag-5#datenbank',
+      '/innolab/methoden/akzeptanzkriterien#uebertrag', '/innolab/tag-5#technik', '/innolab/tag-5#datenbank',
       '/innolab/tag-5#design-system', '/innolab/tag-5#design-screen', '/innolab/tag-5#sprint', '/innolab/tag-5#bauen-skizzen',
     ]);
     expect(folienMit('/innolab/tag-5').at(-1)).toStrictEqual({ id: 'bauen-skizzen', weiter: '#abschluss', zurueck: undefined, ende: false });

@@ -140,7 +140,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
       '10:25–10:35 Pause ',
       '10:35–11:15 Backlog aus Issues /innolab/methoden/backlog',
       '11:15–11:50 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
-      '11:50–12:15 Technik, Vercel und Datenbank #technik',
+      '11:50–12:15 Technik und Datenbank #technik',
       '12:15–13:15 Mittagspause ',
       '13:15–14:25 Design #design-system',
       '14:25–14:30 Sprint-Ziel #sprint',
@@ -159,7 +159,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
 
   it('Folien in Beamer-Reihenfolge mit den alten ids; #faden und #methoden stehen vor der ersten Folie', () => {
     expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual([
-      'debrief', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'dod', 'technik', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
+      'debrief', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
     ]);
     expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
     expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">');
@@ -191,10 +191,17 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     const repo = folie(T5, 'repo');
     expect(repo).toContain('<ol class="gross" start="3">');
     expect(schritte(repo)).toStrictEqual(['Vorlage:', 'Setup-Skript mit dem Repo-Namen', 'Markus einladen:', 'Claude Code:', 'Prompt „Produkt einrichten“']);
-    for (const a of ['/neues-projekt#repo', '/neues-projekt#holen', '/setup#collaborator', '/setup#claude-code-browser']) expect(repo, a).toContain(`href="${a}"`);
+    for (const a of ['/neues-projekt#holen', '/setup#collaborator', '/setup#claude-code-browser']) expect(repo, a).toContain(`href="${a}"`);
+    // Vorlage seit 11.12.2026 abends: ndu-innolab-projekt (mit docs/INNOLAB.md und Erlaubnissen). Die Bilder stammen aus dem
+    // Coding-Kurs; der Text sagt, dass dort noch ndu-projekt steht.
+    expect(repo).toContain('<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em>');
+    expect(repo).not.toContain('href="https://github.com/markesdo/ndu-projekt"');
+    expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={[');
+    for (const b of ['projekt-1-template', 'projekt-2-menue', 'projekt-3-formular']) expect(repo, b).toContain(`bild('setup/${b}')`);
+    expect(repo).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>');
     expect(repo).toContain('nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“');
     // Kein /model am Morgen (Vorlage startet mit Sonnet); Opus erst ab 13:15.
-    const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'dod', 'technik', 'vercel'].map((id) => folie(T5, id)).join('\n');
+    const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik'].map((id) => folie(T5, id)).join('\n');
     expect(morgen).not.toContain('/model opus');
     const einrichten = konst(T5, 'PRODUKT_EINRICHTEN');
     expect(einrichten).toContain('Schreib docs/PRODUKT.md nach dem Aufbau von docs/PRODUKT-VORLAGE.md');
@@ -205,10 +212,11 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
   it('Start-Check: Repo-Name und falsches Repo, Collaborator, INNOLAB.md holen und in CLAUDE.md eintragen; Supabase hält nicht auf', () => {
     const l = folie(T5, 'linear-einrichten');
     expect([...l.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im neuen Repo:']);
-    expect(l).toContain('<ol class="gross" start="8">');
+    expect(l).toContain('<ol class="gross" start="11">');
     expect(l).toContain('Konten habt ihr aus dem Coding-Kurs.');
     expect(l).toContain('<Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>');
-    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut.');
+    // Ende des Einrichtens: lokal, live am Handy und „Alles grün“.
+    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> in eurem Browser und die <code>….vercel.app</code>-Adresse am Handy aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut.');
     expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
     expect(seite(T5)).not.toMatch(/\/ndu-linear/);
     const check = konst(T5, 'START_CHECK');
@@ -218,7 +226,10 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(check).toContain('oder wenn in docs/BACKLOG.md schon Issues aus dem Coding-Kurs stehen');
     expect(check).toContain('gh api repos/BESITZER/NAME/collaborators/markesdo');
     expect(check).toContain('gh api repos/BESITZER/NAME/invitations (steht markesdo dort, ist die Einladung offen – das zählt auch als grün)');
-    expect(check).toContain('curl -fsSL ${INNOLAB_URL} -o docs/INNOLAB.md');
+    // Repo aus der Innolab-Vorlage: Dateien da → nur grün melden, nichts holen, CLAUDE.md nicht anfassen. curl nur als Rückfall.
+    expect(check).toContain('Ist alles aus Schritt 4 schon da, sind sie grün, und du änderst an ihnen nichts. Nur was fehlt (ein Repo aus der älteren Vorlage), holst du nach:');
+    expect(check).toContain('docs/INNOLAB.md fehlt oder beginnt nicht mit „# Innolab“: curl -fsSL ${INNOLAB_URL} -o docs/INNOLAB.md');
+    expect(check).not.toContain('holst du immer neu');
     // Die Adresse im Start-Check ist die öffentliche Site aus astro.config.mjs plus der Pfad der Datei in public/.
     const site = readFileSync(new URL('../../astro.config.mjs', import.meta.url), 'utf8').match(/\bsite: '([^']+)'/)?.[1];
     expect(site).toBe('https://ndu.datamonkeys.ai');
@@ -226,9 +237,9 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(check).toContain('danach muss die erste Zeile mit „# Innolab“ beginnen');
     expect(INNOLAB.startsWith('# Innolab')).toBe(true);
     expect(check).toContain('„In diesem Repo gilt docs/INNOLAB.md; wo sie CLAUDE.md oder docs/LINEAR.md widerspricht, gilt docs/INNOLAB.md.“');
-    expect(check).toContain('Fehlen die Zeilen „@docs/LINEAR.md“ oder „@docs/INNOLAB.md“');
+    expect(check).toContain('Fehlende Zeilen „@docs/LINEAR.md“ oder „@docs/INNOLAB.md“');
     expect(check).toContain('Unter „Projektstruktur“ kommt die Zeile „docs/INNOLAB.md — Regeln für das Innolab (gehen vor)“');
-    expect(check).toContain('curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md');
+    expect(check).toContain('docs/LINEAR.md fehlt: curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-innolab-projekt/main/docs/LINEAR.md -o docs/LINEAR.md');
     expect(check).toContain('Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]');
     expect(check).toContain('In Linear legst du nichts an.');
     expect(check).toContain('Bin ich nicht auf main, sag das; dann schlägst du in Schritt 6 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main)');
@@ -241,7 +252,43 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(check).not.toContain('ANTHROPIC_API_KEY');
   });
 
-  it('Puffer 11:50: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Vercel, Datenbank', () => {
+  it('Einrichten endet lokal und auf Vercel: #vercel steht zwischen #repo und #linear-einrichten, Import im Dashboard zuerst', () => {
+    const v = folie(T5, 'vercel');
+    expect(v).toContain('<h2 id="vercel">Eure App: lokal und im Netz</h2>');
+    expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Lokal starten:', 'Vercel:', 'Am Handy öffnen:']);
+    expect(v).toContain('<ol class="gross" start="8">');
+    expect(v).toContain('href="/neues-projekt#starten"');
+    expect(v).toContain('<em>Add New… → Project</em> → bei eurem neuen Repo <em>Import</em> → <em>Deploy</em>');
+    expect(v).toContain('href="/neues-projekt#deploy-frueh"');
+    expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich. Nur die Vorschau eines Pull Requests kann eine Anmeldung bei Vercel verlangen');
+    // Zeitplan des Einrichtens: 10 + 20 + 5 + 10 = 45 Minuten (09:25–10:10).
+    const uhr = (id: string) => [...folie(T5, id).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
+    expect(['claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten'].flatMap(uhr)).toStrictEqual([10, 20, 5, 10]);
+    // Der Puffer um 11:50 hat kein Vercel mehr.
+    expect(folie(T5, 'technik')).toContain('<p class="nur-beamer small">Weiter: die Datenbank.</p>');
+  });
+
+  it('Datenbank endet mit /ndu-commit (.mcp.json); HTML-Export aus Downloads, nicht ins Repo; Push und Merge ohne Rückfrage', () => {
+    const d = folie(T5, 'datenbank');
+    expect(d).toContain('<li data-schritt><strong><code>/ndu-commit</code>:</strong> die geänderte <code>.mcp.json</code> ins Repo.</li>');
+    const b = folie(T5, 'bauen-skizzen');
+    expect(b).toContain('Claude liest die Datei aus dem Ordner Downloads – nicht ins Repo legen');
+    expect(b).not.toContain('in den Projektordner ziehen');
+    // Vorlage ndu-innolab-projekt (df3f56b): Push, Pull Request und Merge ohne Rückfrage; Gefährliches sperrt ein Hook.
+    expect(b).toContain('In der Innolab-Vorlage pusht Claude, öffnet den Pull Request und mergt, ohne zu fragen.');
+    expect(b).toContain('meldet Claude „Gesperrt in der Innolab-Vorlage“: Markus rufen');
+    expect(b).toContain('In einem Repo aus der älteren Vorlage fragt Claude bei Push, Pull Request und Merge');
+    expect(INNOLAB).toContain('lies ihn aus dem Ordner Downloads – leg ihn nicht ins Repo');
+    expect(INNOLAB).toContain('Ist die einzige Änderung `.mcp.json`');
+  });
+
+  it('#debrief: höchstens 5 Minuten je Person', () => {
+    const f = folie(T5, 'debrief');
+    expect(f).toContain('<p class="nur-beamer small">Höchstens 5 Minuten je Person.</p>');
+    expect(f).toContain('höchstens fünf Minuten je Person');
+  });
+
+  it('Puffer 11:50: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
     const t = folie(T5, 'technik');
     expect(t).toContain('<p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>');
     expect(t).toContain('eine freie Wahl gibt es darum nicht');
@@ -254,9 +301,6 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(technik).toContain('Dann warte auf meine Entscheidung.');
     expect(technik).toContain('committest nur diese Datei');
     expect(technik).toContain('Du liest nur: nichts installieren, nichts anlegen');
-    const v = folie(T5, 'vercel');
-    expect(v).toContain('href="/neues-projekt#deploy-frueh"');
-    expect(v).toContain('Deployment Protection');
     const d = folie(T5, 'datenbank');
     for (const a of ['datenbank-projekt', 'datenbank-mcp', 'datenbank-env', 'datenbank-vercel']) expect(d, a).toContain(`href="/neues-projekt#${a}"`);
     expect(d).toContain('Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.');

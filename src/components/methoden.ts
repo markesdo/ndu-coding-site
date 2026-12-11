@@ -445,7 +445,7 @@ export const METHODEN: Methode[] = [
     quelle: 'Schwaber & Sutherland, Scrum Guide 2020; Manifesto for Agile Software Development (2001); Alexey Krivitsky, lego4scrum (2023); Ron Jeffries, The Nature of Software Development (2015)',
   },
   {
-    slug: 'backlog', name: 'Backlog aus Issues', tag: 5, dauer: 60, prueflisteStand: 2,
+    slug: 'backlog', name: 'Backlog aus Issues', tag: 5, dauer: 40, prueflisteStand: 3,
     frage: 'Welche Issues ergeben sich aus dem ersten Slice – und in welcher Reihenfolge?',
     braucht: ['storymap', 'usage', 'spike', 'experimente', 'team'], ergibt: ['issues'],
     pruefliste: [
@@ -454,13 +454,13 @@ export const METHODEN: Methode[] = [
       { id: 'backlog-senkrecht', text: 'Jedes Issue ist ein senkrechter Schnitt: Danach kann jemand etwas, das vorher nicht ging – kein Issue heißt „Datenbank“ oder „Oberfläche“.' },
       { id: 'backlog-nicht-im-umfang', text: 'Unter Nicht im Umfang steht, was ihr bewusst weggelassen habt; offene Fragen stehen unter „Fragen aus dem Gespräch“, nicht als stille Annahmen.' },
       { id: 'backlog-reihenfolge', text: 'Die Reihenfolge ist begründet: zuerst, was Slice 1 bis zum Höhepunkt der Usage Story braucht, dann das Riskanteste; wo ihr vom Bauchgefühl abweicht, steht der Grund im Issue, das ihr vorzieht.' },
-      { id: 'backlog-erzaehlt', text: 'Jedes Issue haben die beiden anderen erzählt bekommen; ihre Fragen und eure Antworten stehen im Issue.' },
+      { id: 'backlog-erzaehlt', text: 'Jeden Entwurf von Claude habt ihr gelesen und in euren Worten korrigiert, bevor es ihn in Linear angelegt hat; Rückfragen und Antworten stehen als erster Kommentar im Issue.' },
     ],
     ki: 'Prüft INVEST und ob die Reihenfolge Outcome und Risiko folgt – schlägt keine Issues vor und ändert keins.',
     quelle: 'Jeff Patton, User Story Mapping (O’Reilly 2014), Kap. 2, 4, 6–12; Bill Wake, INVEST in Good Stories (2003); Mike Cohn, Agile Estimating and Planning (2005), Kap. 9; Ron Jeffries, The Nature of Software Development (2015), S. 13, 36, 84–87; Vasco Duarte, NoEstimates (2016), S. 42–43, 71',
   },
   {
-    slug: 'akzeptanzkriterien', name: 'Akzeptanzkriterien', tag: 5, dauer: 45, prueflisteStand: 2,
+    slug: 'akzeptanzkriterien', name: 'Akzeptanzkriterien', tag: 5, dauer: 35, prueflisteStand: 3,
     frage: 'Woran prüfen wir, dass ein Issue fertig ist – und wie zeigen wir es im Review?',
     braucht: ['issues', 'brief', 'team'], ergibt: ['kriterien'],
     pruefliste: [
@@ -471,7 +471,7 @@ export const METHODEN: Methode[] = [
       { id: 'akzeptanzkriterien-zeigbar', text: 'Jedes Kriterium lässt sich zeigen – im Browser am Handy oder als Zeile in der Tabelle –, und unter „Fertig, wenn“ steht, womit und mit welchen Daten ihr es im Review vorführt.' },
       { id: 'akzeptanzkriterien-ki', text: 'Hat das Produkt eine KI-Funktion: Es gibt eine Liste von Eingaben mit erwartetem Verhalten, Grenzfälle eingeschlossen, und eine Schwelle „x von y“.' },
     ],
-    ki: 'Ergänzt höchstens drei Fehler- oder Grenzfälle als Gegeben/Wenn/Dann – nachdem ihr zu dritt den Normalfall und eure Was-wenn-Fälle geschrieben habt.',
+    ki: 'Spielt die Testerin, wenn ihr allein seid, und schlägt höchstens drei Fehler- oder Grenzfälle vor – nachdem ihr den Normalfall allein und eure Was-wenn-Fälle zu zweit geschrieben habt; ins Issue schreibt es erst nach eurem Okay.',
     quelle: 'Jeff Patton, User Story Mapping (O’Reilly 2014), Kap. 6, 7, 11, 12, 16; Dan North, Introducing BDD (2006); Cucumber, Gherkin Reference; Bill Wake, INVEST (2003); Jeffries (2015), S. 44; Cohn (2005), S. 222; Duarte (2016), S. 70–71; Evals als Ergänzung des Kurses nach Anthropic, Define success criteria and build evaluations',
   },
   {

@@ -10,6 +10,8 @@ import Folie from '../../components/Folie.astro';
 import Timer from '../../components/Timer.astro';
 import MiroLink from '../../components/MiroLink.astro';
 import MiroFrame from '../../components/MiroFrame.astro';
+import Schritte from '../../components/Schritte.astro';
+import { bild } from '../../components/anleitung-bilder';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -34,21 +36,22 @@ Das Repo ist rot, wenn es leihbar, prop-calc oder schichtplan heißt, wenn sein 
 
 3. Linear. Lies über den Linear-MCP, womit du verbunden bist: Workspace, mein Benutzername, Teams mit Kürzel. Erwartet sind der Workspace „Leihbar Team“ und das Team „Innolab“ mit dem Kürzel INN. Das Team LEI stammt aus dem Coding-Kurs und ist heute nicht gemeint. Such im Team INN das Projekt, dessen Lead ich bin; sein Name beginnt mit „Produkt“. Findest du keines oder mehrere, zeig mir alle Projekte im Team INN und frag, welches meines ist. Prüf, ob es im Team INN den Status „In Review“ gibt. Gibt es keinen Linear-MCP oder bin ich nicht angemeldet, schreib das in die Tabelle und mach weiter.
 
-4. Dateien. Gibt es docs/LINEAR.md und docs/INNOLAB.md? Stehen in CLAUDE.md die Zeilen „@docs/LINEAR.md“ und „@docs/INNOLAB.md“? Steht in docs/BACKLOG.md eine Zeile, die mit „Issues: Linear ·“ beginnt, und was steht sonst dort? Gibt es .env.local mit Einträgen für Supabase? Nenn nur die Namen der Einträge, nie die Werte. Gibt es noch keine, ist das kein Fehler: Das Supabase-Projekt kommt später am Tag.
+4. Dateien. Gibt es docs/LINEAR.md und docs/INNOLAB.md, und beginnt docs/INNOLAB.md mit „# Innolab“? Steht direkt unter der ersten Überschrift von CLAUDE.md der Satz „In diesem Repo gilt docs/INNOLAB.md …“, und stehen dort die Zeilen „@docs/LINEAR.md“ und „@docs/INNOLAB.md“? Aus der Vorlage ndu-innolab-projekt ist das alles schon da. Steht in docs/BACKLOG.md eine Zeile, die mit „Issues: Linear ·“ beginnt, und was steht sonst dort? Gibt es .env.local mit Einträgen für Supabase? Nenn nur die Namen der Einträge, nie die Werte. Gibt es noch keine, ist das kein Fehler: Das Supabase-Projekt kommt später am Tag.
 
 5. Werkstatt. Gibt es den Connector „ndu-werkstatt“, ruf die Übersicht meiner Mappe auf und sag, ob etwas zurückkommt. Fehlt er, schreib das in die Tabelle.
 
 6. Zeig mir eine Tabelle mit einer Zeile je Punkt (Repo mit seinem Namen, GitHub, Collaborator, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md, docs/INNOLAB.md, Supabase-Einträge, Werkstatt) und „grün“ oder „rot“ mit einem Halbsatz. Team INN ist grün, wenn du das Team siehst und es dort den Status „In Review“ gibt. Darunter, was du ändern würdest:
 - docs/BACKLOG.md: Die Überschrift bleibt. Darunter genau die Zeile „Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]“ und darunter die Adresse des Projekts. Was sonst in der Vorlage stand, entfällt.
-- docs/LINEAR.md: nur wenn die Datei fehlt, holst du sie aus der Kurs-Vorlage: curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md
-- docs/INNOLAB.md: holst du immer neu von der Kurs-Website: curl -fsSL ${INNOLAB_URL} -o docs/INNOLAB.md – danach muss die erste Zeile mit „# Innolab“ beginnen; sonst ist docs/INNOLAB.md rot.
-- CLAUDE.md: Direkt unter die erste Überschrift setzt du, falls er fehlt, den Satz „In diesem Repo gilt docs/INNOLAB.md; wo sie CLAUDE.md oder docs/LINEAR.md widerspricht, gilt docs/INNOLAB.md.“ Fehlen die Zeilen „@docs/LINEAR.md“ oder „@docs/INNOLAB.md“, setzt du sie zu den anderen Zeilen, die mit „@“ beginnen. Unter „Projektstruktur“ kommt die Zeile „docs/INNOLAB.md — Regeln für das Innolab (gehen vor)“. Ältere Fassungen sprechen an zwei Stellen nur von docs/BACKLOG.md; findest du sie, passt du sie an: „setzt du es im Backlog auf 🔧 in Arbeit“ wird „setzt du es auf in Arbeit (in docs/BACKLOG.md 🔧, in Linear In Progress)“, und „Akzeptanzkriterien aus docs/BACKLOG.md sind die Definition of Done“ wird „Die Akzeptanzkriterien des Issues – aus docs/BACKLOG.md oder aus Linear (siehe docs/LINEAR.md) – sind die Definition of Done“. Sonst änderst du dort nichts.
+- docs/LINEAR.md, docs/INNOLAB.md und CLAUDE.md: Ist alles aus Schritt 4 schon da, sind sie grün, und du änderst an ihnen nichts. Nur was fehlt (ein Repo aus der älteren Vorlage), holst du nach:
+  - docs/LINEAR.md fehlt: curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-innolab-projekt/main/docs/LINEAR.md -o docs/LINEAR.md
+  - docs/INNOLAB.md fehlt oder beginnt nicht mit „# Innolab“: curl -fsSL ${INNOLAB_URL} -o docs/INNOLAB.md – danach muss die erste Zeile mit „# Innolab“ beginnen; sonst ist docs/INNOLAB.md rot.
+  - In CLAUDE.md fehlt etwas: Direkt unter die erste Überschrift kommt der Satz „In diesem Repo gilt docs/INNOLAB.md; wo sie CLAUDE.md oder docs/LINEAR.md widerspricht, gilt docs/INNOLAB.md.“ Fehlende Zeilen „@docs/LINEAR.md“ oder „@docs/INNOLAB.md“ setzt du zu den anderen Zeilen, die mit „@“ beginnen. Unter „Projektstruktur“ kommt die Zeile „docs/INNOLAB.md — Regeln für das Innolab (gehen vor)“. Sonst änderst du dort nichts.
 - docs/ENTSCHEIDUNGEN.md: eine Zeile mit dem heutigen Datum: „Issues liegen in Linear, Team INN, Projekt [Name]; es gilt docs/INNOLAB.md“.
 Ist das Repo, die Linear-Verbindung oder mein Projekt rot, schlägst du keine Änderung vor. Dann warte auf mein Okay.
 
-7. Nach meinem Okay: Ändere genau diese Dateien, committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“. In Linear legst du nichts an.
+7. Nach meinem Okay: Ändere genau die Dateien, die du vorgeschlagen hast, committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“. In Linear legst du nichts an.
 
-8. Deine letzte Zeile ist entweder „Alles grün: Leihbar Team · INN · [Projekt]“ oder „Hängt bei: [Punkt]“. „Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md und docs/INNOLAB.md grün sind; die beiden Dateien zählen auch als grün, wenn du sie nach meinem Okay geholt hast. Collaborator, Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf – steht dort rot oder „nicht prüfbar“, schreib es als Hinweis unter die letzte Zeile. Die letzte Zeile lese ich laut vor.
+8. Deine letzte Zeile ist entweder „Alles grün: Leihbar Team · INN · [Projekt]“ oder „Hängt bei: [Punkt]“. „Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md und docs/INNOLAB.md grün sind; die beiden Dateien zählen auch als grün, wenn du sie nach meinem Okay nachgeholt hast. Collaborator, Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf – steht dort rot oder „nicht prüfbar“, schreib es als Hinweis unter die letzte Zeile. Die letzte Zeile lese ich laut vor.
 
 Sprache: Deutsch, einfache Worte.`;
 
@@ -122,12 +125,12 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <h2 id="ablauf">Ablauf</h2>
   <div class="schedule" data-kurstag="2026-12-12">
     <Block time="09:15–09:25" type="plenum" title="Wie würdet ihr testen?" href="#debrief">Ein Gespräch je Person über Karte E1: worauf ihr wettet, wie ihr es prüfen würdet, was euch umstimmt.</Block>
-    <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, ein neues Repo aus der Vorlage, Claude Code, Linear und der Start-Check – bis „Alles grün“.</Block>
+    <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
     <Block time="10:10–10:25" type="uebung" title="Definition of Done & Mess-Ereignis" href="#dod">Vier feste Zeilen; je Person das eigene Mess-Ereignis auf Miro.</Block>
     <Block time="10:25–10:35" type="pause" title="Pause" />
     <Block time="10:35–11:15" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 auf Miro nummerieren, Claude entwirft die Issues, ihr prüft sie in Linear.</Block>
     <Block time="11:15–11:50" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Normalfall in Stichworten, „Was wäre, wenn?“ zu zweit, Claude schreibt die Kriterien ins Issue.</Block>
-    <Block time="11:50–12:15" type="uebung" title="Technik, Vercel und Datenbank" href="#technik">Technik-Entscheidung, die leere App ins Netz, das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
+    <Block time="11:50–12:15" type="uebung" title="Technik und Datenbank" href="#technik">Technik-Entscheidung und das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
     <Block time="12:15–13:15" type="pause" title="Mittagspause" />
     <Block time="13:15–14:25" type="uebung" title="Design" href="#design-system">Ab jetzt mit Opus: Design-System in Claude Design, dann der Weg bis zum Höhepunkt als klickbarer Entwurf.</Block>
     <Block time="14:25–14:30" type="uebung" title="Sprint-Ziel" href="#sprint">Ein Satz in Linear: was bis Tag 6 jemand am Handy kann.</Block>
@@ -140,16 +143,17 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
 
   <h2 id="alles-da">Habt ihr alles?</h2>
   <p>Am Ende des Einrichtens, um 10:10, sagt jede*r eine Zeile laut in der Besprechung: „alles grün“ oder „hängt bei …“ – keine Runde im Chat.</p>
-  <Checklist id="il-tag5-alles-da-v2" items={[
+  <Checklist id="il-tag5-alles-da-v3" items={[
     '<strong>Teams:</strong> Ihr seid in der Besprechung, Mikro und Bildschirm-Teilen gehen.',
     '<strong>Miro:</strong> Das Board ist offen; ihr findet „T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“, „T4 · 6 · Prototyp · Produkt n“, „T4 · 3 · Annahmen der Idee“ mit eurer Karte E1 und „T4 · 8 · Lernkarten · Produkt n“.',
     '<strong>Werkstatt:</strong> Eure <a href="/innolab/mappe">Mappe</a> geht auf; den Produkt-Brief braucht ihr beim Einrichten.',
-    '<strong>Repo:</strong> Ein neues Repo aus der Vorlage für euer Produkt; VS Code zeigt es, Markus ist als Collaborator eingeladen.',
+    '<strong>Repo:</strong> Ein neues Repo aus der Vorlage <code>ndu-innolab-projekt</code> für euer Produkt; VS Code zeigt es, Markus ist als Collaborator eingeladen.',
+    '<strong>App:</strong> Sie läuft lokal in eurem Browser und unter ihrer <code>….vercel.app</code>-Adresse am Handy.',
     '<strong>Claude Code:</strong> Im Terminal läuft <code>claude</code>, im Startbild steht „Claude Pro“.',
     '<strong>Linear:</strong> Der <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> zeigt links das Team „Innolab“ und euer Projekt „Produkt n · …“.',
     '<strong>Start-Check:</strong> Claude meldet „Alles grün“ – diese Zeile sagt ihr laut.',
     '<strong>Figma:</strong> Habt ihr Screens in Figma, ist die Datei mit Markus geteilt (Leserechte).',
-    '<strong>Bis zur Mittagspause:</strong> Die App ist auf Vercel und am Handy erreichbar; auf supabase.com gibt es ein neues Projekt für euer Produkt (sind beide alten aus dem Oktober aktiv, eins pausieren, nicht löschen).',
+    '<strong>Bis zur Mittagspause:</strong> Auf supabase.com gibt es ein neues Projekt für euer Produkt (sind beide alten aus dem Oktober aktiv, eins pausieren, nicht löschen).',
   ]} />
 
   <h2 id="faden">Vom Entdecken zum Liefern</h2>
@@ -178,15 +182,17 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Was würde euch umstimmen?</strong> Die Schwelle, festgelegt vorher.</li>
       <li data-schritt><strong>Das Mess-Ereignis von Slice 1:</strong> Beantwortet es dieselbe Frage oder eine andere?</li>
     </ol>
+    <p class="nur-beamer small">Höchstens 5 Minuten je Person.</p>
     <div class="nur-handout">
-      <p><strong>Warum ein Gespräch statt eines Debriefs:</strong> E1 und E2 laufen in diesem Kurs nicht. Das Gespräch übt, einen Test zu entwerfen, bevor man ihn braucht: etwa fünf Minuten je Person, Markus fragt nach. Slice 1 baut ihr heute ohne Beleg für eure riskanteste Annahme – das ist eine offene Entscheidung, kein Fehler. Sagt sie laut, damit ihr später wisst, worauf euer Produkt noch wartet.</p>
+      <p><strong>Warum ein Gespräch statt eines Debriefs:</strong> E1 und E2 laufen in diesem Kurs nicht. Das Gespräch übt, einen Test zu entwerfen, bevor man ihn braucht: höchstens fünf Minuten je Person, Markus fragt nach. Slice 1 baut ihr heute ohne Beleg für eure riskanteste Annahme – das ist eine offene Entscheidung, kein Fehler. Sagt sie laut, damit ihr später wisst, worauf euer Produkt noch wartet.</p>
       <p><strong>Zu 2:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Ein Test, bei dem Menschen etwas tun, in einer echten Situation, mit einem Einsatz, sagt mehr als eine Befragung. <strong>Zu 3:</strong> Die Schwelle legt ihr vorher fest – Thomke nennt das „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ ({THOMKE}, S. 86); auf eurer Karte ist das die Zeile „Wir entscheiden vorher“. Wer die Schwelle erst nach dem Ergebnis setzt, findet immer eine passende. Legt ihr im Gespräch eine fest, schreibt sie als Zeile unter eure Karte E1.</p>
       <p><strong>Zu 4:</strong> Euer Mess-Ereignis (nächste Folien) zählt, was Menschen in Slice 1 tun. Das kann dieselbe Annahme prüfen wie E1 – oder eine andere. Beides ist erlaubt; ihr solltet nur wissen, welches von beiden.</p>
     </div>
   </Folie>
 
-  {/* 09:25–10:10 Einrichten, vier Folien: Claude Pro → Repo → Linear mit Start-Check. Bis 10:10 nur bis „Alles grün“;
-      Technik, Vercel und Datenbank kommen im Puffer um 11:50. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
+  {/* 09:25–10:10 Einrichten, vier Folien: Claude Pro (10) → Repo aus ndu-innolab-projekt (20) → App lokal und auf Vercel (5)
+      → Linear mit Start-Check (10). Fertig: localhost im eigenen Browser, ….vercel.app am Handy, „Alles grün“. Technik und
+      Datenbank kommen im Puffer um 11:50. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
   <Folie>
     <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen</h2>
     <p class="folie-satz">Alle zugleich – ab heute braucht ihr Claude Code, und dafür Pro.</p>
@@ -207,15 +213,22 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <h2 id="repo">Ein Repo für euer Produkt</h2>
     <p class="folie-satz">Neu aus der Vorlage – nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“.</p>
     <ol class="gross" start="3">
-      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-projekt" target="_blank" rel="noopener">markesdo/ndu-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich (<a href="/neues-projekt#repo">wie</a>). <Timer minuten={20} /></li>
+      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
       <li data-schritt><strong>Setup-Skript mit dem Repo-Namen</strong> im Terminal (<a href="/neues-projekt#holen">Zeile für den Mac</a>).</li>
       <li data-schritt><strong>Markus einladen:</strong> <em>Settings → Collaborators</em> → <code>markesdo</code> (<a href="/setup#collaborator">wie</a>).</li>
       <li data-schritt><strong>Claude Code:</strong> im Terminal <code>claude</code>, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
       <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
     </ol>
-    <p class="nur-beamer small">Weiter: Linear einrichten.</p>
+    <p class="nur-beamer small">Weiter: die App lokal und im Netz.</p>
     <div class="nur-handout">
-      <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Wie im Coding-Kurs: <a href="/neues-projekt#repo">Neues Repo aus der Vorlage</a>, dann <a href="/neues-projekt#holen">das Repo öffnen</a> mit dem Setup-Skript. Die Zeile braucht am Ende den <strong>Namen eures neuen Repos</strong>; ohne ihn holt das Skript wieder Leihbar. Das Skript erledigt GitHub-Anmeldung, Klonen, Pakete und Plugins und öffnet VS Code mit dem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
+      <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Die Vorlage heißt <strong><code>ndu-innolab-projekt</code></strong>: Sie ist die Projekt-Vorlage aus dem Coding-Kurs plus die Innolab-Regeln für Claude (<code>docs/INNOLAB.md</code>) und die Erlaubnisse, die Claude heute braucht.</p>
+      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs; die Bilder stammen von dort und zeigen noch die alte Vorlage <code>ndu-projekt</code>. Achtet auf den Namen: Bei euch steht überall <code>ndu-innolab-projekt</code>.</p>
+      <Schritte id="innolab-repo" nummer="3" steps={[
+        { img: bild('setup/projekt-1-template'), alt: 'Template-Repository auf GitHub mit grünem Button „Use this template“ (im Bild die ältere Vorlage ndu-projekt)', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen – im Bild steht noch <code>ndu-projekt</code>, bei euch <code>ndu-innolab-projekt</code>. Oben rechts <em>Use this template</em>.', marks: [{ x: 1168, y: 104, w: 128, h: 32 }] },
+        { img: bild('setup/projekt-2-menue'), alt: 'Menü mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 1122, y: 143, w: 166, h: 30 }] },
+        { img: bild('setup/projekt-3-formular'), alt: 'Formular „Create a new repository“ mit Name, „… is available“, Sichtbarkeit Public und Button „Create repository“ (im Bild die ältere Vorlage)', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>; steht sie bei euch, zurück zu Schritt 1. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 598, y: 357, w: 466, h: 34, n: 1 }, { x: 946, y: 588, w: 105, h: 34, n: 2 }, { x: 934, y: 653, w: 131, h: 34, n: 3 }] },
+      ]} />
+      <p><strong>Repo öffnen</strong> wie im Coding-Kurs (<a href="/neues-projekt#holen">das Repo öffnen</a>) mit dem Setup-Skript. Die Zeile braucht am Ende den <strong>Namen eures neuen Repos</strong>; ohne ihn holt das Skript wieder Leihbar. Das Skript erledigt GitHub-Anmeldung, Klonen, Pakete und Plugins und öffnet VS Code mit dem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
       <p><strong>Markus einladen</strong> (<a href="/setup#collaborator">Setup Schritt 8</a>): im neuen Repo <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → <code>markesdo</code>. Damit sieht er eure Pull Requests und kann helfen.</p>
       <p><strong>Claude Code:</strong> im Terminal von VS Code <code>claude</code>. Fragt Claude nach der Anmeldung: <em>Claude account with subscription</em>, im Browser mit demselben Konto anmelden, <em>Authorize</em> (<a href="/setup#claude-code-browser">wie</a>). Im Startbild steht „Claude Pro“. Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet, und das schont euer Kontingent. Ab 13:15 stellt ihr auf Opus um. Fehlt Claude Code noch auf eurem Mac, startet das <a href="/setup#lokal-schnellweg">Setup-Skript</a> (15–25 Minuten) und sagt es sofort.</p>
       <p><strong>Produkt einrichten:</strong> Öffnet eure <a href="/innolab/mappe">Mappe</a> in der Werkstatt, kopiert den Text eures Produkt-Briefs und fügt ihn unter den Prompt. Claude schreibt daraus <code>docs/PRODUKT.md</code> und setzt euren Produktnamen statt „Mein Projekt“ ein – erst nach eurem Okay. Danach gebt ihr <code>/ndu-commit</code> ein.</p>
@@ -224,18 +237,34 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   </Folie>
 
   <Folie>
+    <h2 id="vercel">Eure App: lokal und im Netz</h2>
+    <p class="folie-satz">Solange die App fast leer ist, wisst ihr: Sie läuft bei euch und im Netz, bevor etwas kaputt gehen kann.</p>
+    <ol class="gross" start="8">
+      <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>). <Timer minuten={5} /></li>
+      <li data-schritt><strong>Vercel:</strong> <em>Add New… → Project</em> → bei eurem neuen Repo <em>Import</em> → <em>Deploy</em>.</li>
+      <li data-schritt><strong>Am Handy öffnen:</strong> die <code>….vercel.app</code>-Adresse aus <em>Domains</em>.</li>
+    </ol>
+    <p class="nur-beamer small">Weiter: Linear einrichten.</p>
+    <div class="nur-handout">
+      <p><strong>Lokal:</strong> Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen, <code>npm run dev</code>, dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code> – wie im Coding-Kurs, <a href="/neues-projekt#starten">Schritt 3 „App starten“</a>. Ihr seht die leere Startseite; nach „Produkt einrichten“ steht dort euer Produktname. Das Terminal mit <code>npm run dev</code> bleibt offen.</p>
+      <p><strong>Vercel:</strong> Euer GitHub-Konto ist seit dem Coding-Kurs mit Vercel verbunden. Auf vercel.com mit demselben Konto: <em>Add New…</em> → <em>Project</em> → in der Liste euer neues Repo → <em>Import</em>. Vercel erkennt Next.js; Environment Variables gibt es noch keine → <em>Deploy</em>. Nach ein, zwei Minuten: <em>Continue to Dashboard</em>; unter <em>Domains</em> steht die öffentliche Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live. Fehlt euer Repo in der Liste oder klappt der Import nicht: der Prompt „Deploy durch Claude“ aus dem Coding-Kurs (<a href="/neues-projekt#deploy-frueh">Schritt 5 „Die leere App ins Netz“</a>) – Claude legt ein neues Vercel-Projekt mit dem Namen eures Repos an und fasst Leihbar nicht an.</p>
+      <p><strong>Deployment Protection:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Nur die Vorschau eines Pull Requests kann eine Anmeldung bei Vercel verlangen – dann auf vercel.com euer neues Projekt → <em>Settings</em> → <em>Deployment Protection</em> → <em>Vercel Authentication</em> aus → <em>Save</em> (wie an Coding-Tag 3). Sonst könnt ihr die Vorschau am Handy nicht prüfen.</p>
+    </div>
+  </Folie>
+
+  <Folie>
     <h2 id="linear-einrichten">Dann: Linear einrichten</h2>
     <p class="folie-satz">Team und Projekte stehen schon – ihr verbindet nur noch Claude Code und euer Repo damit.</p>
-    <ol class="gross" start="8">
+    <ol class="gross" start="11">
       <li data-schritt><strong>Linear im Browser:</strong> Konten habt ihr aus dem Coding-Kurs. <a href="https://linear.app/leihbar-team/team/INN/projects">Team „Innolab“ öffnen</a> – ihr seht euer Projekt „Produkt n · …“.</li>
       <li data-schritt><strong>Claude mit Linear verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:linear:linear</em> → <em>Authenticate</em>. Workspace: „Leihbar Team“ (<a href="/konzepte/linear#verbinden">wie</a>).</li>
       <li data-schritt><strong>Start-Check im neuen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={10} /></li>
     </ol>
-    <p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“ und nur das betroffene Fenster teilen.</p>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> in eurem Browser und die <code>….vercel.app</code>-Adresse am Handy aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
     <div class="nur-handout">
-      <p><strong>Warum jetzt:</strong> Der Prompt „Issues aus Slice 1“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay. Dazu holt der Start-Check die Innolab-Regeln nach <code>docs/INNOLAB.md</code> (<a href={INNOLAB_URL}>so sehen sie aus</a>): wie Claude ein Issue aus Linear umsetzt, wo es anhält und wann es mergt. Sie gehen vor, wo <code>CLAUDE.md</code> etwas anderes sagt.</p>
+      <p><strong>Warum jetzt:</strong> Der Prompt „Issues aus Slice 1“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay. Die Innolab-Regeln in <code>docs/INNOLAB.md</code> (<a href={INNOLAB_URL}>so sehen sie aus</a>) bringt die Vorlage schon mit: wie Claude ein Issue aus Linear umsetzt, wo es anhält und wann es mergt. Sie gehen vor, wo <code>CLAUDE.md</code> etwas anderes sagt. Der Start-Check meldet sie nur grün; fehlen sie (ein Repo aus der älteren Vorlage), holt er sie nach eurem Okay nach.</p>
       <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten.</p>
-      <p><strong>Start-Check:</strong> Claude liest zuerst nur, nennt den Namen eures Repos, zeigt eine Tabelle und was es in fünf Dateien ändern würde, und wartet auf euer Okay. Ist es das falsche Repo (Leihbar, ein anderes aus dem Coding-Kurs oder der Werkstatt-Ordner), ändert es nichts. Für die Prüfung, ob Markus eingeladen ist, fragt Claude um Erlaubnis für <code>gh</code> – „Ja“. Danach committet es nur diese Dateien und pusht sie zu GitHub. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr um 10:10 laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Ein Supabase-Projekt braucht ihr dafür noch nicht.</p>
+      <p><strong>Start-Check:</strong> Claude liest zuerst nur, nennt den Namen eures Repos, zeigt eine Tabelle und was es ändern würde – bei einem Repo aus der Innolab-Vorlage nur <code>docs/BACKLOG.md</code> und <code>docs/ENTSCHEIDUNGEN.md</code> –, und wartet auf euer Okay. Ist es das falsche Repo (Leihbar, ein anderes aus dem Coding-Kurs oder der Werkstatt-Ordner), ändert es nichts. Für die Prüfung, ob Markus eingeladen ist, fragt Claude um Erlaubnis für <code>gh</code> – „Ja“. Danach committet es nur diese Dateien und pusht sie zu GitHub. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr um 10:10 laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Ein Supabase-Projekt braucht ihr dafür noch nicht.</p>
       <Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>
     </div>
   </Folie>
@@ -258,7 +287,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 11:50–12:15 Puffer: Technik-Entscheidung → Vercel → Datenbank. Von akzeptanzkriterien (FooterNav next) hierher; ←
+  {/* 11:50–12:15 Puffer: Technik-Entscheidung → Datenbank (Vercel ist seit 11.12. abends Teil des Einrichtens). Von akzeptanzkriterien (FooterNav next) hierher; ←
       führt zurück zur letzten Folie dort. Wer im Einrichten hängt, holt es jetzt nach. */}
   <Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">
     <h2 id="technik">Technik-Entscheidung: was euer Produkt zusätzlich braucht</h2>
@@ -268,26 +297,11 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Ihr entscheidet</strong> je Dienst eine Möglichkeit – etwa ein KI-Modell für Vorschläge, E-Mail-Versand, ein QR-Code.</li>
       <li data-schritt><strong>Claude schreibt es</strong> in <code>docs/ENTSCHEIDUNGEN.md</code> und pusht; installiert wird erst im Issue.</li>
     </ol>
-    <p class="nur-beamer small">Weiter: die leere App ins Netz.</p>
+    <p class="nur-beamer small">Weiter: die Datenbank.</p>
     <div class="nur-handout">
       <p><strong>Warum der Stack fest ist:</strong> Next.js, Supabase und Vercel kommen aus der Vorlage. Das Setup-Skript, alle Prompts dieses Kurses und die Innolab-Regeln in <code>docs/INNOLAB.md</code> rechnen mit genau diesem Stack – eine freie Wahl gibt es darum nicht. Entschieden wird nur, was euer Produkt darüber hinaus braucht: etwa ein KI-Modell über eine API, E-Mail-Versand, einen QR-Code oder eine Karte. Braucht euer Slice 1 nichts davon, ist die Entscheidung ein Satz – auch der kommt ins Log.</p>
       <p><strong>Warum vorher:</strong> Ein externer Dienst kostet ein Konto, manchmal Geld, und fast immer einen Schlüssel. Entscheidet ihr das bewusst, mit Grund, baut Claude nicht nebenbei einen Dienst ein, den ihr nicht kennt. Die Innolab-Regeln verbieten Claude genau das: Kein neuer externer Dienst, kein Paket dafür und kein Schlüssel ohne Eintrag in <code>docs/ENTSCHEIDUNGEN.md</code>. <strong>Schlüssel</strong> gehören nur in <code>.env.local</code> und in die Environment Variables bei Vercel – nie in den Code und nie mit <code>export</code> im Terminal. Fürs Entscheiden reicht Sonnet.</p>
       <Prompt label="Technik-Entscheidung · Claude Code" note="Claude installiert und legt nichts an. Erst nach eurer Entscheidung schreibt es docs/ENTSCHEIDUNGEN.md.">{TECHNIK}</Prompt>
-    </div>
-  </Folie>
-
-  <Folie>
-    <h2 id="vercel">Die leere App ins Netz</h2>
-    <p class="folie-satz">Solange die App fast leer ist: Dann wisst ihr, dass der Weg ins Netz geht, bevor etwas kaputt gehen kann.</p>
-    <ol class="gross">
-      <li data-schritt><strong>Prompt „Deploy durch Claude“</strong> aus dem Coding-Kurs (<a href="/neues-projekt#deploy-frueh">hier</a>), vorher <code>/clear</code>. <Timer minuten={5} /></li>
-      <li data-schritt><strong>Am Handy öffnen:</strong> Ihr seht euren Produktnamen, nicht „Mein Projekt“ und nicht Leihbar.</li>
-      <li data-schritt><strong>Deployment Protection aus:</strong> auf vercel.com euer Projekt → Settings → Deployment Protection.</li>
-    </ol>
-    <p class="nur-beamer small">Weiter: die Datenbank.</p>
-    <div class="nur-handout">
-      <p><strong>Deploy:</strong> Wie im Coding-Kurs, <a href="/neues-projekt#deploy-frueh">Schritt 5 „Die leere App ins Netz“</a>: den Prompt dort kopieren. Claude legt ein neues Vercel-Projekt mit dem Namen eures Repos an, verbunden mit genau diesem Repo; ein bestehendes Projekt wie Leihbar fasst es nicht an. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
-      <p><strong>Deployment Protection:</strong> auf vercel.com euer neues Projekt → <em>Settings</em> → <em>Deployment Protection</em> → <em>Vercel Authentication</em> aus → <em>Save</em> (wie an Coding-Tag 3). Sonst verlangt jede Vorschau eines Pull Requests eine Anmeldung bei Vercel, und ihr könnt sie am Handy nicht prüfen.</p>
     </div>
   </Folie>
 
@@ -299,6 +313,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Supabase-MCP</strong> für dieses Projekt, Claude neu starten (<a href="/neues-projekt#datenbank-mcp">7b</a>).</li>
       <li data-schritt><strong><code>.env.local</code></strong> mit den neuen Werten (<a href="/neues-projekt#datenbank-env">7c</a>), dieselben bei Vercel (<a href="/neues-projekt#datenbank-vercel">7d</a>).</li>
       <li data-schritt><strong>Prüffrage:</strong> Claude nennt euer neues Projekt, noch ohne Tabellen.</li>
+      <li data-schritt><strong><code>/ndu-commit</code>:</strong> die geänderte <code>.mcp.json</code> ins Repo.</li>
     </ol>
     <div class="nur-handout">
       <p>Den Weg kennt ihr aus dem Coding-Kurs (Tag 2, Übung 3b); er steht auf <a href="/neues-projekt#datenbank">Neues Projekt, Schritt 7 a–d</a>. Neu ist nur: Euer neues Repo braucht ein <strong>neues</strong> Supabase-Projekt und eine <strong>neue</strong> MCP-Verbindung. Der Befehl aus dem <em>Connect</em>-Dialog des neuen Projekts gilt nur für diesen Ordner (er steht danach in <code>.mcp.json</code> des Repos): Claude beenden, Befehl einfügen, <code>claude</code> neu starten, <em>Use this MCP server</em>, dann <code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>.</p>
@@ -309,6 +324,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
         <li><strong>Nach dem Neustart</strong> von Claude läuft wieder das Standardmodell. Ab 13:15 also erneut <code>/model opus</code>.</li>
         <li><strong>Braucht euer Produkt Fotos oder Dateien,</strong> legt Claude den Speicher (Supabase Storage) über den MCP an – erst nach eurem Okay, wie jede Änderung an der Datenbank. Laden Menschen ohne Login hoch, prüft Claude die Regeln dafür (Row Level Security und Storage-Regeln) mit euch.</li>
         <li><strong>Schlüssel für einen externen Dienst</strong> (etwa ein KI-Modell) gehören nur in <code>.env.local</code> und in die Environment Variables bei Vercel – nie in den Code, nie mit <code>export</code> im Terminal.</li>
+        <li><strong>Zum Schluss <code>/ndu-commit</code>:</strong> Der neue MCP-Eintrag steht in <code>.mcp.json</code>, und die gehört ins Repo. Bleibt sie liegen, sieht Claude beim nächsten Issue eine Änderung, die nicht committet ist; die Innolab-Regeln lassen es dann nur diese Datei committen.</li>
         <li><strong>Nicht fertig bis 12:15?</strong> Dann nach dem Mittag, spätestens vor dem ersten Issue, das etwas speichert. Die Innolab-Regeln lassen Claude vorher prüfen, ob der Supabase-MCP mit dem Projekt dieses Repos verbunden ist, und schicken euch sonst hierher.</li>
       </ul>
     </div>
@@ -395,13 +411,13 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <div class="nur-handout">
       <p><strong>Reihenfolge:</strong> zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt. Dann das Issue mit eurem Höhepunkt oder dem größten Risiko; das Mess-Ereignis baut ihr mit dem ersten Issue, das seinen Schritt enthält. Kein Wegwerf-Branch: ein Branch je Issue, ein Pull Request. An Tag 4 habt ihr den Ablauf auf Papier gebaut; heute baut Claude Code die echte Version. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185) – bei euch wird daraus Slice 1 selbst.</p>
       <p><strong>Die sieben Schritte:</strong> 1. Ihr wählt in Linear im Browser die nächste Kennung aus der Zeile „Reihenfolge:“ in der Projektbeschreibung. 2. Nachmittags <code>/model opus</code>; mit <code>/usage</code> seht ihr, wie viel vom Kontingent schon verbraucht ist. 3. Prompt 1, beim ersten Issue mit Oberfläche mit dem privaten Link aus Claude Design. Claude prüft, ob ihr auf <code>main</code> seid, liest Issue und Projektbeschreibung und zeigt in höchstens sechs Zeilen den Plan: Screens, Knöpfe, wie es jedes Kriterium belegt, offene Fragen. <strong>Halt.</strong> Stimmt der Plan nicht, sagt es – Claude baut erst nach „Okay“. 4. Prompt 2: Claude baut auf einem Branch, prüft Lint und Build, macht bei Login, Datenbank oder Formular selbst die strenge Prüfung wie <code>/ndu-review</code>, öffnet den Pull Request, setzt das Issue auf In Review, schreibt die Belege als Kommentar und nennt die Vorschau-Adresse. <strong>Halt.</strong> 5. Ihr öffnet die Vorschau am Handy und geht die Kriterien einzeln durch. Was nicht stimmt, sagt ihr mit den Worten eurer Screens: „Der Knopf ‚Weiter‘ auf dem Screen ‚Auswahl‘ führt nicht zur Bestätigung – bitte so ändern, sonst nichts.“ 6. Prompt 3: Claude mergt, wartet auf den Deploy, prüft die Live-Adresse, setzt Done und nennt das nächste Issue. 7. Ihr öffnet die Live-Adresse, seht <code>/usage</code> an, dann <code>/clear</code> – das nächste Issue beginnt in einem frischen Gespräch.</p>
-      <p><strong>Erlaubnis:</strong> Für <code>git push</code> und <code>gh pr …</code> fragt Claude im Terminal um Erlaubnis – „Ja“ genügt, „immer“ ist nicht nötig. Dreht sich Claude zweimal am selben Fehler im Kreis: Markus rufen. <strong>Speichert ein Issue Daten</strong> und ist die Datenbank noch nicht verbunden: erst die Folie <a href="#datenbank">Datenbank</a>.</p>
+      <p><strong>Erlaubnis:</strong> In der Innolab-Vorlage pusht Claude, öffnet den Pull Request und mergt, ohne zu fragen. Kommt doch eine Frage – etwa wenn Claude über den Supabase-MCP etwas in der Datenbank ändern will –, antwortet <em>Yes</em>. Ein paar gefährliche Befehle sind absichtlich gesperrt (etwa <code>--force</code> oder etwas auf GitHub löschen); meldet Claude „Gesperrt in der Innolab-Vorlage“: Markus rufen. In einem Repo aus der älteren Vorlage fragt Claude bei Push, Pull Request und Merge – auch dort „Yes“. Dreht sich Claude zweimal am selben Fehler im Kreis: Markus rufen. <strong>Speichert ein Issue Daten</strong> und ist die Datenbank noch nicht verbunden: erst die Folie <a href="#datenbank">Datenbank</a>.</p>
       <Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>
       <Prompt label="2 · nach dem Plan">Okay.</Prompt>
       <Prompt label="3 · nach dem Prüfen am Handy">Passt, merge.</Prompt>
       <p><strong>Ohne <code>docs/INNOLAB.md</code></strong> (Start-Check nicht durch): Dieser Prompt holt die Regeln nur für das eine Gespräch. Danach den Start-Check nachholen.</p>
       <Prompt label="Ohne docs/INNOLAB.md · Claude Code, mit Opus" note="Statt [Kennung] die Kennung des Issues.">{OHNE_INNOLAB}</Prompt>
-      <p>Kann Claude den Link aus Claude Design nicht lesen: im Entwurf <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen, die Datei in den Projektordner ziehen und statt des Links den Dateinamen nennen (wie in <a href="/tag-3#uebung-9-e">Übung 9e</a>).</p>
+      <p>Kann Claude den Link aus Claude Design nicht lesen: im Entwurf <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen und statt des Links den Dateinamen nennen: Claude liest die Datei aus dem Ordner Downloads – nicht ins Repo legen (Export wie in <a href="/tag-3#uebung-9-e">Übung 9e</a>).</p>
     </div>
   </Folie>
 

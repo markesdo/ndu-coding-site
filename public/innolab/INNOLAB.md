@@ -10,7 +10,7 @@ Diese Datei kommt von der Kurs-Website (https://ndu.datamonkeys.ai/innolab/INNOL
 
 ## Vorab, bevor du planst
 
-- Prüf: Du bist auf `main`, und es gibt keine Änderungen, die nicht committet sind. Dann `git pull`. Sonst sag, was los ist, und warte.
+- Prüf: Du bist auf `main`, und es gibt keine Änderungen, die nicht committet sind. Ist die einzige Änderung `.mcp.json` (der Supabase-MCP wurde gerade verbunden), committe nur diese Datei mit der Nachricht „Supabase-MCP verbunden“ und push sie. Dann `git pull`. Gibt es andere Änderungen, sag, was los ist, und warte.
 - Nenn das Modell, das gerade läuft. Ist es Nachmittag und nicht Opus, sag „Bitte /model opus eingeben“ und warte.
 - Lies über den Linear-MCP das Issue und die Beschreibung des Projekts: Definition of Done, „Reihenfolge:“ und Sprint-Ziel. Gemeint ist nur das Projekt aus der Zeile „Issues: Linear ·“ in `docs/BACKLOG.md`. Issues anderer Personen änderst du nicht.
 - Speichert das Issue Daten, prüf über den Supabase-MCP, ob er mit dem Supabase-Projekt dieses Repos verbunden ist: Das Projekt heißt wie das Repo, und `.env.local` zeigt auf dieselbe Adresse (nenn nie Werte). Ist er es nicht: anhalten und auf die Folie „Datenbank“ verweisen, https://ndu.datamonkeys.ai/innolab/tag-5#datenbank.
@@ -29,7 +29,7 @@ Dazwischen hältst du nur an, wenn etwas fehlt oder nicht geht, wenn eine Regel 
 2. Bauen:
    - Handy zuerst, 375 px.
    - Was unter „Nicht im Umfang“ steht, baust du nicht.
-   - **Design.** Das erste Issue ist „Design-Tokens übernehmen“: die Tokens aus dem Entwurf in Claude Design nach `src/app/globals.css`, die Schriften nach `src/app/layout.tsx`. Für das erste Issue mit Oberfläche brauchst du den privaten Link zum Entwurf in Claude Design (lies ihn mit deinem Artifact-Werkzeug) oder Screenshots. Fehlt beides, frag – erfinde nie einen Look. Spätere Issues nutzen nur die Tokens und Komponenten im Repo. Ein Entwurf aus Claude Design geht vor „schlicht, modern“ aus `CLAUDE.md`. Kannst du den Link nicht lesen, bitte um den Export als HTML im Projektordner.
+   - **Design.** Das erste Issue ist „Design-Tokens übernehmen“: die Tokens aus dem Entwurf in Claude Design nach `src/app/globals.css`, die Schriften nach `src/app/layout.tsx`. Für das erste Issue mit Oberfläche brauchst du den privaten Link zum Entwurf in Claude Design (lies ihn mit deinem Artifact-Werkzeug) oder Screenshots. Fehlt beides, frag – erfinde nie einen Look. Spätere Issues nutzen nur die Tokens und Komponenten im Repo. Ein Entwurf aus Claude Design geht vor „schlicht, modern“ aus `CLAUDE.md`. Kannst du den Link nicht lesen, bitte um den Export als HTML und lies ihn aus dem Ordner Downloads – leg ihn nicht ins Repo.
    - **Mess-Ereignis.** Das Ereignis aus der Definition of Done baust du mit dem ersten Screen, der diesen Schritt enthält – eine Zeile in Supabase, ohne Name und ohne E-Mail. Danach prüft jedes Issue, dass es nach dem Merge noch ankommt.
 3. Belege: einen je Akzeptanzkriterium **und** je Zeile der Definition of Done. `npm run lint` und `npm run build` laufen fehlerfrei.
 4. **Prüfung bei Login, Datenbank oder Formular (Pflicht).** Hat das Issue eins davon berührt, machst du vor dem Pull Request selbst die Prüfung aus `.claude/commands/ndu-review.md`, Schritte 1 bis 3. Funde mit „Muss“ behebst du vor dem Pull Request; Änderungen an der Datenbank nur nach Okay. Funde mit „Kann warten“ und „Frag Markus“ kommen in den Kommentar im Issue.

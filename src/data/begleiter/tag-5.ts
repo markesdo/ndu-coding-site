@@ -2,12 +2,12 @@ import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
 // Planning zu dritt. 09:15 Gespräch „Wie würdet ihr testen?“ (id debrief), 09:25 Einrichten (claude-pro-jetzt, repo,
-// linear-einrichten), 10:10 Definition of Done, 11:50 Puffer (technik, vercel, datenbank), 13:15 Design (design-system,
+// vercel, linear-einrichten), 10:10 Definition of Done, 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
 // design-screen), 14:25 Sprint-Ziel, 14:40 Bauen (bauen-skizzen). Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   debrief: {
     live: [
-      'E1 und E2 laufen nicht: ein Gespräch je Person, etwa 5 min.',
+      'E1 und E2 laufen nicht: ein Gespräch je Person, höchstens 5 min.',
       'Fragen: Worauf wettet ihr? Wie würdet ihr es herausfinden?',
       'Fragen: Was würde euch umstimmen – welche Schwelle, vorher?',
       'Fragen: Misst euer Mess-Ereignis dieselbe Annahme oder eine andere?',
@@ -44,7 +44,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   repo: {
     live: [
-      'Neues Repo aus ndu-projekt – nicht Leihbar, nicht „2026-…“.',
+      'Neues Repo aus ndu-innolab-projekt – nicht Leihbar, nicht „2026-…“.',
       'Setup-Skript immer mit Repo-Namen, sonst kommt Leihbar.',
       'Collaborator markesdo einladen.',
       'Kein /model am Morgen: Die Vorlage startet mit Sonnet.',
@@ -53,11 +53,12 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Falle: Werkstatt-Repo „2026-…“ geöffnet – dort nicht bauen.',
+        'Falle: alte Vorlage ndu-projekt gewählt – die Bilder zeigen sie noch; im Formular muss ndu-innolab-projekt stehen.',
         'Claude Code fehlt noch: Setup-Skript sofort starten, 15–25 min.',
         'Produkt-Brief aus der Mappe kopieren; der Connector ist kein Muss.',
       ],
     },
-    ueberleitung: 'Das Repo steht – jetzt Linear und der Start-Check.',
+    ueberleitung: 'Das Repo steht – jetzt die App lokal und auf Vercel.',
   },
 
   'linear-einrichten': {
@@ -65,14 +66,14 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Team Innolab (INN) und die Projekte stehen schon – niemand legt etwas an.',
       'Link klicken: Seht ihr „Innolab“? Dann /mcp, Authenticate.',
       'Start-Check einfügen, Tabelle lesen, „Okay“.',
-      'Um 10:10 sagt jede*r eine Zeile: „Alles grün“ oder „Hängt bei …“.',
+      'Um 10:10: localhost, ….vercel.app am Handy, „Alles grün“ – eine Zeile laut.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein in Claude Code, eine Zeile laut' },
     ablauf: {
       achten: [
         'Falsches Repo (leihbar, prop-calc, schichtplan, „2026-…“): Start-Check meldet rot, ändert nichts.',
         'Falsches Konto: Link im Browser zeigt nicht „Innolab“ – dort Konto wechseln, dann in /mcp trennen und neu anmelden.',
-        'docs/INNOLAB.md beginnt nicht mit „# Innolab“: Adresse im Browser prüfen.',
+        'docs/INNOLAB.md fehlt: Repo aus der alten Vorlage – der Start-Check holt sie nach Okay nach.',
         'Hängt jemand: nur das Fenster teilen lassen; die anderen arbeiten weiter.',
       ],
     },
@@ -99,17 +100,24 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Falle: Schlüssel mit export im Terminal – nur .env.local und Vercel.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein in Claude Code' },
-    ueberleitung: 'Entschieden – jetzt die leere App ins Netz.',
+    ueberleitung: 'Entschieden – jetzt die Datenbank.',
   },
 
   vercel: {
     live: [
-      'Deploy-Prompt aus /neues-projekt#deploy-frueh, vorher /clear.',
-      'Adresse am Handy öffnen: Produktname, nicht Leihbar.',
-      'Deployment Protection gleich aus.',
+      'Zweites Terminal: npm run dev, localhost im eigenen Browser.',
+      'vercel.com: Add New → Project → neues Repo → Import → Deploy.',
+      '….vercel.app aus Domains am Handy öffnen.',
+      'Repo fehlt in der Liste: Deploy-Prompt aus /neues-projekt#deploy-frueh.',
     ],
     uebung: { dauer: '5 min', form: 'jede*r allein' },
-    ueberleitung: 'Die App ist im Netz – jetzt die Datenbank.',
+    ablauf: {
+      achten: [
+        'Falle: Leihbar statt neues Repo importiert – Projektname bei Vercel prüfen.',
+        'Production-Adresse ist öffentlich; nur Vorschauen können eine Vercel-Anmeldung verlangen → Deployment Protection aus.',
+      ],
+    },
+    ueberleitung: 'Lokal und im Netz – jetzt Linear und der Start-Check.',
   },
 
   datenbank: {
@@ -123,6 +131,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Prüffrage nennt Leihbar-Tabellen: falsches Projekt im MCP.',
+        'Am Ende /ndu-commit: .mcp.json gehört ins Repo.',
         'Nach dem Neustart läuft wieder das Standardmodell – nachmittags /model opus.',
         'Speicher für Fotos: Claude legt ihn erst nach Okay an; Regeln für Uploads ohne Login prüfen.',
       ],
@@ -179,7 +188,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       achten: [
         'Dreht sich Claude zweimal am selben Fehler: hingehen, nicht weiter probieren lassen.',
         'Vorschau verlangt Vercel-Anmeldung: Deployment Protection aus.',
-        'Claude fragt nach git push oder gh pr: „Ja“.',
+        'Push, PR und Merge ohne Rückfrage; „Gesperrt in der Innolab-Vorlage“ → hingehen.',
         'Kein Opus oder Limit: /model, vorgeschlagenes Standardmodell.',
       ],
     },

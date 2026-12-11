@@ -277,7 +277,7 @@ describe('methoden', () => {
   it('neu geschriebene Prüflisten bekommen eine neue Checklisten-ID – alte Häkchen hängen sonst an neuen Punkten', () => {
     const id = (slug: string) => pruefChecklisteId(METHODEN.find((m) => m.slug === slug)!);
     expect(['experiment', 'prototyp-spike', 'scrum', 'sprint', 'backlog', 'akzeptanzkriterien', 'schneiden', 'pitch'].map(id)).toStrictEqual(
-      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-2', 'il-backlog-2', 'il-akzeptanzkriterien-2', 'il-schneiden-2', 'il-pitch-2'],
+      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-2', 'il-backlog-3', 'il-akzeptanzkriterien-3', 'il-schneiden-2', 'il-pitch-2'],
     );
     const ids = METHODEN.map(pruefChecklisteId);
     expect(new Set(ids).size).toBe(ids.length);
@@ -625,6 +625,18 @@ describe('methoden', () => {
     expect(bloecke(4).find((x) => x.titel === 'Experiment-Karte')).toMatchObject({ von: 11 * 60, bis: 11 * 60 + 40 });
     expect(bloecke(4).some((x) => /claude/i.test(x.titel + x.href))).toBe(false);
     expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 10 * 60 + 10 });
+    // Umbau Tag 5 (12.12.2026): Backlog und Akzeptanzkriterien dauern so lange wie ihre Blöcke im Ablauf von Tag 5, und die
+    // Übung auf der Folie „So geht ihr vor“ (Summe der Uhren) passt in den Block.
+    for (const [slug, block, uebung] of [['backlog', 40, 33], ['akzeptanzkriterien', 35, 25]] as const) {
+      const m = METHODEN.find((x) => x.slug === slug)!;
+      expect(minuten(5, slug), slug).toBe(block);
+      expect(m.dauer, slug).toBe(minuten(5, slug));
+      const q = readFileSync(new URL(`../pages/innolab/methoden/${slug}.astro`, import.meta.url), 'utf8');
+      const a = q.indexOf('<h2 id="vorgehen">');
+      const uhren = [...q.slice(a, q.indexOf('</Folie>', a)).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].reduce((s, x) => s + Number(x[1]), 0);
+      expect(uhren, slug).toBe(uebung);
+      expect(uhren, slug).toBeLessThanOrEqual(m.dauer);
+    }
     expect(minuten(4, 'experiment')).toBe(40);
     expect(METHODEN.find((x) => x.slug === 'experiment')!.dauer).toBe(minuten(4, 'experiment'));
     expect(minuten(3, 'experiment')).toBe(0);
