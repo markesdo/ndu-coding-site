@@ -179,7 +179,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   'bauen-skizzen': {
     live: [
       'Zuerst „Design-Tokens übernehmen“, gleich mergen.',
-      '„Setz INN-n um.“ → Plan → „Okay.“ → Vorschau → „Passt, merge.“',
+      '/ndu-issue INN-n → Plan → „Okay“ → Handy → /ndu-merge → /clear.',
       'Fragen: Habt ihr jedes Kriterium am Handy gesehen?',
       'Um 15:35: /usage – über 70 % nur noch das laufende Issue.',
     ],

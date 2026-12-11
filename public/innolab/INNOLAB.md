@@ -4,7 +4,7 @@ Diese Datei kommt von der Kurs-Website (https://ndu.datamonkeys.ai/innolab/INNOL
 
 ## Wann du ein Issue beginnst
 
-- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa „Setz INN-12 um“. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.
+- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa mit `/ndu-issue INN-12` oder „Setz INN-12 um“. „Passt, merge“ und `/ndu-merge` bedeuten dasselbe. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.
 - Am Ende nennst du das nächste Issue aus der Zeile „Reihenfolge:“ in der Beschreibung des Projekts – und hörst auf.
 - Ein Issue pro Gespräch. Zum Schluss sagst du: „Jetzt /usage ansehen, dann /clear.“
 
@@ -52,5 +52,5 @@ Dann warte auf „Passt, merge“.
 
 - Konflikte: anhalten und erklären, nie still auflösen.
 - Keine Rechte selbst erweitern: `.claude/settings.json` fasst du nicht an.
-- Keine Subagenten, außer für die Prüfung oben.
+- Keine Subagenten, außer für die Prüfung oben und wenn die Person `/ndu-beratung` eingibt.
 - Aus `CLAUDE.md` gilt weiter: Datenbank nur nach Okay, nie Secrets in den Code, Schlüssel nur in `.env.local` und in den Environment Variables bei Vercel (nie im Terminal exportieren), nie `git push --force`, nur das Projekt aus der Zeile „Issues: Linear ·“, keine fremden Issues.

@@ -329,15 +329,37 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(sprint).not.toMatch(/Label <code>Sprint<\/code>|Label „Sprint“/);
   });
 
-  it('Bauen: ein Issue aus Linear in drei Prompts, zwei Haltepunkte; wer baut, mergt über Claude', () => {
+  // Seit 11.12.2026 spät (Vorlage 53ea6a9): /ndu-issue und /ndu-merge. Die Folie zeigt den Takt als Kreis mit vier Stationen;
+  // die drei kurzen Prompts bleiben im Handout als Rückfall.
+  it('Bauen: „Euer Takt pro Issue“ mit vier Stationen, Helfern und Spickzettel; die drei Prompts als Rückfall im Handout', () => {
     const f = folie(T5, 'bauen-skizzen');
-    expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual([
-      'Wählen:', '„Setz INN-n um.“', '„Okay.“', 'Am Handy prüfen,', '„Passt, merge.“',
+    expect(f).toContain('<h2 id="bauen-skizzen">Euer Takt pro Issue</h2>');
+    expect(f).toContain('<IssueTakt schritte />');
+    const takt = readFileSync(new URL('../components/bild/IssueTakt.astro', import.meta.url), 'utf8');
+    // Vier Stationen: Befehl (oder Titel) und Ergebnis getrennt, „Okay.“ als eure Eingabe, zwei Haltepunkte.
+    expect([...takt.matchAll(/\{ Icon: \w+, (?:befehle: \[([^\]]+)\]|titel: '([^']+)'), text: '([^']+)'(?:, eingabe: '([^']+)')?(?:, halt: '([^']+)')? \}/g)]
+      .map((m) => [m[1] ? [...m[1].matchAll(/zeigt: '([^']+)'/g)].map((x) => x[1]).join(' + ') : m[2], m[3], m[4] ?? '', m[5] ?? ''].join(' | '))).toStrictEqual([
+      '/ndu-issue INN-n | Claude zeigt den Plan → ihr: | Okay. | Halt 1',
+      'Vorschau am Handy | Korrektur in euren Worten |  | Halt 2',
+      '/ndu-merge | live, Done |  | ',
+      '/usage + /clear | frisch ins nächste Issue |  | ',
     ]);
+    expect(takt).toContain("wert: '/ndu-issue INN-'");
+    expect(takt).toContain('nächstes Issue: wieder bei 1');
+    expect(takt).toContain("const schritt = schritte ? { 'data-schritt': '' } : {};");
+    // Kopier-Knöpfe nur auf dem Spickzettel; --bg-soft gibt es nicht.
+    expect(takt).toContain("const kopierbar = (wert?: string) => (kopieren ? { 'data-kopieren': ''");
+    expect(takt).not.toContain('--bg-soft');
+    expect(takt).toContain('@media (max-width: 700px)');
+    expect(f).toContain('<p class="small helfer"><strong>Helfer, die ihr kennt:</strong> <code>/ndu-explain</code> erklärt · <code>/ndu-beratung</code> frischer Blick, wenn ihr festhängt · <code>/ndu-check</code> prüft den Zwischenstand');
+    expect(f).toContain('<code>/ndu-commit</code> und <code>/ndu-review</code> macht <code>/ndu-issue</code> jetzt selbst.');
+    expect(f).toContain('<code>/ndu-issue INN-n [Link]</code>');
+    expect(f).toContain('href="/innolab/spickzettel"');
     expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>');
     expect(f).toContain('<Prompt label="2 · nach dem Plan">Okay.</Prompt>');
     expect(f).toContain('<Prompt label="3 · nach dem Prüfen am Handy">Passt, merge.</Prompt>');
-    expect(f).toContain('<p class="small">Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> und das vorgeschlagene Standardmodell wählen, dann weiter.</p>');
+    // Zwei verschiedene Grenzen: kein Opus → Standardmodell; Pro-Kontingent aufgebraucht → /usage, Markus rufen.
+    expect(f).toContain('<p class="small">Kein Opus: <code>/model</code>, vorgeschlagenes Standardmodell. Pro-Kontingent aufgebraucht: <code>/usage</code> zeigt, wann es zurückkommt – Markus rufen.</p>');
     expect(f).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau am Handy euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>');
     expect(f).toContain('zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt');
     expect(konst(T5, 'OHNE_INNOLAB')).toContain('curl -fsSL ${INNOLAB_URL}');
@@ -359,6 +381,17 @@ describe('public/innolab/INNOLAB.md', () => {
   it('existiert, beginnt mit „# Innolab“ und ist ohne Anmeldung erreichbar (Matcher in middleware.ts)', () => {
     expect(INNOLAB.startsWith('# Innolab: Regeln für Claude Code in diesem Repo\n')).toBe(true);
     expect(readFileSync(new URL('../../middleware.ts', import.meta.url), 'utf8')).toContain('|innolab/INNOLAB\\\\.md$');
+  });
+  it('kennt /ndu-issue und /ndu-merge wie die Vorlage (Zeile 7 gleich wie docs/INNOLAB.md in ndu-innolab-projekt)', () => {
+    expect(INNOLAB).toContain('- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa mit `/ndu-issue INN-12` oder „Setz INN-12 um“. „Passt, merge“ und `/ndu-merge` bedeuten dasselbe. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.');
+  });
+  // Gegen die Vorlage auf GitHub nur auf Wunsch (Netz): PRUEF_VORLAGE=1 npx vitest run src/lib/tag-5-claude-pro.test.ts
+  it.skipIf(!process.env.PRUEF_VORLAGE)('ist gleich wie docs/INNOLAB.md der Vorlage, bis auf den ersten Absatz', async () => {
+    // Über die API statt raw.githubusercontent.com: Dort liegt die Datei einige Minuten im Cache.
+    const vorlage = await (await fetch('https://api.github.com/repos/markesdo/ndu-innolab-projekt/contents/docs/INNOLAB.md', { headers: { Accept: 'application/vnd.github.raw' } })).text();
+    const ohneErstenAbsatz = (t: string) => t.split('\n').filter((_, i) => i !== 2).join('\n');
+    expect(vorlage.startsWith('# Innolab')).toBe(true);
+    expect(ohneErstenAbsatz(INNOLAB)).toBe(ohneErstenAbsatz(vorlage));
   });
   it('nennt die beiden Haltepunkte und dass Claude nie selbst das nächste Issue beginnt', () => {
     expect(INNOLAB).toContain('## Nur zwei Haltepunkte');
@@ -412,15 +445,86 @@ describe('Tag 5: Setup-Seite und Anker', () => {
   });
 
   // Nachtrag 26.11. abends: Claude und Claude Code immer mit Opus; im Innolab keine Dateien in VS Code, nur Terminal und claude.
-  it('Setup: Opus mit /model opus und derselben Ausweichzeile wie auf tag-5#bauen-skizzen, ohne Versionsnummer', () => {
+  // Seit 11.12.2026 spät trennt tag-5#bauen-skizzen die beiden Grenzen; die Setup-Seite (Coding-Kurs) bleibt unverändert.
+  it('Setup: Opus mit /model opus und der Ausweichzeile, ohne Versionsnummer', () => {
     const s = setup();
     const zeile = 'Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> und das vorgeschlagene Standardmodell wählen, dann weiter.';
     expect(s.split(zeile)).toHaveLength(3);
     for (const id of ['claude-code-opus', 'lokal-opus']) expect(s).toContain(`<p id="${id}"><strong>Modell: Opus.</strong>`);
     expect(s.match(/<Prompt label="Claude Code">\/model opus<\/Prompt>/g)).toHaveLength(2);
-    expect(seite(T5)).toContain(zeile);
+    expect(seite(T5)).not.toContain(zeile);
     expect(s.match(/Opus \d|opus-\d/gi) ?? []).toStrictEqual([]);
     expect(s).toContain('<h4 id="lokal-starten">VS Code, Claude und App starten</h4>');
     expect(s).toContain('<Prompt label="Terminal in VS Code">claude</Prompt>');
+  });
+});
+
+// Spickzettel fürs Bauen (11.12.2026 spät, Design-Durchgang danach): halber Bildschirm neben VS Code, Kopier-Knöpfe,
+// Befehle in Gruppen statt Tabelle. Von Tag 5 verlinkt, im Innolab-Menü ganz am Ende.
+describe('/innolab/spickzettel', () => {
+  const SP = '/innolab/spickzettel';
+  const q = () => seite(SP);
+  it('existiert, ist von tag-5 (#bauen-skizzen und „Habt ihr alles?“) verlinkt; oben nur Titel und Takt, Drucken am Ende', () => {
+    expect(q()).toContain('<h1>Spickzettel</h1>\n\n  <IssueTakt kopieren />');
+    expect(q()).not.toMatch(/class="lead"|<h2 id="takt">/);
+    expect(q().indexOf('data-drucken')).toBeGreaterThan(q().indexOf('<h2 id="wo">'));
+    expect(folie(T5, 'bauen-skizzen')).toContain('href="/innolab/spickzettel"');
+    const t5 = seite(T5);
+    expect(t5.slice(t5.indexOf('<h2 id="alles-da">'), t5.indexOf('<h2 id="faden">'))).toContain('href="/innolab/spickzettel"');
+    // Reihenfolge der Abschnitte; Sprung zu „Wenn etwas hakt“ gleich unter dem Takt.
+    const ids = [...q().matchAll(/<h2 id="([^"]+)">/g)].map((m) => m[1]);
+    expect(ids).toStrictEqual(['befehle', 'claude-code', 'hakt', 'wo']);
+    expect(q().indexOf('<a href="#hakt">')).toBeLessThan(q().indexOf('<h2 id="befehle">'));
+  });
+  it('Befehle in Gruppen: Tippt ihr, Helfer, Läuft von selbst, Im Innolab nicht nötig – jeder /ndu-Befehl der Vorlage kommt vor', () => {
+    const s = q();
+    expect([...s.matchAll(/titel: '([^']+)'/g)].map((m) => m[1])).toStrictEqual(['Tippt ihr', 'Helfer']);
+    expect(s).toContain('<h3>Läuft von selbst</h3>');
+    expect(s).toContain('<code>/ndu-commit</code> <code>/ndu-review</code> <span>läuft von selbst; selbst nur nach Änderungen außerhalb eines Issues.</span>');
+    expect(s).toContain('<h3>Im Innolab nicht nötig</h3>\n    <p class="leise">/ndu-idee, /ndu-brainstorm, /ndu-linear');
+    for (const b of ['ndu-issue', 'ndu-merge', 'ndu-check', 'ndu-explain', 'ndu-beratung', 'ndu-commit', 'ndu-review', 'ndu-idee', 'ndu-brainstorm', 'ndu-linear']) expect(s, b).toContain(`/${b}`);
+    // „wann“ höchstens zehn Wörter.
+    for (const m of s.matchAll(/wann: '([^']+)'/g)) expect(m[1].split(/\s+/).length, m[1]).toBeLessThanOrEqual(10);
+    expect(s).toContain("{ befehl: '/ndu-beratung', kopieren: true, wann: 'Festgefahren: ein frischer Blick aufs Problem.' }");
+    expect(s).not.toContain('Zweitmeinung von Opus');
+  });
+  it('Kopier-Knöpfe an Befehlen, „Okay.“, „Passt, merge.“, Prüffrage und Kreis-Satz; /ndu-issue kopiert „/ndu-issue INN-“', () => {
+    const s = q();
+    for (const w of ['/model opus', '/usage', '/clear', '/mcp', '/model', 'Okay.', 'Passt, merge.']) expect(s, w).toContain(`<code data-kopieren>${w}</code>`);
+    expect(s).toContain("{ befehl: '/ndu-issue INN-n', wert: '/ndu-issue INN-', kopieren: true,");
+    for (const b of ['/ndu-merge', '/ndu-check', '/ndu-explain']) expect(s, b).toContain(`{ befehl: '${b}', kopieren: true,`);
+    expect(s).toContain('<code data-kopieren data-label="Supabase-Prüffrage">{PRUEFFRAGE}</code>');
+    expect(s).toContain('<code data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code>');
+    expect(s).toContain('<code>Setz INN-n um.</code>');
+    expect(s).toContain(':global(.kopieren-btn) { display: none !important; }');
+  });
+  it('Störungen als Symptom → Handlung; Vercel-Anmeldung zuerst am Handy; zwei verschiedene Grenzen; „Markus rufen“ immer gleich', () => {
+    const s = q();
+    const hakt = s.slice(s.indexOf('<h2 id="hakt">'), s.indexOf('<h2 id="wo">'));
+    expect([...hakt.matchAll(/<li><strong>([^<]+)<\/strong> →/g)].map((m) => m[1])).toStrictEqual([
+      '„Gesperrt in der Innolab-Vorlage“', 'Vorschau verlangt Vercel-Anmeldung', 'Claude dreht sich zweimal im Kreis', 'Kein Opus', 'Pro-Kontingent aufgebraucht', 'Supabase richtig verbunden?', 'Claude fragt um Erlaubnis',
+    ]);
+    expect(hakt).toContain('→ am Handy mit demselben Vercel-Konto anmelden.');
+    expect(hakt).not.toContain('Vercel Authentication');
+    expect(s.match(/Markus rufen/g)).toHaveLength(3);
+    expect(s).not.toMatch(/Markus holen|Markus fragen/);
+    expect(s).toContain('<code data-kopieren>/model opus</code> <span>nachmittags und nach jedem Neustart.</span>');
+    expect(s).not.toContain('13:15');
+  });
+  it('keine Namen von Studierenden, keine Projekt-Links aus Linear, keine Miro-Links', () => {
+    const namen = [['So', 'fie'], ['Joa', 'chim'], ['He', 'wen'], ['Ch', 'en']].map((t) => t.join(''));
+    expect(namen.filter((n) => new RegExp(`(?<!\\p{L})${n}(?!\\p{L})`, 'iu').test(q()))).toStrictEqual([]);
+    expect(q()).not.toContain('linear.app/leihbar-team/project/');
+    expect(q()).not.toContain('<MiroLink');
+  });
+});
+
+// Die Vercel-Anmeldung an der Vorschau: zuerst am Handy anmelden; Umstellen ist ein Schritt beim Einrichten, nicht Claudes.
+describe('tag-5: Vorschau mit Vercel-Anmeldung', () => {
+  it('#vercel: erst anmelden, dann einmal selbst umstellen; Claude stellt nichts um', () => {
+    const v = folie(T5, 'vercel');
+    expect(v).toContain('dann meldet ihr euch am Handy mit demselben Vercel-Konto an. Damit die Frage gar nicht erst kommt, stellt ihr beim Einrichten einmal selbst um');
+    expect(v).toContain('Claude stellt das nicht um.');
+    expect(INNOLAB).toContain('Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell selbst nichts um.');
   });
 });

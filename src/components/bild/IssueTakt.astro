@@ -1,0 +1,75 @@
+---
+// Der Takt pro Issue ab Tag 5 (Innolab-Vorlage ndu-innolab-projekt): vier nummerierte Stationen, nach der vierten wieder zur
+// ersten. Befehle wie in .claude/commands/ndu-issue.md und ndu-merge.md der Vorlage. Zwei Haltepunkte (docs/INNOLAB.md):
+// nach dem Plan und vor dem Merge.
+// schritte: auf der Folie tag-5#bauen-skizzen erscheint jede Station per → (data-schritt).
+// kopieren: auf dem Spickzettel bekommen Befehle und „Okay.“ einen Kopier-Knopf (<code data-kopieren>, kopier-knopf.ts).
+// Bis 700 px Breite: eine Spalte, je Station eine Zeile.
+import { ArrowRight, GitMerge, Gauge, ListChecks, RotateCcw, Smartphone } from '@lucide/astro';
+
+const { schritte = false, kopieren = false } = Astro.props as { schritte?: boolean; kopieren?: boolean };
+
+type Befehl = { zeigt: string; wert?: string };
+const STATIONEN: { Icon: typeof ListChecks; befehle?: Befehl[]; titel?: string; text: string; eingabe?: string; halt?: string }[] = [
+  { Icon: ListChecks, befehle: [{ zeigt: '/ndu-issue INN-n', wert: '/ndu-issue INN-' }], text: 'Claude zeigt den Plan → ihr:', eingabe: 'Okay.', halt: 'Halt 1' },
+  { Icon: Smartphone, titel: 'Vorschau am Handy', text: 'Korrektur in euren Worten', halt: 'Halt 2' },
+  { Icon: GitMerge, befehle: [{ zeigt: '/ndu-merge' }], text: 'live, Done' },
+  { Icon: Gauge, befehle: [{ zeigt: '/usage' }, { zeigt: '/clear' }], text: 'frisch ins nächste Issue' },
+];
+const schritt = schritte ? { 'data-schritt': '' } : {};
+const kopierbar = (wert?: string) => (kopieren ? { 'data-kopieren': '', ...(wert ? { 'data-wert': wert, 'data-label': wert } : {}) } : {});
+---
+<figure class="takt" aria-label="Takt pro Issue: /ndu-issue mit Kennung, Plan lesen und „Okay“; Vorschau am Handy prüfen; /ndu-merge; /usage und /clear; dann wieder von vorn">
+  <ol class="takt-reihe">
+    {STATIONEN.map(({ Icon, befehle, titel, text, eingabe, halt }, i) => (
+      <li class="takt-station" {...schritt}>
+        <span class="takt-kopf">
+          <span class="takt-nr">{i + 1}</span>
+          <Icon size={20} aria-hidden="true" class="takt-icon" />
+          {halt && <span class="takt-halt">{halt}</span>}
+        </span>
+        <span class="takt-befehle">
+          {befehle ? befehle.map((b) => <code {...kopierbar(b.wert)}>{b.zeigt}</code>) : <strong>{titel}</strong>}
+        </span>
+        <span class="takt-text">{text}{eingabe && <> <code class="takt-eingabe" {...kopierbar()}>{eingabe}</code></>}</span>
+        {i < STATIONEN.length - 1 && <ArrowRight size={18} aria-hidden="true" class="takt-pfeil" />}
+      </li>
+    ))}
+  </ol>
+  <p class="takt-zurueck"><RotateCcw size={15} aria-hidden="true" /> nächstes Issue: wieder bei 1</p>
+</figure>
+
+<style>
+  .takt { margin: .6rem 0; }
+  .takt-reihe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
+  .takt-station {
+    position: relative; display: flex; flex-direction: column; gap: .25rem; min-width: 0;
+    padding: .5rem .7rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg-2);
+  }
+  .takt-kopf { display: flex; align-items: center; gap: .4rem; }
+  .takt-nr { font-size: .8rem; color: var(--muted); font-family: var(--mono, monospace); }
+  .takt-icon { color: var(--accent, currentColor); }
+  .takt-halt {
+    margin-left: auto; padding: .05rem .45rem; border-radius: 999px; font-size: .72rem; font-weight: 600;
+    color: var(--accent-ink, var(--fg)); border: 1px solid var(--accent, var(--border));
+  }
+  .takt-befehle { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+  .takt-befehle code { white-space: nowrap; }
+  .takt-text { font-size: .88rem; color: var(--muted); line-height: 1.3; }
+  .takt-eingabe { color: var(--fg); }
+  .takt-pfeil { position: absolute; right: -1.2rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .takt-zurueck {
+    display: flex; align-items: center; gap: .4rem; margin: .4rem 0 0; padding-top: .3rem;
+    border-top: 1.5px dashed var(--border); font-size: .88rem; color: var(--muted);
+  }
+  /* Halber Bildschirm neben VS Code: eine Spalte, je Station eine Zeile (Nummer und Icon, Befehl, Text). */
+  @media (max-width: 700px) {
+    .takt-reihe { grid-template-columns: 1fr; gap: .35rem; }
+    .takt-station { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: .6rem; min-height: 44px; padding: .35rem .6rem; }
+    .takt-halt { margin-left: 0; order: 3; }
+    .takt-pfeil { display: none; }
+  }
+  @media print {
+    .takt-station { break-inside: avoid; }
+  }
+</style>
