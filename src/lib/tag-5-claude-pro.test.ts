@@ -352,6 +352,10 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(Object.keys(alle).length).toBeGreaterThan(10);
     const verlinkt = Object.entries(alle).filter(([, q]) => q.includes('#debrief-danach')).map(([d]) => d);
     expect(verlinkt).toStrictEqual([]);
+    // Wer „nach dem Zählen“ oder die Entscheidung nach dem Test (S. 61–63) nachlesen will, landet nicht mehr auf tag-5#debrief.
+    expect(seite(T4)).toContain('was nach dem Zählen käme, unter <a href="/innolab/methoden/experiment#so-liefe-e1">So würde E1 laufen</a>');
+    expect(seite(T4)).not.toContain('was nach dem Zählen käme, könnt ihr nachlesen (<a href="/innolab/tag-5#debrief">');
+    expect(seite('/innolab/methoden/experiment')).toContain('weitermachen, umschwenken, verwerfen ({BLAND}, S. 61–63) – zum Nachlesen an der Lernkarte E1 der Kaffeebar (<a href="#lernkarte">So sähe die Lernkarte aus</a>)');
   });
 
   it('Puffer 11:20: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
