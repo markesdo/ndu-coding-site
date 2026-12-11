@@ -574,15 +574,15 @@ describe('/innolab/cheatsheet', () => {
     const st = stationen();
     expect(st.map((x) => x.match(/<p class="station-titel">([^<]+)<\/p>/)?.[1])).toStrictEqual(['Issue starten', 'Vorschau prüfen', 'Live stellen', 'Aufräumen']);
     expect(st.map(rollen)).toStrictEqual([
-      ['Ihr tippt: /ndu-issue INN-5', 'Claude: zeigt den Plan und wartet.', 'Ihr tippt: Okay.'],
+      ['Ihr tippt: /ndu-issue INN-n', 'Claude: zeigt den Plan und wartet.', 'Ihr tippt: Okay.'],
       ['Claude: baut und nennt den Vorschau-Link.', 'Ihr prüft: Link im Browser öffnen. Passt etwas nicht: Claude in euren Worten sagen, was anders sein soll.'],
       ['Ihr tippt: /ndu-merge', 'Claude: stellt live und setzt das Issue auf Done.'],
       ['Ihr tippt: /clear'],
     ]);
     // Was ihr tippt, steht im Kasten mit Kopier-Knopf; /ndu-issue kopiert ohne Nummer.
-    expect(st[0]).toContain('<code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-5</code> <span class="notiz">INN-5 = eure Kennung aus Linear</span>');
+    expect(st[0]).toContain('<code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-n</code> <span class="notiz">n = Nummer eures Issues in Linear</span>');
     for (const w of ['Okay.', '/ndu-merge', '/clear']) expect(takte(), w).toContain(`<code class="tippen" data-kopieren>${w}</code>`);
-    expect(st[0]).toContain('<p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-5 https://claude.ai/design/…</span></p>');
+    expect(st[0]).toContain('<p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>');
     expect(st[1]).toContain('<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span>');
     expect(st[3]).toContain('Weiter mit dem nächsten Issue bei Schritt 1.</p>');
     expect(takte()).not.toMatch(/\/usage|Halt \d/);
@@ -630,7 +630,7 @@ describe('/innolab/cheatsheet', () => {
     expect(stil()).toContain('grid-template-columns: subgrid;');
   });
 
-  it('Befehle: eine Liste; /usage nur bei „Pro-Kontingent aufgebraucht“; jeder /ndu-Befehl, den ihr tippt, kommt vor', () => {
+  it('Befehle: eine Liste; /usage auf dem Cheat Sheet nur bei „Pro-Kontingent aufgebraucht“, nicht im Takt pro Issue; jeder /ndu-Befehl, den ihr tippt, kommt vor', () => {
     const s = q();
     const befehle = abschnitt('befehle');
     expect(befehle).not.toMatch(/<h3|class="fussnote"|\/ndu-commit|\/ndu-review|\/ndu-idee|\/ndu-brainstorm|\/ndu-linear/);
@@ -665,7 +665,7 @@ describe('/innolab/cheatsheet', () => {
       'Claude fragt um Erlaubnis', 'Claude dreht sich zweimal im Kreis', '„Unknown command“ bei /ndu-issue', 'Vorschau verlangt Vercel-Anmeldung', 'Kein Opus', 'Pro-Kontingent aufgebraucht', '„Gesperrt in der Innolab-Vorlage“', 'Supabase richtig verbunden?',
     ]);
     expect(stil()).toContain('.stoerungen > li { display: flex; flex-direction: column;');
-    expect(hakt).toContain('<li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-5 um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>');
+    expect(hakt).toContain('<li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-n um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>');
     expect(hakt).not.toMatch(/QR|aufs Handy|vercel\.com →/);
     expect(hakt).toContain('<li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>');
     expect(s).toContain("const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.';");

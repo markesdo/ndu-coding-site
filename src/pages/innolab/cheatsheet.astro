@@ -11,7 +11,7 @@
 // Darunter ab 901 px zwei Spalten – links Befehle und Screenshot, rechts „Wenn etwas hakt“ (einzige Karte) und „Wo liegt
 // was“. Bis 900 px eine Spalte: Takt, Wenn etwas hakt, Befehle, Screenshot, Wo liegt was.
 // Befehle der Innolab-Vorlage markesdo/ndu-innolab-projekt (.claude/commands); /ndu-issue, /ndu-merge und /clear stehen im
-// Takt, /usage nur unter „Pro-Kontingent aufgebraucht“. Kopier-Knöpfe nur über <code data-kopieren> (kopier-knopf.ts).
+// Takt; /usage nicht im Takt pro Issue, nur unter „Pro-Kontingent aufgebraucht“ (dazu der eine Check unter tag-5#bauen). Kopier-Knöpfe nur über <code data-kopieren> (kopier-knopf.ts).
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../../styles/global.css';
@@ -64,13 +64,13 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
               <p class="station-titel">Issue starten</p>
               <dl class="rollen">
                 <dt>Ihr tippt</dt>
-                <dd><code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-5</code> <span class="notiz">INN-5 = eure Kennung aus Linear</span></dd>
+                <dd><code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-n</code> <span class="notiz">n = Nummer eures Issues in Linear</span></dd>
                 <dt>Claude</dt>
                 <dd>zeigt den Plan und wartet.</dd>
                 <dt>Ihr tippt</dt>
                 <dd><code class="tippen" data-kopieren>Okay.</code></dd>
               </dl>
-              <p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-5 https://claude.ai/design/…</span></p>
+              <p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>
             </div>
           </li>
           <li class="station">
@@ -144,7 +144,7 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
             <ul class="stoerungen">
               <li><strong>Claude fragt um Erlaubnis</strong><span>Lesen, was es vorhat, dann <em>Yes</em>.</span></li>
               <li><strong>Claude dreht sich zweimal im Kreis</strong><span><code data-kopieren>/ndu-beratung</code> oder diesen Satz: <code class="satz" data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code> Hilft nichts: Markus rufen.</span></li>
-              <li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-5 um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>
+              <li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-n um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>
               <li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>
               <li><strong>Kein Opus</strong><span><code data-kopieren>/model</code>, vorgeschlagenes Standardmodell.</span></li>
               <li><strong>Pro-Kontingent aufgebraucht</strong><span><code data-kopieren>/usage</code> zeigt, wann es zurückkommt; Markus rufen.</span></li>
@@ -260,10 +260,27 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
     .rollen { grid-template-columns: 1fr; row-gap: .15rem; }
     .rollen dd + dt { margin-top: .5rem; }
   }
+  /* Druck: rem-Größen hängen an html – dort verkleinern, damit alles mitschrumpft; Ziel höchstens zwei A4-Seiten. */
   @media print {
+    @page { size: A4; margin: 12mm; }
+    :global(html) { font-size: 8.5pt; }
     .nicht-drucken, :global(.kopieren-btn), :global(.footer-nav), :global(.neu-laden) { display: none !important; }
-    :global(body) { font-size: 10pt; }
     .blatt { padding: 0; max-width: none; }
-    .abschnitt, .liste > li, .station { break-inside: avoid; }
+    .kopf { margin-bottom: 1rem; }
+    .station { grid-template-columns: 2rem 1fr; padding: .6rem 0; }
+    .nr { width: 1.8rem; height: 1.8rem; font-size: 1rem; }
+    .station-titel { margin: .1rem 0 .3rem; }
+    .rollen { row-gap: .25rem; }
+    .erstes { margin-top: .5rem; padding: .4rem .7rem; }
+    .weiter { margin-top: .4rem; }
+    /* Auf A4 (schmaler als 900 px) trotzdem zwei Spalten wie breit. */
+    .spalten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1.5rem; gap: 2rem; }
+    .spalte { display: flex; flex-direction: column; gap: 1.5rem; }
+    .liste { grid-template-columns: 10rem 1fr; }
+    .wo .liste { grid-template-columns: 7rem 1fr; }
+    .liste { row-gap: .35rem; }
+    .stoerungen { gap: .5rem; }
+    .blatt code.satz { padding: .2em .5em; }
+    .liste > li, .station, .stoerungen > li { break-inside: avoid; }
   }
 </style>
