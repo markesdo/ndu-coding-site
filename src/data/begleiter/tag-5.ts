@@ -59,7 +59,6 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   'claude-pro-jetzt': {
     live: [
-      'Timer 10 min starten, sobald alle die Folie sehen.',
       'Wer Pro oder Max hat: gleich zu Schritt 3.',
       'Falle: Erstattung statt Kündigung – beendet Pro sofort.',
       'Bezahlseite: nie den ganzen Bildschirm teilen lassen.',

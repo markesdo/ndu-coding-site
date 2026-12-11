@@ -7,7 +7,6 @@ import Checklist from '../../components/Checklist.astro';
 import Prompt from '../../components/Prompt.astro';
 import FooterNav from '../../components/FooterNav.astro';
 import Folie from '../../components/Folie.astro';
-import Timer from '../../components/Timer.astro';
 import MiroLink from '../../components/MiroLink.astro';
 import Schritte from '../../components/Schritte.astro';
 import IssueTakt from '../../components/bild/IssueTakt.astro';
@@ -325,7 +324,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="schon-pro"><strong>Ihr habt schon Pro oder Max?</strong> Dann nichts abschließen, nichts kündigen: weiter mit Schritt 3.</p>
     <div class="repo-folie">
       <ol class="gross">
-      <li data-schritt><strong>Claude Pro neu abschließen,</strong> mit demselben Konto: <em>Monthly</em>, 21,60 €; die NDU erstattet ihn (<a href="/setup#claude-pro">wie</a>). <Timer minuten={10} /></li>
+      <li data-schritt><strong>Claude Pro neu abschließen,</strong> mit demselben Konto: <em>Monthly</em>, 21,60 €; die NDU erstattet ihn (<a href="/setup#claude-pro">wie</a>).</li>
       </ol>
       <BeamerBilder bilder={PRO_BILDER} />
       <ol class="gross" start="2">
@@ -346,7 +345,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Neu aus der Vorlage – nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“.</p>
     <div class="repo-folie">
       <ol class="gross" start="3">
-      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
+      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich.</li>
       </ol>
       {/* Nur im Beamer: die drei Klicks als Bilder, eines nach dem anderen über dem vorigen; im Handout stehen sie als Schritte. */}
       <BeamerBilder bilder={REPO_BILDER} />
@@ -421,7 +420,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Solange die App fast leer ist, wisst ihr: Sie läuft bei euch und im Netz, bevor etwas kaputt gehen kann.</p>
     <div class="repo-folie vercel-folie">
       <ol class="gross" start="8">
-      <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>). <Timer minuten={5} /></li>
+      <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>).</li>
       <li data-schritt><strong>Vercel durch Claude:</strong> <code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.</li>
       <li data-schritt><strong>Im Browser öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>
       </ol>
@@ -453,7 +452,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       </ol>
       <BeamerBilder bilder={LINEAR_BILDER} />
       <ol class="gross" start="13">
-      <li data-schritt><strong>Start-Check im neuen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={10} /></li>
+      <li data-schritt><strong>Start-Check im neuen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“.</li>
       </ol>
     </div>
     <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> und die <code>….vercel.app</code>-Adresse in eurem Browser aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
@@ -487,7 +486,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <h2 id="technik">Technik-Entscheidung: was euer Produkt zusätzlich braucht</h2>
     <p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>
     <ol class="gross">
-      <li data-schritt><strong>Prompt „Technik-Entscheidung“:</strong> Claude liest euren Brief und eure Issues und zeigt, was fehlt. <Timer minuten={10} /></li>
+      <li data-schritt><strong>Prompt „Technik-Entscheidung“:</strong> Claude liest euren Brief und eure Issues und zeigt, was fehlt.</li>
       <li data-schritt><strong>Ihr entscheidet</strong> je Dienst eine Möglichkeit – etwa ein KI-Modell für Vorschläge, E-Mail-Versand, ein QR-Code.</li>
       <li data-schritt><strong>Claude schreibt es</strong> in <code>docs/ENTSCHEIDUNGEN.md</code> und pusht; installiert wird erst im Issue.</li>
     </ol>
@@ -505,7 +504,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p data-schritt class="gross-satz"><strong>Speichert Slice 1 nichts?</strong> Dann weiter zum Design.</p>
     <div class="repo-folie">
       <ol class="gross">
-      <li data-schritt><strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>). <Timer minuten={10} /></li>
+      <li data-schritt><strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>).</li>
       <li data-schritt><strong>Supabase-MCP</strong> für dieses Projekt, Claude neu starten (<a href="/neues-projekt#datenbank-mcp">7b</a>).</li>
       </ol>
       <BeamerBilder bilder={DATENBANK_BILDER} />
@@ -540,7 +539,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <ol class="gross">
       <li data-schritt><strong>In Claude Code:</strong> <code>/model opus</code> – ab jetzt bei jedem Neustart.</li>
       <li data-schritt><strong>Habt ihr in Figma schon einen Look → Weg A:</strong> Screenshots der Frames, Prompt „Design-System aus Figma“.</li>
-      <li data-schritt><strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr. <Timer minuten={30} /></li>
+      <li data-schritt><strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr.</li>
       </ol>
       <BeamerBilder bilder={DESIGN_SYSTEM_BILDER} />
       <ol class="gross" start="4">
@@ -563,7 +562,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Ein klickbarer Entwurf von Slice 1 – der Bauplan, den Claude Code nachher liest.</p>
     <div class="repo-folie">
       <ol class="gross">
-      <li data-schritt><strong>Neues Design</strong> mit eurem System, Prompt „Weg bis zum Höhepunkt“, darunter die Bilder von Miro. <Timer minuten={35} /></li>
+      <li data-schritt><strong>Neues Design</strong> mit eurem System, Prompt „Weg bis zum Höhepunkt“, darunter die Bilder von Miro.</li>
       <li data-schritt><strong>Annahmen lesen,</strong> Änderungen per Kommentar am Entwurf.</li>
       <li data-schritt><strong>Share → Copy private link</strong> – der Link geht ins erste Issue.</li>
       </ol>
@@ -586,7 +585,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <h2 id="sprint">Sprint-Ziel: ein Satz in Linear</h2>
     <p class="folie-satz">Was kann jemand am Ende von Tag 6 mit eurem Produkt am Handy tun?</p>
     <ol class="gross">
-      <li data-schritt><strong>Ein Satz,</strong> kein Stapel Issues: wer danach was kann. <Timer minuten={5} /></li>
+      <li data-schritt><strong>Ein Satz,</strong> kein Stapel Issues: wer danach was kann.</li>
       <li data-schritt><strong>Prompt „Sprint-Ziel“:</strong> Claude schreibt ihn in die Beschreibung eures Projekts.</li>
     </ol>
     <p class="small">Der Sprint läuft von heute bis zu Review und Retro an Tag 6, am 19. Dezember.</p>

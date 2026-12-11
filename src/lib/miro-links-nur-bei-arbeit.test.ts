@@ -28,6 +28,9 @@ const ARBEIT_OHNE_UHR: Record<string, string[]> = {
   'methoden/story-map': ['warmup', 'vorgehen'], // eröffnen Warm-up und Übung; jede Schritt-Folie danach hat ihre Uhr
   'methoden/prototyp-spike': ['vorgehen'], // Überblick über die vier Schritte, direkt danach Schritt 1 mit Uhr
   'tag-4': ['hausaufgabe'], // Arbeit bis Tag 5, ohne Uhr
+  // Seit 11.12.2026 spät haben Tag 5 und Tag 6 keine Uhren mehr (Markus: „Take out all time counters from day 5 and day 6“).
+  'methoden/backlog': ['vorgehen'],
+  'methoden/pitch': ['vorgehen'],
 };
 
 const quelle = (s: string) => readFileSync(new URL(`../pages/innolab/${s}.astro`, import.meta.url), 'utf8');
