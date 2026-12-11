@@ -464,6 +464,10 @@ describe('public/innolab/INNOLAB.md', () => {
   it('kennt /ndu-issue und /ndu-merge wie die Vorlage (Zeile 7 gleich wie docs/INNOLAB.md in ndu-innolab-projekt)', () => {
     expect(INNOLAB).toContain('- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa mit `/ndu-issue INN-12` oder „Setz INN-12 um“. „Passt, merge“ und `/ndu-merge` bedeuten dasselbe. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.');
   });
+  it('„Entwurf: Tokens im Issue INN-x“ zählt als Entwurf (Vorlage ede6b33)', () => {
+    expect(readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8')).toContain('– oder „Tokens im Issue INN-x“: Dann stehen die Tokens als Tabelle unter Kontext in jenem Issue; das zählt als Entwurf. Fehlt beim ersten Issue mit Oberfläche ein Entwurf, frag');
+  });
+
   // Gegen die Vorlage auf GitHub nur auf Wunsch (Netz): PRUEF_VORLAGE=1 npx vitest run src/lib/tag-5-claude-pro.test.ts
   it.skipIf(!process.env.PRUEF_VORLAGE)('ist gleich wie docs/INNOLAB.md der Vorlage, bis auf den ersten Absatz', async () => {
     // Über die API statt raw.githubusercontent.com: Dort liegt die Datei einige Minuten im Cache.
