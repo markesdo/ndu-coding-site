@@ -16,7 +16,7 @@ import Karte from '../../components/bild/Karte.astro';
 import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
-import { cropRect, cropStyle, markStyle } from '../../components/screenshot-steps';
+import { cropStyle, markStyle } from '../../components/screenshot-steps';
 import { Image } from 'astro:assets';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
@@ -121,10 +121,12 @@ const SPRINT_ZIEL = `Schreib in die Beschreibung meines Linear-Projekts (aus der
 
 // „Use this template“ mit der Innolab-Vorlage (Screenshots 11.12.2026, 1456 × 832, dunkles GitHub wie im Coding-Kurs).
 // Eine Quelle für beides: die Schritte im Handout (#innolab-repo) und die Bilder, die im Beamer auf #repo nacheinander erscheinen.
+// beamer: enger Ausschnitt nur für den Beamer (Bildpixel), damit Knopf und Text so groß wie der Folientext werden; das Handout
+// schneidet wie gewohnt selbst (Schritte.astro).
 const REPO_BILDER = [
-  { img: bild('innolab/repo-1-template'), alt: 'Vorlage markesdo/ndu-innolab-projekt auf GitHub, oben rechts der grüne Button „Use this template“', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen. Oben rechts <em>Use this template</em>.', marks: [{ x: 996, y: 66, w: 84, h: 22 }] },
-  { img: bild('innolab/repo-2-menue'), alt: 'Geöffnetes Menü unter „Use this template“ mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 968, y: 91, w: 104, h: 20 }] },
-  { img: bild('innolab/repo-3-formular'), alt: 'Formular „Create a new repository“: oben die Vorlage markesdo/ndu-innolab-projekt, Name mein-produkt mit „mein-produkt is available“, Sichtbarkeit Public und Button „Create repository“', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 617, y: 229, w: 316, h: 22, n: 1 }, { x: 855, y: 378, w: 68, h: 20, n: 2 }, { x: 847, y: 467, w: 86, h: 22, n: 3 }] },
+  { img: bild('innolab/repo-1-template'), alt: 'Vorlage markesdo/ndu-innolab-projekt auf GitHub, oben rechts der grüne Button „Use this template“', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen. Oben rechts <em>Use this template</em>.', marks: [{ x: 996, y: 66, w: 84, h: 22 }], beamer: { x: 880, y: 40, w: 260, h: 110 } },
+  { img: bild('innolab/repo-2-menue'), alt: 'Geöffnetes Menü unter „Use this template“ mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 968, y: 91, w: 104, h: 20 }], beamer: { x: 880, y: 40, w: 260, h: 110 } },
+  { img: bild('innolab/repo-3-formular'), alt: 'Formular „Create a new repository“: oben die Vorlage markesdo/ndu-innolab-projekt, Name mein-produkt mit „mein-produkt is available“, Sichtbarkeit Public und Button „Create repository“', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 617, y: 229, w: 316, h: 22, n: 1 }, { x: 855, y: 378, w: 68, h: 20, n: 2 }, { x: 847, y: 467, w: 86, h: 22, n: 3 }], beamer: { x: 600, y: 222, w: 340, h: 272 } },
 ];
 
 const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, lies sie ganz und halte dich in diesem Gespräch daran, als stünden sie in CLAUDE.md. Leg dafür keine Datei an. Dann: Setz [Kennung] um.`;
@@ -256,8 +258,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       {/* Nur im Beamer: die drei Klicks als Bilder, eines nach dem anderen über dem vorigen; im Handout stehen sie als Schritte. */}
       <div class="repo-bilder nur-beamer">
         {REPO_BILDER.map((b) => {
-          // Ausschnitt um die Markierungen wie in Schritte.astro – das ganze Bild wäre bei 1280 × 720 nicht lesbar.
-          const c = cropRect(b.marks, b.img.width, b.img.height)!;
+          // Enger Ausschnitt um die Markierungen – das ganze Bild (oder der Handout-Ausschnitt) wäre bei 1280 × 720 nicht lesbar.
+          const c = b.beamer;
           return (
             <figure class="repo-bild" data-schritt>
               <span class="shot-crop"><span class="shot-crop-box" style={`aspect-ratio: ${c.w} / ${c.h}`}>
@@ -276,8 +278,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Claude Code:</strong> im Terminal <code>claude</code>, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
       <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
       </ol>
+      <p class="nur-beamer small repo-weiter">Weiter: die App lokal und im Netz.</p>
     </div>
-    <p class="nur-beamer small">Weiter: die App lokal und im Netz.</p>
     <div class="nur-handout">
       <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Die Vorlage heißt <strong><code>ndu-innolab-projekt</code></strong>: Sie ist die Projekt-Vorlage aus dem Coding-Kurs plus die Innolab-Regeln für Claude (<code>docs/INNOLAB.md</code>) und die Erlaubnisse, die Claude heute braucht.</p>
       <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs, nur mit der Vorlage <code>ndu-innolab-projekt</code>:</p>
@@ -517,13 +519,14 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer] .folie:has(> h2#repo) ol.gross > li) { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
   /* #repo im Beamer: links die Schritte, rechts die drei Klicks; jedes Bild liegt über dem vorigen (gleiche Zelle). */
   .repo-bilder { display: none; }
-  :global(html[data-beamer]) .repo-folie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.5rem; align-items: start; }
+  :global(html[data-beamer]) .repo-folie { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; column-gap: 1.25rem; align-items: start; }
   :global(html[data-beamer]) .repo-folie > ol { grid-column: 1; margin: 0; }
   :global(html[data-beamer]) .repo-folie > ol[start="3"] { grid-row: 1; }
   :global(html[data-beamer]) .repo-folie > ol[start="4"] { grid-row: 2; }
-  :global(html[data-beamer]) .repo-bilder { display: grid; grid-column: 2; grid-row: 1 / span 2; width: 100%; max-width: 30rem; justify-self: end; }
+  :global(html[data-beamer]) .repo-folie > .repo-weiter { grid-column: 1; grid-row: 3; margin: .4rem 0 0; }
+  :global(html[data-beamer]) .repo-bilder { display: grid; grid-column: 2; grid-row: 1 / span 3; width: 100%; max-width: 560px; justify-self: end; }
   .repo-bild { grid-area: 1 / 1; margin: 0; background: var(--bg); }
-  .repo-bild .shot-crop { margin: 0; padding: 1.1rem; background: var(--bg); }
+  .repo-bild .shot-crop { margin: 0; padding: .7rem; background: var(--bg); }
   /* Ist ein späteres Bild aufgedeckt, verschwindet das frühere ganz (samt Markierungen) – sichtbar ist immer nur der aktuelle Klick. */
   :global(html[data-beamer]) .repo-bild.gezeigt:has(~ .repo-bild.gezeigt) { visibility: hidden; }
   /* #debrief und #debrief-danach (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */

@@ -202,6 +202,17 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect([...bilder.matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['innolab/repo-1-template', 'innolab/repo-2-menue', 'innolab/repo-3-formular']);
     expect(bilder).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto.');
     expect([...bilder.matchAll(/marks: \[([^\]]*)\]/g)].map((m) => (m[1].match(/\{ x:/g) ?? []).length)).toStrictEqual([1, 1, 3]);
+    // Beamer: enger Ausschnitt je Bild (höchstens 340 Bildpixel breit, Bild 1456 breit), alle Markierungen liegen darin.
+    for (const z of bilder.split('\n').filter((l) => l.includes("img: bild("))) {
+      const zahlen = (t: string) => [...t.matchAll(/\{ x: (\d+), y: (\d+), w: (\d+), h: (\d+)/g)].map((m) => m.slice(1, 5).map(Number));
+      const [c] = zahlen(z.slice(z.indexOf('beamer: ')));
+      expect(c, z.slice(0, 40)).toBeDefined();
+      expect(c[2], z.slice(0, 40)).toBeLessThanOrEqual(340);
+      for (const [x, y, w, h] of zahlen(z.slice(z.indexOf('marks: '), z.indexOf('beamer: ')))) {
+        expect(x >= c[0] && y >= c[1] && x + w <= c[0] + c[2] && y + h <= c[1] + c[3], `${z.slice(0, 40)} ${x},${y}`).toBe(true);
+      }
+    }
+    expect(repo).toContain('const c = b.beamer;');
     // Kein Hinweis mehr, dass die Bilder die alte Vorlage zeigen – weder im Handout noch im Begleiter.
     expect(seite(T5)).not.toMatch(/im Bild (steht noch|die ältere Vorlage)|zeigen noch die alte Vorlage/);
     expect(JSON.stringify(NOTIZEN[T5].repo)).not.toContain('Bilder zeigen sie noch');
