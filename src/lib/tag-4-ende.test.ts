@@ -280,7 +280,7 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
     expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);
   });
 
-  // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer um 11:50 hat Technik und Datenbank.
+  // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer um 11:35 hat Technik und Datenbank.
   it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Datenbank, Design, Sprint-Ziel, Bauen, dann der Abschluss', () => {
     // route folgt nur Pfaden mit Seite; das letzte weiter="#abschluss" (Anker auf derselben Seite, kein Folie) prüft die Zeile danach.
     const weg = route('/innolab/methoden/akzeptanzkriterien#uebertrag', 60);

@@ -191,7 +191,7 @@ describe('Tag 5 liest Tag 4 von Miro', () => {
     }
   });
   it('Prompts bekommen Bilder der Frames; E2 und Befunde sind freiwillig; U1–U3 verlinkt auf die Befunde', () => {
-    // Seit dem Umbau von Tag 5 (12.12.2026): ein Bild, nur Backbone und Slice 1, mit Nummern und „Warum hier“.
+    // Seit dem Umbau von Tag 5 (12.12.2026): ein Bild, nur Backbone und Slice 1 (seit 11.12.2026 spät ohne Nummern; Claude schlägt die Reihenfolge vor).
     expect(seite('/innolab/methoden/backlog')).toContain('Unter dieser Nachricht steht ein Bild aus Miro: Backbone und Slice 1 aus meinem Frame „T5 · 1 · Story Map · Produkt n“.');
     expect(seite('/innolab/methoden/schneiden')).toContain('Unter dieser Nachricht steht ein Bild meiner Story Map von Miro (mein Frame „T5 · 1 · Story Map · Produkt n“, Slice 1).');
     // Seit 12.12.2026 liegen die Story Maps kopiert in „T5 · 1 · Story Map · Produkt n“, Slice 1 ist dort geschnitten.

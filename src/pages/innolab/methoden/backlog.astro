@@ -21,15 +21,16 @@ const GILAD = 'Itamar Gilad, „Evidence-Guided“ (2023)';
 // Seit 11.12.2026 ordnen die Product Owner den Backlog direkt in Linear, nicht mehr im Raster auf Miro. Die Reihenfolge, die man
 // in Linear zieht, kann Claude über den Linear-MCP weder lesen noch setzen; darum steht sie zusätzlich als Zeile „Reihenfolge:“
 // in der Projektbeschreibung, und jedes Issue trägt seinen Satz „Warum hier“ unter Kontext (Kommentare liest get_issue nicht).
-// Seit 12.12.2026 (Umbau Tag 5): Keine Karten von Hand, kein Erzählen zu dritt. Die Product Ownerin nummeriert Slice 1 auf
-// Miro und schreibt je Sticky ein Stichwort „Warum hier“; Claude liest das Bild, entwirft kurz, schreibt nach dem Okay aus
-// und legt an. Die Definition of Done steht als Block in der Projektbeschreibung (tag-5#dod), mit Sonnet (Vormittag).
-// Seit 11.12.2026 abends ohne Messung im Produkt: drei Zeilen Definition of Done; die 10 Minuten daraus hat der Backlog (50 statt 40).
-const NACH_LINEAR = `Lies docs/LINEAR.md. Unter dieser Nachricht steht ein Bild aus Miro: Backbone und Slice 1 aus meinem Frame „T5 · 1 · Story Map · Produkt n“. Die Stickys von Slice 1 tragen eine Nummer – meine Reihenfolge – und ein Stichwort „Warum hier“.
+// Seit 12.12.2026 (Umbau Tag 5): Keine Karten von Hand, kein Erzählen zu dritt. Seit 11.12.2026 spät (Markus): Auf Miro wird
+// nichts mehr nummeriert. Claude liest das Bild von Slice 1, schlägt Issues und Reihenfolge vor – je Issue ein Halbsatz, warum es
+// dort steht –, die Product Ownerin sagt Okay oder ändert die Reihenfolge; erst dann schreibt Claude aus und legt an. Die Definition of Done steht als Block in der Projektbeschreibung (tag-5#dod), mit Sonnet (Vormittag).
+// Seit 11.12.2026 abends ohne Messung im Produkt: drei Zeilen Definition of Done; die 10 Minuten daraus hatte der Backlog (50 statt 40).
+// Seit 11.12.2026 spät ohne Nummerieren auf Miro: 35 statt 50 (7 Theorie, 28 Übung); die 15 Minuten gehen an den Puffer (11:35).
+const NACH_LINEAR = `Lies docs/LINEAR.md. Unter dieser Nachricht steht ein Bild aus Miro: Backbone und Slice 1 aus meinem Frame „T5 · 1 · Story Map · Produkt n“.
 
-1. Zähl mir zuerst auf, welche Stickys du liest: Nummer, Text, Stichwort. Was du nicht lesen kannst, fragst du, statt zu raten.
-2. Dann je Sticky ein kurzer Entwurf: Titel (der Text vom Sticky), Ziel (wer kann danach was, und warum) und „Warum hier“ als ganzer Satz. Dann warte auf mein Okay; ich korrigiere in meinen Worten.
-3. Nach meinem Okay schreibst du jedes Issue im Format der Kurs-Vorlage aus: Titel, Ziel, Kontext, Nicht im Umfang, Fragen aus dem Gespräch, Akzeptanzkriterien als „folgt“, Fertig wenn. Erfinde dabei keine Funktion dazu. Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge: „Warum hier: …“ als erste Zeile unter Kontext, Priorität High nur für Platz 1, für alle anderen Medium, und die Fragen aus dem Gespräch als ersten Kommentar ins Issue.
+1. Zähl mir zuerst auf, welche Stickys von Slice 1 du liest, je Sticky seinen Text. Was du nicht lesen kannst, fragst du, statt zu raten.
+2. Dann schlag mir die Issues und ihre Reihenfolge vor: je Sticky ein Issue mit Titel (der Text vom Sticky) und Ziel (wer kann danach was, und warum), dazu je Issue ein Halbsatz, warum es an dieser Stelle steht. Ordne so: zuerst, was Slice 1 braucht, damit jemand den Höhepunkt der Usage Story erreicht, dann das Issue mit dem Höhepunkt oder dem größten Risiko; bei gleichem Wert entscheidet das Risiko. „Design-Tokens übernehmen“ legst du hier nicht an – das Issue kommt am Nachmittag dazu und steht dann ganz vorn. Dann warte auf mein Okay; ich sage Okay oder ändere die Reihenfolge.
+3. Nach meinem Okay schreibst du jedes Issue im Format der Kurs-Vorlage aus: Titel, Ziel, Kontext, Nicht im Umfang, Fragen aus dem Gespräch, Akzeptanzkriterien als „folgt“, Fertig wenn. Erfinde dabei keine Funktion dazu. Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge: „Warum hier: …“ als erste Zeile unter Kontext (dein Halbsatz, wie ich ihn freigegeben habe), Priorität High nur für Platz 1, für alle anderen Medium, und die Fragen aus dem Gespräch als ersten Kommentar ins Issue.
 4. Schreib danach in die Beschreibung meines Projekts eine Zeile „Reihenfolge: INN-x → INN-y → …“ mit den Kennungen in dieser Reihenfolge und darunter einen Block „Definition of Done“ mit genau diesen drei Zeilen:
 1. Jedes Akzeptanzkriterium in der Vorschau geprüft, Beleg im Issue.
 2. Pull Request geprüft: Claude prüft ihn, Markus sieht ihn danach an.
@@ -133,7 +134,7 @@ Steht dort schon eine Zeile „Reihenfolge:“ oder ein Block „Definition of D
 
   <Folie>
     <h2 id="beispiel">Am Beispiel: „Gleis-1-Express“</h2>
-    <p class="folie-satz">Sechs Issues aus Slice 1 und dem Testbefund U2.</p>
+    <p class="folie-satz">Sechs Issues aus Slice 1 und dem Testbefund U2 – Platz und „Warum hier“ schlägt Claude vor, die Product Ownerin entscheidet.</p>
     <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Platz</th><th>#</th><th>Issue</th><th>Warum hier</th></tr></thead>
@@ -192,19 +193,17 @@ mit leerer und mit voller Warteschlange am Handy gezeigt</Prompt>
   </Folie>
 
   <Folie>
-    <h2 id="vorgehen">So geht ihr vor (43 min Übung)</h2>
-    <p class="folie-satz">Ihr ordnet Slice 1 auf Miro, Claude schreibt die Issues, ihr prüft sie in Linear.</p>
+    <h2 id="vorgehen">So geht ihr vor (28 min Übung)</h2>
+    <p class="folie-satz">Claude schreibt die Issues aus eurem Slice 1 und schlägt die Reihenfolge vor – ihr entscheidet.</p>
     <p class="small miro-zeile">Story Map auf Miro: <MiroLink name="T5 · 1 · Story Map · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 2">2</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 3">3</MiroLink></p>
     <ol class="gross">
-      <li data-schritt><strong>Slice 1 nummerieren, allein:</strong> je Sticky eine Nummer und ein Stichwort „Warum hier“ – Outcome und Risiko.</li>
-      <li data-schritt><strong>Issues aus Slice 1:</strong> Bild von Backbone und Slice 1; Claude entwirft erst kurz, legt nach eurem Okay an.</li>
-      <li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert, bei Bedarf ziehen; Definition of Done in der Projektbeschreibung.</li>
+      <li data-schritt><strong>Issues aus Slice 1:</strong> Screenshot von Backbone und Slice 1 an Claude; Claude schlägt die Issues und ihre Reihenfolge vor – je Issue ein Halbsatz, warum es dort steht. Ihr sagt Okay oder ändert die Reihenfolge; erst dann legt Claude an.</li>
+      <li data-schritt><strong>In Linear nachsehen:</strong> Liste in dieser Reihenfolge, Definition of Done in der Projektbeschreibung.</li>
     </ol>
     <div class="nur-handout">
-      <p>Davor: Theorie 7 Minuten – zusammen 50. Ausformulieren von Hand müsst ihr nichts: Die Arbeit, die nur ihr machen könnt, ist die Reihenfolge und ihr Grund. <strong>Zu 1:</strong> Geht Slice 1 eurer Story Map auf Miro (euer Frame „T5 · 1 · Story Map · Produkt n“) durch und stellt euch zu jedem Sticky zwei Fragen: Wie viel bringt es fürs Outcome? Wie riskant ist es – was wissen wir noch nicht? Daraus folgen die Plätze 1 bis n, nach den Regeln der Folie <a href="#reihenfolge">Reihenfolge</a>; die Nummer schreibt ihr aufs Sticky, das Stichwort „Warum hier“ daneben, wie in der rechten Spalte der Kaffeebar. Wo ihr vom Bauchgefühl abweicht, steht der Grund in diesem Stichwort. Zuerst kommt, was Slice 1 bis zu eurem Höhepunkt braucht, dann das Riskanteste.</p>
-      <p><strong>Zu 2:</strong> in Claude Code in eurem Repo (Modell wie am Morgen, Sonnet reicht). Habt ihr Befunde aus einem Test, die etwas ändern, legt sie vorher als Sticky in Slice 1 – Claude liest nur dieses Bild. Bildschirmfoto nur von Backbone und Slice 1 (Cmd+Ctrl+Shift+4), im Terminal mit Ctrl+V einfügen. Claude zählt zuerst auf, was es auf dem Bild liest, und zeigt dann je Issue nur Titel, Ziel und „Warum hier“. Korrigiert in euren Worten – das ist euer Gespräch mit dem, der baut. Erst nach eurem Okay schreibt Claude jedes Issue im Format der Vorlage unten aus und legt es in Linear an, in eurer Reihenfolge: Priorität High für Platz 1, Medium für alle anderen. In die Beschreibung eures Projekts schreibt es die Zeile „Reihenfolge: INN-x → INN-y → …“ und darunter die Definition of Done in Linear – die drei Zeilen von der Folie <a href="/innolab/tag-5#dod">Definition of Done</a>.</p>
-      <p><strong>Zu 3:</strong> Öffnet in Linear euer Projekt und stellt die Liste in den Anzeigeoptionen auf manuelle Sortierung (meist „Display options“ → „Ordering: Manual“; die Bezeichnungen können abweichen). Steht ein Issue nicht dort, wo ihr es haben wollt, zieht es an seinen Platz. Die Liste in Linear ist das, was Menschen sehen; Claude sieht sie nicht – über den Linear-MCP liest es Titel, Beschreibungen, Priorität und die Projektbeschreibung, aber nicht die Reihenfolge, die ihr zieht. Darum steht sie auch als Zeile in der Projektbeschreibung. Habt ihr umsortiert, sagt ihr Claude: „Ersetz in der Beschreibung meines Projekts die Zeile ‚Reihenfolge:‘ durch: [Kennungen in der neuen Reihenfolge].“ Welches Issue als Nächstes gebaut wird, entscheidet ihr: Die Prompts zum Bauen bekommen die Kennung von euch, Claude nimmt sich nie selbst das nächste.</p>
-      <Prompt label="Issues aus Slice 1 · Claude Code" note="Claude legt nichts an, bevor ihr die kurzen Entwürfe freigegeben habt. Prüft vor dem Okay Titel, Reihenfolge und die Sätze „Warum hier“.">{NACH_LINEAR}</Prompt>
+      <p>Davor: Theorie 7 Minuten – zusammen 35. Auf Miro schreibt ihr nichts dazu, und ausformulieren müsst ihr nichts von Hand: Die Arbeit, die nur ihr machen könnt, ist die Entscheidung über die Reihenfolge. <strong>Zu 1:</strong> in Claude Code in eurem Repo (Modell wie am Morgen, Sonnet reicht). Habt ihr Befunde aus einem Test, die etwas ändern, legt sie vorher als Sticky in Slice 1 – Claude liest nur dieses Bild. Bildschirmfoto nur von Backbone und Slice 1 eurer Story Map (euer Frame „T5 · 1 · Story Map · Produkt n“; Cmd+Ctrl+Shift+4), im Terminal mit Ctrl+V einfügen. Claude zählt zuerst auf, was es auf dem Bild liest, und schlägt dann die Issues in einer Reihenfolge vor, je Issue Titel, Ziel und einen Halbsatz, warum es dort steht – nach den Regeln der Folie <a href="#reihenfolge">Reihenfolge</a>: zuerst, was Slice 1 bis zu eurem Höhepunkt braucht, dann das Riskanteste. Lest jeden Halbsatz und fragt euch: Wie viel bringt es fürs Outcome? Wie riskant ist es – was wissen wir noch nicht? Passt es, sagt ihr Okay; sonst sagt ihr in euren Worten, was wohin gehört und warum. Erst nach eurem Okay schreibt Claude jedes Issue im Format der Vorlage unten aus und legt es in Linear an, in dieser Reihenfolge: der Halbsatz als erste Zeile unter Kontext, Priorität High für Platz 1, Medium für alle anderen. In die Beschreibung eures Projekts schreibt es die Zeile „Reihenfolge: INN-x → INN-y → …“ und darunter die Definition of Done in Linear – die drei Zeilen von der Folie <a href="/innolab/tag-5#dod">Definition of Done</a>.</p>
+      <p><strong>Zu 2:</strong> Öffnet in Linear euer Projekt und stellt die Liste in den Anzeigeoptionen auf manuelle Sortierung (meist „Display options“ → „Ordering: Manual“; die Bezeichnungen können abweichen). Steht ein Issue nicht dort, wo ihr es haben wollt, zieht es an seinen Platz. Die Liste in Linear ist das, was Menschen sehen; Claude sieht sie nicht – über den Linear-MCP liest es Titel, Beschreibungen, Priorität und die Projektbeschreibung, aber nicht die Reihenfolge, die ihr zieht. Darum steht sie auch als Zeile in der Projektbeschreibung. Habt ihr umsortiert, sagt ihr Claude: „Ersetz in der Beschreibung meines Projekts die Zeile ‚Reihenfolge:‘ durch: [Kennungen in der neuen Reihenfolge].“ Welches Issue als Nächstes gebaut wird, entscheidet ihr: Die Prompts zum Bauen bekommen die Kennung von euch, Claude nimmt sich nie selbst das nächste.</p>
+      <Prompt label="Issues aus Slice 1 · Claude Code" note="Claude legt nichts an, bevor ihr Okay gesagt habt. Prüft vor dem Okay Titel, Reihenfolge und den Halbsatz je Issue.">{NACH_LINEAR}</Prompt>
     </div>
   </Folie>
 
