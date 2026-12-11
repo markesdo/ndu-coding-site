@@ -45,7 +45,7 @@ export const KAFFEEBAR_BAUM_TAG_4: Knoten = { t: KAFFEEBAR_BAUM.t, kinder: [
 ] };
 
 // Karte E1 der Kaffeebar und ihre Lernkarte, einmal für alle Seiten: experiment#karte-e1 und #lernkarte zeigen sie als Methode,
-// tag-5#debrief (Theorie zum Einstieg, seit 11.12.2026) und #debrief-danach lesen dieselbe Karte. Zeilen nach Blands Test Card
+// tag-5#debrief (Theorie zum Einstieg, seit 11.12.2026, nur im Handout) liest dieselbe Karte. Zeilen nach Blands Test Card
 // und Learning Card (S. 46, 55); Darstellung mit <Karte> (bild/Karte.astro).
 export const KAFFEEBAR_KARTE_E1 = `E1 · A5 (wünschenswert)
 Wir glauben, dass Pendler*innen, die beim Betreten der Halle die Schlange sehen, am Aufsteller bestellen, statt zum Automaten zu gehen.

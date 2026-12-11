@@ -243,15 +243,13 @@ describe('Review #487: Wortlaut und Etiketten', () => {
     expect(f).not.toContain('zwei Knöpfe');
     expect(handout(f)).toContain('bot „two versions of the software“ an – eine mit der Option „Pay employees first“, eine mit „Do set-up first“');
   });
-  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte als Übung: Der Hinweis zu Blands vier Fragen (S. 52) steht
-  // seit 11.12.2026 auf #debrief-danach („Zählen, nicht überreden“); #debrief warnt vor den Bändern als Setzung des Kurses.
-  // Seit 11.12.2026 spät stehen #debrief und #debrief-danach nur im Handout, ohne Begleiter-Notiz: Die Setzung der Bänder und
-  // Blands vier Fragen stehen dort im Text.
-  it('tag-5#debrief und #debrief-danach (nur Handout): Bänder als Setzung des Kurses, Blands vier Fragen', () => {
+  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte als Übung; #debrief warnt vor den Bändern als Setzung des
+  // Kurses. Seit 11.12.2026 spät steht #debrief nur im Handout, ohne Begleiter-Notiz: Die Setzung der Bänder steht dort im Text.
+  // Der Abschnitt #debrief-danach (mit Blands vier Fragen, S. 52) ist seit 11.12.2026 gestrichen.
+  it('tag-5#debrief (nur Handout): Bänder als Setzung des Kurses', () => {
     const t5 = seite('/innolab/tag-5');
     expect(NOTIZEN['/innolab/tag-5'].debrief).toBeUndefined();
     expect(t5).toContain('<strong>Die drei Bänder</strong> sind eine Setzung des Kurses');
-    expect(t5).toContain('Bland misst die Stärke eines Belegs an vier Fragen');
   });
   it('Concierge der Kaffeebar: „ein paar Morgen“, wie auf der Folie', () => {
     const n = NOTIZEN['/innolab/methoden/experiment']['test-arten'];
