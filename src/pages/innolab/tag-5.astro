@@ -16,8 +16,8 @@ import Karte from '../../components/bild/Karte.astro';
 import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
-import { cropStyle, markStyle } from '../../components/screenshot-steps';
-import { Image } from 'astro:assets';
+import BeamerBilder from '../../components/BeamerBilder.astro';
+import { DEPLOY_DURCH_CLAUDE, SETUP_MAC_ZEILE } from '../../components/kurs-befehle';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -129,6 +129,39 @@ const REPO_BILDER = [
   { img: bild('innolab/repo-3-formular'), alt: 'Formular „Create a new repository“: oben die Vorlage markesdo/ndu-innolab-projekt, Name mein-produkt mit „mein-produkt is available“, Sichtbarkeit Public und Button „Create repository“', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 617, y: 229, w: 316, h: 22, n: 1 }, { x: 855, y: 378, w: 68, h: 20, n: 2 }, { x: 847, y: 467, w: 86, h: 22, n: 3 }], beamer: { x: 600, y: 222, w: 340, h: 272 } },
 ];
 
+// Repo auf den Mac holen (#repo-oeffnen): das Setup-Skript öffnet VS Code mit dem neuen Repo. Bild aus neues-projekt#holen
+// (lokal, Beispiel-Repo tischfeedback); hier nur die Markierung über der Dateiliste, damit der Ausschnitt lesbar bleibt.
+const OEFFNEN_BILDER = [
+  { img: bild('lokal/mac-neu-1'), alt: 'VS Code mit dem Projekt tischfeedback: Name über der Dateiliste', text: 'Prüfen: Links über der Dateiliste steht der Name eures <strong>neuen</strong> Repos (hier <code>tischfeedback</code>) – nicht <code>leihbar</code>. Steht dort Leihbar: <em>File → Open Recent</em> → das neue Projekt.', kurz: '<strong>Prüfen:</strong> Hier steht euer neues Repo – nicht <code>leihbar</code>.', marks: [{ x: 68, y: 148, w: 146, h: 28 }], beamer: { x: 56, y: 40, w: 380, h: 200 } },
+];
+
+// Markus einladen (#repo-einladen): Bilder aus setup#collaborator (Beispiel-Repo campus-events).
+const EINLADEN_BILDER = [
+  { img: bild('setup/collab-1'), alt: 'Repo-Einstellungen, Seite „Collaborators and teams“ mit Button „Add people“', text: 'Im neuen Repo auf GitHub oben <em>Settings</em>, links <em>Collaborators</em>, dann <em>Add people</em>.', kurz: '<em>Settings</em> → <em>Collaborators</em> → <em>Add people</em>', marks: [{ x: 829, y: 522, w: 97, h: 34 }], beamer: { x: 690, y: 420, w: 340, h: 180 } },
+  { img: bild('setup/collab-2'), alt: 'Suche nach markesdo zeigt drei ähnliche Benutzernamen', text: '<code data-kopieren>markesdo</code> eintippen und <strong>genau diesen Namen</strong> wählen – darunter stehen ähnliche Konten. Dann <em>Add markesdo</em>.', kurz: '<code>markesdo</code> – <strong>genau diesen Namen</strong>, nicht die ähnlichen', marks: [{ x: 494, y: 362, w: 160, h: 36 }], beamer: { x: 476, y: 282, w: 340, h: 200 } },
+  { img: bild('setup/collab-3'), alt: 'markesdo steht mit „Pending Invite“ in der Liste', text: 'Die Einladung steht auf „Pending Invite“, bis Markus sie annimmt. Fertig.', kurz: '„Pending Invite“ – fertig.', marks: [{ x: 500, y: 494, w: 530, h: 46 }], beamer: { x: 484, y: 446, w: 556, h: 120 } },
+];
+
+// Claude Code starten (#claude-starten): Anmeldung und Trust-Frage aus setup#claude-code (dort im Codespace aufgenommen; die
+// Ausschnitte zeigen nur Terminalzeilen und die Anmeldeseite), „bereit“ aus neues-projekt#holen (lokal, mit Ordner und Sonnet).
+const CLAUDE_BILDER = [
+  { img: bild('setup/claude-1-eintippen'), alt: 'Terminal mit eingetipptem Befehl claude', text: 'In VS Code oben im Menü <em>Terminal</em> → <em>New Terminal</em>. <code>claude</code> eintippen, <kbd>Enter</kbd>.', kurz: '<em>Terminal</em> → <em>New Terminal</em>, <code>claude</code>, <kbd>Enter</kbd>', marks: [{ x: 598, y: 553, w: 60, h: 20 }], beamer: { x: 590, y: 540, w: 240, h: 60 } },
+  { img: bild('setup/claude-3-methode'), alt: 'Auswahl der Login-Methode, Punkt 1 „Claude account with subscription“', text: 'Fragt Claude nach der Anmeldung: <em>1. Claude account with subscription</em> ist vorausgewählt – <kbd>Enter</kbd>. Der Browser öffnet sich.', kurz: 'Anmeldung: <em>Claude account with subscription</em>, <kbd>Enter</kbd>', marks: [{ x: 336, y: 630, w: 240, h: 16 }], beamer: { x: 326, y: 552, w: 340, h: 125 } },
+  { img: bild('setup/claude-6-authorize'), alt: 'Seite „Claude Code would like to connect to your Claude chat account“ mit Button „Authorize“', text: 'Im Browser mit dem Konto anmelden, mit dem ihr heute Pro abgeschlossen habt, dann <em>Authorize</em>. Zurück zu VS Code.', kurz: 'Im Browser mit dem Pro-Konto: <em>Authorize</em>', marks: [{ x: 517, y: 599, w: 462, h: 40 }], beamer: { x: 505, y: 580, w: 486, h: 105 } },
+  { img: bild('setup/claude-10-trust'), alt: 'Frage „Is this a project you created or one you trust?“, vorausgewählt ist „No, exit“', text: 'Fragen davor (Farbschema, Hinweise) bestätigt ihr mit <kbd>Enter</kbd>. <strong>Hier nicht:</strong> Vorausgewählt ist <em>No, exit</em> – das beendet Claude. Mit <kbd>↓</kbd> auf <em>Yes, I trust this folder</em>, dann <kbd>Enter</kbd>.', kurz: '<strong>Nicht Enter:</strong> erst <kbd>↓</kbd> auf <em>Yes, I trust this folder</em>', marks: [{ x: 336, y: 718, w: 175, h: 15 }], beamer: { x: 326, y: 625, w: 340, h: 135 } },
+  { img: bild('lokal/mac-neu-1'), alt: 'Claude Code im Terminal von VS Code mit dem Ordner ~/code/tischfeedback', text: 'Bereit: Im Startbild steht der Ordner eures neuen Repos (hier <code>~/code/tischfeedback</code>) und bei euch „Claude Pro“. Steht dort ein anderes Konto oder kein Pro: <code data-kopieren>/login</code> und mit dem Pro-Konto anmelden.', kurz: '<strong>Bereit:</strong> euer Ordner, bei euch „Claude Pro“', marks: [{ x: 462, y: 506, w: 306, h: 66 }], beamer: { x: 452, y: 496, w: 400, h: 110 } },
+];
+
+// Adresse aufs Handy (#vercel, Schritt 10): QR-Code aus Chrome (Screenshots 11.12.2026, Chrome englisch, Kurs-Startseite).
+const QR_BILDER = [
+  { img: bild('innolab/qr-1-menue'), alt: 'Rechtsklick-Menü in Chrome, markiert „Create QR Code for this Page“', text: 'Die Adresse in Chrome am Mac öffnen. Rechtsklick auf die Seite → <em>QR-Code für diese Seite erstellen</em> (englisch: <em>Create QR Code for this Page</em>).', kurz: 'Rechtsklick → <em>QR-Code für diese Seite erstellen</em>', marks: [{ x: 838, y: 562, w: 272, h: 26 }], beamer: { x: 820, y: 395, w: 310, h: 210 } },
+  { img: bild('innolab/qr-2-code'), alt: 'Chrome-Fenster „Scan QR Code“ mit dem QR-Code der Seite', text: 'Mit der Handy-Kamera scannen, Link antippen.', kurz: 'Mit der Handy-Kamera scannen, Link antippen.', marks: [{ x: 1096, y: 50, w: 252, h: 252 }], beamer: { x: 1062, y: 0, w: 322, h: 430 } },
+];
+
+// Tag 5 (Entscheidung Markus 12.12.2026): Vorschau-Links sollen am Handy ohne Vercel-Anmeldung aufgehen. Claude schaltet die
+// Deployment Protection nur hier, weil die Person es im Prompt verlangt (INNOLAB.md Schritt 7 gilt für die Issues).
+const DEPLOY_INNOLAB = `${DEPLOY_DURCH_CLAUDE} Schalte danach im Vercel-Projekt die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung am Handy aufgehen – nur in diesem Projekt.`;
+
 const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, lies sie ganz und halte dich in diesem Gespräch daran, als stünden sie in CLAUDE.md. Leg dafür keine Datei an. Dann: Setz [Kennung] um.`;
 ---
 <Layout title="Tag 5 · Backlog & Sprint">
@@ -229,8 +262,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 09:25–10:10 Einrichten, vier Folien: Claude Pro (10) → Repo aus ndu-innolab-projekt (20) → App lokal und auf Vercel (5)
-      → Linear mit Start-Check (10). Fertig: localhost im eigenen Browser, ….vercel.app am Handy, „Alles grün“. Technik und
+  {/* 09:25–10:10 Einrichten: Claude Pro (10) → Repo aus ndu-innolab-projekt (20 für #repo, #repo-oeffnen, #repo-einladen,
+      #claude-starten) → App lokal und auf Vercel durch Claude (5) → Linear mit Start-Check (10). Fertig: localhost im eigenen Browser, ….vercel.app am Handy, „Alles grün“. Technik und
       Datenbank kommen im Puffer um 11:50. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
   <Folie>
     <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen</h2>
@@ -256,43 +289,65 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
       </ol>
       {/* Nur im Beamer: die drei Klicks als Bilder, eines nach dem anderen über dem vorigen; im Handout stehen sie als Schritte. */}
-      <div class="repo-bilder nur-beamer">
-        {REPO_BILDER.map((b) => {
-          // Enger Ausschnitt um die Markierungen – das ganze Bild (oder der Handout-Ausschnitt) wäre bei 1280 × 720 nicht lesbar.
-          const c = b.beamer;
-          return (
-            <figure class="repo-bild" data-schritt>
-              <span class="shot-crop"><span class="shot-crop-box" style={`aspect-ratio: ${c.w} / ${c.h}`}>
-                <span class="shot-frame" style={cropStyle(c, b.img.width, b.img.height)}>
-                  <Image src={b.img} alt={b.alt} widths={[1280, b.img.width]} sizes="1300px" loading="eager" />
-                  {b.marks.map((m) => <span class="mark" style={markStyle(m, b.img.width, b.img.height)} aria-hidden="true">{m.n && <span class="mark-n">{m.n}</span>}</span>)}
-                </span>
-              </span></span>
-            </figure>
-          );
-        })}
-      </div>
+      <BeamerBilder bilder={REPO_BILDER} />
+      <p class="nur-beamer small repo-weiter">Weiter: das Repo auf den Mac holen.</p>
+    </div>
+    <div class="nur-handout">
+      <p><strong>Warum neu:</strong> Euer Produkt bekommt ein eigenes Repo aus der Vorlage <code>ndu-innolab-projekt</code>, mit den Innolab-Regeln für Claude; Leihbar und euer Werkstatt-Ordner „2026-…“ bleiben, wie sie sind.</p>
+      <Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="repo-oeffnen">Repo auf den Mac holen</h2>
+    <p class="folie-satz">Ein Skript holt euer neues Repo und öffnet es in VS Code.</p>
+    <div class="repo-folie oeffnen-folie">
       <ol class="gross" start="4">
-      <li data-schritt><strong>Setup-Skript mit dem Repo-Namen</strong> im Terminal (<a href="/neues-projekt#holen">Zeile für den Mac</a>).</li>
-      <li data-schritt><strong>Markus einladen:</strong> <em>Settings → Collaborators</em> → <code>markesdo</code> (<a href="/setup#collaborator">wie</a>).</li>
-      <li data-schritt><strong>Claude Code:</strong> im Terminal <code>claude</code>, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
+      <li data-schritt><strong>Terminal öffnen:</strong> <kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“, <kbd>Enter</kbd>.</li>
+      <li data-schritt><strong>Diese Zeile einfügen,</strong> statt <code>NAME-EURES-REPOS</code> der Name aus Schritt 3 – das <code>_</code> bleibt: <Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt></li>
+      <li data-schritt><strong>VS Code fragt:</strong> <em>Yes, I trust the authors</em>.</li>
+      </ol>
+      <BeamerBilder bilder={OEFFNEN_BILDER} />
+      <p class="nur-beamer small repo-weiter">Weiter: Markus einladen.</p>
+    </div>
+    <div class="nur-handout">
+      <p>Ohne den Namen am Ende holt das Skript wieder Leihbar. Was schon installiert ist, überspringt es.</p>
+      <Schritte id="innolab-oeffnen" nummer="4" steps={OEFFNEN_BILDER} />
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="repo-einladen">Markus einladen</h2>
+    <p class="folie-satz">Dann sieht Markus eure Pull Requests und kann helfen.</p>
+    <div class="repo-folie">
+      <ol class="gross" start="5">
+      <li data-schritt><strong>Im neuen Repo auf GitHub:</strong> <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → <code>markesdo</code>.</li>
+      </ol>
+      <BeamerBilder bilder={EINLADEN_BILDER} />
+      <p class="nur-beamer small repo-weiter">Weiter: Claude Code starten.</p>
+    </div>
+    <div class="nur-handout">
+      <Schritte id="innolab-collab" nummer="5" steps={EINLADEN_BILDER} />
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="claude-starten">Claude Code starten</h2>
+    <p class="folie-satz">Heute zum ersten Mal mit Claude Pro – im Terminal von VS Code, in eurem neuen Repo.</p>
+    <div class="repo-folie">
+      <ol class="gross" start="6">
+      <li data-schritt><strong>Claude starten:</strong> <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>
+      </ol>
+      <BeamerBilder bilder={CLAUDE_BILDER} />
+      <ol class="gross" start="7">
       <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
       </ol>
       <p class="nur-beamer small repo-weiter">Weiter: die App lokal und im Netz.</p>
     </div>
     <div class="nur-handout">
-      <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Die Vorlage heißt <strong><code>ndu-innolab-projekt</code></strong>: Sie ist die Projekt-Vorlage aus dem Coding-Kurs plus die Innolab-Regeln für Claude (<code>docs/INNOLAB.md</code>) und die Erlaubnisse, die Claude heute braucht.</p>
-      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs, nur mit der Vorlage <code>ndu-innolab-projekt</code>:</p>
-      <Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />
-      <p><strong>Repo öffnen</strong> wie im Coding-Kurs (<a href="/neues-projekt#holen">das Repo öffnen</a>) mit dem Setup-Skript. Die Zeile braucht am Ende den <strong>Namen eures neuen Repos</strong>; ohne ihn holt das Skript wieder Leihbar. Das Skript erledigt GitHub-Anmeldung, Klonen, Pakete und Plugins und öffnet VS Code mit dem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
-      <p><strong>Markus einladen</strong> (<a href="/setup#collaborator">Setup Schritt 8</a>): im neuen Repo <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → <code>markesdo</code>. Damit sieht er eure Pull Requests und kann helfen.</p>
-      <Schritte id="innolab-collab" nummer="5" steps={[
-        { img: bild('setup/collab-1'), alt: 'Repo-Einstellungen, Seite „Collaborators and teams“ mit Button „Add people“', text: 'Im neuen Repo <em>Settings</em> → <em>Collaborators</em>, dann <em>Add people</em>.', marks: [{ x: 829, y: 522, w: 97, h: 34 }] },
-        { img: bild('setup/collab-2'), alt: 'Suche nach markesdo zeigt drei ähnliche Benutzernamen', text: '<code data-kopieren>markesdo</code> eintippen und <strong>genau diesen Namen</strong> wählen – darunter stehen ähnliche Konten. Dann <em>Add markesdo</em>.', marks: [{ x: 494, y: 362, w: 160, h: 36 }] },
-        { img: bild('setup/collab-3'), alt: 'markesdo steht mit „Pending Invite“ in der Liste', text: 'Die Einladung steht auf „Pending Invite“, bis Markus sie annimmt. Fertig.', marks: [{ x: 469, y: 492, w: 823, h: 56 }] },
-      ]} />
-      <p><strong>Claude Code:</strong> im Terminal von VS Code <code>claude</code>. Fragt Claude nach der Anmeldung: <em>Claude account with subscription</em>, im Browser mit demselben Konto anmelden, <em>Authorize</em> (<a href="/setup#claude-code-browser">wie</a>). Im Startbild steht „Claude Pro“. Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet, und das schont euer Kontingent. Ab 13:15 stellt ihr auf Opus um. Fehlt Claude Code noch auf eurem Mac, startet das <a href="/setup#lokal-schnellweg">Setup-Skript</a> (15–25 Minuten) und sagt es sofort.</p>
-      <p><strong>Produkt einrichten:</strong> Öffnet eure <a href="/innolab/mappe">Mappe</a> in der Werkstatt, kopiert den Text eures Produkt-Briefs und fügt ihn unter den Prompt. Claude schreibt daraus <code>docs/PRODUKT.md</code> und setzt euren Produktnamen statt „Mein Projekt“ ein – erst nach eurem Okay. Danach gebt ihr <code>/ndu-commit</code> ein.</p>
+      <Schritte id="innolab-claude" nummer="6" steps={CLAUDE_BILDER} />
+      <p>Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet. Fehlt Claude Code noch auf eurem Mac: <a href="/setup#lokal-schnellweg">Setup-Skript</a> starten (15–25 Minuten) und es sofort sagen.</p>
+      <p><strong>Produkt einrichten:</strong> In eurer <a href="/innolab/mappe">Mappe</a> den Text des Produkt-Briefs kopieren und unter den Prompt setzen. Nach eurem Okay schreibt Claude <code>docs/PRODUKT.md</code>; danach <code>/ndu-commit</code>.</p>
       <Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>
     </div>
   </Folie>
@@ -300,16 +355,24 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="vercel">Eure App: lokal und im Netz</h2>
     <p class="folie-satz">Solange die App fast leer ist, wisst ihr: Sie läuft bei euch und im Netz, bevor etwas kaputt gehen kann.</p>
-    <ol class="gross" start="8">
+    <div class="repo-folie vercel-folie">
+      <ol class="gross" start="8">
       <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>). <Timer minuten={5} /></li>
-      <li data-schritt><strong>Vercel:</strong> <em>Add New… → Project</em> → bei eurem neuen Repo <em>Import</em> → <em>Deploy</em>.</li>
-      <li data-schritt><strong>Am Handy öffnen:</strong> die <code>….vercel.app</code>-Adresse aus <em>Domains</em>.</li>
-    </ol>
-    <p class="nur-beamer small">Weiter: Linear einrichten.</p>
+      <li data-schritt><strong>Vercel durch Claude:</strong> <code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.</li>
+      <li data-schritt><strong>Am Handy öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet – per QR-Code aus Chrome.</li>
+      </ol>
+      <BeamerBilder bilder={QR_BILDER} />
+      <p class="nur-beamer small repo-weiter">Weiter: Linear einrichten.</p>
+    </div>
     <div class="nur-handout">
       <p><strong>Lokal:</strong> Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen, <code>npm run dev</code>, dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code> – wie im Coding-Kurs, <a href="/neues-projekt#starten">Schritt 3 „App starten“</a>. Ihr seht die leere Startseite; nach „Produkt einrichten“ steht dort euer Produktname. Das Terminal mit <code>npm run dev</code> bleibt offen.</p>
-      <p><strong>Vercel:</strong> Euer GitHub-Konto ist seit dem Coding-Kurs mit Vercel verbunden. Auf vercel.com mit demselben Konto: <em>Add New…</em> → <em>Project</em> → in der Liste euer neues Repo → <em>Import</em>. Vercel erkennt Next.js; Environment Variables gibt es noch keine → <em>Deploy</em>. Nach ein, zwei Minuten: <em>Continue to Dashboard</em>; unter <em>Domains</em> steht die öffentliche Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live. Fehlt euer Repo in der Liste oder klappt der Import nicht: der Prompt „Deploy durch Claude“ aus dem Coding-Kurs (<a href="/neues-projekt#deploy-frueh">Schritt 5 „Die leere App ins Netz“</a>) – Claude legt ein neues Vercel-Projekt mit dem Namen eures Repos an und fasst Leihbar nicht an.</p>
-      <p><strong>Deployment Protection:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Nur die Vorschau eines Pull Requests kann eine Anmeldung bei Vercel verlangen – dann meldet ihr euch am Handy mit demselben Vercel-Konto an. Damit die Frage gar nicht erst kommt, stellt ihr beim Einrichten einmal selbst um: auf vercel.com euer neues Projekt → <em>Settings</em> → <em>Deployment Protection</em> → <em>Vercel Authentication</em> aus → <em>Save</em> (wie an Coding-Tag 3). Claude stellt das nicht um.</p>
+      <p><strong>Vercel durch Claude:</strong> Das Setup-Skript hat das Vercel-Plugin installiert. In Claude <code data-kopieren>/mcp</code> → <em>plugin:vercel:vercel</em>. Steht dort „needs authentication“: <em>Authenticate</em>, im Browser euer Team anklicken, Häkchen bei <em>Access to all current and future projects</em>, <em>Authorize</em>, <em>Allow Access</em> (Bilder: <a href="/tag-2#vercel-plugin">Tag 2, Übung 5b</a>). Dann der Prompt: Claude nennt seinen Plan und wartet auf euer Okay; nach ein, zwei Minuten meldet es die Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
+      <Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>
+      <p class="small">Klappt das nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
+      <p><strong>Aufs Handy</strong> – so öffnet ihr auch jeden Vorschau-Link:</p>
+      <Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />
+      <p class="small">Kein Rechtsklick-Eintrag: Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“. Ohne Chrome: Safari → Teilen → AirDrop ans eigene iPhone, oder die kurze Adresse eintippen.</p>
+      <p><strong>Vorschau ohne Anmeldung:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Vorschau-Links eines Pull Requests verlangen sonst eine Anmeldung bei Vercel – darum schaltet Claude mit dem Prompt die Deployment Protection für Previews aus, nur in diesem Projekt. Verlangt eine Vorschau trotzdem eine Anmeldung: der Satz aus dem <a href="/innolab/spickzettel#hakt">Spickzettel</a>.</p>
     </div>
   </Folie>
 
@@ -515,20 +578,21 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .helfer,
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .wo-fertig,
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .small { max-width: none; }
-  /* Bei 1280 × 720: Folien mit fünf Schritten und Leiste passen nur mit etwas kleinerer Liste. */
-  :global(html[data-beamer] .folie:has(> h2#repo) ol.gross > li) { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
-  /* #repo im Beamer: links die Schritte, rechts die drei Klicks; jedes Bild liegt über dem vorigen (gleiche Zelle). */
-  .repo-bilder { display: none; }
+  /* Einrichten mit Bildern (#repo, #repo-oeffnen, #repo-einladen, #claude-starten, #vercel) im Beamer: links die Schritte,
+     rechts die Klicks (BeamerBilder: jedes Bild über dem vorigen). Ein zweites <ol> (Schritt nach den Bildern) steht unter dem ersten. */
   :global(html[data-beamer]) .repo-folie { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; column-gap: 1.25rem; align-items: start; }
   :global(html[data-beamer]) .repo-folie > ol { grid-column: 1; margin: 0; }
-  :global(html[data-beamer]) .repo-folie > ol[start="3"] { grid-row: 1; }
-  :global(html[data-beamer]) .repo-folie > ol[start="4"] { grid-row: 2; }
+  :global(html[data-beamer]) .repo-folie > ol:first-of-type { grid-row: 1; }
+  :global(html[data-beamer]) .repo-folie > ol:nth-of-type(2) { grid-row: 2; margin-top: .3rem; }
   :global(html[data-beamer]) .repo-folie > .repo-weiter { grid-column: 1; grid-row: 3; margin: .4rem 0 0; }
-  :global(html[data-beamer]) .repo-bilder { display: grid; grid-column: 2; grid-row: 1 / span 3; width: 100%; max-width: 560px; justify-self: end; }
-  .repo-bild { grid-area: 1 / 1; margin: 0; background: var(--bg); }
-  .repo-bild .shot-crop { margin: 0; padding: .7rem; background: var(--bg); }
-  /* Ist ein späteres Bild aufgedeckt, verschwindet das frühere ganz (samt Markierungen) – sichtbar ist immer nur der aktuelle Klick. */
-  :global(html[data-beamer]) .repo-bild.gezeigt:has(~ .repo-bild.gezeigt) { visibility: hidden; }
+  :global(html[data-beamer]) .repo-folie > :global(.beamer-bilder) { grid-column: 2; grid-row: 1 / span 3; }
+  :global(html[data-beamer]) .repo-folie ol.gross > li { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
+  /* #repo: das Formular (drei Markierungen) darf höher sein – die Folie hat nur einen Schritt. */
+  :global(html[data-beamer] .folie:has(> h2#repo)) { --bild-h: 60vh; }
+  /* #repo-oeffnen: Die Zeile fürs Terminal braucht Breite; die lange Adresse darf umbrechen. */
+  :global(html[data-beamer]) .oeffnen-folie { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .oeffnen-folie :global(.prompt) { margin: .4rem 0 .2rem; }
+  .oeffnen-folie :global(.prompt pre) { overflow-wrap: anywhere; }
   /* #debrief und #debrief-danach (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
   .bsp { display: block; font-size: .85em; color: var(--muted); margin-top: .1rem; }
   .karte-lesen { padding-left: 1.2rem; }

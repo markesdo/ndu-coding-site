@@ -6,6 +6,7 @@ import Schritte from '../components/Schritte.astro';
 import UmgebungWahl from '../components/UmgebungWahl.astro';
 import FooterNav from '../components/FooterNav.astro';
 import { bild } from '../components/anleitung-bilder';
+import { DEPLOY_DURCH_CLAUDE, SETUP_MAC_ZEILE } from '../components/kurs-befehle';
 ---
 <Layout title="Neues Projekt starten">
   <span class="eyebrow">Zwischenwoche · Anleitung</span>
@@ -32,7 +33,7 @@ import { bild } from '../components/anleitung-bilder';
   <h2 id="holen">2 · Das Repo öffnen</h2>
   <div data-nur="mac">
     <p>Terminal öffnen (<kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“, <kbd>Enter</kbd>). Dieselbe Zeile wie beim Setup – aber am Ende ein Leerzeichen, <code>_</code>, ein Leerzeichen und der <strong>Name eures neuen Repos</strong>. Ohne den Namen holt das Skript wieder Leihbar.</p>
-    <Prompt label="Terminal (macOS)" note="NAME-EURES-REPOS durch den Namen aus Schritt 1 ersetzen. Das _ davor bleibt so stehen.">bash -c "$(curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-coding-2026/main/setup-mac.sh)" _ NAME-EURES-REPOS</Prompt>
+    <Prompt label="Terminal (macOS)" note="NAME-EURES-REPOS durch den Namen aus Schritt 1 ersetzen. Das _ davor bleibt so stehen.">{SETUP_MAC_ZEILE}</Prompt>
     <p>Was schon installiert ist, überspringt das Skript. Es holt das neue Repo in den Ordner <code>code</code> in eurem Benutzerordner, lädt die Pakete und öffnet VS Code mit genau diesem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
   </div>
   <div data-nur="windows">
@@ -72,7 +73,7 @@ import { bild } from '../components/anleitung-bilder';
   <h2 id="deploy-frueh">5 · Die leere App ins Netz</h2>
   <p>Gleich am ersten Tag, solange die App noch fast leer ist: Dann wisst ihr, dass der Weg ins Netz funktioniert, bevor etwas kaputt gehen kann. Ab jetzt geht jeder Push automatisch live. Vorher <code>/clear</code>.</p>
   <p class="small">Habt ihr an Tag 2 auf diesem Laptop deployt, gilt die Anmeldung für alle Projekte. Wart ihr an Tag 2 im Codespace und arbeitet jetzt am Laptop, fehlen Vercel-Plugin und Anmeldungen: erst <a href="/tag-2#vercel-plugin">Tag 2, Übung 5b</a> wiederholen.</p>
-  <Prompt label="Deploy durch Claude" note="Claude nennt euch zuerst seinen Plan und wartet auf euer Okay. Klappt das Plugin nicht: Weg über das Dashboard wie an Tag 2, dort beim Import das neue Repo wählen.">Deploye dieses Projekt auf Vercel – Projekt anlegen und deployen mit der Vercel-CLI (npx vercel), lesen und prüfen mit dem Vercel-MCP. Vorher: alles committen und auf main pushen. Das ist ein neues Projekt, nicht Leihbar: Leg ein neues Vercel-Projekt mit dem Namen dieses Repos an, Framework Next.js, verbunden mit genau diesem GitHub-Repo, damit jeder Push auf main automatisch deployt. Ein bestehendes Projekt wie leihbar fasst du nicht an. Environment Variables gibt es noch keine. Deploy nach Production, nicht als Preview. Bevor du etwas anlegst: sag mir in zwei Sätzen, was du vorhast, und warte auf mein Okay. Am Ende: die öffentliche Adresse unter Domains (…vercel.app), nicht die Deployment-Adresse – und trag sie oben in README.md ein.</Prompt>
+  <Prompt label="Deploy durch Claude" note="Claude nennt euch zuerst seinen Plan und wartet auf euer Okay. Klappt das Plugin nicht: Weg über das Dashboard wie an Tag 2, dort beim Import das neue Repo wählen.">{DEPLOY_DURCH_CLAUDE}</Prompt>
   <p><strong>Prüfen:</strong> Die Adresse am Handy öffnen. Ihr seht euren Produktnamen, nicht Leihbar.</p>
 
   <h2 id="issue-fuer-issue">6 · Issue für Issue</h2>

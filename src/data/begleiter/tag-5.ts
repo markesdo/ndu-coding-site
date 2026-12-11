@@ -2,7 +2,7 @@ import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
 // Planning zu dritt. 09:15 Theorie „Eine Experiment-Karte lesen“ (ids debrief, debrief-danach; seit 11.12. ohne Gespräch), 09:25 Einrichten (claude-pro-jetzt, repo,
-// vercel, linear-einrichten), 10:10 Definition of Done, 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
+// repo-oeffnen, repo-einladen, claude-starten, vercel, linear-einrichten), 10:10 Definition of Done, 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
 // design-screen), 14:25 Sprint-Ziel, 14:40 Bauen (bauen-skizzen). Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   debrief: {
@@ -80,20 +80,66 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   repo: {
     live: [
       'Neues Repo aus ndu-innolab-projekt – nicht Leihbar, nicht „2026-…“.',
-      'Setup-Skript immer mit Repo-Namen, sonst kommt Leihbar.',
-      'Collaborator markesdo einladen.',
-      'Kein /model am Morgen: Die Vorlage startet mit Sonnet.',
+      'Drei Klicks zeigen: Use this template, Create a new repository, Formular.',
+      'Zeit: 20 min für Repo, Mac, Einladung und Claude.',
     ],
-    uebung: { dauer: '20 min', form: 'jede*r allein am eigenen Laptop' },
+    uebung: { dauer: '20 min (#repo bis #claude-starten)', form: 'jede*r allein am eigenen Laptop' },
     ablauf: {
       achten: [
-        'Falle: Werkstatt-Repo „2026-…“ geöffnet – dort nicht bauen.',
         'Falle: alte Vorlage ndu-projekt gewählt – im Formular muss ndu-innolab-projekt stehen.',
+        'Falle: Owner ist nicht das eigene Konto.',
+      ],
+    },
+    ueberleitung: 'Das Repo steht auf GitHub – jetzt holt ihr es auf den Mac.',
+  },
+
+  'repo-oeffnen': {
+    live: [
+      'Zeile aus dem Handout kopieren, Repo-Namen statt NAME-EURES-REPOS.',
+      'Falle: Name vergessen – dann holt das Skript Leihbar.',
+      'Prüfen: links über der Dateiliste das neue Repo.',
+    ],
+    ablauf: {
+      achten: [
+        'Falle: falsches Fenster – VS Code zeigt leihbar oder „2026-…“. File → Open Recent → neues Projekt.',
+        'Falle: das _ gelöscht oder ohne Leerzeichen davor – dann fehlt der Repo-Name im Skript.',
         'Claude Code fehlt noch: Setup-Skript sofort starten, 15–25 min.',
+      ],
+    },
+    ueberleitung: 'Bevor Claude startet: Markus einladen.',
+  },
+
+  'repo-einladen': {
+    live: [
+      'Settings → Collaborators → Add people → markesdo.',
+      'Falle: ähnliche Namen – genau markesdo wählen.',
+      '„Pending Invite“ reicht; du nimmst später an.',
+    ],
+    ablauf: {
+      achten: [
+        'Falle: markesdom010 oder markesdo21-ai gewählt – Einladung löschen, neu einladen.',
+        'Der Start-Check prüft die Einladung; offen zählt als grün.',
+      ],
+    },
+    ueberleitung: 'Jetzt Claude Code im neuen Repo.',
+  },
+
+  'claude-starten': {
+    live: [
+      'Terminal → New Terminal, claude, mit dem Pro-Konto anmelden.',
+      'Falle: Trust-Frage – vorausgewählt ist „No, exit“, erst ↓.',
+      'Startbild prüfen: neuer Ordner und „Claude Pro“; sonst /login.',
+      'Kein /model am Morgen: Die Vorlage startet mit Sonnet.',
+    ],
+    ablauf: {
+      achten: [
+        'Falle: Enter bei der Trust-Frage beendet Claude – einfach claude neu starten.',
+        'Falle: anderes Konto angemeldet (ohne Pro) – /login mit dem Pro-Konto.',
+        'Falle: Claude läuft im alten Fenster (Leihbar) – Ordner im Startbild prüfen.',
         'Produkt-Brief aus der Mappe kopieren; der Connector ist kein Muss.',
       ],
     },
-    ueberleitung: 'Das Repo steht – jetzt die App lokal und auf Vercel.',
+    ueberleitung: 'Claude läuft und kennt euer Produkt – jetzt die App lokal und auf Vercel.',
   },
 
   'linear-einrichten': {
@@ -141,15 +187,17 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   vercel: {
     live: [
       'Zweites Terminal: npm run dev, localhost im eigenen Browser.',
-      'vercel.com: Add New → Project → neues Repo → Import → Deploy.',
-      '….vercel.app aus Domains am Handy öffnen.',
-      'Repo fehlt in der Liste: Deploy-Prompt aus /neues-projekt#deploy-frueh.',
+      'Vercel durch Claude: /mcp → plugin:vercel:vercel → Authenticate, dann Deploy-Prompt.',
+      'Adresse aufs Handy: Chrome, Rechtsklick → QR-Code, Kamera.',
+      'Dashboard-Import nur, wenn der Prompt hängt.',
     ],
     uebung: { dauer: '5 min', form: 'jede*r allein' },
     ablauf: {
       achten: [
-        'Falle: Leihbar statt neues Repo importiert – Projektname bei Vercel prüfen.',
-        'Production-Adresse ist öffentlich; nur Vorschauen können eine Vercel-Anmeldung verlangen → Deployment Protection aus.',
+        'Falle: Claude will Leihbar deployen – Plan lesen, erst dann „Okay“.',
+        'Falle: Vercel-MCP ohne Häkchen „Access to all current and future projects“ – Claude sieht das neue Projekt nicht.',
+        'Vercel-CLI nicht angemeldet: im zweiten Terminal npx vercel login.',
+        'Previews ohne Anmeldung: Der Prompt lässt Claude die Deployment Protection für Previews ausschalten, nur in diesem Projekt.',
       ],
     },
     ueberleitung: 'Lokal und im Netz – jetzt Linear und der Start-Check.',
@@ -222,7 +270,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Dreht sich Claude zweimal am selben Fehler: hingehen, nicht weiter probieren lassen.',
-        'Vorschau verlangt Vercel-Anmeldung: Deployment Protection aus.',
+        'Vorschau verlangt Vercel-Anmeldung: Satz aus dem Spickzettel an Claude.',
         'Push, PR und Merge ohne Rückfrage; „Gesperrt in der Innolab-Vorlage“ → hingehen.',
         'Kein Opus oder Limit: /model, vorgeschlagenes Standardmodell.',
       ],

@@ -263,7 +263,7 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
     const v = sichtbar('so-liefe-e1');
     expect(v).toContain('<p class="folie-satz">Ihr lauft E1 nicht – aber so sähe es aus, Schritt für Schritt.</p>');
     expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Vorbereiten:', 'Menschen aus der Zielgruppe, in der echten Situation', 'Zählen, nicht überreden:', 'Erst danach fragen:', 'Lernkarte:']);
-    expect(v).toContain('Eine Karte E1 beschreibt genau das – an Tag 5 lest ihr es an der Karte der Kaffeebar.');
+    expect(v).toContain('Genau das beschreibt die Karte E1 – an Tag 5 lest ihr es an der Karte der Kaffeebar.');
     expect(folie('so-liefe-e1')).toContain('<strong>Kurszusammenfassung</strong>');
     expect(sichtbar('lernkarte')).toContain('<h2 id="lernkarte">So sähe die Lernkarte aus</h2>');
     expect(sichtbar('lernkarte')).toContain('<strong>Bei uns läuft E1 nicht</strong> – an Tag 5 geht ihr an der Kaffeebar durch, was die Karte gezeigt hätte und was daraus folgt.');

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { bloeckeAus, folienAus, hhmm, quellenAusGlob } from './begleiter';
 import { METHODEN } from '../components/methoden';
 import { NOTIZEN } from '../data/begleiter';
+import { DEPLOY_DURCH_CLAUDE, SETUP_MAC_ZEILE } from '../components/kurs-befehle';
 
 // Entscheidung Markus 26.11.2026 nachts: Tag 4 ganz ohne Claude – der Prototyp entsteht auf Papier. Claude Pro und Claude
 // Code richten alle an Tag 5 gemeinsam ein, als eigener Block vor der ersten Nutzung (Backlog: Issues nach Linear), und am
@@ -129,6 +130,12 @@ describe('Tag 4 ohne Claude (Markus 26.11.2026 nachts)', () => {
 // Start-Check als docs/INNOLAB.md von der Site. Folien-ids debrief, claude-pro-jetzt, linear-einrichten, bauen-skizzen und
 // stoerfall bleiben, weil andere Seiten darauf zeigen.
 const INNOLAB = readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8');
+// Quelltext einer Bilder-Liste (const NAME = [ … ];) auf tag-5.
+const liste = (name: string) => {
+  const q = seite('/innolab/tag-5');
+  const a = q.indexOf(`const ${name} = [`);
+  return a < 0 ? '' : q.slice(a, q.indexOf('];', a));
+};
 const konst = (p: string, name: string) => seite(p).match(new RegExp(`const ${name} = \`([^\`]+)\`;`))?.[1] ?? '';
 
 describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
@@ -160,12 +167,12 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
 
   it('Folien in Beamer-Reihenfolge mit den alten ids; #faden und #methoden stehen vor der ersten Folie', () => {
     expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual([
-      'debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
+      'debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
     ]);
     expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
     expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">');
     expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie weiter="#abschluss" weiterTitel="Abschluss">');
-    for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
+    for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
     const t5 = seite(T5);
     const erste = t5.indexOf('<Folie');
     for (const id of ['ablauf', 'alles-da', 'faden', 'methoden']) expect(t5.indexOf(`<h2 id="${id}">`), id).toBeLessThan(erste);
@@ -191,45 +198,24 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect([...pro.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => m[1])).toStrictEqual(['10']);
     const repo = folie(T5, 'repo');
     expect(repo).toContain('<ol class="gross" start="3">');
-    expect(schritte(repo)).toStrictEqual(['Vorlage:', 'Setup-Skript mit dem Repo-Namen', 'Markus einladen:', 'Claude Code:', 'Prompt „Produkt einrichten“']);
-    for (const a of ['/neues-projekt#holen', '/setup#collaborator', '/setup#claude-code-browser']) expect(repo, a).toContain(`href="${a}"`);
+    expect(schritte(repo)).toStrictEqual(['Vorlage:']);
     // Vorlage seit 11.12.2026 abends: ndu-innolab-projekt (mit docs/INNOLAB.md und Erlaubnissen). Seit 11.12.2026 nachts eigene
     // Screenshots der Innolab-Vorlage: eine Liste REPO_BILDER für die Schritte im Handout und die Bilder im Beamer.
     expect(repo).toContain('<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em>');
     expect(repo).not.toContain('href="https://github.com/markesdo/ndu-projekt"');
     expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />');
-    const bilder = seite(T5).slice(seite(T5).indexOf('const REPO_BILDER = ['), seite(T5).indexOf('];', seite(T5).indexOf('const REPO_BILDER = [')));
+    const bilder = liste('REPO_BILDER');
     expect([...bilder.matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['innolab/repo-1-template', 'innolab/repo-2-menue', 'innolab/repo-3-formular']);
     expect(bilder).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto.');
     expect([...bilder.matchAll(/marks: \[([^\]]*)\]/g)].map((m) => (m[1].match(/\{ x:/g) ?? []).length)).toStrictEqual([1, 1, 3]);
-    // Beamer: enger Ausschnitt je Bild (höchstens 340 Bildpixel breit, Bild 1456 breit), alle Markierungen liegen darin.
-    for (const z of bilder.split('\n').filter((l) => l.includes("img: bild("))) {
-      const zahlen = (t: string) => [...t.matchAll(/\{ x: (\d+), y: (\d+), w: (\d+), h: (\d+)/g)].map((m) => m.slice(1, 5).map(Number));
-      const [c] = zahlen(z.slice(z.indexOf('beamer: ')));
-      expect(c, z.slice(0, 40)).toBeDefined();
-      expect(c[2], z.slice(0, 40)).toBeLessThanOrEqual(340);
-      for (const [x, y, w, h] of zahlen(z.slice(z.indexOf('marks: '), z.indexOf('beamer: ')))) {
-        expect(x >= c[0] && y >= c[1] && x + w <= c[0] + c[2] && y + h <= c[1] + c[3], `${z.slice(0, 40)} ${x},${y}`).toBe(true);
-      }
-    }
-    expect(repo).toContain('const c = b.beamer;');
     // Kein Hinweis mehr, dass die Bilder die alte Vorlage zeigen – weder im Handout noch im Begleiter.
     expect(seite(T5)).not.toMatch(/im Bild (steht noch|die ältere Vorlage)|zeigen noch die alte Vorlage/);
     expect(JSON.stringify(NOTIZEN[T5].repo)).not.toContain('Bilder zeigen sie noch');
-    // Beamer: Schritt 3, dann die drei Bilder (nur im Beamer, je ein data-schritt), dann Schritt 4–7.
-    const s3 = repo.indexOf('<ol class="gross" start="3">');
-    const bild = repo.indexOf('<div class="repo-bilder nur-beamer">');
-    const s4 = repo.indexOf('<ol class="gross" start="4">');
-    expect(s3).toBeGreaterThan(-1);
-    expect(bild).toBeGreaterThan(s3);
-    expect(s4).toBeGreaterThan(bild);
-    expect(repo.slice(bild, s4)).toContain('<figure class="repo-bild" data-schritt>');
-    expect(repo.slice(bild, s4)).toContain('{REPO_BILDER.map((b) => {');
-    // Markus einladen: die Bilder aus dem Setup (allgemein, ohne Vorlage).
-    expect([...repo.matchAll(/bild\('(setup\/collab-\d)'\)/g)].map((m) => m[1])).toStrictEqual(['setup/collab-1', 'setup/collab-2', 'setup/collab-3']);
+    // Beamer: Schritt 3, dann die drei Bilder (nur im Beamer, je ein data-schritt).
+    expect(repo.indexOf('<BeamerBilder bilder={REPO_BILDER} />')).toBeGreaterThan(repo.indexOf('<ol class="gross" start="3">'));
     expect(repo).toContain('nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“');
     // Kein /model am Morgen (Vorlage startet mit Sonnet); Opus erst ab 13:15.
-    const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik'].map((id) => folie(T5, id)).join('\n');
+    const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik'].map((id) => folie(T5, id)).join('\n');
     expect(morgen).not.toContain('/model opus');
     const einrichten = konst(T5, 'PRODUKT_EINRICHTEN');
     expect(einrichten).toContain('Schreib docs/PRODUKT.md nach dem Aufbau von docs/PRODUKT-VORLAGE.md');
@@ -283,12 +269,16 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
   it('Einrichten endet lokal und auf Vercel: #vercel steht zwischen #repo und #linear-einrichten, Import im Dashboard zuerst', () => {
     const v = folie(T5, 'vercel');
     expect(v).toContain('<h2 id="vercel">Eure App: lokal und im Netz</h2>');
-    expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Lokal starten:', 'Vercel:', 'Am Handy öffnen:']);
+    expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Lokal starten:', 'Vercel durch Claude:', 'Am Handy öffnen:']);
     expect(v).toContain('<ol class="gross" start="8">');
     expect(v).toContain('href="/neues-projekt#starten"');
-    expect(v).toContain('<em>Add New… → Project</em> → bei eurem neuen Repo <em>Import</em> → <em>Deploy</em>');
-    expect(v).toContain('href="/neues-projekt#deploy-frueh"');
-    expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich. Nur die Vorschau eines Pull Requests kann eine Anmeldung bei Vercel verlangen');
+    // Vercel durch Claude (Plugin vercel aus setup-mac.sh, MCP-Server plugin:vercel:vercel wie auf tag-2#vercel-plugin); das
+    // Dashboard nur als Rückfall im Handout.
+    expect(v).toContain('<code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.');
+    expect(v).toContain('<Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>');
+    expect(beamer(T5)).not.toContain('Add New…');
+    expect(v).toContain('<p class="small">Klappt das nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
+    expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
     // Zeitplan des Einrichtens: 10 + 20 + 5 + 10 = 45 Minuten (09:25–10:10).
     const uhr = (id: string) => [...folie(T5, id).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
     expect(['claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten'].flatMap(uhr)).toStrictEqual([10, 20, 5, 10]);
@@ -572,14 +562,18 @@ describe('/innolab/spickzettel', () => {
     expect(s).toContain('<code>Setz INN-n um.</code>');
     expect(s).toContain(':global(.kopieren-btn) { display: none !important; }');
   });
-  it('Störungen als Symptom → Handlung; Vercel-Anmeldung zuerst am Handy; zwei verschiedene Grenzen; „Markus rufen“ immer gleich', () => {
+  it('Störungen als Symptom → Handlung; Vorschau-Anmeldung: Satz an Claude; QR-Code; zwei verschiedene Grenzen; „Markus rufen“ immer gleich', () => {
     const s = q();
     const hakt = s.slice(s.indexOf('<h2 id="hakt">'), s.indexOf('<h2 id="wo">'));
     expect([...hakt.matchAll(/<li><strong>([^<]+)<\/strong> →/g)].map((m) => m[1])).toStrictEqual([
-      '„Gesperrt in der Innolab-Vorlage“', 'Vorschau verlangt Vercel-Anmeldung', 'Claude dreht sich zweimal im Kreis', 'Kein Opus', 'Pro-Kontingent aufgebraucht', 'Supabase richtig verbunden?', 'Claude fragt um Erlaubnis',
+      '„Gesperrt in der Innolab-Vorlage“', 'Vorschau verlangt Vercel-Anmeldung', 'Adresse aufs Handy', 'Claude dreht sich zweimal im Kreis', 'Kein Opus', 'Pro-Kontingent aufgebraucht', 'Supabase richtig verbunden?', 'Claude fragt um Erlaubnis',
     ]);
-    expect(hakt).toContain('→ am Handy mit demselben Vercel-Konto anmelden.');
-    expect(hakt).not.toContain('Vercel Authentication');
+    // Seit 12.12.2026: Vorschau-Links ohne Anmeldung – nicht mehr „am Handy anmelden“, sondern Claude schaltet die
+    // Deployment Protection für Previews aus, mit einem Satz zum Kopieren (nur dieses Projekt).
+    expect(hakt).toContain('<li><strong>Vorschau verlangt Vercel-Anmeldung</strong> → Claude sagen: <code data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code></li>');
+    expect(s).toContain("const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung am Handy aufgehen – nur in diesem Projekt.';");
+    expect(hakt).not.toContain('Vercel-Konto anmelden');
+    expect(hakt).toContain('<li><strong>Adresse aufs Handy</strong> → in Chrome Rechtsklick auf die Seite → „QR-Code für diese Seite erstellen“, mit der Kamera scannen.</li>');
     expect(s.match(/Markus rufen/g)).toHaveLength(3);
     expect(s).not.toMatch(/Markus holen|Markus fragen/);
     expect(s).toContain('<code data-kopieren>/model opus</code> <span>nachmittags und nach jedem Neustart.</span>');
@@ -593,12 +587,116 @@ describe('/innolab/spickzettel', () => {
   });
 });
 
-// Die Vercel-Anmeldung an der Vorschau: zuerst am Handy anmelden; Umstellen ist ein Schritt beim Einrichten, nicht Claudes.
-describe('tag-5: Vorschau mit Vercel-Anmeldung', () => {
-  it('#vercel: erst anmelden, dann einmal selbst umstellen; Claude stellt nichts um', () => {
+// Entscheidung Markus 12.12.2026: Vorschau-Links gehen am Handy ohne Vercel-Anmeldung auf. Der Innolab-Deploy-Prompt lässt
+// Claude die Deployment Protection für Previews ausschalten – nur weil die Person es verlangt; INNOLAB.md Schritt 7 (beim
+// Bauen eines Issues: „stell selbst nichts um“) bleibt. Der Text aus dem Coding-Kurs (neues-projekt) bleibt unverändert.
+describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
+  it('#vercel: der Deploy-Prompt hängt das Ausschalten an; kein „am Handy anmelden“ mehr; neues-projekt unverändert', () => {
     const v = folie(T5, 'vercel');
-    expect(v).toContain('dann meldet ihr euch am Handy mit demselben Vercel-Konto an. Damit die Frage gar nicht erst kommt, stellt ihr beim Einrichten einmal selbst um');
-    expect(v).toContain('Claude stellt das nicht um.');
+    expect(konst(T5, 'DEPLOY_INNOLAB')).toBe('${DEPLOY_DURCH_CLAUDE} Schalte danach im Vercel-Projekt die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung am Handy aufgehen – nur in diesem Projekt.');
+    expect(v).toContain('darum schaltet Claude mit dem Prompt die Deployment Protection für Previews aus, nur in diesem Projekt.');
+    expect(seite(T5)).not.toMatch(/mit demselben Vercel-Konto an|stellt ihr beim Einrichten einmal selbst um|Claude stellt das nicht um/);
+    expect(DEPLOY_DURCH_CLAUDE).not.toContain('Deployment Protection');
     expect(INNOLAB).toContain('Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell selbst nichts um.');
+  });
+});
+
+// Markus 11.12.2026: Das Einrichten ganz zeigen – Repo holen (Terminal-Zeile), Markus einladen, Claude starten – je eine Folie
+// mit markierten Screenshots, die im Beamer einzeln aufgehen (BeamerBilder), und im Handout nur das Nötige als Schritte.
+describe('tag-5: Einrichten in Folien mit Bildern', () => {
+  const NEU = ['repo-oeffnen', 'repo-einladen', 'claude-starten'];
+  const LISTEN: Record<string, string[]> = { repo: ['REPO_BILDER'], 'repo-oeffnen': ['OEFFNEN_BILDER'], 'repo-einladen': ['EINLADEN_BILDER'], 'claude-starten': ['CLAUDE_BILDER'], vercel: ['QR_BILDER'] };
+
+  it('Reihenfolge #repo → #repo-oeffnen → #repo-einladen → #claude-starten → #vercel; Timer nur auf #repo', () => {
+    const ids = folienAus(T5, seite(T5)).map((f) => f.id);
+    const a = ids.indexOf('repo');
+    expect(ids.slice(a, a + 5)).toStrictEqual(['repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel']);
+    for (const id of NEU) expect(folie(T5, id), id).not.toContain('<Timer');
+    expect(folie(T5, 'claude-starten')).toContain('<p class="nur-beamer small repo-weiter">Weiter: die App lokal und im Netz.</p>');
+  });
+
+  it('jede Folie zeigt ihre Liste im Beamer und als Schritte im Handout; jedes Beamer-Bild hat einen Ausschnitt um alle Markierungen', () => {
+    const zahlen = (t: string) => [...t.matchAll(/\{ x: (\d+), y: (\d+), w: (\d+), h: (\d+)/g)].map((m) => m.slice(1, 5).map(Number));
+    let n = 0;
+    for (const [id, namen] of Object.entries(LISTEN)) {
+      const f = folie(T5, id);
+      for (const name of namen) {
+        expect(f, `${id} ${name}`).toContain(`<BeamerBilder bilder={${name}} />`);
+        expect(f.slice(f.indexOf('<div class="nur-handout">')), `${id} ${name}`).toMatch(new RegExp(`<Schritte id="innolab-[a-z]+" nummer="\\d+" steps=\\{${name}\\} />`));
+        const zeilen = liste(name).split('\n').filter((l) => l.includes('img: bild('));
+        expect(zeilen.length, name).toBeGreaterThan(0);
+        for (const z of zeilen) {
+          const [c] = zahlen(z.slice(z.indexOf('beamer: ')));
+          expect(c, z.slice(0, 50)).toBeDefined();
+          // Spalte im Beamer: höchstens 560 px – breiter würde verkleinert und unlesbar.
+          expect(c[2], z.slice(0, 50)).toBeLessThanOrEqual(560);
+          const marks = zahlen(z.slice(z.indexOf('marks: '), z.indexOf('beamer: ')));
+          expect(marks.length, z.slice(0, 50)).toBeGreaterThan(0);
+          for (const [x, y, w, h] of marks) {
+            expect(x >= c[0] && y >= c[1] && x + w <= c[0] + c[2] && y + h <= c[1] + c[3], `${z.slice(0, 50)} ${x},${y}`).toBe(true);
+          }
+          n++;
+        }
+      }
+    }
+    expect(n).toBe(3 + 1 + 3 + 5 + 2);
+    // Die Komponente deckt jedes Bild einzeln auf und bricht den Build ab, wenn eine Markierung außerhalb liegt.
+    const k = readFileSync(new URL('../components/BeamerBilder.astro', import.meta.url), 'utf8');
+    expect(k).toContain('<figure class="beamer-bild" data-schritt>');
+    expect(k).toContain('Markierung außerhalb des Ausschnitts');
+  });
+
+  it('#repo-oeffnen: die Zeile fürs Terminal steht auf der Folie (Beamer und Handout), gleich wie auf neues-projekt', () => {
+    const f = folie(T5, 'repo-oeffnen');
+    expect(SETUP_MAC_ZEILE).toBe('bash -c "$(curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-coding-2026/main/setup-mac.sh)" _ NAME-EURES-REPOS');
+    expect(SETUP_MAC_ZEILE).toContain('_ NAME-EURES-REPOS');
+    // Im <ol> der Folie, nicht im Handout-Teil: damit im Beamer und im Handout sichtbar.
+    const ol = f.slice(f.indexOf('<ol class="gross" start="4">'), f.indexOf('</ol>'));
+    expect(ol).toContain('<Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt>');
+    expect(beamer(T5)).toContain('<Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt>');
+    expect(ol).toContain('<kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“');
+    expect(ol).toContain('statt <code>NAME-EURES-REPOS</code> der Name aus Schritt 3 – das <code>_</code> bleibt');
+    expect(ol).toContain('<em>Yes, I trust the authors</em>');
+    expect(f).toContain('Ohne den Namen am Ende holt das Skript wieder Leihbar.');
+    const np = readFileSync(new URL('../pages/neues-projekt.astro', import.meta.url), 'utf8');
+    expect(np).toContain('<Prompt label="Terminal (macOS)" note="NAME-EURES-REPOS durch den Namen aus Schritt 1 ersetzen. Das _ davor bleibt so stehen.">{SETUP_MAC_ZEILE}</Prompt>');
+    expect(np).toContain('>{DEPLOY_DURCH_CLAUDE}</Prompt>');
+    expect(liste('OEFFNEN_BILDER')).toContain('nicht <code>leihbar</code>');
+  });
+
+  it('#repo-einladen: markesdo kopierbar, Warnung vor ähnlichen Namen; #claude-starten: Pro-Konto, /login, Trust-Frage, Produkt einrichten', () => {
+    expect(liste('EINLADEN_BILDER')).toContain('<code data-kopieren>markesdo</code> eintippen und <strong>genau diesen Namen</strong> wählen');
+    expect([...liste('EINLADEN_BILDER').matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['setup/collab-1', 'setup/collab-2', 'setup/collab-3']);
+    const c = liste('CLAUDE_BILDER');
+    expect([...c.matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['setup/claude-1-eintippen', 'setup/claude-3-methode', 'setup/claude-6-authorize', 'setup/claude-10-trust', 'lokal/mac-neu-1']);
+    expect(c).toContain('mit dem ihr heute Pro abgeschlossen habt');
+    expect(c).toContain('<code data-kopieren>/login</code>');
+    expect(c).toContain('Mit <kbd>↓</kbd> auf <em>Yes, I trust this folder</em>, dann <kbd>Enter</kbd>.');
+    const f = folie(T5, 'claude-starten');
+    expect(f).toContain('<ol class="gross" start="7">');
+    expect(f).toContain('<Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>');
+    expect(f).toContain('Die Vorlage startet mit Sonnet.');
+    expect(f).toContain('href="/setup#lokal-schnellweg"');
+  });
+
+  it('kein Codespace in den Einrichte-Folien und ihren Bildtexten; Begleiter hat Notizen zu jeder neuen Folie', () => {
+    // Alt-Texte beschreiben den Screenshot (GitHub zeigt dort „Open in a codespace“); gesehen wird alles andere.
+    const text = [...Object.keys(LISTEN).map((id) => folie(T5, id)), ...Object.values(LISTEN).flat().map(liste)].join('\n').replace(/alt: '[^']*'/g, '');
+    expect(text.length).toBeGreaterThan(5000);
+    expect(text).not.toMatch(/Codespace/i);
+    for (const id of NEU) expect(NOTIZEN[T5][id]?.live.length, id).toBeGreaterThanOrEqual(3);
+    expect(JSON.stringify(NOTIZEN[T5]['claude-starten'])).toContain('No, exit');
+    expect(JSON.stringify(NOTIZEN[T5]['repo-einladen'])).toContain('ähnliche Namen');
+    expect(JSON.stringify(NOTIZEN[T5]['repo-oeffnen'])).toContain('leihbar');
+    expect(JSON.stringify(NOTIZEN[T5].vercel)).not.toContain('Add New → Project → neues Repo');
+  });
+
+  it('#vercel Schritt 10: QR-Code aus Chrome als Bilder; ⋮-Menü und AirDrop nur als Zeile im Handout', () => {
+    const v = folie(T5, 'vercel');
+    expect([...liste('QR_BILDER').matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['innolab/qr-1-menue', 'innolab/qr-2-code']);
+    expect(liste('QR_BILDER')).toContain('Rechtsklick auf die Seite → <em>QR-Code für diese Seite erstellen</em>');
+    expect(v).toContain('Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“');
+    expect(v).toContain('AirDrop ans eigene iPhone');
+    expect(seite(T5)).not.toMatch(/qrcode|npx qr/i);
   });
 });
