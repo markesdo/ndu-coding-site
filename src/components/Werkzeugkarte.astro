@@ -6,7 +6,13 @@ import {
   Bot, Cloud, Database, FileText, FolderGit2, GitPullRequest, KeyRound, Laptop, ListTodo, Monitor, Palette, PenTool,
   Sparkles, SquareTerminal, Triangle, X,
 } from '@lucide/astro';
-import { EBENEN, REIHEN, VERBINDUNGEN, WERKZEUGE, besteEbenen, verbindungenVon, type IconName } from './werkzeuge';
+import { besteEbenen, kartenDaten, verbindungenVon, type Ebene, type IconName, type Variante } from './werkzeuge';
+
+// variante: kurs (Standard, Unser Stack und Tag 3) oder innolab (Tag 5). schritte: Im Beamer zeigt die Karte zuerst nur die
+// Werkzeuge, dann je aufgedecktem Schritt die Linien einer Ebene (in dieser Reihenfolge) – der Präsentator drückt nur →.
+const { variante = 'kurs', schritte } = Astro.props as { variante?: Variante; schritte?: Ebene[] };
+const daten = kartenDaten(variante);
+const { werkzeuge: WERKZEUGE, verbindungen: VERBINDUNGEN, reihen: REIHEN, ebenen: EBENEN } = daten;
 
 // Record<IconName, …>: Fehlt eine Ikone aus ICON_NAMEN, meldet es die Typprüfung.
 const ICONS: Record<IconName, any> = {
@@ -16,12 +22,12 @@ const name = (id: string) => WERKZEUGE.find((w) => w.id === id)!.name;
 const ebeneName = (id: string) => EBENEN.find((e) => e.id === id)!.t;
 // Was das Skript zum Umschalten braucht – aus den Daten, nicht aus Knopftexten gelesen.
 const meta = {
-  beste: besteEbenen(),
+  beste: besteEbenen(daten),
   ebenen: Object.fromEntries(EBENEN.map((e) => [e.id, e.t])),
   namen: Object.fromEntries(WERKZEUGE.map((w) => [w.id, w.name])),
 };
 ---
-<figure class="wk" data-ebene="code" aria-label="Eure Werkzeuge: was auf eurem Mac läuft, was im Internet, und wie sie zusammenhängen">
+<figure class="wk" data-ebene="code" data-schritte={schritte ? '' : undefined} aria-label="Eure Werkzeuge: was auf eurem Mac läuft, was im Internet, und wie sie zusammenhängen">
   <div class="wk-ebenen" role="radiogroup" aria-label="Welche Verbindungen zeigen">
     {EBENEN.map((e, i) => (
       <button type="button" role="radio" class:list={['wk-ebene', `wk-ebene-${e.id}`]} data-ebene={e.id}
@@ -32,7 +38,7 @@ const meta = {
   </div>
   {EBENEN.map((e) => <p class="wk-ebene-text" data-fuer={e.id}>{e.erklaerung}</p>)}
 
-  <div class="wk-feld">
+  <div class="wk-feld" data-schritt={schritte ? '' : undefined}>
     <svg class="wk-linien" aria-hidden="true">
       <defs>
         {EBENEN.map((e) => (
@@ -61,7 +67,7 @@ const meta = {
                   return (
                     <button type="button" class="wk-knoten" data-id={w.id} data-zone={w.zone} data-reihe={ri}
                       aria-expanded="false" aria-controls="wk-detail">
-                      <Icon size={18} aria-hidden="true" /> <span>{w.name}</span>
+                      <Icon size={18} aria-hidden="true" /> {w.hinweis ? <span>{w.name}<small class="wk-hinweis-klein">{w.hinweis}</small></span> : <span>{w.name}</span>}
                     </button>
                   );
                 })}
@@ -71,14 +77,20 @@ const meta = {
         </>
       ))}
     </div>
-  </div>
+  </div>{schritte && (
+    <ul class="wk-stufen nur-beamer">
+      {schritte.map((id) => (
+        <li data-schritt data-wk-stufe={id} class:list={['wk-ebene', `wk-ebene-${id}`]}><span class="wk-strich" aria-hidden="true" />{ebeneName(id)}</li>
+      ))}
+    </ul>
+  )}
 
   <div class="wk-detail" id="wk-detail" aria-live="polite">
     <p class="wk-hinweis">Tippt ein Werkzeug an: Ihr seht, was es tut, wann ihr dort seid und womit ihr angemeldet seid.</p>
     <button type="button" class="wk-zu" aria-label="Schließen" hidden><X size={18} aria-hidden="true" /></button>
     <p class="wk-wechsel" hidden></p>
     {WERKZEUGE.map((w) => {
-      const alle = verbindungenVon(w.id);
+      const alle = verbindungenVon(w.id, daten);
       return (
         <section data-detail={w.id} hidden>
           <h3>{w.name}</h3>
@@ -155,7 +167,7 @@ const meta = {
       for (const s of [svg, schrift]) s.setAttribute('viewBox', `0 0 ${f.width} ${f.height}`);
       const X = (x: number) => x - f.left;
       const Y = (y: number) => y - f.top;
-      const linien = daten.filter((d) => d.ebene === ebene);
+      const linien = karte.hasAttribute('data-ohne-linien') ? [] : daten.filter((d) => d.ebene === ebene);
       const gegen = (v: V) => linien.some((g) => g.von === v.nach && g.nach === v.von);
       // Innerhalb eines Kastens bleiben, mit etwas Abstand zum Rand (die Pfeilspitze ist ~12 px hoch).
       const innen = (y: number, r: R) => Math.min(Math.max(y, r.top + 6), r.bottom - 6);
@@ -373,6 +385,30 @@ const meta = {
     // Escape auf der ganzen Seite, solange etwas gewählt ist – Safari fokussiert Knöpfe beim Klicken nicht.
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && auswahl) schliessen(); });
 
+    // Beamer mit Schritten: Die Folie deckt die Stufen auf (Layout.astro setzt .gezeigt) – die zuletzt gezeigte bestimmt
+    // die Ebene, vor der ersten stehen nur die Werkzeuge. Außerhalb des Beamers bleibt die Karte zum Antippen.
+    const folie = karte.closest<HTMLElement>('[data-folie]');
+    const stufen = [...karte.querySelectorAll<HTMLElement>('[data-wk-stufe]')];
+    if (folie && stufen.length) {
+      const html = document.documentElement;
+      const stand = () => {
+        const beamer = html.hasAttribute('data-beamer');
+        const letzte = stufen.filter((s) => s.classList.contains('gezeigt')).at(-1);
+        auswahl = '';
+        wechsel.hidden = true;
+        zurueck = null;
+        if (beamer) {
+          karte.toggleAttribute('data-ohne-linien', !letzte);
+          if (letzte) ebeneAnzeigen(knopfFuer(letzte.dataset.wkStufe!));
+        } else karte.removeAttribute('data-ohne-linien');
+        markieren();
+      };
+      // Nur auf die Stufen hören – markieren() ändert selbst Klassen in der Karte.
+      new MutationObserver(stand).observe(html, { attributes: true, attributeFilter: ['data-beamer'] });
+      for (const s of stufen) new MutationObserver(stand).observe(s, { attributes: true, attributeFilter: ['class'] });
+      stand();
+    }
+
     new ResizeObserver(zeichnen).observe(feld);
     document.fonts?.ready.then(zeichnen);
     zeichnen();
@@ -467,6 +503,22 @@ const meta = {
   .wk-tag-app { background: var(--green-soft); color: var(--green); }
   .wk-tag-claude { background: var(--accent-soft); color: var(--accent-ink); }
   .wk-mehr { margin: .5rem 0 0; }
+
+  /* Beamer mit Schritten: nur Karte und Legende der Stufen – keine Knöpfe, keine Erklärung darunter. */
+  :global(html[data-beamer]) .wk[data-schritte] { margin: .5rem 0 0; }
+  :global(html[data-beamer]) .wk[data-schritte] :is(.wk-ebenen, .wk-ebene-text, .wk-detail) { display: none; }
+  /* Bei 1280×720 mit Luft: ohne Reihen-Namen und Platzhalter, Kästen kompakter – die Spalten tragen die Ordnung. */
+  :global(html[data-beamer]) .wk[data-schritte] :is(.wk-ecke, .wk-reihe, .wk-leer) { display: none; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-raster { grid-template-columns: 1fr 1fr; column-gap: 6rem; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-zelle { padding: .4rem .7rem; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-zelle:empty { padding: 0; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-zelle.wk-letzte { padding-bottom: .5rem; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-knoten { font-size: .8rem; padding: .22rem .5rem; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-kopf { padding: .4rem .7rem .25rem; font-size: .68rem; }
+  :global(html[data-beamer]) .wk[data-schritte] .wk-stufen { margin-top: .6rem; }
+  .wk-stufen { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; justify-content: center; gap: 2.5rem; }
+  .wk-stufen .wk-ebene { cursor: default; font-size: .9rem; color: var(--fg); font-weight: 600; }
+  .wk-hinweis-klein { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); }
 
   /* Handy: Reihen-Namen als Zwischenzeile über beiden Spalten, Knoten kompakter, keine Beschriftungen an den Linien
      (zu kurz – die Erklärung trägt die Bedeutung). Die Erklärung wird zur Leiste am unteren Rand. */

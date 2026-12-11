@@ -167,12 +167,12 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
 
   it('Folien in Beamer-Reihenfolge mit den alten ids; #faden und #methoden stehen vor der ersten Folie', () => {
     expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual([
-      'debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
+      'debrief', 'debrief-danach', 'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
     ]);
     expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
     expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">');
     expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie weiter="#abschluss" weiterTitel="Abschluss">');
-    for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
+    for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
     const t5 = seite(T5);
     const erste = t5.indexOf('<Folie');
     for (const id of ['ablauf', 'alles-da', 'faden', 'methoden']) expect(t5.indexOf(`<h2 id="${id}">`), id).toBeLessThan(erste);
@@ -279,9 +279,9 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(beamer(T5)).not.toContain('Add New…');
     expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
-    // Zeitplan des Einrichtens: 10 + 20 + 5 + 10 = 45 Minuten (09:25–10:10).
+    // Zeitplan des Einrichtens: 10 + 5 (Was macht was, ohne Timer) + 15 + 5 + 10 = 45 Minuten (09:25–10:10).
     const uhr = (id: string) => [...folie(T5, id).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
-    expect(['claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten'].flatMap(uhr)).toStrictEqual([10, 20, 5, 10]);
+    expect(['claude-pro-jetzt', 'was-macht-was', 'repo', 'vercel', 'linear-einrichten'].flatMap(uhr)).toStrictEqual([10, 15, 5, 10]);
     // Der Puffer um 11:50 hat kein Vercel mehr.
     expect(folie(T5, 'technik')).toContain('<p class="nur-beamer small">Weiter: die Datenbank.</p>');
   });
