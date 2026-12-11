@@ -86,6 +86,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   repo: {
     live: [
       'Neues Repo aus ndu-innolab-projekt – nicht Leihbar, nicht „2026-…“.',
+      'Feste Namen: grundriss-einrichtung, leihdir, outfit-schrank.',
       'Drei Klicks zeigen: Use this template, Create a new repository, Formular.',
       'Zeit: 15 min für Repo, Mac, Einladung und Claude.',
     ],
@@ -94,6 +95,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       achten: [
         'Falle: alte Vorlage ndu-projekt gewählt – im Formular muss ndu-innolab-projekt stehen.',
         'Falle: Owner ist nicht das eigene Konto.',
+        'Falle: eigener Name statt des festen – im Start-Check prüfen, im Repo unter Settings → Repository name umbenennen.',
       ],
     },
     ueberleitung: 'Das Repo steht auf GitHub – jetzt holt ihr es auf den Mac.',
