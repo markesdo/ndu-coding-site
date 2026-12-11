@@ -16,6 +16,9 @@ const werkstattTestseite = {
 export default defineConfig({
   site: 'https://ndu.datamonkeys.ai',
   trailingSlash: 'ignore',
+  // Alte Adresse des Cheat Sheets (bis 12.12.2026 „Spickzettel“). Statisch gebaut: eine kleine Seite mit Weiterleitung, die
+  // wie jede Kursseite hinter dem Kurspasswort liegt (middleware.ts).
+  redirects: { '/innolab/spickzettel': '/innolab/cheatsheet' },
   // Astro 7 entfernt Leerraum sonst nach JSX-Regeln – das kann Leerzeichen zwischen Inline-Elementen kosten.
   compressHTML: true,
   integrations: [react(), werkstattTestseite],

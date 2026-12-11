@@ -35,6 +35,9 @@ describe('Kurspasswort-Matcher', () => {
     expect(geschuetzt('/og-innolab.png.html')).toBe(true);
     expect(geschuetzt('/og-andere.png')).toBe(true);
     expect(geschuetzt('/version.json.html')).toBe(true);
+    // Cheat Sheet ohne Layout und die alte Adresse mit der Weiterleitung (astro.config.mjs, redirects).
+    expect(geschuetzt('/innolab/cheatsheet')).toBe(true);
+    expect(geschuetzt('/innolab/spickzettel')).toBe(true);
   });
 });
 

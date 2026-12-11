@@ -1,0 +1,194 @@
+---
+// Cheat Sheet fürs Bauen ab Tag 5: eigene Seite ohne Seitenleiste und Kopfleiste, offen neben VS Code (halber Bildschirm,
+// ~640 px) oder im ganzen Fenster. Darum nicht Layout.astro, sondern ein eigenes Gerüst wie begleiter.astro – von Hand
+// dazu: Kopier-Knöpfe (kopier-knopf.ts, sonst nur in Layout.astro), Hinweis „Seite aktualisiert“ (NeuLaden, ndu-build).
+// Das Kurspasswort gilt trotzdem: middleware.ts schützt jeden Pfad außer den freien. /innolab/spickzettel leitet hierher
+// um (astro.config.mjs, redirects).
+// Breit (ab 901 px): Kopfzeile, Takt über die ganze Breite, darunter zwei Spalten – links Befehle und Screenshot, rechts
+// „Wenn etwas hakt“ (einzige Karte) und „Wo liegt was“. Bis 900 px eine Spalte: Takt, Wenn etwas hakt, Befehle,
+// Screenshot, Wo liegt was.
+// Befehle der Innolab-Vorlage markesdo/ndu-innolab-projekt (.claude/commands); /ndu-issue, /ndu-merge, /usage und /clear
+// stehen im Takt. Kopier-Knöpfe nur über <code data-kopieren> (kopier-knopf.ts).
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../../styles/global.css';
+import { ArrowLeft, Printer } from '@lucide/astro';
+import FooterNav from '../../components/FooterNav.astro';
+import NeuLaden from '../../components/NeuLaden.astro';
+import IssueTakt from '../../components/bild/IssueTakt.astro';
+import { BUILD } from '../../lib/build';
+import { BEREICHE } from '../../lib/navigation';
+
+type Zeile = { befehl: string; kopieren?: boolean; wann: string };
+const HELFER: Zeile[] = [
+  { befehl: '/ndu-check', kopieren: true, wann: 'Zwischenstand: Lint, Build, Schlüssel, Kriterien.' },
+  { befehl: '/ndu-explain', kopieren: true, wann: 'Erklärt Projekt oder Datei ohne Code.' },
+  { befehl: '/ndu-beratung', kopieren: true, wann: 'Festgefahren: ein frischer Blick aufs Problem.' },
+];
+// Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen (Tag 5, Prompt „Deploy durch Claude“); hakt es trotzdem, sagt ihr es Claude.
+const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.';
+const KREIS = 'Stopp. Sag mir in zwei Sätzen, was nicht klappt und was du schon versucht hast. Ändere nichts.';
+const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.';
+---
+<!doctype html>
+<html lang="de" data-bereich="innolab">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ndu-build" content={BUILD} />
+    <title>Cheat Sheet: Bauen mit Claude Code · {BEREICHE.innolab.titel}</title>
+    <link rel="icon" href="/favicon-innolab.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="blatt">
+      <header class="kopf">
+        <h1>Cheat Sheet</h1>
+        <span class="unterzeile">Bauen mit Claude Code</span>
+        <span class="kopf-aktionen nicht-drucken">
+          <a class="btn sm mit-icon" href="/innolab/tag-5#bauen-skizzen"><ArrowLeft size={16} aria-hidden="true" /> Tag 5</a>
+          <button type="button" class="btn sm mit-icon" data-drucken><Printer size={16} aria-hidden="true" /> Drucken</button>
+        </span>
+      </header>
+
+      <section class="takt-bereich" aria-label="Takt pro Issue">
+        <IssueTakt kopieren gross />
+        <p class="hinweis">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen (375 px). Am echten Handy: optional per QR-Code.</p>
+        <p class="zeile">Erstes Issue mit Oberfläche: hinter die Kennung den privaten Link aus Claude Design.</p>
+        <p class="zeile">Ohne Befehle: <code>Setz INN-n um.</code> · <code data-kopieren>Okay.</code> · <code data-kopieren>Passt, merge.</code></p>
+        <p class="zeile sprung nicht-drucken"><a href="#hakt">Hakt etwas? → Wenn etwas hakt</a></p>
+      </section>
+
+      <div class="spalten">
+        <div class="spalte">
+          <section class="abschnitt befehle">
+            <h2 id="befehle">Befehle</h2>
+            <h3>Helfer</h3>
+            <ul class="liste">
+              {HELFER.map((z) => (
+                <li><span class="zelle">{z.kopieren ? <code data-kopieren>{z.befehl}</code> : <code>{z.befehl}</code>}</span><span>{z.wann}</span></li>
+              ))}
+            </ul>
+            <h3 id="claude-code">Claude Code</h3>
+            <ul class="liste">
+              <li><span class="zelle"><code data-kopieren>/model opus</code></span><span>nachmittags und nach jedem Neustart.</span></li>
+              <li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear oder Supabase neu verbinden: <em>Authenticate</em>.</span></li>
+              <li><span class="zelle"><kbd>Esc</kbd></span><span>Claude unterbrechen.</span></li>
+              <li><span class="zelle"><kbd>Shift</kbd><kbd>Tab</kbd></span><span>„plan mode on“ aus Versehen: drücken bis „auto mode on“.</span></li>
+            </ul>
+            <p class="fussnote">Läuft von selbst: <code>/ndu-commit</code>, <code>/ndu-review</code> – selbst nur nach Änderungen außerhalb eines Issues. Im Innolab nicht nötig: <code>/ndu-idee</code>, <code>/ndu-brainstorm</code>, <code>/ndu-linear</code> – Brief, Issues und Linear habt ihr schon.</p>
+            <p class="mehr"><a href="/konzepte/coding-agent">mehr: Coding-Agent</a></p>
+          </section>
+
+          <section class="abschnitt screenshot">
+            <h2 id="screenshot">Screenshot an Claude geben</h2>
+            <ol class="liste">
+              <li><span class="zelle"><kbd>⌘ cmd</kbd><kbd>⌃ ctrl</kbd><kbd>⇧ shift</kbd><kbd>4</kbd></span><span>Ausschnitt aufziehen – das Bild liegt in der Zwischenablage.</span></li>
+              <li><span class="zelle"><kbd>⌃ ctrl</kbd><kbd>V</kbd></span><span>im Claude-Code-Terminal einfügen; es erscheint <code>[Image #1]</code>.</span></li>
+              <li class="ganz"><span>Dahinter diesen Satz und dann in euren Worten, was anders sein soll: </span><code data-kopieren data-label="Satz zum Screenshot">Auf dem Screenshot: Ändere nur das, was ich jetzt beschreibe, sonst nichts.</code></li>
+            </ol>
+            <p class="fussnote">Am Mac wirklich <kbd>⌃ ctrl</kbd> + <kbd>V</kbd>, nicht <kbd>⌘ cmd</kbd>. Ohne <kbd>⌃ ctrl</kbd> beim Aufnehmen landet das Bild auf dem Schreibtisch – dann die Datei ins Terminal ziehen. Nur den Ausschnitt, um den es geht: spart Kontingent.</p>
+          </section>
+        </div>
+
+        <div class="spalte">
+          <section class="abschnitt hakt karte">
+            <h2 id="hakt">Wenn etwas hakt</h2>
+            <ul class="liste">
+              <li><strong>„Gesperrt in der Innolab-Vorlage“</strong><span>Markus rufen.</span></li>
+              <li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</span></li>
+              <li><strong>Claude dreht sich zweimal im Kreis</strong><span><code data-kopieren>/ndu-beratung</code> oder diesen Satz: <code data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code> Hilft nichts: Markus rufen.</span></li>
+              <li><strong>Kein Opus</strong><span><code data-kopieren>/model</code>, vorgeschlagenes Standardmodell.</span></li>
+              <li><strong>Pro-Kontingent aufgebraucht</strong><span><code>/usage</code> zeigt, wann es zurückkommt; Markus rufen.</span></li>
+              <li><strong>Supabase richtig verbunden?</strong><span>Fragen: <code data-kopieren data-label="Supabase-Prüffrage">{PRUEFFRAGE}</code></span></li>
+              <li><strong>Claude fragt um Erlaubnis</strong><span>Lesen, was es vorhat, dann <em>Yes</em>.</span></li>
+            </ul>
+            <p class="mehr"><a href="/innolab/tag-5#datenbank">mehr: Tag 5, Datenbank</a></p>
+          </section>
+
+          <section class="abschnitt wo">
+            <h2 id="wo">Wo liegt was</h2>
+            <ul class="liste">
+              <li><strong>Linear</strong><span>Issues; in der Projektbeschreibung Reihenfolge, Definition of Done, Sprint-Ziel.</span></li>
+              <li><strong>Miro</strong><span>„T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“, „T4 · 6 · Prototyp · Produkt n“.</span></li>
+              <li><strong>Claude Design</strong><span>Design-System und Entwurf; der private Link fürs erste Issue.</span></li>
+              <li><strong>Vercel</strong><span>Live-Adresse <code>….vercel.app</code> unter <em>Domains</em>; Vorschau je Pull Request. Optional aufs Handy: Chrome → Rechtsklick → QR-Code.</span></li>
+              <li><strong>Supabase</strong><span>Datenbank, ein Projekt mit dem Namen des Repos.</span></li>
+              <li><strong>Werkstatt</strong><span>eure <a href="/innolab/mappe">Mappe</a>: Produkt-Brief, Interviews.</span></li>
+            </ul>
+            <p class="mehr"><a href="https://linear.app/leihbar-team/team/INN/projects">mehr: Team Innolab in Linear</a></p>
+          </section>
+        </div>
+      </div>
+
+      <FooterNav prev={{ href: '/innolab/tag-5#bauen-skizzen', t: 'Tag 5 · Euer Takt pro Issue' }} />
+    </main>
+    <script>
+      import '../../components/kopier-knopf';
+      document.querySelector('[data-drucken]')?.addEventListener('click', () => window.print());
+    </script>
+    <NeuLaden />
+  </body>
+</html>
+
+<style>
+  .blatt { max-width: 1320px; margin: 0 auto; padding: 2.5rem 3rem; font-size: 1rem; }
+  .blatt :is(p, li) a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+
+  /* Kopfzeile: Titel, Unterzeile, rechts zurück zu Tag 5 und Drucken. */
+  .kopf { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; row-gap: .5rem; margin-bottom: 1.75rem; }
+  .kopf h1 { font-size: 1.6rem; margin: 0; }
+  .unterzeile { color: var(--muted); }
+  .kopf-aktionen { margin-left: auto; display: flex; gap: .5rem; align-self: center; }
+
+  .takt-bereich :global(.takt) { margin-top: 0; }
+  .hinweis, .fussnote { color: var(--muted); font-size: .9rem; }
+  .hinweis { margin: .75rem 0 .3rem; }
+  .zeile { margin: .3rem 0; }
+  .sprung { display: none; font-size: .95rem; }
+
+  /* Zwei Spalten, jede läuft für sich (keine gemeinsamen Zeilen). */
+  .spalten { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; margin-top: 3rem; align-items: start; }
+  .spalte { display: flex; flex-direction: column; gap: 3rem; min-width: 0; }
+
+  h2 {
+    font-size: 1rem; font-weight: 600; color: var(--muted); letter-spacing: 0;
+    margin: 0 0 .9rem; padding-top: .9rem; border-top: 1px solid var(--border);
+  }
+  h3 { font-size: .95rem; font-weight: 600; letter-spacing: 0; margin: 1.5rem 0 .55rem; }
+  h2 + h3 { margin-top: 0; }
+  .karte { padding: 1.25rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius, 10px); }
+  .karte h2 { border-top: 0; padding-top: 0; }
+
+  /* Zeilen als Raster: links Befehl oder Stichwort, rechts die Beschreibung – über alle Zeilen einer Liste bündig. */
+  .liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(10.5rem, max-content) 1fr; column-gap: 1.25rem; row-gap: .55rem; }
+  .liste > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; line-height: 1.45; }
+  .liste > li.ganz { display: block; }
+  .zelle { display: flex; flex-wrap: wrap; gap: .25rem; align-items: baseline; }
+  /* Störungen: das Symptom bricht um, damit die Handlung genug Platz bekommt. */
+  .hakt .liste { grid-template-columns: minmax(9rem, 12rem) 1fr; row-gap: .8rem; }
+  .fussnote { margin: 1rem 0 0; line-height: 1.5; }
+  .mehr { margin: .6rem 0 0; font-size: .9rem; }
+
+  /* Halber Bildschirm neben VS Code: eine Spalte, „Wenn etwas hakt“ gleich unter dem Takt. */
+  @media (max-width: 900px) {
+    .blatt { padding: 1.5rem 1.25rem; }
+    .sprung { display: block; }
+    .spalten { display: flex; flex-direction: column; gap: 3rem; }
+    .spalte { display: contents; }
+    .hakt { order: 1; }
+    .befehle { order: 2; }
+    .screenshot { order: 3; }
+    .wo { order: 4; }
+  }
+  @media (max-width: 480px) {
+    .liste, .hakt .liste { grid-template-columns: 1fr; row-gap: .7rem; }
+    .liste > li { display: flex; flex-direction: column; gap: .1rem; }
+  }
+  @media print {
+    .nicht-drucken, :global(.kopieren-btn), :global(.footer-nav), :global(.neu-laden) { display: none !important; }
+    :global(body) { font-size: 10pt; }
+    .blatt { padding: 0; max-width: none; }
+    .abschnitt, .liste > li, .takt-bereich { break-inside: avoid; }
+  }
+</style>

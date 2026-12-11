@@ -24,6 +24,7 @@ const SEITEN_NAMEN: Record<string, string> = {
   '/innolab/methoden/annahmen': 'Annahmen-Map',
   '/innolab/methoden/interview': 'Jobs to be Done & Mom Test',
   '/innolab/tag-1/abschluss': 'Tag 1 · Abschluss',
+  '/innolab/cheatsheet': 'Cheat Sheet: Bauen', // eigenes Gerüst ohne Layout, darum kein Layout-Titel
 };
 
 /** Glob-Schlüssel („../pages/innolab/tag-1.astro“ oder „/src/pages/innolab/tag-1.astro“) → „/innolab/tag-1“ (index → Ordner). */
