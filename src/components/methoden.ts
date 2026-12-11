@@ -30,6 +30,10 @@ export interface Artefakt {
   miro?: string;
   /** Im Miro-Frame hat jede Person eine eigene Spalte (gemeinsamer Frame): aufs Bild kommt dann die eigene Spalte. */
   miroSpalte?: boolean;
+  /** Ab Kurstag 5 liegt das Ergebnis in einem anderen Frame, je Person ein ganzer Frame (keine Spalte): Methoden ab Tag 5
+   *  nennen in Prüf-Prompt und Bildern diesen Frame. Die Story Map ist am 12.12.2026 nach „T5 · 1 · Story Map · Produkt n“
+   *  kopiert worden; Slice 1 ist dort geschnitten. */
+  miroAbTag5?: string;
   /** Ein Teil des Ergebnisses liegt in einem zweiten Frame (je Person eine Spalte darin): ein eigenes Bild. Feld = Name
    *  des Felds in dieser Spalte, z. B. der Ideen-Vergleich der Value Map in T3 · 4. */
   miroAuch?: { frame: string; feld: string };
@@ -62,7 +66,7 @@ export const ARTEFAKTE: Artefakt[] = [
   { id: 'experimente', name: 'Experiment-Karte E1', lebtIn: ['miro'], miro: 'T4 · 3 · Annahmen der Idee', miroSpalte: true },
   { id: 'origin', name: 'Origin Story als Text für Aufsteller oder Landingpage', lebtIn: ['miro'], miro: 'T4 · 8 · Origin Story · Produkt n' },
   { id: 'geschaeftsmodell', name: 'Geschäftsmodell', lebtIn: ['miro'], miro: 'T4 · 2 · Geschäftsmodell · Produkt n' },
-  { id: 'storymap', name: 'Story Map mit Slice 1', lebtIn: ['miro'], miro: 'T4 · 4 · Story Map', miroSpalte: true },
+  { id: 'storymap', name: 'Story Map mit Slice 1', lebtIn: ['miro'], miro: 'T4 · 4 · Story Map', miroSpalte: true, miroAbTag5: 'T5 · 1 · Story Map · Produkt n' },
   { id: 'usage', name: 'Usage Story des Kernablaufs', lebtIn: ['miro'], miro: 'T4 · 5 · Usage Story · Produkt n' },
   // Seit 26.11.2026 nachts Prototyp auf Papier (gebaut wird an Tag 5): Skizzen, Kriterien, Karte E2 und Befunde im Frame.
   { id: 'spike', name: 'Prototyp auf Papier und Testbefunde', lebtIn: ['miro'], miro: 'T4 · 6 · Prototyp · Produkt n' },
@@ -577,15 +581,21 @@ const nurAufMiro = (a: Artefakt) => a.miro !== undefined && !a.pfad && !a.werkst
  *  Artefakte darauf stehen. Zwei Artefakte im selben Frame (Kundenprofil und Value Map im Canvas) sind ein Bild. */
 export interface MiroBild { schluessel: string; ort: string; ausschnitt: string; namen: string[] }
 
-/** Bilder der Artefakte, die nur auf Miro liegen – je Ort eins, in der Reihenfolge der ids. */
-export function miroBilder(ids: readonly string[]): MiroBild[] {
+/** Frame, in dem eine Methode an Kurstag tag das Artefakt findet: ab Tag 5 miroAbTag5 (ganzer Frame), sonst miro. */
+const miroOrt = (a: Artefakt, tag: number) =>
+  (tag >= 5 && a.miroAbTag5 ? { frame: a.miroAbTag5, spalte: false } : { frame: a.miro!, spalte: !!a.miroSpalte });
+
+/** Bilder der Artefakte, die nur auf Miro liegen – je Ort eins, in der Reihenfolge der ids; tag = Kurstag der Methode,
+ *  die die Bilder braucht (ohne Angabe: der Frame, in dem das Artefakt entsteht). */
+export function miroBilder(ids: readonly string[], tag = 0): MiroBild[] {
   const bilder: MiroBild[] = [];
   const dazu = (b: Omit<MiroBild, 'namen'>, name: string) => {
     const da = bilder.find((x) => x.schluessel === b.schluessel);
     if (da) { if (!da.namen.includes(name)) da.namen.push(name); } else bilder.push({ ...b, namen: [name] });
   };
   for (const a of [...new Set(ids)].map((id) => artefakt(id)!).filter(nurAufMiro)) {
-    dazu({ schluessel: a.miro!, ort: `Frame „${a.miro}“`, ausschnitt: a.miroSpalte ? `eure Spalte im Frame „${a.miro}“` : `euren Frame „${a.miro}“` }, a.name);
+    const { frame, spalte } = miroOrt(a, tag);
+    dazu({ schluessel: frame, ort: `Frame „${frame}“`, ausschnitt: spalte ? `eure Spalte im Frame „${frame}“` : `euren Frame „${frame}“` }, a.name);
     if (a.miroAuch) {
       const { frame, feld } = a.miroAuch;
       dazu({ schluessel: `${frame}#${feld}`, ort: `Feld „${feld}“ im Frame „${frame}“`, ausschnitt: `eure Spalte im Feld „${feld}“ im Frame „${frame}“` }, a.name);
@@ -595,13 +605,13 @@ export function miroBilder(ids: readonly string[]): MiroBild[] {
 }
 
 /** Bilder des Ergebnisses einer Methode (auf Miro). */
-export const miroErgebnisBilder = (m: Methode): MiroBild[] => miroBilder(m.ergibt);
+export const miroErgebnisBilder = (m: Methode): MiroBild[] => miroBilder(m.ergibt, m.tag);
 
 /** Vorarbeit auf Miro als weitere Bilder – ohne Orte, die schon auf einem Bild des Ergebnisses sind (das Kundenprofil steht
  *  im selben Canvas wie die Value Map). */
 export function miroVorarbeitBilder(m: Methode): MiroBild[] {
-  const schon = new Set(miroBilder(m.ergibt).map((b) => b.schluessel));
-  return miroBilder(m.braucht).filter((b) => !schon.has(b.schluessel));
+  const schon = new Set(miroBilder(m.ergibt, m.tag).map((b) => b.schluessel));
+  return miroBilder(m.braucht, m.tag).filter((b) => !schon.has(b.schluessel));
 }
 
 /** „Kundenprofil … und Spitzenreiter … (Frame „T3 · 4 · Canvas · Produkt n“)“ – je Bild die Namen und der Ort. */

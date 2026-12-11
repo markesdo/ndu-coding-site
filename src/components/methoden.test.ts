@@ -337,6 +337,16 @@ describe('methoden', () => {
     expect(smp).toContain('\nZum Abgleich füge ich auch drei Bilder aus Miro ein: Kundenprofil (Jobs, Pains, Gains), je Spalte geordnet und Spitzenreiter mit Value Map und Fit (Frame „T3 · 4 · Canvas · Produkt n“), Spitzenreiter mit Value Map und Fit (Feld „Ideen vergleichen und wählen“ im Frame „T3 · 4 · Kundenprofil & Value Map“) und Experience Map mit Momenten (Äste des Baums) (Frame „T2 · 1 · Experience Map“).\n');
     expect(smp).toContain('\nZum Abgleich lies außerdem meinen Produkt-Brief und meine Annahmen-Map (Werkzeug artefakt_lesen).\n');
     expect(miroErgebnisBilder(sm).map((b) => b.ausschnitt)).toStrictEqual(['eure Spalte im Frame „T4 · 4 · Story Map“']);
+    // Ab Tag 5 (12.12.2026) liegt die Story Map kopiert in „T5 · 1 · Story Map · Produkt n“, je Person ein ganzer Frame:
+    // Methoden ab Tag 5 nennen nur diesen Frame; Tag-4-Methoden (Usage Story, Prototyp) weiter die Spalte in T4 · 4.
+    const ab5 = METHODEN.filter((m) => m.tag >= 5 && m.braucht.includes('storymap'));
+    expect(ab5.map((m) => m.slug)).toContain('backlog');
+    for (const m of ab5) {
+      expect(miroVorarbeitBilder(m).find((b) => b.namen.includes('Story Map mit Slice 1')), m.slug).toStrictEqual({ schluessel: 'T5 · 1 · Story Map · Produkt n', ort: 'Frame „T5 · 1 · Story Map · Produkt n“', ausschnitt: 'euren Frame „T5 · 1 · Story Map · Produkt n“', namen: ['Story Map mit Slice 1'] });
+      expect(pruefPrompt(m), m.slug).toContain('Story Map mit Slice 1 (Frame „T5 · 1 · Story Map · Produkt n“)');
+      expect(pruefPrompt(m), m.slug).not.toContain('T4 · 4 · Story Map');
+    }
+    expect(miroVorarbeitBilder(METHODEN.find((m) => m.slug === 'usage-story')!).find((b) => b.namen.includes('Story Map mit Slice 1'))!.ausschnitt).toBe('eure Spalte im Frame „T4 · 4 · Story Map“');
     // Entscheidung 39: Kein Prüf-Prompt nennt eine Tag-3-Datei – die Ergebnisse von Tag 3 liegen auf Miro.
     for (const m of METHODEN.filter((x) => x.pruefliste)) {
       for (const weg of ['standard', 'einfuegen'] as const) {

@@ -191,8 +191,10 @@ describe('Tag 5 liest Tag 4 von Miro', () => {
     }
   });
   it('Prompts bekommen Bilder der Frames; E2 und Befunde sind freiwillig; U1–U3 verlinkt auf die Befunde', () => {
-    expect(seite('/innolab/methoden/backlog')).toContain('Unter dieser Nachricht stehen Bilder aus Miro: meine Spalte im Frame „T4 · 4 · Story Map“ mit Slice 1 und, falls ich getestet habe, die Befunde aus meinem Frame „T4 · 6 · Prototyp · Produkt n“.');
-    expect(seite('/innolab/methoden/schneiden')).toContain('Unter dieser Nachricht steht ein Bild meiner Story Map von Miro (meine Spalte im Frame „T4 · 4 · Story Map“, Slice 1).');
+    expect(seite('/innolab/methoden/backlog')).toContain('Unter dieser Nachricht stehen Bilder aus Miro: mein Frame „T5 · 1 · Story Map · Produkt n“ mit Slice 1 und, falls ich getestet habe, die Befunde aus meinem Frame „T4 · 6 · Prototyp · Produkt n“.');
+    expect(seite('/innolab/methoden/schneiden')).toContain('Unter dieser Nachricht steht ein Bild meiner Story Map von Miro (mein Frame „T5 · 1 · Story Map · Produkt n“, Slice 1).');
+    // Seit 12.12.2026 liegen die Story Maps kopiert in „T5 · 1 · Story Map · Produkt n“, Slice 1 ist dort geschnitten.
+    for (const p of T5) expect(seite(p), p).not.toContain('T4 · 4 · Story Map');
     const t5 = seite('/innolab/tag-5');
     expect(t5).toContain('<strong>Je Product Ownerin:</strong> Karte E1 und die zwei Fragen, E2 (falls getestet), Empfehlung');
     expect(t5).toContain('E2 und U1–U3 stehen auf der Seite <a href="/innolab/methoden/prototyp-spike#beispiel-befunde">');
