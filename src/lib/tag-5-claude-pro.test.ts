@@ -165,6 +165,16 @@ describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)
     expect(check).toContain('curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md');
     expect(check).toContain('Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]');
     expect(check).toContain('In Linear legst du nichts an.');
+    // Code-Review #498: nur auf main ändern; Sprint-Label erst in der Teamaufstellung; CLAUDE.md wie /ndu-linear angleichen;
+    // „Alles grün“ hängt nur an den sechs Pflichtzeilen.
+    expect(check).toContain('Bin ich nicht auf main, sag das; dann schlägst du in Schritt 5 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main)');
+    expect(check).not.toContain('Label „Sprint“');
+    expect(check).toContain('Team INN ist grün, wenn du das Team siehst und es dort den Status „In Review“ gibt.');
+    expect(check).toContain('„setzt du es im Backlog auf 🔧 in Arbeit“ wird „setzt du es auf in Arbeit (in docs/BACKLOG.md 🔧, in Linear In Progress)“');
+    expect(check).toContain('„Akzeptanzkriterien aus docs/BACKLOG.md sind die Definition of Done“ wird „Die Akzeptanzkriterien des Issues – aus docs/BACKLOG.md oder aus Linear (siehe docs/LINEAR.md) – sind die Definition of Done“');
+    expect(check).toContain('„Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt und docs/LINEAR.md grün sind');
+    expect(check).toContain('Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf');
+    expect(check).not.toMatch(/git push|push/);
     expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
     expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet');
     // Keine Projekt-Adressen auf der öffentlichen Seite – die Slugs enthalten Produktnamen.
