@@ -852,7 +852,10 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     const ol = f.slice(f.indexOf('<ol class="gross" start="4">'), f.indexOf('</ol>'));
     // Ein Schritt 4 mit drei Teilen ohne eigene Nummer.
     expect(ol).toContain('<li><strong>Repo auf den Mac holen:</strong>\n        <ul class="teile">');
-    expect([...ol.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Terminal öffnen:', 'Diese Zeile einfügen', 'VS Code fragt:']);
+    expect([...ol.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Terminal öffnen:', 'Diese Zeile einfügen', 'VS Code öffnet sich von selbst', 'VS Code fragt:']);
+    // Wie im Bildtext von OEFFNEN_BILDER: derselbe Weg über das Menü, wenn VS Code nicht aufgeht oder Leihbar zeigt.
+    expect(ol).toContain('<li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Recent</em> → euer Repo.</li>');
+    expect(liste('OEFFNEN_BILDER')).toContain('Steht dort Leihbar: <em>File → Open Recent</em> →');
     expect(ol).toContain('<strong>Diese Zeile einfügen</strong> – die mit eurer Produktnummer:');
     const prompt = '{INNOLAB_REPOS.map((r) => <Prompt label={`Terminal (macOS) · Produkt ${r.produkt}`}>{setupMacZeile(r.name)}</Prompt>)}';
     expect(ol).toContain(prompt);
@@ -901,6 +904,9 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(c).toContain('<code data-kopieren>/login</code>');
     expect(c).toContain('Mit <kbd>↓</kbd> auf <em>Yes, I trust this folder</em>, dann <kbd>Enter</kbd>.');
     const f = folie(T5, 'claude-starten');
+    // Wie im Bildtext von CLAUDE_BILDER: das Terminal in VS Code, nicht das Terminal vom Mac aus Schritt 4.
+    expect(f).toContain('<li data-schritt><strong>Claude starten:</strong> in VS Code oben <em>Terminal</em> → <em>New Terminal</em>, dann <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>');
+    expect(c).toContain('In VS Code oben im Menü <em>Terminal</em> → <em>New Terminal</em>.');
     expect(f).toContain('<ol class="gross" start="7">');
     expect(f).toContain('<Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>');
     expect(f).toContain('Die Vorlage startet mit Sonnet.');

@@ -363,6 +363,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
         <li data-schritt><strong>Diese Zeile einfügen</strong> – die mit eurer Produktnummer:
           {INNOLAB_REPOS.map((r) => <Prompt label={`Terminal (macOS) · Produkt ${r.produkt}`}>{setupMacZeile(r.name)}</Prompt>)}
         </li>
+        <li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Recent</em> → euer Repo.</li>
         <li data-schritt><strong>VS Code fragt:</strong> <em>Yes, I trust the authors</em>.</li>
         </ul>
       </li>
@@ -396,7 +397,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Heute zum ersten Mal mit Claude Pro – im Terminal von VS Code, in eurem neuen Repo.</p>
     <div class="repo-folie">
       <ol class="gross" start="6">
-      <li data-schritt><strong>Claude starten:</strong> <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>
+      <li data-schritt><strong>Claude starten:</strong> in VS Code oben <em>Terminal</em> → <em>New Terminal</em>, dann <code>claude</code>, mit dem Pro-Konto anmelden, dem Ordner vertrauen.</li>
       </ol>
       <BeamerBilder bilder={CLAUDE_BILDER} />
       <ol class="gross" start="7">
@@ -679,6 +680,11 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   .teile > li { margin-bottom: .3rem; }
   .oeffnen-folie :global(.prompt) { margin: .4rem 0 .2rem; }
   .oeffnen-folie :global(.prompt pre) { overflow-wrap: anywhere; }
+  /* Im Beamer drei Zeilen (eine je Produkt) untereinander: kompakte Karten, damit Schritt 4 auf die Folie passt. */
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt) { margin: .3rem 0; padding: .35rem .6rem .45rem; }
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt .label) { margin-bottom: .2rem; font-size: .75rem; }
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt .copy) { padding: .1rem .5rem; min-width: 0; font-size: .75rem; }
+  :global(html[data-beamer]) .oeffnen-folie :global(.prompt pre) { font-size: .75rem; line-height: 1.35; max-width: none; }
   /* #debrief (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
   .bsp { display: block; font-size: .85em; color: var(--muted); margin-top: .1rem; }
   .karte-lesen { padding-left: 1.2rem; }
