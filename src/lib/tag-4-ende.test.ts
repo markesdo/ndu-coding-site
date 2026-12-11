@@ -256,10 +256,12 @@ describe('Tag 4: Folien des Abschlusses', () => {
     expect(fs.at(-1)).toStrictEqual({ id: 'ende-tag-4', weiter: undefined, zurueck: undefined, ende: true });
     expect(fs.filter((f) => f.ende).map((f) => f.id)).toStrictEqual(['ende-tag-4']);
     const erster = bloeckeAus(seite('/innolab/tag-5'))[0];
-    // Seit dem Umbau von Tag 5 (12.12.2026): kein Debrief, sondern ein Gespräch über Karte E1.
-    expect(erster.titel).toBe('Wie würdet ihr testen?');
+    // Seit 11.12.2026 beginnt Tag 5 mit Theorie an der Karte E1 der Kaffeebar. Tag 4 ist gelaufen und bleibt, wie es war
+    // (Markus): Sein Link führt weiter auf den ersten Block von Tag 5, nur der Linktext nennt noch das alte Gespräch.
+    expect(erster.titel).toBe('Eine Experiment-Karte lesen');
+    expect(erster.href).toBe('#debrief');
     const f = folie('/innolab/tag-4', 'ende-tag-4');
-    expect(f).toContain(`<p class="nur-beamer">Tag 5 beginnt am 12. Dezember mit der Frage <a href="/innolab/tag-5${erster.href}">${erster.titel}</a> – ein Gespräch über eure Karte E1.</p>`);
+    expect(f).toContain(`<p class="nur-beamer">Tag 5 beginnt am 12. Dezember mit der Frage <a href="/innolab/tag-5${erster.href}">Wie würdet ihr testen?</a> – ein Gespräch über eure Karte E1.</p>`);
     expect(seite('/innolab/tag-5')).toContain('Samstag, 12. Dezember 2026');
   });
 });
@@ -272,7 +274,7 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
     const weg = route('/innolab/tag-5', 60, '/innolab/methoden/backlog');
     expect(weg.at(-1)).toBe('/innolab/methoden/backlog');
     expect(weg).toStrictEqual([
-      '/innolab/tag-5#debrief', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#repo', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
+      '/innolab/tag-5#debrief', '/innolab/tag-5#debrief-danach', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#repo', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
       '/innolab/methoden/backlog',
     ]);
     expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);

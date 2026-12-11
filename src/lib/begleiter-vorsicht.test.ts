@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { quellenAusGlob } from './begleiter';
 import { NOTIZEN } from '../data/begleiter';
 import { METHODEN } from '../components/methoden';
+import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../components/innolab-beispiel';
 
 // Audit Tag 4 (27.11.2026, tag4-vorbereitung/begleiter-vorsicht-tag4.md): Vorsicht-Hinweise im Begleiter. Form: ein
 // kern-Eintrag, der mit „Vorsicht beim Erzählen:“ oder „Nicht behaupten:“ beginnt, mit Quelle. concept-story (zwei Hinweise)
 // folgt in einem eigenen PR; prototyp-spike hat keinen. Die Hinweise stehen am Ende der kern-Liste ihrer Folie.
 const quellen = quellenAusGlob(import.meta.glob('/src/pages/innolab/**/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>);
-const seite = (p: string) => quellen[p] ?? '';
+// Karte E1 und Lernkarte der Kaffeebar stehen seit 11.12.2026 in innolab-beispiel.ts; eingesetzt wie gerendert.
+const KARTEN: Record<string, string> = { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 };
+const seite = (p: string) => (quellen[p] ?? '').replace(/text=\{(KAFFEEBAR_(?:KARTE|LERNKARTE)_E1)\}/g, (_, n: string) => `text={\`${KARTEN[n]}\`}`);
 const folie = (p: string, id: string) => {
   const q = seite(p);
   const a = q.indexOf(`<h2 id="${id}">`);
@@ -55,7 +58,9 @@ describe('Begleiter Tag 4: Vorsicht-Hinweise', () => {
       'methoden/scrum#foliensatz | Vorsicht beim Erzählen: „3-5-3“ (Foliensatz 42) ist eine Mer',
       'methoden/scrum#foliensatz | Nicht behaupten: Royce habe den Wasserfall empfohlen (Folien',
       'methoden/scrum#abweichungen | Vorsicht beim Erzählen: Eine Woche ist nach dem Guide erlaub',
-      'tag-5#debrief | Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tat',
+      'tag-5#debrief | Vorsicht beim Erzählen: Die drei Bänder mit der Grenze bei e',
+      'tag-5#debrief-danach | Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tat',
+      'tag-5#debrief-danach | Nicht behaupten: Bland nenne das Mess-Ereignis die Zeile „Wi',
     ]);
   });
 
@@ -242,12 +247,14 @@ describe('Review #487: Wortlaut und Etiketten', () => {
     expect(f).not.toContain('zwei Knöpfe');
     expect(handout(f)).toContain('bot „two versions of the software“ an – eine mit der Option „Pay employees first“, eine mit „Do set-up first“');
   });
-  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte: Der Hinweis gilt Blands vier Fragen (S. 52), die das
-  // Gespräch „Wie würdet ihr testen?“ nutzt – Bland rechnet sie nicht zu einer Stufe zusammen.
-  it('tag-5#debrief: der Hinweis gilt Blands vier Fragen, nicht mehr der Lernkarte', () => {
-    const t = hinweise().find((h) => h.wo === 'tag-5#debrief')?.text ?? '';
-    expect(t).toContain('zu einer Stufe rechnet er sie nicht zusammen');
-    expect(t).not.toMatch(/Lernkarte/);
+  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte als Übung: Der Hinweis zu Blands vier Fragen (S. 52) steht
+  // seit 11.12.2026 auf #debrief-danach („Zählen, nicht überreden“); #debrief warnt vor den Bändern als Setzung des Kurses.
+  it('tag-5#debrief-danach: der Hinweis gilt Blands vier Fragen; #debrief: Bänder sind eine Setzung des Kurses; die Brücke ist Kurs', () => {
+    const t = (wo: string) => hinweise().filter((h) => h.wo === wo).map((h) => h.text).join(' ');
+    expect(t('tag-5#debrief-danach')).toContain('zu einer Stufe rechnet er sie nicht zusammen');
+    expect(t('tag-5#debrief-danach')).toContain('Die Brücke ist eine Einordnung des Kurses.');
+    expect(t('tag-5#debrief')).toContain('sind eine Setzung des Kurses; Bland bindet „Unclear Insight“ nicht an Zahlen');
+    expect(t('tag-5#debrief')).not.toMatch(/Lernkarte/);
   });
   it('Concierge der Kaffeebar: „ein paar Morgen“, wie auf der Folie', () => {
     const n = NOTIZEN['/innolab/methoden/experiment']['test-arten'];

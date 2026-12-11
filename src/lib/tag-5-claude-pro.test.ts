@@ -132,10 +132,10 @@ const INNOLAB = readFileSync(new URL('../../public/innolab/INNOLAB.md', import.m
 const konst = (p: string, name: string) => seite(p).match(new RegExp(`const ${name} = \`([^\`]+)\`;`))?.[1] ?? '';
 
 describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
-  it('Ablauf 09:15–17:00: Gespräch, Einrichten, DoD, Backlog, Kriterien, Puffer, Design, Sprint-Ziel, Bauen', () => {
+  it('Ablauf 09:15–17:00: Theorie zur Karte E1, Einrichten, DoD, Backlog, Kriterien, Puffer, Design, Sprint-Ziel, Bauen', () => {
     const b = bloeckeAus(seite(T5));
     expect(b.map((x) => `${hhmm(x.von)}–${hhmm(x.bis)} ${x.titel} ${x.href ?? ''}`)).toStrictEqual([
-      '09:15–09:25 Wie würdet ihr testen? #debrief',
+      '09:15–09:25 Eine Experiment-Karte lesen #debrief',
       '09:25–10:10 Einrichten #claude-pro-jetzt',
       '10:10–10:25 Definition of Done & Mess-Ereignis #dod',
       '10:25–10:35 Pause ',
@@ -160,12 +160,12 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
 
   it('Folien in Beamer-Reihenfolge mit den alten ids; #faden und #methoden stehen vor der ersten Folie', () => {
     expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual([
-      'debrief', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
+      'debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
     ]);
     expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
     expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">');
     expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie weiter="#abschluss" weiterTitel="Abschluss">');
-    for (const id of ['debrief', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
+    for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
     const t5 = seite(T5);
     const erste = t5.indexOf('<Folie');
     for (const id of ['ablauf', 'alles-da', 'faden', 'methoden']) expect(t5.indexOf(`<h2 id="${id}">`), id).toBeLessThan(erste);
@@ -193,13 +193,40 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(repo).toContain('<ol class="gross" start="3">');
     expect(schritte(repo)).toStrictEqual(['Vorlage:', 'Setup-Skript mit dem Repo-Namen', 'Markus einladen:', 'Claude Code:', 'Prompt „Produkt einrichten“']);
     for (const a of ['/neues-projekt#holen', '/setup#collaborator', '/setup#claude-code-browser']) expect(repo, a).toContain(`href="${a}"`);
-    // Vorlage seit 11.12.2026 abends: ndu-innolab-projekt (mit docs/INNOLAB.md und Erlaubnissen). Die Bilder stammen aus dem
-    // Coding-Kurs; der Text sagt, dass dort noch ndu-projekt steht.
+    // Vorlage seit 11.12.2026 abends: ndu-innolab-projekt (mit docs/INNOLAB.md und Erlaubnissen). Seit 11.12.2026 nachts eigene
+    // Screenshots der Innolab-Vorlage: eine Liste REPO_BILDER für die Schritte im Handout und die Bilder im Beamer.
     expect(repo).toContain('<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em>');
     expect(repo).not.toContain('href="https://github.com/markesdo/ndu-projekt"');
-    expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={[');
-    for (const b of ['projekt-1-template', 'projekt-2-menue', 'projekt-3-formular']) expect(repo, b).toContain(`bild('setup/${b}')`);
-    expect(repo).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>');
+    expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />');
+    const bilder = seite(T5).slice(seite(T5).indexOf('const REPO_BILDER = ['), seite(T5).indexOf('];', seite(T5).indexOf('const REPO_BILDER = [')));
+    expect([...bilder.matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['innolab/repo-1-template', 'innolab/repo-2-menue', 'innolab/repo-3-formular']);
+    expect(bilder).toContain('Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto.');
+    expect([...bilder.matchAll(/marks: \[([^\]]*)\]/g)].map((m) => (m[1].match(/\{ x:/g) ?? []).length)).toStrictEqual([1, 1, 3]);
+    // Beamer: enger Ausschnitt je Bild (höchstens 340 Bildpixel breit, Bild 1456 breit), alle Markierungen liegen darin.
+    for (const z of bilder.split('\n').filter((l) => l.includes("img: bild("))) {
+      const zahlen = (t: string) => [...t.matchAll(/\{ x: (\d+), y: (\d+), w: (\d+), h: (\d+)/g)].map((m) => m.slice(1, 5).map(Number));
+      const [c] = zahlen(z.slice(z.indexOf('beamer: ')));
+      expect(c, z.slice(0, 40)).toBeDefined();
+      expect(c[2], z.slice(0, 40)).toBeLessThanOrEqual(340);
+      for (const [x, y, w, h] of zahlen(z.slice(z.indexOf('marks: '), z.indexOf('beamer: ')))) {
+        expect(x >= c[0] && y >= c[1] && x + w <= c[0] + c[2] && y + h <= c[1] + c[3], `${z.slice(0, 40)} ${x},${y}`).toBe(true);
+      }
+    }
+    expect(repo).toContain('const c = b.beamer;');
+    // Kein Hinweis mehr, dass die Bilder die alte Vorlage zeigen – weder im Handout noch im Begleiter.
+    expect(seite(T5)).not.toMatch(/im Bild (steht noch|die ältere Vorlage)|zeigen noch die alte Vorlage/);
+    expect(JSON.stringify(NOTIZEN[T5].repo)).not.toContain('Bilder zeigen sie noch');
+    // Beamer: Schritt 3, dann die drei Bilder (nur im Beamer, je ein data-schritt), dann Schritt 4–7.
+    const s3 = repo.indexOf('<ol class="gross" start="3">');
+    const bild = repo.indexOf('<div class="repo-bilder nur-beamer">');
+    const s4 = repo.indexOf('<ol class="gross" start="4">');
+    expect(s3).toBeGreaterThan(-1);
+    expect(bild).toBeGreaterThan(s3);
+    expect(s4).toBeGreaterThan(bild);
+    expect(repo.slice(bild, s4)).toContain('<figure class="repo-bild" data-schritt>');
+    expect(repo.slice(bild, s4)).toContain('{REPO_BILDER.map((b) => {');
+    // Markus einladen: die Bilder aus dem Setup (allgemein, ohne Vorlage).
+    expect([...repo.matchAll(/bild\('(setup\/collab-\d)'\)/g)].map((m) => m[1])).toStrictEqual(['setup/collab-1', 'setup/collab-2', 'setup/collab-3']);
     expect(repo).toContain('nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“');
     // Kein /model am Morgen (Vorlage startet mit Sonnet); Opus erst ab 13:15.
     const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'vercel', 'linear-einrichten', 'dod', 'technik'].map((id) => folie(T5, id)).join('\n');
@@ -283,10 +310,41 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(INNOLAB).toContain('Ist die einzige Änderung `.mcp.json`');
   });
 
-  it('#debrief: höchstens 5 Minuten je Person', () => {
+  // Seit 11.12.2026 (Markus): keine eigenen Karten, kein Test – der Einstieg ist reine Theorie an der Karte E1 der Kaffeebar.
+  it('#debrief: Karte E1 der Kaffeebar lesen – vier Zeilen, dann „Wir entscheiden vorher“ mit drei Bändern; ohne Uhr und Miro', () => {
     const f = folie(T5, 'debrief');
-    expect(f).toContain('<p class="nur-beamer small">Höchstens 5 Minuten je Person.</p>');
-    expect(f).toContain('höchstens fünf Minuten je Person');
+    expect(f).toContain('<h2 id="debrief">Eine Experiment-Karte lesen</h2>');
+    expect(f).toContain('<p class="folie-satz">Vier Zeilen, eine Schwelle – am Beispiel der Kaffeebar.</p>');
+    expect(f).toContain('<Karte label="Beispiel · Experiment-Karte E1 der Kaffeebar" text={KAFFEEBAR_KARTE_E1} />');
+    const schritte = [...f.matchAll(/<li data-schritt[^>]*><strong>([^<]+)<\/strong>[\s\S]*?<\/li>/g)];
+    expect(schritte.map((x) => x[1])).toStrictEqual(['Wir glauben, dass …', 'Um das zu prüfen …', 'Wir messen …', 'Wir haben recht, wenn …', 'Wir entscheiden vorher']);
+    expect(schritte.map((x) => x[0].match(/<span class="bsp">([^<]+)<\/span>/)?.[1] ?? '')).toStrictEqual([
+      'A5: bei Schlange Aufsteller statt Automat', 'Aufsteller an der Hallentür, drei Morgen', 'Einträge am Aufsteller und Strichliste am Automaten', '10 von 30', '',
+    ]);
+    expect([...schritte[4][0].matchAll(/<span class="b-\w+">([^<]+)<\/span>/g)].map((x) => x[1])).toStrictEqual([
+      'ab 10 → Concierge', '5–9 → wiederholen, eine Sache ändern', 'unter 5 → Wartezeit-Anzeige',
+    ]);
+    expect(f).toContain('Test Card, S. 44–46');
+    expect(f).toContain('({THOMKE}, S. 86)');
+    for (const id of ['debrief', 'debrief-danach']) {
+      expect(folie(T5, id), id).not.toMatch(/<Timer|<MiroLink|<MiroFrame|Höchstens 5 Minuten|Warum ein Gespräch/);
+    }
+  });
+
+  it('#debrief-danach: zählen, Lernkarte, Band – dann die Brücke zum Mess-Ereignis; Handout mit „Zu 4“ und Links', () => {
+    const f = folie(T5, 'debrief-danach');
+    expect(f).toContain('<h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>');
+    expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Zählen, nicht überreden:', 'Lernkarte:', 'Das Band entscheidet:']);
+    // Die Brücke ist der letzte aufgedeckte Schritt.
+    const letzter = [...f.matchAll(/<(?:li|p)\b[^>]*data-schritt[^>]*>([\s\S]*?)<\/(?:li|p)>/g)].at(-1)?.[1] ?? '';
+    expect(letzter).toContain('<strong>Euer Mess-Ereignis ist die Zeile „Wir messen“ – eingebaut ins Produkt.</strong>');
+    expect(letzter).toContain('E1 zählt Einträge, <em>abgeholt</em> zählt die echte Übergabe.');
+    expect(f).toContain('<Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />');
+    expect(f).toContain('<strong>Zu 4:</strong>');
+    expect(f).toContain('Ohne Schwelle ist es ein Zähler, noch kein Test – und es kann eine andere Annahme prüfen als E1.');
+    expect(f).toContain('href="/innolab/methoden/experiment#so-liefe-e1"');
+    expect(f).toContain('href="/innolab/methoden/experiment#lernkarte"');
+    for (const s of ['S. 52', 'S. 55', 'S. 61', 'S. 63']) expect(f, s).toContain(s);
   });
 
   it('Puffer 11:50: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Datenbank', () => {
@@ -372,8 +430,12 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(gew).toContain('<strong>Ein Issue je Gespräch,</strong> danach <code>/clear</code>.');
     expect(gew).toContain('Steht es über etwa 70 %: nur noch das laufende Issue fertig machen.');
     // Abschluss: neue Checkliste ohne TEAM.md, SPRINTS.md, Störfall-Pflicht und Testpersonen.
-    expect(t5).toContain('<Checklist id="il-tag5-sprint-v3"');
-    expect(t5).not.toMatch(/il-tag5-sprint-v2|Zwei Testpersonen/);
+    // -v4 seit 11.12.2026: ohne das Gespräch über Karte E1.
+    expect(t5).toContain('<Checklist id="il-tag5-sprint-v4"');
+    expect(t5).not.toMatch(/il-tag5-sprint-v[23]"|Zwei Testpersonen/);
+    const liste = t5.slice(t5.indexOf('<Checklist id="il-tag5-sprint-v4"'), t5.indexOf(']} />', t5.indexOf('<Checklist id="il-tag5-sprint-v4"')));
+    expect(liste).toMatch(/^\s+'Linear: Issues mit Akzeptanzkriterien/m);
+    expect(liste).not.toMatch(/Gespräch|Wie würdet ihr/);
   });
 });
 

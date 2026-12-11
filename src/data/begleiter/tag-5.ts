@@ -1,26 +1,61 @@
 import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
-// Planning zu dritt. 09:15 Gespräch „Wie würdet ihr testen?“ (id debrief), 09:25 Einrichten (claude-pro-jetzt, repo,
+// Planning zu dritt. 09:15 Theorie „Eine Experiment-Karte lesen“ (ids debrief, debrief-danach; seit 11.12. ohne Gespräch), 09:25 Einrichten (claude-pro-jetzt, repo,
 // vercel, linear-einrichten), 10:10 Definition of Done, 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
 // design-screen), 14:25 Sprint-Ziel, 14:40 Bauen (bauen-skizzen). Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   debrief: {
     live: [
-      'E1 und E2 laufen nicht: ein Gespräch je Person, höchstens 5 min.',
-      'Fragen: Worauf wettet ihr? Wie würdet ihr es herausfinden?',
-      'Fragen: Was würde euch umstimmen – welche Schwelle, vorher?',
-      'Fragen: Misst euer Mess-Ereignis dieselbe Annahme oder eine andere?',
+      'Reine Theorie, 10 min, keine eigenen Karten – niemand hat getestet.',
+      'Vier Zeilen der Kaffeebar-Karte nacheinander aufdecken.',
+      'Schwelle als Zahl: 10 von 30, vorher festgelegt.',
+      'Zuletzt die drei Bänder: ab 10 Concierge, 5–9 wiederholen, unter 5 Wartezeit-Anzeige.',
     ],
-    uebung: { dauer: '10 min', form: 'je Person ein Gespräch mit Markus, die anderen hören zu' },
     kern: [
+      {
+        text: 'Die Test Card hat vier Teile – Hypothese, Experiment, Messgröße, Kriterium – und legt genau fest, wer getestet wird, wo und womit. Auf der Karte: „Wir glauben“, „Um das zu prüfen“, „Wir messen“, „Wir haben recht, wenn“.',
+        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 44–46 (Test Card S. 46)',
+      },
       {
         text: 'Gegenmittel gegen das Nachjustieren: „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ – auf der Karte die Zeile „Wir entscheiden vorher“.',
         quelle: 'Stefan H. Thomke, The Scientific Mindset, S. 86',
       },
       {
+        text: 'Ohne echten Ort liefe E1 als simulierter Moment: Bild am Handy, Situation in einem Satz – „A strong assumption test simulates an experience“.',
+        quelle: 'Teresa Torres, Continuous Discovery Habits, S. 135, 142–144',
+      },
+      {
+        text: 'Vorsicht beim Erzählen: Die drei Bänder mit der Grenze bei etwa der halben Schwelle sind eine Setzung des Kurses; Bland bindet „Unclear Insight“ nicht an Zahlen.',
+        quelle: 'Kursseite experiment#vorher-entscheiden; David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 63',
+      },
+    ],
+    ueberleitung: 'Und wenn E1 liefe: Was käme nach dem Zählen?',
+  },
+
+  'debrief-danach': {
+    live: [
+      'Zählen, nicht überreden: was Menschen tun, beide Seiten zählen.',
+      'Lernkarte: 8 von 30 gegen die Schwelle 10.',
+      'Das Band entscheidet: 5–9 → wiederholen, eine Sache ändern.',
+      '„Euer Mess-Ereignis ist die Zeile ‚Wir messen‘ – eingebaut ins Produkt.“',
+    ],
+    kern: [
+      {
+        text: 'Die Learning Card schließt jede Test Card ab: geglaubt, beobachtet, gelernt, darum – mit dem Feld „Data Reliability“ (drei Stufen).',
+        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 55',
+      },
+      {
+        text: 'Erst der Befund („Evidence Supports Hypothesis“, „Evidence Refutes Hypothesis“, „Unclear Insight“, „New Insight“), dann die Handlung: weitermachen, umschwenken (Pivot) oder verwerfen (Kill).',
+        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 61, 63',
+      },
+      {
         text: 'Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tatsache, sagen oder tun, Labor oder echt, kleiner oder großer Einsatz) sind ein Maßstab für die Stärke eines Belegs; zu einer Stufe rechnet er sie nicht zusammen. Schwach, mittel, stark ist unsere Einordnung.',
         quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 52; Einordnung: Kurs',
+      },
+      {
+        text: 'Nicht behaupten: Bland nenne das Mess-Ereignis die Zeile „Wir messen“ im Produkt. Die Brücke ist eine Einordnung des Kurses. Ohne Schwelle ist das Ereignis ein Zähler, kein Test – und es kann eine andere Annahme prüfen als E1.',
+        quelle: 'Einordnung: Kurs; Kursseiten tag-5#dod, scrum#dod (Kaffeebar: abgeholt)',
       },
     ],
     ueberleitung: 'Slice 1 baut ihr ohne diesen Beleg – jetzt richtet ihr ein, womit ihr baut.',
@@ -53,7 +88,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Falle: Werkstatt-Repo „2026-…“ geöffnet – dort nicht bauen.',
-        'Falle: alte Vorlage ndu-projekt gewählt – die Bilder zeigen sie noch; im Formular muss ndu-innolab-projekt stehen.',
+        'Falle: alte Vorlage ndu-projekt gewählt – im Formular muss ndu-innolab-projekt stehen.',
         'Claude Code fehlt noch: Setup-Skript sofort starten, 15–25 min.',
         'Produkt-Brief aus der Mappe kopieren; der Connector ist kein Muss.',
       ],

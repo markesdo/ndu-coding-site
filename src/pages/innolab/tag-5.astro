@@ -12,7 +12,12 @@ import MiroLink from '../../components/MiroLink.astro';
 import MiroFrame from '../../components/MiroFrame.astro';
 import Schritte from '../../components/Schritte.astro';
 import IssueTakt from '../../components/bild/IssueTakt.astro';
+import Karte from '../../components/bild/Karte.astro';
+import BildText from '../../components/bild/BildText.astro';
+import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
+import { cropStyle, markStyle } from '../../components/screenshot-steps';
+import { Image } from 'astro:assets';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -114,6 +119,16 @@ Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang; d
 
 const SPRINT_ZIEL = `Schreib in die Beschreibung meines Linear-Projekts (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) die Zeile „Sprint-Ziel (bis Tag 6): [mein Satz]“. Steht dort schon eine Zeile, die mit „Sprint-Ziel“ beginnt, ersetzt du sie; den Rest der Beschreibung lässt du stehen. Zeig mir die neue Beschreibung zuerst und warte auf mein Okay.`;
 
+// „Use this template“ mit der Innolab-Vorlage (Screenshots 11.12.2026, 1456 × 832, dunkles GitHub wie im Coding-Kurs).
+// Eine Quelle für beides: die Schritte im Handout (#innolab-repo) und die Bilder, die im Beamer auf #repo nacheinander erscheinen.
+// beamer: enger Ausschnitt nur für den Beamer (Bildpixel), damit Knopf und Text so groß wie der Folientext werden; das Handout
+// schneidet wie gewohnt selbst (Schritte.astro).
+const REPO_BILDER = [
+  { img: bild('innolab/repo-1-template'), alt: 'Vorlage markesdo/ndu-innolab-projekt auf GitHub, oben rechts der grüne Button „Use this template“', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen. Oben rechts <em>Use this template</em>.', marks: [{ x: 996, y: 66, w: 84, h: 22 }], beamer: { x: 880, y: 40, w: 260, h: 110 } },
+  { img: bild('innolab/repo-2-menue'), alt: 'Geöffnetes Menü unter „Use this template“ mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 968, y: 91, w: 104, h: 20 }], beamer: { x: 880, y: 40, w: 260, h: 110 } },
+  { img: bild('innolab/repo-3-formular'), alt: 'Formular „Create a new repository“: oben die Vorlage markesdo/ndu-innolab-projekt, Name mein-produkt mit „mein-produkt is available“, Sichtbarkeit Public und Button „Create repository“', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen. <em>Owner</em>: euer eigenes Konto. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 617, y: 229, w: 316, h: 22, n: 1 }, { x: 855, y: 378, w: 68, h: 20, n: 2 }, { x: 847, y: 467, w: 86, h: 22, n: 3 }], beamer: { x: 600, y: 222, w: 340, h: 272 } },
+];
+
 const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, lies sie ganz und halte dich in diesem Gespräch daran, als stünden sie in CLAUDE.md. Leg dafür keine Datei an. Dann: Setz [Kennung] um.`;
 ---
 <Layout title="Tag 5 · Backlog & Sprint">
@@ -125,7 +140,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
 
   <h2 id="ablauf">Ablauf</h2>
   <div class="schedule" data-kurstag="2026-12-12">
-    <Block time="09:15–09:25" type="plenum" title="Wie würdet ihr testen?" href="#debrief">Ein Gespräch je Person über Karte E1: worauf ihr wettet, wie ihr es prüfen würdet, was euch umstimmt.</Block>
+    <Block time="09:15–09:25" type="plenum" title="Eine Experiment-Karte lesen" href="#debrief">Theorie an der Karte E1 der Kaffeebar: vier Zeilen, eine Schwelle – und was nach dem Zählen käme.</Block>
     <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
     <Block time="10:10–10:25" type="uebung" title="Definition of Done & Mess-Ereignis" href="#dod">Vier feste Zeilen; je Person das eigene Mess-Ereignis auf Miro.</Block>
     <Block time="10:25–10:35" type="pause" title="Pause" />
@@ -172,23 +187,45 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   </ul>
 
   <hr />
-  {/* 09:15: Kein Debrief (Markus 11.12.): E1 und E2 laufen in diesem Kurs nicht. Ein Gespräch je Person, wie man E1 testen
-      würde. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter darauf zeigen. */}
+  {/* 09:15: Reine Theorie, zwei Folien (Markus 11.12.): Die Studierenden haben keine eigene Karte E1 geschrieben, getestet wird
+      nicht. Erst die Karte E1 der Kaffeebar lesen (#debrief), dann, was nach dem Zählen käme (#debrief-danach) – mit der Brücke
+      zum Mess-Ereignis um 10:10. Kein Timer, kein Miro. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter
+      darauf zeigen. Karte und Lernkarte kommen aus innolab-beispiel.ts, wie auf experiment#karte-e1 und #lernkarte. */}
   <Folie>
-    <h2 id="debrief">Wie würdet ihr es testen?</h2>
-    <p class="folie-satz">Karte E1 ist nicht gelaufen – im Gespräch entwerft ihr, wie ihr sie prüfen würdet.</p>
-    <p class="small miro-zeile">Auf Miro: <MiroLink name="T4 · 3 · Annahmen der Idee">Karte E1</MiroLink> · Lernkarten <MiroLink name="T4 · 8 · Lernkarten · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 8 · Lernkarten · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 8 · Lernkarten · Produkt 3">3</MiroLink></p>
-    <ol class="gross">
-      <li data-schritt><strong>Worauf wettet ihr?</strong> Der Satz „Wir glauben …“ von Karte E1. <Timer minuten={10} /></li>
-      <li data-schritt><strong>Wie würdet ihr es herausfinden?</strong> Wo, mit wem, was zählt ihr – und misst es nur das eine?</li>
-      <li data-schritt><strong>Was würde euch umstimmen?</strong> Die Schwelle, festgelegt vorher.</li>
-      <li data-schritt><strong>Das Mess-Ereignis von Slice 1:</strong> Beantwortet es dieselbe Frage oder eine andere?</li>
-    </ol>
-    <p class="nur-beamer small">Höchstens 5 Minuten je Person.</p>
+    <h2 id="debrief">Eine Experiment-Karte lesen</h2>
+    <p class="folie-satz">Vier Zeilen, eine Schwelle – am Beispiel der Kaffeebar.</p>
+    <BildText>
+      <Karte label="Beispiel · Experiment-Karte E1 der Kaffeebar" text={KAFFEEBAR_KARTE_E1} />
+      <ul class="karte-lesen">
+        <li data-schritt><strong>Wir glauben, dass …</strong> – genau eine Annahme.<span class="bsp">A5: bei Schlange Aufsteller statt Automat</span></li>
+        <li data-schritt><strong>Um das zu prüfen …</strong> – wer, wo, was, so genau, dass es jemand wiederholen kann.<span class="bsp">Aufsteller an der Hallentür, drei Morgen</span></li>
+        <li data-schritt><strong>Wir messen …</strong> – eine Handlung, keine Meinung.<span class="bsp">Einträge am Aufsteller und Strichliste am Automaten</span></li>
+        <li data-schritt><strong>Wir haben recht, wenn …</strong> – die Schwelle als Zahl.<span class="bsp">10 von 30</span></li>
+        <li data-schritt class="vorher"><strong>Wir entscheiden vorher</strong> – zu jedem Ergebnis die Handlung:
+          <span class="baender-klein"><span class="b-ueber">ab 10 → Concierge</span><span class="b-mitte">5–9 → wiederholen, eine Sache ändern</span><span class="b-unter">unter 5 → Wartezeit-Anzeige</span></span>
+        </li>
+      </ul>
+    </BildText>
     <div class="nur-handout">
-      <p><strong>Warum ein Gespräch statt eines Debriefs:</strong> E1 und E2 laufen in diesem Kurs nicht. Das Gespräch übt, einen Test zu entwerfen, bevor man ihn braucht: höchstens fünf Minuten je Person, Markus fragt nach. Slice 1 baut ihr heute ohne Beleg für eure riskanteste Annahme – das ist eine offene Entscheidung, kein Fehler. Sagt sie laut, damit ihr später wisst, worauf euer Produkt noch wartet.</p>
-      <p><strong>Zu 2:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Ein Test, bei dem Menschen etwas tun, in einer echten Situation, mit einem Einsatz, sagt mehr als eine Befragung. <strong>Zu 3:</strong> Die Schwelle legt ihr vorher fest – Thomke nennt das „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ ({THOMKE}, S. 86); auf eurer Karte ist das die Zeile „Wir entscheiden vorher“. Wer die Schwelle erst nach dem Ergebnis setzt, findet immer eine passende. Legt ihr im Gespräch eine fest, schreibt sie als Zeile unter eure Karte E1.</p>
-      <p><strong>Zu 4:</strong> Euer Mess-Ereignis (nächste Folien) zählt, was Menschen in Slice 1 tun. Das kann dieselbe Annahme prüfen wie E1 – oder eine andere. Beides ist erlaubt; ihr solltet nur wissen, welches von beiden.</p>
+      <p><strong>Die vier Zeilen</strong> folgen Blands Test Card: Hypothese, Experiment, Messgröße, Kriterium – und genau festgelegt, wer getestet wird, wo und womit ({BLAND}, Test Card, S. 44–46). Die Zeile „Wir entscheiden vorher“ ist Thomkes Gegenmittel gegen das Nachjustieren: „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ ({THOMKE}, S. 86). Wer die Schwelle erst nach dem Ergebnis setzt, findet immer eine passende.</p>
+      <p><strong>Die drei Bänder</strong> sind eine Setzung des Kurses: Die Grenze nach unten liegt bei etwa der halben Schwelle, dazwischen ist das Ergebnis unklar und ihr testet weiter. Ausführlich mit Skala auf der Seite <a href="/innolab/methoden/experiment#vorher-entscheiden">Experiment-Karte</a>; die ganze Karte E1 der Kaffeebar steht unter <a href="/innolab/methoden/experiment#karte-e1">Die Karte E1</a>.</p>
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>
+    <p class="folie-satz">Liefe E1, käme nach drei Morgen eine Zahl – und das Band von vorher sagt, was ihr tut.</p>
+    <ol class="gross dicht danach">
+      <li data-schritt><strong>Zählen, nicht überreden:</strong> was Menschen tun, nicht was sie sagen – wer die Handlung wählt, und die Gegenseite.<span class="bsp">Einträge am Aufsteller · Strichliste am Automaten</span></li>
+      <li data-schritt><strong>Lernkarte:</strong> die Zahl gegen die Schwelle.<span class="bsp">„Wir haben beobachtet: 8 von 30 trugen einen Zug ein“ – Schwelle 10 von 30</span></li>
+      <li data-schritt><strong>Das Band entscheidet:</strong> 8 liegt in 5–9.<span class="bsp">„darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür“</span></li>
+    </ol>
+    <p data-schritt class="bruecke"><strong>Euer Mess-Ereignis ist die Zeile „Wir messen“ – eingebaut ins Produkt.</strong> Kaffeebar: E1 zählt Einträge, <em>abgeholt</em> zählt die echte Übergabe.</p>
+    <div class="nur-handout">
+      <p><strong>Zu 1:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Gezählt wird beides, wer die Handlung wählt und wer nicht – sonst misst ihr nur, wer sich ohnehin interessiert. <strong>Zu 2:</strong> Die Lernkarte schließt jede Experiment-Karte ab: geglaubt, beobachtet, gelernt, darum – mit einem Feld für die Verlässlichkeit der Daten (S. 55). <strong>Zu 3:</strong> Erst, was der Beleg mit der Annahme gemacht hat – gestützt, widerlegt, unklar, neue Einsicht (S. 63) –, dann, was ihr deshalb tut: weitermachen, umschwenken oder verwerfen (S. 61). Bei 8 von 30 steht die Handlung schon auf der Karte: wiederholen, eine Sache ändern.</p>
+      <Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />
+      <p><strong>Zu 4:</strong> Euer Mess-Ereignis (nach dem Einrichten, Folie „Definition of Done“) zählt, was Menschen in Slice 1 tun. Ohne Schwelle ist es ein Zähler, noch kein Test – und es kann eine andere Annahme prüfen als E1. Beides ist erlaubt; ihr solltet nur wissen, welches von beiden. Dass das Mess-Ereignis die Zeile „Wir messen“ im Produkt ist, ist eine Einordnung des Kurses, nicht Blands.</p>
+      <p>Wie E1 Schritt für Schritt liefe und wie die ganze Lernkarte aussieht: <a href="/innolab/methoden/experiment#so-liefe-e1">So würde E1 laufen</a> und <a href="/innolab/methoden/experiment#lernkarte">So sähe die Lernkarte aus</a>.</p>
     </div>
   </Folie>
 
@@ -214,24 +251,46 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="repo">Ein Repo für euer Produkt</h2>
     <p class="folie-satz">Neu aus der Vorlage – nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“.</p>
-    <ol class="gross" start="3">
+    <div class="repo-folie">
+      <ol class="gross" start="3">
       <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
+      </ol>
+      {/* Nur im Beamer: die drei Klicks als Bilder, eines nach dem anderen über dem vorigen; im Handout stehen sie als Schritte. */}
+      <div class="repo-bilder nur-beamer">
+        {REPO_BILDER.map((b) => {
+          // Enger Ausschnitt um die Markierungen – das ganze Bild (oder der Handout-Ausschnitt) wäre bei 1280 × 720 nicht lesbar.
+          const c = b.beamer;
+          return (
+            <figure class="repo-bild" data-schritt>
+              <span class="shot-crop"><span class="shot-crop-box" style={`aspect-ratio: ${c.w} / ${c.h}`}>
+                <span class="shot-frame" style={cropStyle(c, b.img.width, b.img.height)}>
+                  <Image src={b.img} alt={b.alt} widths={[1280, b.img.width]} sizes="1300px" loading="eager" />
+                  {b.marks.map((m) => <span class="mark" style={markStyle(m, b.img.width, b.img.height)} aria-hidden="true">{m.n && <span class="mark-n">{m.n}</span>}</span>)}
+                </span>
+              </span></span>
+            </figure>
+          );
+        })}
+      </div>
+      <ol class="gross" start="4">
       <li data-schritt><strong>Setup-Skript mit dem Repo-Namen</strong> im Terminal (<a href="/neues-projekt#holen">Zeile für den Mac</a>).</li>
       <li data-schritt><strong>Markus einladen:</strong> <em>Settings → Collaborators</em> → <code>markesdo</code> (<a href="/setup#collaborator">wie</a>).</li>
       <li data-schritt><strong>Claude Code:</strong> im Terminal <code>claude</code>, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
       <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
-    </ol>
-    <p class="nur-beamer small">Weiter: die App lokal und im Netz.</p>
+      </ol>
+      <p class="nur-beamer small repo-weiter">Weiter: die App lokal und im Netz.</p>
+    </div>
     <div class="nur-handout">
       <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Die Vorlage heißt <strong><code>ndu-innolab-projekt</code></strong>: Sie ist die Projekt-Vorlage aus dem Coding-Kurs plus die Innolab-Regeln für Claude (<code>docs/INNOLAB.md</code>) und die Erlaubnisse, die Claude heute braucht.</p>
-      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs; die Bilder stammen von dort und zeigen noch die alte Vorlage <code>ndu-projekt</code>. Achtet auf den Namen: Bei euch steht überall <code>ndu-innolab-projekt</code>.</p>
-      <Schritte id="innolab-repo" nummer="3" steps={[
-        { img: bild('setup/projekt-1-template'), alt: 'Template-Repository auf GitHub mit grünem Button „Use this template“ (im Bild die ältere Vorlage ndu-projekt)', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen – im Bild steht noch <code>ndu-projekt</code>, bei euch <code>ndu-innolab-projekt</code>. Oben rechts <em>Use this template</em>.', marks: [{ x: 1168, y: 104, w: 128, h: 32 }] },
-        { img: bild('setup/projekt-2-menue'), alt: 'Menü mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 1122, y: 143, w: 166, h: 30 }] },
-        { img: bild('setup/projekt-3-formular'), alt: 'Formular „Create a new repository“ mit Name, „… is available“, Sichtbarkeit Public und Button „Create repository“ (im Bild die ältere Vorlage)', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>; steht sie bei euch, zurück zu Schritt 1. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 598, y: 357, w: 466, h: 34, n: 1 }, { x: 946, y: 588, w: 105, h: 34, n: 2 }, { x: 934, y: 653, w: 131, h: 34, n: 3 }] },
-      ]} />
+      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs, nur mit der Vorlage <code>ndu-innolab-projekt</code>:</p>
+      <Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />
       <p><strong>Repo öffnen</strong> wie im Coding-Kurs (<a href="/neues-projekt#holen">das Repo öffnen</a>) mit dem Setup-Skript. Die Zeile braucht am Ende den <strong>Namen eures neuen Repos</strong>; ohne ihn holt das Skript wieder Leihbar. Das Skript erledigt GitHub-Anmeldung, Klonen, Pakete und Plugins und öffnet VS Code mit dem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
       <p><strong>Markus einladen</strong> (<a href="/setup#collaborator">Setup Schritt 8</a>): im neuen Repo <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → <code>markesdo</code>. Damit sieht er eure Pull Requests und kann helfen.</p>
+      <Schritte id="innolab-collab" nummer="5" steps={[
+        { img: bild('setup/collab-1'), alt: 'Repo-Einstellungen, Seite „Collaborators and teams“ mit Button „Add people“', text: 'Im neuen Repo <em>Settings</em> → <em>Collaborators</em>, dann <em>Add people</em>.', marks: [{ x: 829, y: 522, w: 97, h: 34 }] },
+        { img: bild('setup/collab-2'), alt: 'Suche nach markesdo zeigt drei ähnliche Benutzernamen', text: '<code data-kopieren>markesdo</code> eintippen und <strong>genau diesen Namen</strong> wählen – darunter stehen ähnliche Konten. Dann <em>Add markesdo</em>.', marks: [{ x: 494, y: 362, w: 160, h: 36 }] },
+        { img: bild('setup/collab-3'), alt: 'markesdo steht mit „Pending Invite“ in der Liste', text: 'Die Einladung steht auf „Pending Invite“, bis Markus sie annimmt. Fertig.', marks: [{ x: 469, y: 492, w: 823, h: 56 }] },
+      ]} />
       <p><strong>Claude Code:</strong> im Terminal von VS Code <code>claude</code>. Fragt Claude nach der Anmeldung: <em>Claude account with subscription</em>, im Browser mit demselben Konto anmelden, <em>Authorize</em> (<a href="/setup#claude-code-browser">wie</a>). Im Startbild steht „Claude Pro“. Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet, und das schont euer Kontingent. Ab 13:15 stellt ihr auf Opus um. Fehlt Claude Code noch auf eurem Mac, startet das <a href="/setup#lokal-schnellweg">Setup-Skript</a> (15–25 Minuten) und sagt es sofort.</p>
       <p><strong>Produkt einrichten:</strong> Öffnet eure <a href="/innolab/mappe">Mappe</a> in der Werkstatt, kopiert den Text eures Produkt-Briefs und fügt ihn unter den Prompt. Claude schreibt daraus <code>docs/PRODUKT.md</code> und setzt euren Produktnamen statt „Mein Projekt“ ein – erst nach eurem Okay. Danach gebt ihr <code>/ndu-commit</code> ein.</p>
       <Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>
@@ -432,9 +491,9 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   </ul>
 
   <h2 id="abschluss">Abschluss & bis Tag 6</h2>
-  {/* -v3 seit dem Umbau 12.12.2026: ohne docs/TEAM.md, docs/SPRINTS.md, Störfall-Pflicht und Testpersonen. */}
-  <Checklist id="il-tag5-sprint-v3" items={[
-    'Gespräch „Wie würdet ihr testen?“ geführt; eine Schwelle, falls ihr eine festgelegt habt, als Zeile unter der Karte E1',
+  {/* -v3 seit dem Umbau 12.12.2026: ohne docs/TEAM.md, docs/SPRINTS.md, Störfall-Pflicht und Testpersonen. -v4 (11.12.):
+      ohne das Gespräch über Karte E1 – der Einstieg ist reine Theorie. */}
+  <Checklist id="il-tag5-sprint-v4" items={[
     'Linear: Issues mit Akzeptanzkriterien; in der Projektbeschreibung Reihenfolge, Definition of Done mit eurem Mess-Ereignis und Sprint-Ziel',
     'Technik-Entscheidung in <code>docs/ENTSCHEIDUNGEN.md</code>',
     'Design-System und ein Entwurf bis zum Höhepunkt in Claude Design',
@@ -458,4 +517,32 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .small { max-width: none; }
   /* Bei 1280 × 720: Folien mit fünf Schritten und Leiste passen nur mit etwas kleinerer Liste. */
   :global(html[data-beamer] .folie:has(> h2#repo) ol.gross > li) { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
+  /* #repo im Beamer: links die Schritte, rechts die drei Klicks; jedes Bild liegt über dem vorigen (gleiche Zelle). */
+  .repo-bilder { display: none; }
+  :global(html[data-beamer]) .repo-folie { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; column-gap: 1.25rem; align-items: start; }
+  :global(html[data-beamer]) .repo-folie > ol { grid-column: 1; margin: 0; }
+  :global(html[data-beamer]) .repo-folie > ol[start="3"] { grid-row: 1; }
+  :global(html[data-beamer]) .repo-folie > ol[start="4"] { grid-row: 2; }
+  :global(html[data-beamer]) .repo-folie > .repo-weiter { grid-column: 1; grid-row: 3; margin: .4rem 0 0; }
+  :global(html[data-beamer]) .repo-bilder { display: grid; grid-column: 2; grid-row: 1 / span 3; width: 100%; max-width: 560px; justify-self: end; }
+  .repo-bild { grid-area: 1 / 1; margin: 0; background: var(--bg); }
+  .repo-bild .shot-crop { margin: 0; padding: .7rem; background: var(--bg); }
+  /* Ist ein späteres Bild aufgedeckt, verschwindet das frühere ganz (samt Markierungen) – sichtbar ist immer nur der aktuelle Klick. */
+  :global(html[data-beamer]) .repo-bild.gezeigt:has(~ .repo-bild.gezeigt) { visibility: hidden; }
+  /* #debrief und #debrief-danach (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
+  .bsp { display: block; font-size: .85em; color: var(--muted); margin-top: .1rem; }
+  .karte-lesen { padding-left: 1.2rem; }
+  .baender-klein { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; font-size: .85em; }
+  .baender-klein > span { padding: .1rem .5rem; border: 1px solid var(--border); border-radius: 6px; }
+  .baender-klein .b-ueber { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .baender-klein .b-unter { border-style: dashed; }
+  .bruecke { margin: .6rem 0 0; padding: .5rem .8rem; border-left: 4px solid var(--accent); }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .karte-lesen > li) { font-size: 1rem; line-height: 1.35; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .karte-lesen > li + li) { margin-top: .4rem; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .baender-klein) { font-size: .8em; gap: .25rem; }
+  /* Die Karte im Beamer klein und nur bis „Wir entscheiden vorher“: Um diese fünf Zeilen geht es; die ganze Karte steht im Handout. */
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text .karte ul) { padding-left: 0; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text .karte li) { font-size: .8rem; line-height: 1.3; margin: .1rem 0; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text .karte li:nth-child(n+6)) { display: none; }
+  :global(html[data-beamer] .folie:has(> h2#debrief) .bild-text) { margin-top: .5rem; }
 </style>
