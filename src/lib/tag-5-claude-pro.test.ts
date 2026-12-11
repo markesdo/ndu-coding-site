@@ -123,126 +123,234 @@ describe('Tag 4 ohne Claude (Markus 26.11.2026 nachts)', () => {
   });
 });
 
-describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)', () => {
-  // Code-Review #459: Linear braucht Claude Code (seit 11.12. der Start-Check), und die Teamaufstellung nennt schon Linear-Projekte – darum
-  // steht der Block gleich nach dem Debrief, 15 min mit Linear. Die Minuten kommen aus dem ersten Bau-Block.
-  it('eigener Block 9:25–9:40 gleich nach dem Debrief, mit Linear – vor der Teamaufstellung und der ersten Nutzung im Backlog', () => {
+// Umbau 11./12.12.2026 (Änderungsliste Tag 5, v1–v4 und Nachtrag Technik-Entscheidung): Start 09:15, kein Debrief, keine
+// Teamaufstellung, kein Planning zu dritt. Jede*r richtet ein neues Repo aus der Vorlage ein; die Regeln für Claude holt der
+// Start-Check als docs/INNOLAB.md von der Site. Folien-ids debrief, claude-pro-jetzt, linear-einrichten, bauen-skizzen und
+// stoerfall bleiben, weil andere Seiten darauf zeigen.
+const INNOLAB = readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8');
+const konst = (p: string, name: string) => seite(p).match(new RegExp(`const ${name} = \`([^\`]+)\`;`))?.[1] ?? '';
+
+describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
+  it('Ablauf 09:15–17:00: Gespräch, Einrichten, DoD, Backlog, Kriterien, Puffer, Design, Sprint-Ziel, Bauen', () => {
     const b = bloeckeAus(seite(T5));
-    const pro = b.findIndex((x) => x.href === '#claude-pro-jetzt');
-    expect(b[pro]).toMatchObject({ titel: 'Claude Pro, Claude Code und Linear, gemeinsam', von: 9 * 60 + 25, bis: 9 * 60 + 40 });
-    expect(b[pro - 1].titel).toBe('Test-Debrief');
-    expect(b[pro + 1]).toMatchObject({ titel: 'Teamaufstellung & Definition of Done', href: '/innolab/methoden/scrum#team', von: 9 * 60 + 40 });
-    expect(seite(T5)).toContain('Dann Linear: Claude Code verbinden, Start-Check im eigenen Repo.</Block>');
-    expect(b.map((x) => `${hhmm(x.von)}–${hhmm(x.bis)} ${x.titel}`)).toStrictEqual([
-      '09:00–09:25 Test-Debrief', '09:25–09:40 Claude Pro, Claude Code und Linear, gemeinsam', '09:40–10:20 Teamaufstellung & Definition of Done',
-      '10:20–10:30 Pause', '10:30–11:30 Backlog aus Issues', '11:30–12:15 Akzeptanzkriterien', '12:15–13:15 Mittagspause',
-      '13:15–13:45 Schneiden statt Schätzen', '13:45–14:25 Sprint-Planning mit Störfall', '14:25–14:35 Pause', '14:35–15:35 Bauen',
-      '15:35–15:45 Pause', '15:45–16:45 Bauen', '16:45–17:00 Abschluss',
+    expect(b.map((x) => `${hhmm(x.von)}–${hhmm(x.bis)} ${x.titel} ${x.href ?? ''}`)).toStrictEqual([
+      '09:15–09:25 Wie würdet ihr testen? #debrief',
+      '09:25–10:10 Einrichten #claude-pro-jetzt',
+      '10:10–10:25 Definition of Done & Mess-Ereignis #dod',
+      '10:25–10:35 Pause ',
+      '10:35–11:15 Backlog aus Issues /innolab/methoden/backlog',
+      '11:15–11:50 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
+      '11:50–12:15 Technik, Vercel und Datenbank #technik',
+      '12:15–13:15 Mittagspause ',
+      '13:15–14:25 Design #design-system',
+      '14:25–14:30 Sprint-Ziel #sprint',
+      '14:30–14:40 Pause ',
+      '14:40–15:35 Bauen #bauen-skizzen',
+      '15:35–15:45 Pause ',
+      '15:45–16:45 Bauen #bauen',
+      '16:45–17:00 Abschluss #abschluss',
     ]);
-    // Davor (Debrief) braucht niemand Claude Code.
-    const ablauf = seite(T5).match(/<Block time="[^"]+"[\s\S]*?(?:\/>|<\/Block>)/g) ?? [];
-    expect(ablauf).toHaveLength(b.length);
-    expect(ablauf.slice(0, pro).flatMap((x) => x.match(/Claude/g) ?? [])).toStrictEqual([]);
-    const f = folie(T5, 'debrief-ablauf');
-    expect(f.length).toBeGreaterThan(200);
-    expect(f.match(/Claude Code|Claude Pro/g) ?? []).toStrictEqual([]);
-    // Der Backlog-Prompt liest docs/LINEAR.md – die Datei und die Zeile in docs/BACKLOG.md sichert der Start-Check im Block davor.
-    expect(seite('/innolab/methoden/backlog')).toContain('const NACH_LINEAR = `Lies docs/LINEAR.md.');
+    expect(seite(T5)).toContain('Samstag, 12. Dezember 2026 · 09:15–17:00 · online in Teams');
+    // Gestrichen: Debrief, Teamaufstellung, Schneiden als Block, Planning zu dritt, docs/TEAM.md und docs/SPRINTS.md.
+    const t5 = ohneKommentare(seite(T5));
+    expect(t5).not.toMatch(/scrum#team|docs\/TEAM\.md|docs\/SPRINTS\.md|Test-Debrief|Issues aus allen drei Produkten|Pull Requests der anderen|Du mergst nichts|mergen tust du nicht/);
+    expect(t5).not.toContain('linear.app/leihbar-team/project/');
+  });
+
+  it('Folien in Beamer-Reihenfolge mit den alten ids; #faden und #methoden stehen vor der ersten Folie', () => {
+    expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual([
+      'debrief', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'dod', 'technik', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
+    ]);
+    expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
+    expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">');
+    expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie weiter="#abschluss" weiterTitel="Abschluss">');
+    for (const id of ['debrief', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
+    const t5 = seite(T5);
+    const erste = t5.indexOf('<Folie');
+    for (const id of ['ablauf', 'alles-da', 'faden', 'methoden']) expect(t5.indexOf(`<h2 id="${id}">`), id).toBeLessThan(erste);
+    expect(t5.indexOf('<h2 id="alles-da">')).toBeGreaterThan(t5.indexOf('<h2 id="ablauf">'));
+    // Störfall bleibt als Anker (sprint.astro zeigt darauf), optional im Handout des Sprint-Ziels, nicht im Beamer.
+    const sprint = folie(T5, 'sprint');
+    expect(sprint).toContain('<h3 id="stoerfall">Optional: ein Störfall</h3>');
+    expect(sprint.indexOf('<h3 id="stoerfall">')).toBeGreaterThan(sprint.indexOf('<div class="nur-handout">'));
+    expect(sprint).not.toContain('Ein Testbefund aus dem Debrief');
+    // Die Kette des Tages: tag-5 → Backlog → Akzeptanzkriterien → tag-5#technik.
+    expect(seite('/innolab/methoden/akzeptanzkriterien')).toContain("next={{ href: '/innolab/tag-5#technik', t: 'Tag 5 · Technik-Entscheidung' }}");
+    expect(seite(T5)).toContain("next={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }}");
+  });
+
+  it('Claude Pro: zwei Schritte, wer Pro hat, macht mit Schritt 3 weiter – dem ersten Schritt auf #repo', () => {
+    const pro = folie(T5, 'claude-pro-jetzt');
+    const schritte = (x: string) => [...x.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
+    expect(schritte(pro)).toStrictEqual(['Claude Pro neu abschließen,', 'Gleich wieder kündigen:']);
+    expect(pro).toContain('<strong>Ihr habt schon Pro oder Max?</strong> Dann nichts abschließen, nichts kündigen: weiter mit Schritt 3.');
+    expect(pro).toContain('21,60 €');
+    expect(pro).toContain('Pro läuft trotzdem bis etwa 12. Jänner.');
+    expect(pro).toContain('keine Erstattung anfordern');
+    expect([...pro.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => m[1])).toStrictEqual(['10']);
+    const repo = folie(T5, 'repo');
+    expect(repo).toContain('<ol class="gross" start="3">');
+    expect(schritte(repo)).toStrictEqual(['Vorlage:', 'Setup-Skript mit dem Repo-Namen', 'Markus einladen:', 'Claude Code:', 'Prompt „Produkt einrichten“']);
+    for (const a of ['/neues-projekt#repo', '/neues-projekt#holen', '/setup#collaborator', '/setup#claude-code-browser']) expect(repo, a).toContain(`href="${a}"`);
+    expect(repo).toContain('nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“');
+    // Kein /model am Morgen (Vorlage startet mit Sonnet); Opus erst ab 13:15.
+    const morgen = ['debrief', 'claude-pro-jetzt', 'repo', 'linear-einrichten', 'dod', 'technik', 'vercel'].map((id) => folie(T5, id)).join('\n');
+    expect(morgen).not.toContain('/model opus');
+    const einrichten = konst(T5, 'PRODUKT_EINRICHTEN');
+    expect(einrichten).toContain('Schreib docs/PRODUKT.md nach dem Aufbau von docs/PRODUKT-VORLAGE.md');
+    expect(einrichten).toContain('Zeig mir zuerst, was du schreibst und wo du ersetzt, und warte auf mein Okay.');
+    expect(einrichten).toContain('Kein Brainstorm und keine Issues');
+  });
+
+  it('Start-Check: Repo-Name und falsches Repo, Collaborator, INNOLAB.md holen und in CLAUDE.md eintragen; Supabase hält nicht auf', () => {
     const l = folie(T5, 'linear-einrichten');
-    expect([...l.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im eigenen Repo:']);
-    expect(l).toContain('<ol class="gross" start="7">');
-    // Linear-Konten gibt es seit dem Coding-Kurs – kein neues Konto (Markus 27.11.).
+    expect([...l.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im neuen Repo:']);
+    expect(l).toContain('<ol class="gross" start="8">');
     expect(l).toContain('Konten habt ihr aus dem Coding-Kurs.');
-    // Team INN und die Projekte hat Markus am 11.12. angelegt; /ndu-linear passt nicht mehr (sucht Projekte nach Produktnamen,
-    // bietet Oktober-Issues zum Umzug an). Der Start-Check liest nur und schreibt erst nach dem Okay.
-    expect(l).toContain('<Prompt label="Start-Check · Claude Code">');
-    expect(l).not.toContain('Eine*r legt in Linear ein Team');
-    expect(seite(T5)).not.toContain('Eine*r legt in Linear ein Team');
-    expect(l).not.toMatch(/\/ndu-linear/);
+    expect(l).toContain('<Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>');
+    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut.');
+    expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
     expect(seite(T5)).not.toMatch(/\/ndu-linear/);
-    const check = l.match(/<Prompt label="Start-Check · Claude Code">([\s\S]*?)<\/Prompt>/)?.[1] ?? '';
-    expect(check).toContain('Team INN');
+    const check = konst(T5, 'START_CHECK');
+    expect(check.length).toBeGreaterThan(3000);
+    expect(check).toContain('wie das Repo auf GitHub heißt');
+    expect(check).toContain('Das Repo ist rot, wenn es leihbar, prop-calc oder schichtplan heißt, wenn sein Name mit „2026-“ beginnt');
+    expect(check).toContain('oder wenn in docs/BACKLOG.md schon Issues aus dem Coding-Kurs stehen');
+    expect(check).toContain('gh api repos/BESITZER/NAME/collaborators/markesdo');
+    expect(check).toContain('gh api repos/BESITZER/NAME/invitations (steht markesdo dort, ist die Einladung offen – das zählt auch als grün)');
+    expect(check).toContain('curl -fsSL ${INNOLAB_URL} -o docs/INNOLAB.md');
+    // Die Adresse im Start-Check ist die öffentliche Site aus astro.config.mjs plus der Pfad der Datei in public/.
+    const site = readFileSync(new URL('../../astro.config.mjs', import.meta.url), 'utf8').match(/\bsite: '([^']+)'/)?.[1];
+    expect(site).toBe('https://ndu.datamonkeys.ai');
+    expect(seite(T5)).toContain(`const INNOLAB_URL = '${site}/innolab/INNOLAB.md';`);
+    expect(check).toContain('danach muss die erste Zeile mit „# Innolab“ beginnen');
+    expect(INNOLAB.startsWith('# Innolab')).toBe(true);
+    expect(check).toContain('„In diesem Repo gilt docs/INNOLAB.md; wo sie CLAUDE.md oder docs/LINEAR.md widerspricht, gilt docs/INNOLAB.md.“');
+    expect(check).toContain('Fehlen die Zeilen „@docs/LINEAR.md“ oder „@docs/INNOLAB.md“');
+    expect(check).toContain('Unter „Projektstruktur“ kommt die Zeile „docs/INNOLAB.md — Regeln für das Innolab (gehen vor)“');
     expect(check).toContain('curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md');
     expect(check).toContain('Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]');
     expect(check).toContain('In Linear legst du nichts an.');
-    // Code-Review #498: nur auf main ändern; Sprint-Label erst in der Teamaufstellung; CLAUDE.md wie /ndu-linear angleichen;
-    // „Alles grün“ hängt nur an den sechs Pflichtzeilen.
-    expect(check).toContain('Bin ich nicht auf main, sag das; dann schlägst du in Schritt 5 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main)');
-    expect(check).not.toContain('Label „Sprint“');
+    expect(check).toContain('Bin ich nicht auf main, sag das; dann schlägst du in Schritt 6 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main)');
     expect(check).toContain('Team INN ist grün, wenn du das Team siehst und es dort den Status „In Review“ gibt.');
-    expect(check).toContain('„setzt du es im Backlog auf 🔧 in Arbeit“ wird „setzt du es auf in Arbeit (in docs/BACKLOG.md 🔧, in Linear In Progress)“');
-    expect(check).toContain('„Akzeptanzkriterien aus docs/BACKLOG.md sind die Definition of Done“ wird „Die Akzeptanzkriterien des Issues – aus docs/BACKLOG.md oder aus Linear (siehe docs/LINEAR.md) – sind die Definition of Done“');
-    expect(check).toContain('„Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt und docs/LINEAR.md grün sind');
-    expect(check).toContain('Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf');
-    // Dozent: der Commit geht gleich zu GitHub; scheitert der Push, hängt der Check bei GitHub.
+    expect(check).toContain('„Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md und docs/INNOLAB.md grün sind');
+    expect(check).toContain('Collaborator, Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf');
+    expect(check).toContain('Gibt es noch keine, ist das kein Fehler: Das Supabase-Projekt kommt später am Tag.');
     expect(check).toContain('committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“.');
-    expect(l).toContain('Danach committet es nur diese Dateien und pusht sie zu GitHub.');
-    expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
-    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet');
-    // Keine Projekt-Adressen auf der öffentlichen Seite – die Slugs enthalten Produktnamen.
-    expect(seite(T5)).not.toContain('linear.app/leihbar-team/project/');
-    // „Habt ihr alles?“ steht nach dem Ablauf, vor der ersten Folie – ohne eigene Folie.
-    const t5 = seite(T5);
-    expect(t5.indexOf('<h2 id="alles-da">Habt ihr alles?</h2>')).toBeGreaterThan(t5.indexOf('<h2 id="ablauf">'));
-    expect(t5.indexOf('<h2 id="alles-da">')).toBeLessThan(t5.indexOf('<Folie'));
-    expect(t5).toContain('<Checklist id="il-tag5-alles-da"');
-    expect([...(folie(T5, 'claude-pro-jetzt') + folie(T5, 'claude-code-opus') + l).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]))).toStrictEqual([10, 5]);
-    // Die Teamaufstellung sagt, dass Linear gerade eingerichtet wurde.
-    expect(seite('/innolab/methoden/scrum')).toContain('Team und Projekte sind angelegt, euer Repo habt ihr gerade damit verbunden (<a href="/innolab/tag-5#linear-einrichten">Tag 5</a>');
-    expect(seite('/innolab/methoden/scrum')).not.toContain('habt ihr gerade mit <code>/ndu-linear</code>');
+    // v2 #12: keine Zeile zu ANTHROPIC_API_KEY (Claude Code warnt selbst).
+    expect(check).not.toContain('ANTHROPIC_API_KEY');
   });
 
-  it('die drei Folien stehen auf tag-5, im Beamer zwischen Debrief und Teamaufstellung', () => {
-    expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual(['debrief', 'umschwenken', 'debrief-ablauf', 'claude-pro-jetzt', 'claude-code-opus', 'linear-einrichten', 'bauen-skizzen']);
-    for (const id of ['debrief-ablauf', 'claude-pro-jetzt', 'claude-code-opus']) expect(folienTag(T5, id), id).toBe('<Folie>');
-    expect(folienTag(T5, 'linear-einrichten')).toBe('<Folie weiter="/innolab/methoden/scrum#team" weiterTitel="Teamaufstellung & Definition of Done">');
-    expect(folienTag('/innolab/methoden/scrum', 'team')).toBe('<Folie zurueck="/innolab/tag-5#linear-einrichten">');
-    expect(folienTag('/innolab/methoden/scrum', 'uebertrag')).toBe('<Folie>');
-    expect(folienTag('/innolab/methoden/backlog', 'drei-cs')).toBe('<Folie>');
+  it('Puffer 11:50: Technik-Entscheidung (Stack fest, nur Zusätzliches, erst zeigen, dann ENTSCHEIDUNGEN.md), Vercel, Datenbank', () => {
+    const t = folie(T5, 'technik');
+    expect(t).toContain('<p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>');
+    expect(t).toContain('eine freie Wahl gibt es darum nicht');
+    expect(t).toContain('<Prompt label="Technik-Entscheidung · Claude Code"');
+    const technik = konst(T5, 'TECHNIK');
+    expect(technik).toContain('Lies docs/PRODUKT.md und über den Linear-MCP die Issues für Slice 1 in meinem Projekt – nur das Projekt aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md.');
+    expect(technik).toContain('Next.js, Supabase und Vercel aus der Vorlage stehen fest; die stellst du nicht zur Wahl.');
+    expect(technik).toContain('höchstens zwei Möglichkeiten mit Kosten oder Gratis-Kontingent und Grenzen, und welche die einfachste ist');
+    expect(technik).toContain('nur in .env.local und in die Environment Variables bei Vercel, nie in den Code und nie mit export im Terminal');
+    expect(technik).toContain('Dann warte auf meine Entscheidung.');
+    expect(technik).toContain('committest nur diese Datei');
+    expect(technik).toContain('Du liest nur: nichts installieren, nichts anlegen');
+    const v = folie(T5, 'vercel');
+    expect(v).toContain('href="/neues-projekt#deploy-frueh"');
+    expect(v).toContain('Deployment Protection');
+    const d = folie(T5, 'datenbank');
+    for (const a of ['datenbank-projekt', 'datenbank-mcp', 'datenbank-env', 'datenbank-vercel']) expect(d, a).toContain(`href="/neues-projekt#${a}"`);
+    expect(d).toContain('Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.');
+    expect(d).toContain('eins pausieren, nicht löschen');
+    expect(d).toContain('nie mit <code>export</code> im Terminal');
+    expect(seite(T5)).not.toContain('nicht pausiert (Gratis-Projekte');
   });
 
-  it('Schritte der beiden Folien: abschließen, kündigen, starten | Opus, Test, wer hängt – mit Setup-Links und 10-Minuten-Timer', () => {
-    const pro = folie(T5, 'claude-pro-jetzt');
-    const opus = folie(T5, 'claude-code-opus');
-    const f = pro + opus;
-    const schritte = (x: string) => [...x.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
-    expect(schritte(pro)).toStrictEqual(['Claude Pro neu abschließen,', 'Gleich wieder kündigen:', 'Claude Code starten:']);
-    expect(schritte(opus)).toStrictEqual(['Modell auf Opus stellen:', 'Kurzer Test:', 'Wer hängt,']);
-    expect(opus).toContain('<ol class="gross" start="4">');
-    expect([...f.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => m[1])).toStrictEqual(['10']);
-    for (const a of ['claude-pro', 'claude-code-browser', 'lokal-schnellweg', 'lokal-starten']) expect(f, a).toContain(`href="/setup#${a}"`);
-    const sichtbar = pro.slice(0, pro.indexOf('<div class="nur-handout">'));
-    expect([...sichtbar.matchAll(/href="\/setup#([a-z-]+)"/g)].map((m) => m[1])).toStrictEqual(['claude-pro', 'claude-code-browser']);
-    expect(sichtbar).toContain('<strong>Ihr habt schon Pro oder Max?</strong> Dann nichts abschließen, nichts kündigen: nur Schritt 3 bis 5.');
-    expect(sichtbar).toContain('<p class="folie-satz">Alle zugleich, 15 Minuten mit Linear – ab jetzt braucht ihr Claude Code.</p>');
-    expect(f).toContain('21,60 €');
-    // Abgeschlossen am 12.12., gekündigt: läuft bis etwa 12. Jänner – über Tag 5 und Tag 6.
-    expect(f).toContain('Pro läuft trotzdem bis etwa 12. Jänner.');
-    expect(f).not.toContain('28. Dezember');
-    expect(f).toContain('sagt es sofort – laut, in der Teams-Besprechung.');
-    expect(f).toContain('keine Erstattung anfordern');
-    expect(f).toContain('Kurzer Test:</strong> Screenshot eures Frames „T4 · 1 · Concept Story · Produkt n“ einfügen');
-    expect(f).toContain('<p class="small">Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> und das vorgeschlagene Standardmodell wählen, dann weiter.</p>');
+  it('Design ab 13:15 mit Opus: Weg A aus Figma oder Weg B Branding; Entwurf bis zum Höhepunkt; Tokens-Issue zuerst', () => {
+    const ds = folie(T5, 'design-system');
+    expect(ds).toContain('<code>/model opus</code>');
+    expect(ds).toContain('<strong>Habt ihr in Figma schon einen Look → Weg A:</strong>');
+    expect(ds).toContain('<strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr.');
+    expect(konst(T5, 'DESIGN_FIGMA')).toContain('Figma liefert nur den Look.');
+    expect(konst(T5, 'BRANDING')).toContain('ein Branding in einer Richtung');
+    expect(ds).toContain('rechnet damit, dass es vom selben Pro-Kontingent zehrt');
+    const screen = konst(T5, 'DESIGN_SCREEN');
+    expect(screen).toContain('fürs Handy (375 px)');
+    expect(screen).toContain('Zeig für den Höhepunkt-Screen zusätzlich: keine Daten, Laden, Fehler.');
+    expect(konst(T5, 'TOKENS_ISSUE')).toContain('Titel: Design-Tokens übernehmen');
+    expect(konst(T5, 'TOKENS_ISSUE')).toContain('Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang');
+    // Jeder Nachmittags-Prompt in Claude Code nennt Opus; Sprint-Ziel ist kurz und ohne Label.
+    expect(folie(T5, 'design-screen')).toContain('<Prompt label="Issue Design-Tokens · Claude Code, mit Opus">');
+    const sprint = folie(T5, 'sprint');
+    expect([...sprint.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => m[1])).toStrictEqual(['5']);
+    expect(sprint).not.toMatch(/Label <code>Sprint<\/code>|Label „Sprint“/);
   });
 
-  it('Bauen: die erste Bau-Folie gibt Claude Code die Bilder von Tag 4 – Skizzen, Abnahmekriterien, Usage Story, Story Map', () => {
+  it('Bauen: ein Issue aus Linear in drei Prompts, zwei Haltepunkte; wer baut, mergt über Claude', () => {
     const f = folie(T5, 'bauen-skizzen');
-    expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie zurueck="/innolab/tag-5#stoerfall" weiter="#abschluss" weiterTitel="Abschluss">');
     expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual([
-      'Claude Code, mit Opus:', 'Prompt „Issue nach Skizzen“', 'Claude nennt zuerst die Bildschirme.', 'Ansehen, schmal wie ein Handy:', 'Prompt „Vorschau sichern“:',
+      'Wählen:', '„Setz INN-n um.“', '„Okay.“', 'Am Handy prüfen,', '„Passt, merge.“',
     ]);
-    expect(f).toContain('<Prompt label="Issue nach Skizzen · Claude Code, mit Opus"');
-    expect(f).toContain('meine Usage Story mit sieben Stationen, meine Story Map mit Slice 1 (mein Frame „T5 · 1 · Story Map · Produkt n“), meine Abnahmekriterien und Fotos meiner Papier-Skizzen oder Bilder meiner Figma-Frames, ein Blatt oder Frame je Bildschirm.');
-    expect(f).toContain('<Prompt label="Vorschau sichern · Claude Code">');
-    expect(f).toContain('öffne einen Pull Request nach main – mergen tust du nicht');
-    // Der erste Bau-Block ist 15 Minuten kürzer als bis zum 26.11. (Block mit Claude Pro, Claude Code und Linear am Morgen).
+    expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>');
+    expect(f).toContain('<Prompt label="2 · nach dem Plan">Okay.</Prompt>');
+    expect(f).toContain('<Prompt label="3 · nach dem Prüfen am Handy">Passt, merge.</Prompt>');
+    expect(f).toContain('<p class="small">Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> und das vorgeschlagene Standardmodell wählen, dann weiter.</p>');
+    expect(f).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau am Handy euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>');
+    expect(f).toContain('zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt');
+    expect(konst(T5, 'OHNE_INNOLAB')).toContain('curl -fsSL ${INNOLAB_URL}');
     const b = bloeckeAus(seite(T5)).filter((x) => x.titel === 'Bauen');
-    expect(b.map((x) => [hhmm(x.von), hhmm(x.bis)])).toStrictEqual([['14:35', '15:35'], ['15:45', '16:45']]);
-    // Code-Review #459: Der erste Bau-Block führt direkt auf die Folie mit den Skizzen.
-    expect(b[0].href).toBe('#bauen-skizzen');
-    expect(seite(T5)).toContain('nach euren Skizzen von Tag 4.</Block>');
+    expect(b.map((x) => [hhmm(x.von), hhmm(x.bis), x.href])).toStrictEqual([['14:40', '15:35', '#bauen-skizzen'], ['15:45', '16:45', '#bauen']]);
+    // Gewohnheiten gegen das Limit unter #bauen.
+    const t5 = seite(T5);
+    const gew = t5.slice(t5.indexOf('<h2 id="bauen">'), t5.indexOf('<h2 id="abschluss">'));
+    expect(gew).toContain('<strong>Ein Issue je Gespräch,</strong> danach <code>/clear</code>.');
+    expect(gew).toContain('Steht es über etwa 70 %: nur noch das laufende Issue fertig machen.');
+    // Abschluss: neue Checkliste ohne TEAM.md, SPRINTS.md, Störfall-Pflicht und Testpersonen.
+    expect(t5).toContain('<Checklist id="il-tag5-sprint-v3"');
+    expect(t5).not.toMatch(/il-tag5-sprint-v2|Zwei Testpersonen/);
   });
+});
 
+// v3 #5: Die Regeln für Claude liegen öffentlich auf der Site (public/innolab/INNOLAB.md); der Start-Check holt sie.
+describe('public/innolab/INNOLAB.md', () => {
+  it('existiert, beginnt mit „# Innolab“ und ist ohne Anmeldung erreichbar (Matcher in middleware.ts)', () => {
+    expect(INNOLAB.startsWith('# Innolab: Regeln für Claude Code in diesem Repo\n')).toBe(true);
+    expect(readFileSync(new URL('../../middleware.ts', import.meta.url), 'utf8')).toContain('|innolab/INNOLAB\\\\.md$');
+  });
+  it('nennt die beiden Haltepunkte und dass Claude nie selbst das nächste Issue beginnt', () => {
+    expect(INNOLAB).toContain('## Nur zwei Haltepunkte');
+    expect(INNOLAB).toContain('1. **Nach dem Plan.** Höchstens sechs Zeilen');
+    expect(INNOLAB).toContain('Dann warte auf „Okay“.');
+    expect(INNOLAB).toContain('2. **Vor dem Merge.** Warte auf „Passt, merge“.');
+    expect(INNOLAB).toContain('Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.');
+    expect(INNOLAB).toContain('Am Ende nennst du das nächste Issue aus der Zeile „Reihenfolge:“');
+  });
+  it('Pflicht-Prüfung bei Login, Datenbank oder Formular; Muss-Funde vor dem Pull Request', () => {
+    expect(INNOLAB).toContain('**Prüfung bei Login, Datenbank oder Formular (Pflicht).**');
+    expect(INNOLAB).toContain('.claude/commands/ndu-review.md');
+    expect(INNOLAB).toContain('Funde mit „Muss“ behebst du vor dem Pull Request');
+  });
+  it('keine neuen externen Dienste, Pakete oder Schlüssel ohne Eintrag in docs/ENTSCHEIDUNGEN.md – sonst Verweis auf die Technik-Entscheidung', () => {
+    expect(INNOLAB).toContain('Du führst keinen neuen externen Dienst, kein Paket für einen externen Dienst und keinen API-Schlüssel ein, der nicht als Entscheidung in `docs/ENTSCHEIDUNGEN.md` steht.');
+    expect(INNOLAB).toContain('https://ndu.datamonkeys.ai/innolab/tag-5#technik');
+    expect(seite(T5)).toContain('<h2 id="technik">');
+    expect(INNOLAB).toContain('https://ndu.datamonkeys.ai/innolab/tag-5#datenbank');
+    expect(seite(T5)).toContain('<h2 id="datenbank">');
+  });
+  it('enthält keine Namen von Studierenden und keine Projekt-Links aus Linear', () => {
+    // Die Namen stehen zusammengesetzt hier, damit eine Suche im Repo diese Datei nicht als Fund meldet.
+    const namen = [['So', 'fie'], ['Joa', 'chim'], ['He', 'wen'], ['Ch', 'en']].map((t) => t.join(''));
+    // Grenzen mit \p{L} statt \b: \b kennt nur ASCII, sonst zählte „Tippflächen“ als Fund.
+    const ohne = (q: string) => namen.filter((n) => new RegExp(`(?<!\\p{L})${n}(?!\\p{L})`, 'iu').test(q));
+    expect(ohne(INNOLAB)).toStrictEqual([]);
+    expect(ohne(seite(T5))).toStrictEqual([]);
+    expect(INNOLAB).not.toContain('linear.app/leihbar-team/project/');
+    // Gegenprobe: Die Suche schlägt an, wenn ein Name drin steht.
+    expect(ohne(`${INNOLAB}\n${namen[2]}`)).toStrictEqual([namen[2]]);
+    expect(ohne('Tippflächen')).toStrictEqual([]);
+  });
+});
+
+describe('Tag 5: Setup-Seite und Anker', () => {
   it('die Anker der Setup-Seite, auf die die Folie zeigt, sind Überschriften', () => {
     const s = setup();
     for (const a of ['claude-pro', 'claude-code-browser', 'lokal-schnellweg', 'lokal-starten']) expect(s, a).toMatch(new RegExp(`<h[2-4] id="${a}">`));
@@ -260,7 +368,7 @@ describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)
   });
 
   // Nachtrag 26.11. abends: Claude und Claude Code immer mit Opus; im Innolab keine Dateien in VS Code, nur Terminal und claude.
-  it('Setup: Opus mit /model opus und derselben Ausweichzeile wie auf tag-5#claude-code-opus, ohne Versionsnummer', () => {
+  it('Setup: Opus mit /model opus und derselben Ausweichzeile wie auf tag-5#bauen-skizzen, ohne Versionsnummer', () => {
     const s = setup();
     const zeile = 'Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> und das vorgeschlagene Standardmodell wählen, dann weiter.';
     expect(s.split(zeile)).toHaveLength(3);

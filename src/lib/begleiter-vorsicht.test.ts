@@ -55,7 +55,7 @@ describe('Begleiter Tag 4: Vorsicht-Hinweise', () => {
       'methoden/scrum#foliensatz | Vorsicht beim Erzählen: „3-5-3“ (Foliensatz 42) ist eine Mer',
       'methoden/scrum#foliensatz | Nicht behaupten: Royce habe den Wasserfall empfohlen (Folien',
       'methoden/scrum#abweichungen | Vorsicht beim Erzählen: Eine Woche ist nach dem Guide erlaub',
-      'tag-5#debrief | Vorsicht beim Erzählen: „Verlässlichkeit: mittel“ auf Lernka',
+      'tag-5#debrief | Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tat',
     ]);
   });
 
@@ -242,10 +242,12 @@ describe('Review #487: Wortlaut und Etiketten', () => {
     expect(f).not.toContain('zwei Knöpfe');
     expect(handout(f)).toContain('bot „two versions of the software“ an – eine mit der Option „Pay employees first“, eine mit „Do set-up first“');
   });
-  it('tag-5#debrief: der Hinweis gilt nur für Lernkarte E1', () => {
+  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte: Der Hinweis gilt Blands vier Fragen (S. 52), die das
+  // Gespräch „Wie würdet ihr testen?“ nutzt – Bland rechnet sie nicht zu einer Stufe zusammen.
+  it('tag-5#debrief: der Hinweis gilt Blands vier Fragen, nicht mehr der Lernkarte', () => {
     const t = hinweise().find((h) => h.wo === 'tag-5#debrief')?.text ?? '';
-    expect(t).toContain('auf Lernkarte E1');
-    expect(t).not.toMatch(/Lernkarten|E2/);
+    expect(t).toContain('zu einer Stufe rechnet er sie nicht zusammen');
+    expect(t).not.toMatch(/Lernkarte/);
   });
   it('Concierge der Kaffeebar: „ein paar Morgen“, wie auf der Folie', () => {
     const n = NOTIZEN['/innolab/methoden/experiment']['test-arten'];

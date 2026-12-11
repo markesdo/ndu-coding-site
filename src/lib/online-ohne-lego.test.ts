@@ -78,17 +78,15 @@ describe('Lego4Scrum dieses Kursjahr stillgelegt (NDU-72)', () => {
     expect(seite(m('scrum'))).toContain('<h2 id="vorgehen">So geht ihr vor (80 min)</h2>');
   });
 
-  it('Tag 5: Störfall ohne Lego-Bezug, Krivitsky nur als Quelle der Idee; Debrief markiert E1/E2 im Baum', () => {
+  // Seit dem Umbau von Tag 5 (12.12.2026): Störfall optional im Handout von #sprint; kein Debrief, das Gespräch hat eine Uhr (10 min).
+  it('Tag 5: Störfall ohne Lego-Bezug, Krivitsky nur als Quelle der Idee; das Testgespräch hat 10 Minuten', () => {
     const t5 = seite('/innolab/tag-5');
     const stoer = t5.slice(t5.indexOf('<Callout type="info" title="Wofür die Störung gut ist">'), t5.indexOf('</Callout>', t5.indexOf('title="Wofür die Störung gut ist"')));
     expect(stoer).toContain('Störungen mit Absicht einzubauen, stammt von Alexey Krivitsky');
     expect(stoer).not.toMatch(/scrum#nachbesprechung|Markus hat/);
-    const ablauf = t5.slice(t5.indexOf('<h2 id="debrief-ablauf">'), t5.indexOf('</Folie>', t5.indexOf('<h2 id="debrief-ablauf">')));
-    expect(ablauf).toContain('<li data-schritt><strong>Euer Baum:</strong> E1 als „nicht gelaufen“ markieren, E2 (falls getestet) mit ✓, ✗, „unklar“ oder „neue Einsicht“ – bleiben, zur Geschwister-Idee wechseln oder verwerfen. <Timer minuten={2} /></li>');
-    // Drei Product Ownerinnen à 6 min plus die übrigen Schritte = die 25 min des Blocks.
-    const timer = [...ablauf.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((x) => Number(x[1]));
-    expect(timer).toStrictEqual([2, 6, 3, 2]);
-    expect(timer.reduce((a, x) => a + x, 0) + 2 * 6).toBe(25);
+    expect(t5).not.toContain('Ein Testbefund aus dem Debrief');
+    const gespraech = t5.slice(t5.indexOf('<h2 id="debrief">'), t5.indexOf('</Folie>', t5.indexOf('<h2 id="debrief">')));
+    expect([...gespraech.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((x) => Number(x[1]))).toStrictEqual([10]);
   });
 
   it('Ab hier: Tag 5 – an Tag 4 geht es nach Scrum um 17:15 direkt in die Origin Story', () => {

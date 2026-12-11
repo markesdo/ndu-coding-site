@@ -191,13 +191,15 @@ describe('Tag 5 liest Tag 4 von Miro', () => {
     }
   });
   it('Prompts bekommen Bilder der Frames; E2 und Befunde sind freiwillig; U1–U3 verlinkt auf die Befunde', () => {
-    expect(seite('/innolab/methoden/backlog')).toContain('Unter dieser Nachricht stehen Bilder aus Miro: mein Frame „T5 · 1 · Story Map · Produkt n“ mit Slice 1 und, falls ich getestet habe, die Befunde aus meinem Frame „T4 · 6 · Prototyp · Produkt n“.');
+    // Seit dem Umbau von Tag 5 (12.12.2026): ein Bild, nur Backbone und Slice 1, mit Nummern und „Warum hier“.
+    expect(seite('/innolab/methoden/backlog')).toContain('Unter dieser Nachricht steht ein Bild aus Miro: Backbone und Slice 1 aus meinem Frame „T5 · 1 · Story Map · Produkt n“.');
     expect(seite('/innolab/methoden/schneiden')).toContain('Unter dieser Nachricht steht ein Bild meiner Story Map von Miro (mein Frame „T5 · 1 · Story Map · Produkt n“, Slice 1).');
     // Seit 12.12.2026 liegen die Story Maps kopiert in „T5 · 1 · Story Map · Produkt n“, Slice 1 ist dort geschnitten.
     for (const p of T5) expect(seite(p), p).not.toContain('T4 · 4 · Story Map');
     const t5 = seite('/innolab/tag-5');
-    expect(t5).toContain('<strong>Je Product Ownerin:</strong> Karte E1 und die zwei Fragen, E2 (falls getestet), Empfehlung');
-    expect(t5).toContain('E2 und U1–U3 stehen auf der Seite <a href="/innolab/methoden/prototyp-spike#beispiel-befunde">');
+    // Der Entwurf in Claude Design bekommt Usage Story, Slice 1 und die korrigierten Blätter des Papier-Prototyps als Bilder.
+    expect(t5).toContain('Unter dieser Nachricht: meine Usage Story, Backbone und Slice 1 meiner Story Map und die korrigierten Blätter meines Papier-Prototyps (die cyan markierten Stellen).');
+    for (const n of [1, 2, 3]) expect(t5).toContain(`<MiroLink name="T4 · 6 · Prototyp · Produkt ${n}">`);
     expect(seite('/innolab/methoden/prototyp-spike')).toContain('<h2 id="beispiel-befunde">');
   });
 });

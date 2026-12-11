@@ -170,7 +170,7 @@ export const NOTIZEN_SCRUM: Record<string, Notiz> = {
     ueberleitung: 'Scrum beginnt an Tag 5. Für heute fehlt noch ein Stück vom Vormittag: der Text, mit dem E1 laufen würde.',
   },
 
-  // Tag 5 (12.12., 09:40–10:20): Einstieg von tag-5#linear-einrichten; ← führt dorthin zurück.
+  // Bis zum Umbau von Tag 5 (12.12.2026) um 09:40; seitdem ohne Teamaufstellung, die Folie bleibt als Material.
   team: {
     live: [
       'Zeit: 40 min, Schritte 5 + 10 + 15 + 10.',
