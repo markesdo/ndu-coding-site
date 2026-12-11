@@ -1,7 +1,9 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { MIRO_FRAMES } from '../components/miro-frames';
 
-// Dozent 11.12.2026: Die Product Owner ordnen ihren Backlog direkt in Linear; das Raster auf Miro („T5 · 1 · Backlog-Reihenfolge“)
-// fällt weg. Claude kann die Reihenfolge, die man in Linear zieht, über den Linear-MCP weder lesen noch setzen (list_issues
+// Dozent 11.12.2026: Die Product Owner ordnen ihren Backlog direkt in Linear; das Raster auf Miro fällt weg, der Frame wird
+// gelöscht. Claude kann die Reihenfolge, die man in Linear zieht, über den Linear-MCP weder lesen noch setzen (list_issues
 // sortiert nur nach createdAt/updatedAt, save_issue hat kein Feld dafür). Darum legt Claude in dieser Reihenfolge an, schreibt
 // „Warum hier“ unter Kontext (Kommentare liefert get_issue nicht), setzt High nur für Platz 1 und schreibt die Zeile
 // „Reihenfolge:“ in die Projektbeschreibung.
@@ -14,10 +16,16 @@ const folie = (id: string) => {
 const nachLinear = BACKLOG.match(/const NACH_LINEAR = `([^`]+)`;/)?.[1] ?? '';
 
 describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
-  it('keine Seite nennt oder verlinkt das Raster „T5 · 1 · Backlog-Reihenfolge“', () => {
-    expect(Object.keys(quellen).length).toBeGreaterThan(20);
+  // Der Frame wird nach dem Merge vom Board gelöscht; darum steht sein Name nirgends mehr in src, auch nicht in der Karte.
+  // Der Suchtext ist zusammengesetzt, damit diese Datei sich nicht selbst findet.
+  it('keine Datei in src nennt das Raster, keine Seite, nicht die Frame-Karte', () => {
     const alt = ['T5', '1', 'Backlog-Reihenfolge'].join(' · ');
-    expect(Object.entries(quellen).filter(([, q]) => q.includes(alt)).map(([p]) => p)).toStrictEqual([]);
+    expect(Object.keys(MIRO_FRAMES)).not.toContain(alt);
+    expect(Object.values(MIRO_FRAMES)).not.toContain('3458764687968819129');
+    const src = new URL('..', import.meta.url);
+    const dateien = (readdirSync(src, { recursive: true }) as string[]).filter((p) => /\.(astro|ts|tsx|js|mjs|md|mdx|json)$/.test(p));
+    expect(dateien.length).toBeGreaterThan(100);
+    expect(dateien.filter((p) => readFileSync(new URL(p, src), 'utf8').includes(alt))).toStrictEqual([]);
   });
 
   it('die Folie „So geht ihr vor“ hat keine Pille, dafür fünf Schritte mit zusammen 40 Minuten', () => {

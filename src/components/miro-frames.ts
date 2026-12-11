@@ -98,9 +98,6 @@ export const MIRO_FRAMES: Readonly<Record<string, string>> = {
   'T4 · 8 · Lernkarten · Produkt 2': '3458764691726588597',
   'T4 · 8 · Lernkarten · Produkt 3': '3458764691726588598',
   'T5 · 0 · Teamaufstellung & DoD': '3458764687968670113',
-  // Raster nach Wert und Risiko; seit 11.12.2026 ordnen die Product Owner direkt in Linear. Der Frame bleibt auf dem Board,
-  // keine Seite verlinkt ihn mehr (siehe MIRO_FRAMES_OHNE_LINK).
-  'T5 · 1 · Backlog-Reihenfolge': '3458764687968819129',
   // Kopien der Story Maps aus „T4 · 4 · Story Map“, je Produkt ein ganzer Frame (keine Spalte); Slice 1 ist hier geschnitten.
   'T5 · 1 · Story Map · Produkt 1': '3458764693172393920',
   'T5 · 1 · Story Map · Produkt 2': '3458764693172613080',
@@ -112,7 +109,3 @@ export const MIRO_FRAMES: Readonly<Record<string, string>> = {
 // PLATZHALTER: Frames, die auf dem Board noch angelegt werden und deren ID noch fehlt. Die Pille bleibt Text, bis die ID
 // oben in MIRO_FRAMES steht – dann den Namen hier streichen (der Test verlangt, dass ein Name nur an einer Stelle steht).
 export const MIRO_FRAMES_OHNE_ID: readonly string[] = [];
-
-// Frames, die auf dem Board bleiben, aber auf keiner Seite mehr verlinkt sein dürfen. Der Test verlangt sonst, dass jeder Eintrag
-// oben auf einer Seite benutzt wird; für diese hier verlangt er das Gegenteil.
-export const MIRO_FRAMES_OHNE_LINK: readonly string[] = ['T5 · 1 · Backlog-Reihenfolge'];
