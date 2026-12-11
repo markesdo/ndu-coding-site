@@ -1,7 +1,7 @@
 import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
-// Planning zu dritt. 09:15 Theorie „Eine Experiment-Karte lesen“ (ids debrief, debrief-danach; seit 11.12. ohne Gespräch), 09:25 Einrichten (claude-pro-jetzt, repo,
+// Planning zu dritt. 09:15 Theorie „Eine Experiment-Karte lesen“ (ids debrief, debrief-danach; seit 11.12. ohne Gespräch), 09:25 Einrichten (claude-pro-jetzt, was-macht-was, repo,
 // repo-oeffnen, repo-einladen, claude-starten, vercel, linear-einrichten), 10:10 Definition of Done (5 min, seit 11.12. abends ohne Messung im Produkt), 11:50 Puffer (technik, datenbank), 13:15 Design (design-system,
 // design-screen), 14:25 Sprint-Ziel, 14:40 Bauen (bauen-skizzen). Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {
@@ -71,16 +71,26 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
         'Falsches Konto: auf claude.ai mit demselben Konto wie im Oktober anmelden.',
       ],
     },
-    ueberleitung: 'Pro läuft – jetzt ein Repo für euer Produkt.',
+    ueberleitung: 'Pro läuft – bevor ihr einrichtet: was macht was?',
+  },
+
+  'was-macht-was': {
+    live: [
+      'Schritt 1 Werkzeuge: links euer Mac, rechts eure Konten im Internet.',
+      'Schritt 2 Weg des Codes: Claude pusht, Vercel baut Vorschau, main live.',
+      'Schritt 3 Claude redet mit: Linear, Vercel, Supabase, Entwurf per Link.',
+      '„Ihr arbeitet nur in VS Code mit Claude – Claude redet mit allen anderen.“',
+    ],
+    ueberleitung: 'Jetzt richtet ihr das der Reihe nach ein – zuerst ein Repo für euer Produkt.',
   },
 
   repo: {
     live: [
       'Neues Repo aus ndu-innolab-projekt – nicht Leihbar, nicht „2026-…“.',
       'Drei Klicks zeigen: Use this template, Create a new repository, Formular.',
-      'Zeit: 20 min für Repo, Mac, Einladung und Claude.',
+      'Zeit: 15 min für Repo, Mac, Einladung und Claude.',
     ],
-    uebung: { dauer: '20 min (#repo bis #claude-starten)', form: 'jede*r allein am eigenen Laptop' },
+    uebung: { dauer: '15 min (#repo bis #claude-starten)', form: 'jede*r allein am eigenen Laptop' },
     ablauf: {
       achten: [
         'Falle: alte Vorlage ndu-projekt gewählt – im Formular muss ndu-innolab-projekt stehen.',

@@ -11,6 +11,7 @@ import Timer from '../../components/Timer.astro';
 import MiroLink from '../../components/MiroLink.astro';
 import Schritte from '../../components/Schritte.astro';
 import IssueTakt from '../../components/bild/IssueTakt.astro';
+import Werkzeugkarte from '../../components/Werkzeugkarte.astro';
 import { NotebookText } from '@lucide/astro';
 import Karte from '../../components/bild/Karte.astro';
 import BildText from '../../components/bild/BildText.astro';
@@ -229,7 +230,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <h2 id="ablauf">Ablauf</h2>
   <div class="schedule" data-kurstag="2026-12-12">
     <Block time="09:15–09:25" type="plenum" title="Eine Experiment-Karte lesen" href="#debrief">Theorie an der Karte E1 der Kaffeebar: vier Zeilen, eine Schwelle – und was nach dem Zählen käme.</Block>
-    <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
+    <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, was welches Werkzeug tut, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
     <Block time="10:10–10:15" type="uebung" title="Definition of Done" href="#dod">Drei feste Zeilen, für jedes Issue gleich.</Block>
     <Block time="10:15–10:25" type="pause" title="Pause" />
     <Block time="10:25–11:15" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 auf Miro nummerieren, Claude entwirft die Issues, ihr prüft sie in Linear.</Block>
@@ -316,7 +317,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 09:25–10:10 Einrichten: Claude Pro (10) → Repo aus ndu-innolab-projekt (20 für #repo, #repo-oeffnen, #repo-einladen,
+  {/* 09:25–10:10 Einrichten: Claude Pro (10) → Was macht was (5, Werkzeugkarte) → Repo aus ndu-innolab-projekt (15 für #repo, #repo-oeffnen, #repo-einladen,
       #claude-starten) → App lokal und auf Vercel durch Claude (5) → Linear mit Start-Check (10). Fertig: localhost und ….vercel.app im eigenen Browser (Handy optional), „Alles grün“. Technik und
       Datenbank kommen im Puffer um 11:50. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
   <Folie>
@@ -331,7 +332,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <ol class="gross" start="2">
       <li data-schritt><strong>Gleich wieder kündigen:</strong> Settings → Billing. Pro läuft trotzdem bis etwa 12. Jänner.</li>
       </ol>
-      <p class="nur-beamer small repo-weiter">Weiter: ein Repo für euer Produkt.</p>
+      <p class="nur-beamer small repo-weiter">Weiter: was macht was.</p>
     </div>
     <div class="nur-handout">
       <p><strong>Warum jetzt:</strong> Bis hierher lief alles auf Papier, Miro und in der Werkstatt. Ab jetzt braucht ihr Claude Code: für Linear, den Backlog, die Akzeptanzkriterien und am Nachmittag zum Bauen. Der bezahlte Monat reicht bis etwa 12. Jänner: über Tag 5 und Tag 6, den Bautag am 19. Dezember.</p>
@@ -341,12 +342,24 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
+  {/* Werkzeugkarte, Innolab-Variante (werkzeuge.ts, INNOLAB): bevor ihr GitHub, Vercel, Linear, Supabase und Claude Design
+      einrichtet, einmal sehen, wie sie zusammenhängen. Beamer: drei Schritte ohne Klick in die Karte – die Werkzeuge, dann
+      „Weg des Codes“, dann „Claude redet mit“. 5 min aus dem Einrichten (#repo: 15 statt 20; Überlauf fängt der Puffer um 11:50). */}
+  <Folie>
+    <h2 id="was-macht-was">Was macht was</h2>
+    <p class="folie-satz">Ihr arbeitet nur in VS Code mit Claude – Claude redet mit allen anderen.</p>
+    <Werkzeugkarte variante="innolab" schritte={['code', 'claude']} />
+    <div class="nur-handout">
+      <p>Links liegt, was auf eurem Mac läuft, rechts sind eure Konten im Internet. Ihr sprecht nur mit Claude – unter „Claude redet mit“ seht ihr, was Claude für euch erledigt. Supabase richtet ihr nur ein, wenn Slice 1 Daten speichert.</p>
+    </div>
+  </Folie>
+
   <Folie>
     <h2 id="repo">Ein Repo für euer Produkt</h2>
     <p class="folie-satz">Neu aus der Vorlage – nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“.</p>
     <div class="repo-folie">
       <ol class="gross" start="3">
-      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
+      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={15} /></li>
       </ol>
       {/* Nur im Beamer: die drei Klicks als Bilder, eines nach dem anderen über dem vorigen; im Handout stehen sie als Schritte. */}
       <BeamerBilder bilder={REPO_BILDER} />

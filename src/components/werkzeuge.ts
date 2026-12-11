@@ -23,6 +23,8 @@ export interface Werkzeug {
   konto: string;
   /** Adresse im Netz oder Seite im Kurs. */
   link?: { t: string; href: string };
+  /** Kleine Zeile unter dem Namen im Kasten (nur Innolab: Supabase „nur, wenn Slice 1 Daten speichert“). */
+  hinweis?: string;
 }
 
 export interface Verbindung {
@@ -168,18 +170,146 @@ export const VERBINDUNGEN: Verbindung[] = [
   { von: 'backlog', nach: 'linear', ebene: 'claude', kurz: 'Umzug', text: 'Mit /ndu-linear zieht der Backlog aus der Datei nach Linear um.' },
 ];
 
+/** Variante der Karte: kurs = Coding-Kurs (Unser Stack, Tag 3), innolab = Innolab Tag 5 (eigenes Produkt aus der Innolab-Vorlage). */
+export type Variante = 'kurs' | 'innolab';
+
+export interface KartenDaten {
+  werkzeuge: Werkzeug[];
+  verbindungen: Verbindung[];
+  reihen: { id: Reihe; t: string }[];
+  ebenen: { id: Ebene; t: string; erklaerung: string }[];
+}
+
+export const KURS: KartenDaten = { werkzeuge: WERKZEUGE, verbindungen: VERBINDUNGEN, reihen: REIHEN, ebenen: EBENEN };
+
 /** Alle Verbindungen eines Werkzeugs, in beide Richtungen. */
-export function verbindungenVon(id: string): Verbindung[] {
-  return VERBINDUNGEN.filter((v) => v.von === id || v.nach === id);
+export function verbindungenVon(id: string, d: KartenDaten = KURS): Verbindung[] {
+  return d.verbindungen.filter((v) => v.von === id || v.nach === id);
 }
 
 /** Ebene, auf der ein Werkzeug die meisten Verbindungen hat (bei Gleichstand die frühere in EBENEN). */
-export function besteEbene(id: string): Ebene {
-  const zahl = (e: Ebene) => VERBINDUNGEN.filter((v) => v.ebene === e && (v.von === id || v.nach === id)).length;
-  return EBENEN.map((e) => e.id).reduce((beste, e) => (zahl(e) > zahl(beste) ? e : beste));
+export function besteEbene(id: string, d: KartenDaten = KURS): Ebene {
+  const zahl = (e: Ebene) => d.verbindungen.filter((v) => v.ebene === e && (v.von === id || v.nach === id)).length;
+  return d.ebenen.map((e) => e.id).reduce((beste, e) => (zahl(e) > zahl(beste) ? e : beste));
 }
 
 /** Für jedes Werkzeug die Ebene mit den meisten Verbindungen – die Karte bekommt sie fertig mitgeliefert. */
-export function besteEbenen(): Record<string, Ebene> {
-  return Object.fromEntries(WERKZEUGE.map((w) => [w.id, besteEbene(w.id)]));
+export function besteEbenen(d: KartenDaten = KURS): Record<string, Ebene> {
+  return Object.fromEntries(d.werkzeuge.map((w) => [w.id, besteEbene(w.id, d)]));
+}
+
+// ── Innolab (Tag 5, Folie „Was macht was“) ────────────────────────────────────────────────────────────────────────────
+// Gleiche Karte, Werkzeuge der Innolab-Vorlage (markesdo/ndu-innolab-projekt): kein Figma, kein docs/BACKLOG.md – Issues
+// liegen von Anfang an in Linear. Ihr arbeitet nur in VS Code mit Claude; Claude committet, pusht und merged (/ndu-merge,
+// danach git pull), liest Issues über den Linear-MCP (/ndu-issue), deployt über den Vercel-MCP und liest den Entwurf aus
+// Claude Design über den privaten Link (docs/INNOLAB.md). Kein Playwright in der Vorlage: keine Linie Claude → localhost.
+
+const INNOLAB_WERKZEUGE: Werkzeug[] = [
+  {
+    id: 'vscode', name: 'VS Code', icon: 'SquareTerminal', zone: 'mac', reihe: 'steuern',
+    rolle: 'Euer Fenster auf den Projektordner. Im Terminal darin arbeitet Claude.',
+    wann: 'Immer: im ersten Terminal claude, im zweiten npm run dev.',
+    konto: 'Kein Konto nötig.',
+    link: { t: 'Repo auf den Mac holen', href: '/innolab/tag-5#repo-oeffnen' },
+  },
+  {
+    id: 'claude-code', name: 'Claude Code', icon: 'Bot', zone: 'mac', reihe: 'steuern',
+    rolle: 'Euer Agent im Terminal: baut ein Issue, prüft es, macht Commits und redet für euch mit allen Diensten.',
+    wann: 'Immer – ihr beschreibt und prüft, Claude baut. /ndu-issue startet ein Issue, /ndu-merge bringt es live.',
+    konto: 'Euer Claude-Pro-Konto.',
+    link: { t: 'Claude Code starten', href: '/innolab/tag-5#claude-starten' },
+  },
+  {
+    id: 'claude-ai', name: 'claude.ai', icon: 'Sparkles', zone: 'netz', reihe: 'steuern',
+    rolle: 'Euer Konto bei Anthropic: Mit Pro darf Claude Code arbeiten. Hier liegt auch Claude Design.',
+    wann: 'Pro abschließen und kündigen, eure Nutzung sehen.',
+    konto: 'Euer Claude-Pro-Konto.',
+    link: { t: 'claude.ai', href: 'https://claude.ai' },
+  },
+  {
+    id: 'ordner', name: 'Projektordner · Git', icon: 'FolderGit2', zone: 'mac', reihe: 'code',
+    rolle: 'Euer Produkt als Dateien, neu aus der Innolab-Vorlage. Git merkt sich jeden Stand.',
+    wann: 'Liegt unter code in eurem Benutzerordner. Die Commits macht Claude.',
+    konto: 'Kein Konto.',
+  },
+  {
+    id: 'github', name: 'GitHub', icon: 'GitPullRequest', zone: 'netz', reihe: 'code',
+    rolle: 'Die Kopie eures Repos im Internet – mit einem Pull Request pro Issue.',
+    wann: 'Beim Einrichten: Repo aus der Vorlage, Markus einladen. Danach erledigt Claude alles hier.',
+    konto: 'Euer GitHub-Konto.',
+    link: { t: 'github.com', href: 'https://github.com' },
+  },
+  {
+    id: 'localhost', name: 'Browser · localhost', icon: 'Monitor', zone: 'mac', reihe: 'app',
+    rolle: 'Eure App, wie sie gerade auf eurem Mac läuft – nur ihr seht sie.',
+    wann: 'Nach npm run dev unter localhost:3000.',
+    konto: 'Kein Konto.',
+  },
+  {
+    id: 'vercel', name: 'Vercel', icon: 'Triangle', zone: 'netz', reihe: 'app',
+    rolle: 'Baut jeden Pull Request als Vorschau, main geht live – unter eurer ….vercel.app-Adresse.',
+    wann: 'In der Vorschau prüft ihr jedes Issue, bevor ihr „Passt, merge“ sagt.',
+    konto: 'Mit GitHub angemeldet.',
+    link: { t: 'vercel.com', href: 'https://vercel.com' },
+  },
+  {
+    id: 'env', name: '.env.local', icon: 'KeyRound', zone: 'mac', reihe: 'daten',
+    rolle: 'Die Schlüssel, mit denen eure App zu Supabase kommt. Gehört nie ins Repo.',
+    wann: 'Nur, wenn Slice 1 Daten speichert: einmal beim Einrichten der Datenbank.',
+    konto: 'Kein Konto. Die Werte stammen aus Supabase; dieselben stehen bei Vercel.',
+    link: { t: 'Folie Datenbank', href: '/innolab/tag-5#datenbank' },
+  },
+  {
+    id: 'supabase', name: 'Supabase', icon: 'Database', zone: 'netz', reihe: 'daten', hinweis: 'nur, wenn Slice 1 Daten speichert',
+    rolle: 'Eure Datenbank: ein Projekt mit dem Namen eures Repos.',
+    wann: 'Nur, wenn Slice 1 Daten speichert.',
+    konto: 'Mit GitHub angemeldet.',
+    link: { t: 'Folie Datenbank', href: '/innolab/tag-5#datenbank' },
+  },
+  {
+    id: 'linear', name: 'Linear', icon: 'ListTodo', zone: 'netz', reihe: 'aufgaben',
+    rolle: 'Eure Issues mit Kennung und Status. Reihenfolge, Definition of Done und Sprint-Ziel stehen in der Projektbeschreibung.',
+    wann: 'Issues prüfen, Status sehen.',
+    konto: 'Euer Konto aus dem Coding-Kurs, Workspace „Leihbar Team“.',
+    link: { t: 'Team Innolab', href: 'https://linear.app/leihbar-team/team/INN/projects' },
+  },
+  {
+    id: 'claude-design', name: 'Claude Design', icon: 'Palette', zone: 'netz', reihe: 'design',
+    rolle: 'Euer Design-System und der Entwurf bis zum Höhepunkt.',
+    wann: 'Am Nachmittag. Der private Link zum Entwurf geht ins erste Issue.',
+    konto: 'Euer Claude-Pro-Konto, auf claude.ai unter Design.',
+    link: { t: 'Folie Design', href: '/innolab/tag-5#design-system' },
+  },
+];
+
+const INNOLAB_VERBINDUNGEN: Verbindung[] = [
+  // Weg des Codes
+  { von: 'vscode', nach: 'ordner', ebene: 'code', kurz: 'öffnet', text: 'VS Code zeigt die Dateien im Projektordner; im Terminal darin arbeitet Claude.' },
+  { von: 'ordner', nach: 'github', ebene: 'code', kurz: 'push', text: 'Claude lädt die Commits zu GitHub hoch und öffnet einen Pull Request.' },
+  { von: 'github', nach: 'vercel', ebene: 'code', kurz: 'baut', text: 'Vercel baut jeden Pull Request als Vorschau, main geht live.' },
+  { von: 'github', nach: 'ordner', ebene: 'code', kurz: 'pull', text: 'Nach dem Merge holt Claude den neuen Stand auf euren Mac – ihr tut dafür nichts.' },
+  // Eure App redet mit
+  { von: 'env', nach: 'localhost', ebene: 'app', kurz: 'Schlüssel', text: 'Die App auf eurem Mac liest ihre Schlüssel aus .env.local.' },
+  { von: 'localhost', nach: 'supabase', ebene: 'app', kurz: 'Daten', text: 'Die App auf eurem Mac holt und speichert Daten bei Supabase.' },
+  { von: 'vercel', nach: 'supabase', ebene: 'app', kurz: 'Daten', text: 'Die Live-App holt dieselben Daten – mit denselben Schlüsseln, bei Vercel hinterlegt.' },
+  // Claude redet mit
+  { von: 'claude-code', nach: 'claude-ai', ebene: 'claude', kurz: 'Konto', text: 'Claude Code arbeitet mit eurem Claude-Pro-Konto.' },
+  { von: 'claude-code', nach: 'ordner', ebene: 'claude', kurz: 'Dateien', text: 'Claude ändert die Dateien und macht die Commits.' },
+  { von: 'claude-code', nach: 'github', ebene: 'claude', kurz: 'PR', text: 'Claude pusht, öffnet den Pull Request und merged ihn nach eurem „Passt, merge“ (/ndu-merge).' },
+  { von: 'claude-code', nach: 'vercel', ebene: 'claude', kurz: 'MCP', text: 'Claude deployt, wartet auf den Build und nennt euch die Vorschau-Adresse (Vercel-MCP).' },
+  { von: 'claude-code', nach: 'supabase', ebene: 'claude', kurz: 'MCP', text: 'Claude prüft die Verbindung und legt nach eurem Okay Tabellen an (Supabase-MCP).' },
+  { von: 'claude-code', nach: 'linear', ebene: 'claude', kurz: 'MCP', text: 'Claude liest das Issue und setzt den Status (/ndu-issue, Linear-MCP).' },
+  { von: 'claude-code', nach: 'claude-design', ebene: 'claude', kurz: 'Link', text: 'Claude liest den Entwurf über den privaten Link.' },
+];
+
+const INNOLAB_EBENEN: KartenDaten['ebenen'] = [
+  { id: 'code', t: 'Weg des Codes', erklaerung: 'So kommt eine Änderung ins Netz: Claude lädt sie hoch, Vercel baut eine Vorschau, nach dem Merge geht sie live.' },
+  { id: 'app', t: 'Eure App redet mit', erklaerung: 'Nur, wenn Slice 1 Daten speichert: Eure App holt und speichert sie bei Supabase – mit den Schlüsseln aus .env.local, live mit denselben bei Vercel.' },
+  { id: 'claude', t: 'Claude redet mit', erklaerung: 'Ihr arbeitet nur in VS Code mit Claude – Claude redet mit allen anderen. Angemeldet wird einmal pro Dienst über /mcp.' },
+];
+
+export const INNOLAB: KartenDaten = { werkzeuge: INNOLAB_WERKZEUGE, verbindungen: INNOLAB_VERBINDUNGEN, reihen: REIHEN, ebenen: INNOLAB_EBENEN };
+
+export function kartenDaten(variante: Variante = 'kurs'): KartenDaten {
+  return variante === 'innolab' ? INNOLAB : KURS;
 }

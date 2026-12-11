@@ -274,7 +274,7 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
     const weg = route('/innolab/tag-5', 60, '/innolab/methoden/backlog');
     expect(weg.at(-1)).toBe('/innolab/methoden/backlog');
     expect(weg).toStrictEqual([
-      '/innolab/tag-5#debrief', '/innolab/tag-5#debrief-danach', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#repo', '/innolab/tag-5#repo-oeffnen', '/innolab/tag-5#repo-einladen', '/innolab/tag-5#claude-starten', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
+      '/innolab/tag-5#debrief', '/innolab/tag-5#debrief-danach', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#was-macht-was', '/innolab/tag-5#repo', '/innolab/tag-5#repo-oeffnen', '/innolab/tag-5#repo-einladen', '/innolab/tag-5#claude-starten', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
       '/innolab/methoden/backlog',
     ]);
     expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);
