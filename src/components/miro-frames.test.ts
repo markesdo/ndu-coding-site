@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { MIRO_FRAMES, MIRO_FRAMES_OHNE_ID } from './miro-frames';
+import { MIRO_FRAMES, MIRO_FRAMES_OHNE_ID, MIRO_FRAMES_OHNE_LINK } from './miro-frames';
 
 const SEITEN = fileURLToPath(new URL('../pages', import.meta.url));
 const dateien = (d: string): string[] => readdirSync(d).flatMap((n) => {
@@ -35,7 +35,19 @@ describe('MIRO_FRAMES', () => {
   });
 
   it('jeder Eintrag der Karte wird auf einer Seite benutzt – sonst ist er tot oder der Name auf der Seite falsch', () => {
-    for (const name of [...Object.keys(MIRO_FRAMES), ...MIRO_FRAMES_OHNE_ID]) expect(namen, name).toContain(name);
+    for (const name of [...Object.keys(MIRO_FRAMES), ...MIRO_FRAMES_OHNE_ID]) {
+      if (!MIRO_FRAMES_OHNE_LINK.includes(name)) expect(namen, name).toContain(name);
+    }
+  });
+
+  // Dozent 11.12.2026: Den Backlog ordnen die Product Owner direkt in Linear; das Raster „T5 · 1 · Backlog-Reihenfolge“ bleibt auf
+  // dem Board, aber keine Pille und kein Link zeigt mehr dorthin.
+  it('Frames ohne Link stehen in der Karte, aber auf keiner Seite', () => {
+    expect(MIRO_FRAMES_OHNE_LINK).toContain('T5 · 1 · Backlog-Reihenfolge');
+    for (const name of MIRO_FRAMES_OHNE_LINK) {
+      expect(Object.keys(MIRO_FRAMES), name).toContain(name);
+      expect(aufrufe.filter((_, i) => namen[i] === name).map(({ p }) => p), name).toStrictEqual([]);
+    }
   });
 
   // Ab Tag 3 (21.11.2026) darf kein Platzhalter mehr offen sein: Ein Frame ohne ID ist am Beamer nur Text. Ob eine ID auf dem

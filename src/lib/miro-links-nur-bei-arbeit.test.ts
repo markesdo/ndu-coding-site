@@ -96,7 +96,7 @@ describe('Miro-Links nur auf Arbeitsfolien', () => {
 // Muster – oben die Miro-Pille (die Anleitung, wo es eine gibt, sonst der gemeinsame Frame), dazu die eigenen Frames je
 // Produkt, das Kaffeebar-Beispiel und die Anleitung als Links, soweit es diese Frames auf dem Board gibt.
 const P = (f: string) => [1, 2, 3].map((n) => `${f} · Produkt ${n}`);
-const ERÖFFNEN: { s: string; id: string; pille: string; links: string[] }[] = [
+const ERÖFFNEN: { s: string; id: string; pille: string | null; links: string[] }[] = [
   { s: 'methoden/value-map', id: 'vorgehen', pille: 'T3 · 4 · Kundenprofil & Value Map', links: [...P('T3 · 4 · Canvas'), ...P('T3 · 4 · Anleitung Value Map'), 'T3 · 4 · Anleitung Value Map · Kaffeebar'] },
   { s: 'methoden/concept-story', id: 'vorgehen', pille: 'T4 · 1 · Anleitung Concept Story', links: [...P('T4 · 1 · Concept Story'), 'T4 · 1 · Concept Story · Kaffeebar'] },
   { s: 'methoden/geschaeftsmodell', id: 'vorgehen', pille: 'T4 · 2 · Anleitung Geschäftsmodell', links: [...P('T4 · 2 · Geschäftsmodell'), 'T4 · 2 · Geschäftsmodell · Kaffeebar'] },
@@ -105,7 +105,8 @@ const ERÖFFNEN: { s: string; id: string; pille: string; links: string[] }[] = [
   { s: 'methoden/usage-story', id: 'vorgehen', pille: 'T4 · 5 · Anleitung Usage Story', links: [...P('T4 · 5 · Usage Story'), 'T4 · 5 · Usage Story · Kaffeebar'] },
   { s: 'methoden/prototyp-spike', id: 'vorgehen', pille: 'T4 · 6 · Anleitung Prototyp', links: [...P('T4 · 6 · Prototyp'), 'T4 · 6 · Prototyp · Kaffeebar'] },
   { s: 'methoden/scrum', id: 'team', pille: 'T5 · 0 · Teamaufstellung & DoD', links: [] },
-  { s: 'methoden/backlog', id: 'vorgehen', pille: 'T5 · 1 · Backlog-Reihenfolge', links: P('T5 · 1 · Story Map') },
+  // Seit 11.12.2026 ohne Pille: Die Reihenfolge entsteht in Linear, nicht mehr im Raster auf Miro; es bleiben die Story Maps.
+  { s: 'methoden/backlog', id: 'vorgehen', pille: null, links: P('T5 · 1 · Story Map') },
   { s: 'methoden/pitch', id: 'vorgehen', pille: 'T6 · 1 · Wertkurve & ERRC', links: [] },
   { s: 'tag-4', id: 'hausaufgabe', pille: 'T4 · 8 · Anleitung Origin Story', links: [...P('T4 · 8 · Origin Story'), 'T4 · 8 · Origin Story · Kaffeebar'] },
 ];
@@ -116,7 +117,7 @@ describe('Arbeitsfolien, die einen Block eröffnen: Pille, eigene Frames, Kaffee
     it(`${s}#${id}`, () => {
       const f = folien(quelle(s)).find((x) => x.id === id);
       expect(f, `${s}#${id}`).toBeDefined();
-      expect([...f!.beamer.matchAll(/<MiroFrame name="([^"]+)" \/>/g)].map((m) => m[1])).toStrictEqual([pille]);
+      expect([...f!.beamer.matchAll(/<MiroFrame name="([^"]+)" \/>/g)].map((m) => m[1])).toStrictEqual(pille ? [pille] : []);
       for (const l of links) expect(f!.beamer, l).toContain(`<MiroLink name="${l}">`);
       const namen = [...f!.beamer.matchAll(/<Miro(?:Frame|Link) name="([^"]+)"/g)].map((m) => m[1]);
       expect(namen.filter((n, i) => namen.indexOf(n) !== i), `${s}#${id}: Frame doppelt im Beamer`).toStrictEqual([]);
