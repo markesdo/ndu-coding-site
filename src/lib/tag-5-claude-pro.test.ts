@@ -1159,7 +1159,7 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(d.startsWith('Übernimm mein Design: [Link]\n\nLies den Link')).toBe(true);
     // Keine Bindung an den Papier-Prototyp: kein Bild von Miro, keine Zeile „Skizze:“, keine Tabelle Issue → Blatt.
     expect(d).not.toMatch(/Skizze|Papier|Prototyp|Miro|Blatt|Unter dieser Nachricht/);
-    expect(d).not.toContain('3. ');
+    expect(d).not.toContain('4. ');
     expect(d).toContain('Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug');
     expect(d).toContain('Zeig mir dann, ohne etwas zu ändern:');
     expect(d).toContain('2. die Tokens als Tabelle: Name → Wert.');
@@ -1167,16 +1167,16 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(okay).toBeGreaterThan(d.indexOf('2. die Tokens als Tabelle'));
     // Angelegt und angehängt wird erst nach dem Okay; danach nichts bauen.
     expect(d.indexOf('Danach legst du das Issue an')).toBeGreaterThan(okay);
-    expect(d.indexOf('In jedes offene Issue meines Projekts, das einen Screen baut, hängst du ans Ende die Zeile „Entwurf:“ mit dem Link')).toBeGreaterThan(okay);
-    // Optional: ein passender Figma-Frame je Screen, in einem kurzen Halbsatz.
-    expect(d).toContain('hat die Figma-Datei einen Frame zu diesem Screen, darf es dessen Link sein;');
+    // Review #524: Vor dem Okay sieht man, welche Issues „Entwurf:“ bekommen und mit welchem Link; danach genau diese.
+    const drei = d.indexOf('3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen und die Zeile „Entwurf:“ bekommen, je mit ihrem Link: der Frame aus Figma, wenn einer zu diesem Screen passt, sonst der Link oben – ohne Link „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues.');
+    expect(drei).toBeGreaterThan(d.indexOf('2. die Tokens als Tabelle'));
+    expect(okay).toBeGreaterThan(drei);
+    expect(d.indexOf('Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste.')).toBeGreaterThan(okay);
     expect(d).toContain('Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.');
     expect(d).toContain('Letzte Zeile: „Entwurf:“ mit dem Link.');
     // Ohne Link (CSS-Variablen oder HTML-Export): Tokens als Tabelle im neuen Issue, „Entwurf:“ verweist darauf.
     expect(d).toContain('Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen.');
     expect(d).toContain('Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.');
-    expect(d).toContain('ohne Link heißt sie „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues.');
-    expect(d.indexOf('„Entwurf: Tokens im Issue“ mit der Kennung')).toBeGreaterThan(okay);
     expect(folie(T5, 'design-system')).toContain('Ohne Link schreibt Claude die Tokens als Tabelle ins Issue „Design-Tokens übernehmen“');
     // Nur eine Lücke zum Ausfüllen: der Link oben.
     expect(d.match(/\[[^\]]+\]/g)).toStrictEqual(['[Link]']);
@@ -1211,8 +1211,13 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
 
   it('INNOLAB.md: Entwurf-Zeile im Issue; Look und passende Figma-Screens als Vorlage, gebaut wird nach dem Issue – keine Zeile „Skizze:“', () => {
     expect(INNOLAB).toContain('Den Entwurf findest du im Issue in der Zeile `Entwurf:`');
-    expect(INNOLAB).toContain('Aus dem Entwurf kommen der Look und – hat die Figma-Datei passende Screens – deren Layout als Vorlage; was gebaut wird und der Ablauf kommen aus dem Issue (Ziel, Akzeptanzkriterien).');
-    expect(INNOLAB).not.toMatch(/Skizze|Papier-Prototyp/);
+    expect(INNOLAB).toContain('Aus dem Entwurf kommen der Look und – hat die Figma-Datei passende Screens – deren Layout als Vorlage; was gebaut wird und der Ablauf kommen aus dem Issue (Ziel, Akzeptanzkriterien). Eine ältere Zeile `Skizze:` im Issue ist nur ein Hinweis; es entscheidet das Issue.');
+    // „Skizze:“ nur noch in diesem Hinweis, nie als Quelle für Screens; kein Papier-Prototyp.
+    expect(INNOLAB.match(/Skizze/g)).toHaveLength(1);
+    expect(INNOLAB).not.toContain('Papier-Prototyp');
+    // Weg A: der Link zur Figma-Datei oder -Seite (wie im Handout), erst Variablen und Styles, Screenshots nur von Frames.
+    expect(INNOLAB).not.toContain('ein Link zu einem Figma-Frame');
+    expect(INNOLAB).toContain('ein Link zur Figma-Datei oder -Seite mit dem Design (über den Figma-MCP: erst Variablen und Styles mit get_variable_defs und search_design_system; Screenshot oder Design-Kontext nur von einzelnen Frames, nie von einer ganzen Seite – Limit 200 Abrufe am Tag; ein Link auf einen einzelnen Frame steht für einen Screen; in Figma änderst du nichts)');
   });
 });
 

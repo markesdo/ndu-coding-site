@@ -85,8 +85,9 @@ Bau unser Design-System danach – mit Farben nach Zweck, allen Zuständen jeder
 
 // Ein Prompt für beide Wege (Markus 12.12.2026): nur der Link zum Look, kein Bild des Papier-Prototyps – was gebaut wird
 // und welche Screens es gibt, steht in den Issues (Ziel, Akzeptanzkriterien). Claude zeigt das Issue „Design-Tokens
-// übernehmen“ und die Tokens; nach dem Okay legt es das Issue an, setzt es an den Anfang der Reihenfolge und hängt
-// „Entwurf:“ an die Issues mit Screen. Gebaut wird mit /ndu-issue.
+// übernehmen“, die Tokens und welche Issues mit Screen die Zeile „Entwurf:“ bekommen (Review #524: das Okay sieht die
+// Liste); nach dem Okay legt es das Issue an, setzt es an den Anfang der Reihenfolge und hängt „Entwurf:“ genau an diese
+// Issues. Gebaut wird mit /ndu-issue.
 const DESIGN_UEBERNEHMEN = `Übernimm mein Design: [Link]
 
 Lies den Link – Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug. Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen. Kannst du den Link nicht lesen, sag es und warte.
@@ -94,8 +95,9 @@ Lies den Link – Figma über den Figma-MCP (in Figma änderst du nichts), Claud
 Zeig mir dann, ohne etwas zu ändern:
 1. das neue Issue „Design-Tokens übernehmen“ für mein Linear-Projekt (Zeile „Issues: Linear ·“ in docs/BACKLOG.md). Ziel: Farben, Schriften, Abstände und Radien aus dem Design stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx. Nicht im Umfang: neue Screens, dunkler Modus. Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design. Kein Farbwert steht direkt in einer Komponente. Letzte Zeile: „Entwurf:“ mit dem Link. Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.
 2. die Tokens als Tabelle: Name → Wert.
+3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen und die Zeile „Entwurf:“ bekommen, je mit ihrem Link: der Frame aus Figma, wenn einer zu diesem Screen passt, sonst der Link oben – ohne Link „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues.
 
-Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. In jedes offene Issue meines Projekts, das einen Screen baut, hängst du ans Ende die Zeile „Entwurf:“ mit dem Link – hat die Figma-Datei einen Frame zu diesem Screen, darf es dessen Link sein; ohne Link heißt sie „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
+Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
 
 // Weg B, wenn Claude Code den privaten Link nicht lesen kann: die Werte direkt aus Claude Design holen.
 const CSS_VARIABLEN = `Gib mir Farben, Schriften, Abstände und Radien als CSS-Variablen in einem Codeblock.`;
@@ -588,7 +590,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <Prompt label="Falls der Link nicht geht · Claude Design">{CSS_VARIABLEN}</Prompt>
       <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Entwurf in einer Richtung, Änderungen per Kommentar statt neuer Entwürfe.</p>
       <h3 id="design-uebernehmen">Design übernehmen – beide Wege</h3>
-      <p>Claude zeigt zwei Dinge: das neue Issue und die Tokens als Tabelle. Lest beides; passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an, setzt es an den Anfang der Reihenfolge und hängt in die Issues mit Screen die Zeile „Entwurf:“. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code> – der erste Durchlauf des Takts.</p>
+      <p>Claude zeigt drei Dinge: das neue Issue, die Tokens als Tabelle und welche Issues die Zeile „Entwurf:“ bekommen. Lest alles; passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an, setzt es an den Anfang der Reihenfolge und hängt an genau diese Issues die Zeile „Entwurf:“. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code> – der erste Durchlauf des Takts.</p>
       <Prompt label="Design übernehmen · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma oder der private Link aus Claude Design – oder der Codeblock mit den CSS-Variablen.">{DESIGN_UEBERNEHMEN}</Prompt>
     </div>
   </Folie>
