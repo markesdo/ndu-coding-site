@@ -525,7 +525,7 @@ export const METHODEN: Methode[] = [
  *  Tag, online, 9–18 Uhr) Bauen, Tests und Scrum-Events, am Nachmittag der Pitch als letzte Methode, Tag 7 (halber Tag,
  *  online) Präsentation. Dazwischen arbeitet ihr zu Hause; gebaut wird bis Tag 6.
  *  Stand 12.11.2026 (Entscheidung Markus): Tag 2 endete nach der Experience Map; Tag 3 beginnt mit „Experience Map nachschärfen“ (tag-3/experience-map), dann der Baum; Geschäftsmodell
- *  und Experiment-Karte eröffnen Tag 4, Teamaufstellung und Definition of Done folgen an Tag 5 nach dem Debrief, der Pitch
+ *  und Experiment-Karte eröffnen Tag 4, Teamaufstellung und Definition of Done folgen an Tag 5 nach der Theorie zur Experiment-Karte (seit 11.12. statt Debrief), der Pitch
  *  an Tag 6; Tag 7 liegt am 16.01.2027. Seit 25.11.2026 (NDU-66) beginnt Tag 4 mit dem Nachholen von Value Map und Fit
  *  und der Concept Story; Geschäftsmodell und Experiment-Karte folgen nach der ersten Pause.
  *  datum steht auch als data-kurstag auf der Tagesseite (methoden.test.ts prüft das). Ohne datum: Termin folgt
@@ -535,7 +535,7 @@ export const TAGE: { n: number; datum?: string; titel: string; text: string }[] 
   { n: 2, datum: '2026-11-12', titel: 'Kunde & Erlebnis', text: 'Snapshots besprechen, Experience Map.' },
   { n: 3, datum: '2026-11-21', titel: 'Lösung & Story', text: 'Opportunity Solution Tree, Ziel-Chance, How Might We, Ideation; Kundenprofil und Value Map, der Story-Bogen als Theorie.' },
   { n: 4, datum: '2026-11-28', titel: 'Prototyp & Scrum', text: 'Value Map nachholen, Concept Story; Geschäftsmodell und Experiment-Karte; Story Map, Usage Story, erster Prototyp; drei Produkte, ein Takt: Agil und Scrum.' },
-  { n: 5, datum: '2026-12-12', titel: 'Backlog & Sprint', text: 'Gespräch „Wie würdet ihr testen?“, Einrichten (Repo, App lokal und auf Vercel, Linear), Definition of Done, Backlog, Akzeptanzkriterien, Technik und Datenbank, Design – dann wird gebaut.' },
+  { n: 5, datum: '2026-12-12', titel: 'Backlog & Sprint', text: 'Theorie: eine Experiment-Karte lesen, Einrichten (Repo, App lokal und auf Vercel, Linear), Definition of Done, Backlog, Akzeptanzkriterien, Technik und Datenbank, Design – dann wird gebaut.' },
   { n: 6, datum: '2026-12-19', titel: 'Bauen & Review', text: 'Fertig bauen, Usability-Tests über Kreuz, Sprint-Review und Retro: Der Prototyp steht. Danach der Pitch mit Probe.' },
   { n: 7, datum: '2027-01-16', titel: 'Präsentation', text: 'Präsentation an Stakeholder: Pitch, Live-Demo und Belege.' },
 ];

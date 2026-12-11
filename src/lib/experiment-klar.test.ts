@@ -4,6 +4,7 @@ import { NOTIZEN } from '../data/begleiter';
 import { MIRO_FRAMES } from '../components/miro-frames';
 import * as ZEITEN from '../components/innolab-zeiten';
 import { folienAus, quellenAusGlob } from './begleiter';
+import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../components/innolab-beispiel';
 
 // Experiment-Karte, Überarbeitung 26.11.2026 (Entscheidungen Markus): jede Folie im Beamer allein verständlich.
 // Intuit-Folien raus (Lehre als Zeile auf #karte), Kohl’s als eigene Folie #ergebnis-gilt, Bänder auf E1-Zahlen,
@@ -12,7 +13,10 @@ import { folienAus, quellenAusGlob } from './begleiter';
 // Lernkarten auf Miro, Annahmen in der Werkstatt, Claude mit Opus, der 10:50-Test liest einen Screenshot.
 const quellen = quellenAusGlob(import.meta.glob('/src/pages/innolab/**/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>);
 const EX = '/innolab/methoden/experiment';
-const seite = (p: string) => quellen[p] ?? '';
+// Karte E1 und Lernkarte der Kaffeebar stehen seit 11.12.2026 in innolab-beispiel.ts (auch tag-5 liest sie); für die Prüfung
+// setzen wir sie wieder als Text in die Seite ein – so wie die Karte gerendert wird.
+const KARTEN: Record<string, string> = { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 };
+const seite = (p: string) => (quellen[p] ?? '').replace(/text=\{(KAFFEEBAR_(?:KARTE|LERNKARTE)_E1)\}/g, (_, n: string) => `text={\`${KARTEN[n]}\`}`);
 const folie = (id: string) => {
   const q = seite(EX);
   const a = q.indexOf(`<h2 id="${id}">`);
@@ -221,13 +225,14 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
     expect(v).not.toContain('Kohl’s');
   });
 
-  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte auf tag-5: Das Gespräch verweist auf die Zeile der eigenen Karte.
-  it('dieselbe Zeile „Wir entscheiden vorher“ auf #vorher-entscheiden und Karte E1; Tag 5 verweist auf die Zeile', () => {
+  it('dieselbe Zeile „Wir entscheiden vorher“ auf #vorher-entscheiden und Karte E1; Tag 5 zeigt dieselben Bänder', () => {
     const zeile = 'Wir entscheiden vorher: ab 10 → Concierge · 5–9 → wiederholen, eine Sache ändern · unter 5 → Wartezeit-Anzeige';
     expect(sichtbar('vorher-entscheiden')).toContain(`„${zeile}“`);
     expect(sichtbar('karte-e1')).toContain(`${zeile}\n`);
+    // Tag 5 (#debrief, seit 11.12.2026) zeigt dieselben drei Bänder wie die Zeile.
     const t5 = seite('/innolab/tag-5');
-    expect(t5).toContain('auf eurer Karte ist das die Zeile „Wir entscheiden vorher“');
+    const b = t5.slice(t5.indexOf('<h2 id="debrief">'), t5.indexOf('</Folie>', t5.indexOf('<h2 id="debrief">')));
+    expect([...b.matchAll(/<span class="b-\w+">([^<]+)<\/span>/g)].map((x) => x[1]).sort()).toStrictEqual(zeile.replace('Wir entscheiden vorher: ', '').split(' · ').sort());
     expect(t5).not.toContain('Beispiel · Lernkarten der Kaffeebar');
   });
 
@@ -241,19 +246,17 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
     for (const [z, links] of marken) expect(links, String(z)).toBeCloseTo((z / 30) * 100, 2);
   });
 
-  // Dozent 27.11.2026: E1 läuft nicht. Tag 5 bespricht die Karte E1 als Gedankenexperiment; Lernkarte nur für E2, falls getestet.
-  // Seit dem Umbau von Tag 5 (12.12.2026): kein Debrief, sondern ein Gespräch „Wie würdet ihr es testen?“ mit vier Fragen.
-  it('Tag 5: Karte E1 im Gespräch „Wie würdet ihr es testen?“ – vier Fragen, kein Debrief', () => {
+  // Dozent 27.11.2026: E1 läuft nicht. Seit 11.12.2026 (Markus): keine eigenen Karten, kein Gespräch – Tag 5 beginnt mit Theorie
+  // an der Karte E1 der Kaffeebar, aus derselben Quelle wie #karte-e1.
+  it('Tag 5: Theorie an der Karte E1 der Kaffeebar, kein Gespräch, kein Debrief', () => {
     const t5 = seite('/innolab/tag-5');
     const a = t5.indexOf('<h2 id="debrief">');
     const f = t5.slice(a, t5.indexOf('</Folie>', a));
-    expect(f).toContain('<h2 id="debrief">Wie würdet ihr es testen?</h2>');
-    expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual([
-      'Worauf wettet ihr?', 'Wie würdet ihr es herausfinden?', 'Was würde euch umstimmen?', 'Das Mess-Ereignis von Slice 1:',
-    ]);
-    expect(f).toContain('E1 und E2 laufen in diesem Kurs nicht.');
-    expect(f).toContain('<MiroLink name="T4 · 3 · Annahmen der Idee">');
-    expect(t5).not.toMatch(/Lernkarte E1 habt ihr|Lernkarte vorlesen|Lernkarten zu Beginn vor|Test-Debrief/);
+    expect(f).toContain('<h2 id="debrief">Eine Experiment-Karte lesen</h2>');
+    expect(f).toContain(`<Karte label="Beispiel · Experiment-Karte E1 der Kaffeebar" text={\`${KAFFEEBAR_KARTE_E1}\`} />`);
+    expect(seite(EX)).toContain(`<Karte label="Beispiel · Experiment-Karte E1" text={\`${KAFFEEBAR_KARTE_E1}\`} />`);
+    expect(quellen['/innolab/tag-5']).not.toContain('E1 · A5 (wünschenswert)');
+    expect(t5).not.toMatch(/Wie würdet ihr es testen\?|Worauf wettet ihr\?|Lernkarte E1 habt ihr|Lernkarte vorlesen|Lernkarten zu Beginn vor|Test-Debrief/);
   });
 
   it('experiment#so-liefe-e1: fünf Schritte mit Kaffeebar, Lernkarte als Theorie; Karte E1 ohne Laufzeit', () => {

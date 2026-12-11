@@ -43,3 +43,23 @@ export const KAFFEEBAR_BAUM_TAG_4: Knoten = { t: KAFFEEBAR_BAUM.t, kinder: [
     { t: 'Kaffeewagen am Bahnsteig' },
   ] },
 ] };
+
+// Karte E1 der Kaffeebar und ihre Lernkarte, einmal für alle Seiten: experiment#karte-e1 und #lernkarte zeigen sie als Methode,
+// tag-5#debrief (Theorie zum Einstieg, seit 11.12.2026) und #debrief-danach lesen dieselbe Karte. Zeilen nach Blands Test Card
+// und Learning Card (S. 46, 55); Darstellung mit <Karte> (bild/Karte.astro).
+export const KAFFEEBAR_KARTE_E1 = `E1 · A5 (wünschenswert)
+Wir glauben, dass Pendler*innen, die beim Betreten der Halle die Schlange sehen, am Aufsteller bestellen, statt zum Automaten zu gehen.
+Um das zu prüfen, stellen wir an drei Morgen (7:15–7:45) einen Aufsteller mit QR-Code an die Hallentür. Die Seite verspricht „Im Gehen bestellen – bald“ und bittet, den eigenen Zug einzutragen – wer Bescheid will, auch eine E-Mail-Adresse. Bestellen geht noch nicht; das steht auf der Seite.
+Wir messen, wer bei Schlange zum Automaten geht (Strichliste) und wer am Aufsteller einen Zug einträgt.
+Wir haben recht, wenn von den ersten 30, die bei Schlange zum Automaten gehen oder einen Zug eintragen, mindestens 10 eintragen.
+Wir entscheiden vorher: ab 10 → Concierge · 5–9 → wiederholen, eine Sache ändern · unter 5 → Wartezeit-Anzeige
+Danach erfahren die Testpersonen: wann es losgeht, per E-Mail · Wir sammeln: den eingetragenen Zug, freiwillig eine E-Mail-Adresse
+Falls E1 scheitert: Wartezeit-Anzeige (A6) · Kaffeewagen („Am Bahnsteig gibt es keine Schlange“)`;
+
+export const KAFFEEBAR_LERNKARTE_E1 = `Lernkarte E1 · A5
+Wir glaubten, dass Pendler*innen, die beim Betreten der Halle die Schlange sehen, am Aufsteller bestellen, statt zum Automaten zu gehen.
+Wir haben beobachtet: 8 von 30 trugen einen Zug ein, 22 gingen zum Automaten (Schwelle: 10 von 30).
+Verlässlichkeit: mittel – echte Situation, aber ein kleiner Einsatz.
+Daraus lernen wir: Es gibt sie, aber weniger als gedacht; offen ist, ob es am Aufsteller an der Tür liegt oder an der Idee.
+Beleg: unklar → darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür; Schwelle bleibt 10 von 30. Spitzenreiter bleibt.
+Weicht ab von „Wir entscheiden vorher“? Nein – 8 liegt im Band 5–9: wiederholen, eine Sache ändern.`;
