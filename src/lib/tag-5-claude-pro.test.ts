@@ -204,6 +204,15 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     // Screenshots der Innolab-Vorlage: eine Liste REPO_BILDER für die Schritte im Handout und die Bilder im Beamer.
     expect(repo).toContain('<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em>');
     expect(repo).not.toContain('href="https://github.com/markesdo/ndu-projekt"');
+    // Seit 11.12.2026 feste Repo-Namen je Produkt statt „klein, mit Bindestrich“: als Kopier-Chips im Schritt 3, der im
+    // Beamer und im Handout steht (weder nur-beamer noch nur-handout).
+    const schritt3 = repo.slice(repo.indexOf('<ol class="gross" start="3">'), repo.indexOf('</ol>', repo.indexOf('<ol class="gross" start="3">')));
+    expect([...schritt3.matchAll(/<li>(Produkt \d): <code data-kopieren>([^<]+)<\/code><\/li>/g)].map((m) => `${m[1]} ${m[2]}`)).toStrictEqual([
+      'Produkt 1 grundriss-einrichtung', 'Produkt 2 leihdir', 'Produkt 3 outfit-schrank',
+    ]);
+    expect(schritt3).not.toMatch(/nur-(beamer|handout)/);
+    expect(seite(T5)).not.toContain('klein, mit Bindestrich');
+    expect(repo).toContain('<p><strong>Warum feste Namen:</strong> Markus erkennt euer Repo sofort');
     expect(repo).toContain('<Schritte id="innolab-repo" nummer="3" steps={REPO_BILDER} />');
     const bilder = liste('REPO_BILDER');
     expect([...bilder.matchAll(/bild\('([^']+)'\)/g)].map((m) => m[1])).toStrictEqual(['innolab/repo-1-template', 'innolab/repo-2-menue', 'innolab/repo-3-formular']);
