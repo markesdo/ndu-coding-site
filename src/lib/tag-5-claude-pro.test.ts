@@ -174,7 +174,9 @@ describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)
     expect(check).toContain('„Akzeptanzkriterien aus docs/BACKLOG.md sind die Definition of Done“ wird „Die Akzeptanzkriterien des Issues – aus docs/BACKLOG.md oder aus Linear (siehe docs/LINEAR.md) – sind die Definition of Done“');
     expect(check).toContain('„Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt und docs/LINEAR.md grün sind');
     expect(check).toContain('Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf');
-    expect(check).not.toMatch(/git push|push/);
+    // Dozent: der Commit geht gleich zu GitHub; scheitert der Push, hängt der Check bei GitHub.
+    expect(check).toContain('committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“.');
+    expect(l).toContain('Danach committet es nur diese Dateien und pusht sie zu GitHub.');
     expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
     expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet');
     // Keine Projekt-Adressen auf der öffentlichen Seite – die Slugs enthalten Produktnamen.
