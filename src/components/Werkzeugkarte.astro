@@ -148,7 +148,7 @@ const meta = {
     const kopfMac = karte.querySelector<HTMLElement>('.wk-kopf.wk-mac')!;
     const kopfNetz = karte.querySelector<HTMLElement>('.wk-kopf.wk-netz')!;
     const knoten = new Map([...karte.querySelectorAll<HTMLElement>('.wk-knoten')].map((k) => [k.dataset.id!, k]));
-    const ebenenKnoepfe = [...karte.querySelectorAll<HTMLButtonElement>('.wk-ebene')];
+    const ebenenKnoepfe = [...karte.querySelectorAll<HTMLButtonElement>('button.wk-ebene')];
     let auswahl = '';
     // Hat jemand eine Ebene selbst gewählt, schaltet das Antippen nicht mehr um.
     let bewusst = false;
