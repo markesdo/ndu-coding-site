@@ -280,12 +280,12 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
     expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);
   });
 
-  // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer um 11:35 hat Technik und Datenbank.
+  // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer (seit 11.12. nachts um 11:20) hat Technik und Datenbank.
   it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Datenbank, Design, Sprint-Ziel, Bauen, dann der Abschluss', () => {
     // route folgt nur Pfaden mit Seite; das letzte weiter="#abschluss" (Anker auf derselben Seite, kein Folie) prüft die Zeile danach.
-    const weg = route('/innolab/methoden/akzeptanzkriterien#uebertrag', 60);
+    const weg = route('/innolab/methoden/akzeptanzkriterien#vorgehen', 60);
     expect(weg.slice(0, -1)).toStrictEqual([
-      '/innolab/methoden/akzeptanzkriterien#uebertrag', '/innolab/tag-5#technik', '/innolab/tag-5#datenbank',
+      '/innolab/methoden/akzeptanzkriterien#vorgehen', '/innolab/tag-5#technik', '/innolab/tag-5#datenbank',
       '/innolab/tag-5#design-system', '/innolab/tag-5#design-screen', '/innolab/tag-5#sprint', '/innolab/tag-5#bauen-skizzen',
     ]);
     expect(folienMit('/innolab/tag-5').at(-1)).toStrictEqual({ id: 'bauen-skizzen', weiter: '#abschluss', zurueck: undefined, ende: false });
@@ -293,7 +293,7 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
   });
 
   it('← am Anfang von tag-5#technik führt zur letzten Folie der Akzeptanzkriterien, ← am Anfang des Backlogs zur DoD', () => {
-    expect(zurueckVon('/innolab/tag-5', 'technik')).toBe('/innolab/methoden/akzeptanzkriterien#uebertrag');
+    expect(zurueckVon('/innolab/tag-5', 'technik')).toBe('/innolab/methoden/akzeptanzkriterien#vorgehen');
     // Gegenprobe: Ohne zurueck wäre es die Folie davor auf tag-5, die DoD.
     const fs = folienMit('/innolab/tag-5');
     expect(fs[fs.findIndex((f) => f.id === 'technik') - 1].id).toBe('dod');

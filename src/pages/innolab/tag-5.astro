@@ -233,8 +233,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <Block time="10:10–10:15" type="uebung" title="Definition of Done" href="#dod">Drei feste Zeilen, für jedes Issue gleich.</Block>
     <Block time="10:15–10:25" type="pause" title="Pause" />
     <Block time="10:25–11:00" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Claude schlägt Issues und Reihenfolge aus Slice 1 vor, ihr entscheidet und prüft sie in Linear.</Block>
-    <Block time="11:00–11:35" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Normalfall in Stichworten, „Was wäre, wenn?“ zu zweit, Claude schreibt die Kriterien ins Issue.</Block>
-    <Block time="11:35–12:15" type="uebung" title="Technik und Datenbank" href="#technik">Technik-Entscheidung und das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
+    <Block time="11:00–11:20" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Claude schreibt die Kriterien, ihr prüft jedes in der Vorschau – erst nach eurem Okay kommen sie ins Issue.</Block>
+    <Block time="11:20–12:15" type="uebung" title="Technik und Datenbank" href="#technik">Technik-Entscheidung und das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
     <Block time="12:15–13:15" type="pause" title="Mittagspause" />
     <Block time="13:15–14:25" type="uebung" title="Design" href="#design-system">Ab jetzt mit Opus: Design-System in Claude Design, dann der Weg bis zum Höhepunkt als klickbarer Entwurf.</Block>
     <Block time="14:25–14:30" type="uebung" title="Sprint-Ziel" href="#sprint">Ein Satz in Linear: was bis Tag 6 jemand am Handy kann.</Block>
@@ -268,7 +268,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <h2 id="methoden">Die Methoden von heute</h2>
   <ul>
     <li><a href="/innolab/methoden/backlog">Backlog aus Issues</a> – drei Cs, INVEST, Reihenfolge nach Outcome und Risiko</li>
-    <li><a href="/innolab/methoden/akzeptanzkriterien">Akzeptanzkriterien</a> – zwei Fragen, Gegeben/Wenn/Dann mit echten Werten, „Was wäre, wenn?“</li>
+    <li><a href="/innolab/methoden/akzeptanzkriterien">Akzeptanzkriterien</a> – zwei Fragen, Gegeben/Wenn/Dann mit echten Werten, Claude schlägt „Was wäre, wenn“ vor, ihr prüft</li>
     <li><a href="/innolab/methoden/sprint">Sprint</a> – Issue als Spezifikation, Sprint-Ziel, Daily, Review, Retro</li>
     <li><a href="/innolab/methoden/scrum#dod">Definition of Done</a> – aus „Scrum im Team“, angepasst an heute</li>
     <li><a href="/innolab/methoden/schneiden">Schneiden statt Schätzen</a> – heute nicht als eigener Block: Den Plan-Check macht Claude bei jedem Issue, bevor es baut</li>
@@ -318,7 +318,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
 
   {/* 09:25–10:10 Einrichten: Claude Pro (10) → Was macht was (5, Werkzeugkarte) → Repo aus ndu-innolab-projekt (15 für #repo, #repo-oeffnen, #repo-einladen,
       #claude-starten) → App lokal und auf Vercel durch Claude (5) → Linear mit Start-Check (10). Fertig: localhost und ….vercel.app im eigenen Browser (Handy optional), „Alles grün“. Technik und
-      Datenbank kommen im Puffer um 11:35. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
+      Datenbank kommen im Puffer um 11:20. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
   <Folie>
     <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen</h2>
     <p class="folie-satz">Alle zugleich – ab heute braucht ihr Claude Code, und dafür Pro.</p>
@@ -343,7 +343,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
 
   {/* Werkzeugkarte, Innolab-Variante (werkzeuge.ts, INNOLAB): bevor ihr GitHub, Vercel, Linear, Supabase und Claude Design
       einrichtet, einmal sehen, wie sie zusammenhängen. Beamer: drei Schritte ohne Klick in die Karte – die Werkzeuge, dann
-      „Weg des Codes“, dann „Claude redet mit“. 5 min aus dem Einrichten (#repo: 15 statt 20; Überlauf fängt der Puffer um 11:35). */}
+      „Weg des Codes“, dann „Claude redet mit“. 5 min aus dem Einrichten (#repo: 15 statt 20; Überlauf fängt der Puffer um 11:20). */}
   <Folie>
     <h2 id="was-macht-was">Was macht was</h2>
     <p class="folie-satz">Ihr arbeitet nur in VS Code mit Claude – Claude redet mit allen anderen.</p>
@@ -493,9 +493,9 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 11:35–12:15 Puffer (seit 11.12.2026 spät 40 statt 25 min, aus dem Backlog): Technik-Entscheidung → Datenbank (Vercel ist seit 11.12. abends Teil des Einrichtens). Von akzeptanzkriterien (FooterNav next) hierher; ←
+  {/* 11:20–12:15 Puffer (seit 11.12.2026 spät 40 statt 25 min, aus dem Backlog; seit 11.12. nachts 55 min, 15 aus den Akzeptanzkriterien): Technik-Entscheidung → Datenbank (Vercel ist seit 11.12. abends Teil des Einrichtens). Von akzeptanzkriterien (FooterNav next) hierher; ←
       führt zurück zur letzten Folie dort. Wer im Einrichten hängt, holt es jetzt nach. */}
-  <Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">
+  <Folie zurueck="/innolab/methoden/akzeptanzkriterien#vorgehen">
     <h2 id="technik">Technik-Entscheidung: was euer Produkt zusätzlich braucht</h2>
     <p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>
     <ol class="gross">
