@@ -624,7 +624,8 @@ describe('methoden', () => {
     // Die Experiment-Karte beginnt direkt nach dem Geschäftsmodell um 11:00.
     expect(bloecke(4).find((x) => x.titel === 'Experiment-Karte')).toMatchObject({ von: 11 * 60, bis: 11 * 60 + 40 });
     expect(bloecke(4).some((x) => /claude/i.test(x.titel + x.href))).toBe(false);
-    expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 10 * 60 + 10 });
+    // Seit 11.12.2026 spät beginnt Tag 5 mit dem Einrichten (die Theorie zur Karte E1 steht nur im Handout).
+    expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 15, bis: 10 * 60 + 10 });
     // Umbau Tag 5 (12.12.2026): Backlog und Akzeptanzkriterien dauern so lange wie ihre Blöcke im Ablauf von Tag 5, und die
     // Übung auf der Folie „So geht ihr vor“ (Minuten im Titel; seit 11.12.2026 spät ohne Uhren je Schritt) passt in den Block.
     for (const [slug, block, uebung] of [['backlog', 35, 28], ['akzeptanzkriterien', 20, 10]] as const) {

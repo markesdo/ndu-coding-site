@@ -58,8 +58,6 @@ describe('Begleiter Tag 4: Vorsicht-Hinweise', () => {
       'methoden/scrum#foliensatz | Vorsicht beim Erzählen: „3-5-3“ (Foliensatz 42) ist eine Mer',
       'methoden/scrum#foliensatz | Nicht behaupten: Royce habe den Wasserfall empfohlen (Folien',
       'methoden/scrum#abweichungen | Vorsicht beim Erzählen: Eine Woche ist nach dem Guide erlaub',
-      'tag-5#debrief | Vorsicht beim Erzählen: Die drei Bänder mit der Grenze bei e',
-      'tag-5#debrief-danach | Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tat',
     ]);
   });
 
@@ -225,7 +223,6 @@ describe('Review #487: Wortlaut und Etiketten', () => {
     ['methoden/story-map', ['schritt-schneiden']],
     ['methoden/usage-story', ['nahe-am-ende']],
     ['methoden/scrum', ['foliensatz', 'abweichungen']],
-    ['tag-5', ['debrief']],
   ];
   it('kein „Kursregel“ in kern und fragen der berührten Folien', () => {
     const treffer = BERUEHRT.flatMap(([s, ids]) => ids.flatMap((id) => {
@@ -248,11 +245,13 @@ describe('Review #487: Wortlaut und Etiketten', () => {
   });
   // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte als Übung: Der Hinweis zu Blands vier Fragen (S. 52) steht
   // seit 11.12.2026 auf #debrief-danach („Zählen, nicht überreden“); #debrief warnt vor den Bändern als Setzung des Kurses.
-  it('tag-5#debrief-danach: der Hinweis gilt Blands vier Fragen; #debrief: Bänder sind eine Setzung des Kurses; seit 11.12. abends ohne Brücke', () => {
-    const t = (wo: string) => hinweise().filter((h) => h.wo === wo).map((h) => h.text).join(' ');
-    expect(t('tag-5#debrief-danach')).toContain('zu einer Stufe rechnet er sie nicht zusammen');
-    expect(t('tag-5#debrief')).toContain('sind eine Setzung des Kurses; Bland bindet „Unclear Insight“ nicht an Zahlen');
-    expect(t('tag-5#debrief')).not.toMatch(/Lernkarte/);
+  // Seit 11.12.2026 spät stehen #debrief und #debrief-danach nur im Handout, ohne Begleiter-Notiz: Die Setzung der Bänder und
+  // Blands vier Fragen stehen dort im Text.
+  it('tag-5#debrief und #debrief-danach (nur Handout): Bänder als Setzung des Kurses, Blands vier Fragen', () => {
+    const t5 = seite('/innolab/tag-5');
+    expect(NOTIZEN['/innolab/tag-5'].debrief).toBeUndefined();
+    expect(t5).toContain('<strong>Die drei Bänder</strong> sind eine Setzung des Kurses');
+    expect(t5).toContain('Bland misst die Stärke eines Belegs an vier Fragen');
   });
   it('Concierge der Kaffeebar: „ein paar Morgen“, wie auf der Folie', () => {
     const n = NOTIZEN['/innolab/methoden/experiment']['test-arten'];

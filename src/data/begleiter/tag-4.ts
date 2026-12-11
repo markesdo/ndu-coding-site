@@ -181,12 +181,12 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
   hausaufgabe: {
     live: [
       'Reihenfolge: Origin Story, Karte E1 fertig; Tests freiwillig.',
-      'E1 läuft nicht – an Tag 5 besprechen, was die Karte gezeigt hätte.',
+      'E1 läuft nicht – Theorie. Tag 5 baut Slice 1.',
       'Bis Tag 5: Claude Code installieren; Pro erst an Tag 5.',
       'Alles auf Miro oder in der Werkstatt – keine Dateien schreiben.',
       'Fragen: Steht bei allen „Wir entscheiden vorher“ auf der Karte E1?',
     ],
-    ueberleitung: 'Tag 5 beginnt mit einem Gespräch über eure Karte E1: Wie würdet ihr es testen?',
+    ueberleitung: 'Tag 5 beginnt mit dem Einrichten von Claude Code – dann wird Slice 1 gebaut.',
   },
 
   // Letzte Folie des Tages: → bleibt stehen (Folie ende).

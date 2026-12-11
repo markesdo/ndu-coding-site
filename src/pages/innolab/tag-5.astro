@@ -74,7 +74,7 @@ Dann warte auf meine Entscheidung. Danach schreibst du je Entscheidung einen Ein
 
 // Weg A (Entscheidung Markus 11.12.2026): Farben und Schrift stehen schon in Figma – Claude Code liest Figma direkt über den
 // Figma-MCP (Plugin plugin:figma:figma, installiert vom Setup-Skript), ohne Claude Design. Education-Konto = Professional-Plan,
-// 200 Abrufe am Tag über den MCP; darum prüft Claude zuerst Konto, Plan und Seat.
+// 200 Abrufe am Tag über den MCP. Nur im Handout: wenn der Figma-MCP ablehnt, prüft Claude Konto, Plan und Seat.
 const FIGMA_CHECK = `Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.`;
 
 const BRANDING = `Entwickle für unsere App ein Branding in einer Richtung. Ausgangspunkt: [Produkt in einem Satz, für wen, und welches Gefühl es am Höhepunkt auslösen soll]. Der Name der App bleibt. Was es von der Marke schon gibt – Logo, Farben, Bilder –, habe ich hochgeladen; das bleibt erkennbar.
@@ -85,58 +85,27 @@ Die Richtung bekommt:
 – eine Farbpalette mit Haupt-, Akzent- und Statusfarben; Text mit mindestens 4,5:1 Kontrast
 – eine Schriftpaarung aus frei nutzbaren Schriften (Google Fonts)
 – den Ton der Texte, gezeigt an drei Beispielen: ein Button, eine leere Liste, eine Fehlermeldung
-– den wichtigsten Screen unserer App im neuen Look, auf dem Handy (375 px)
+– den Höhepunkt-Screen unserer App (aus der Usage Story von Tag 4) im neuen Look, auf dem Handy (375 px) – nur diesen einen Screen
 
 Bau unser Design-System danach – mit Farben nach Zweck, allen Zuständen jeder Komponente, sichtbarem Tastatur-Fokus und Tippflächen von mindestens 44 px.`;
 
-const DESIGN_SCREEN = `Entwirf mit unserem Design-System den Weg durch Slice 1 meiner App bis zum Höhepunkt – fürs Handy (375 px).
+// Ein Prompt für beide Wege (Markus 11.12.2026, vereinfacht): Link zum Look und ein Bild des Papier-Prototyps. Claude zeigt
+// das Issue „Design-Tokens übernehmen“, die Tokens und je Issue mit Screen das Blatt aus dem Prototyp; nach dem Okay legt es
+// das Issue an, setzt es an den Anfang der Reihenfolge und hängt „Skizze:“ und „Entwurf:“ an. Gebaut wird mit /ndu-issue.
+const DESIGN_UEBERNEHMEN = `Übernimm mein Design: [Link]
+Unter dieser Nachricht: ein Bild meines Papier-Prototyps von Miro.
 
-Unter dieser Nachricht: meine Usage Story, Backbone und Slice 1 meiner Story Map und die korrigierten Blätter meines Papier-Prototyps (die cyan markierten Stellen). Daraus kommen die Screens und ihre Reihenfolge; der Look kommt nur aus dem Design-System.
+Lies den Link – Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug. Statt eines Links können auch CSS-Variablen hier stehen. Kannst du den Link nicht lesen, sag es und warte.
 
-Das Issue mit dem Höhepunkt, aus Linear:
-[Titel, Ziel und Akzeptanzkriterien hier einfügen]
+Zeig mir dann, ohne etwas zu ändern:
+1. das neue Issue „Design-Tokens übernehmen“ für mein Linear-Projekt (Zeile „Issues: Linear ·“ in docs/BACKLOG.md). Ziel: Farben, Schriften, Abstände und Radien aus dem Design stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx. Nicht im Umfang: neue Screens, dunkler Modus. Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design. Kein Farbwert steht direkt in einer Komponente. Letzte Zeile: „Entwurf:“ mit dem Link.
+2. die Tokens als Tabelle: Name → Wert.
+3. eine Tabelle meiner Issues mit eigenem Screen: Issue → Blatt aus dem Prototyp, in einem Satz, was darauf steht und wohin die Knöpfe führen. Hat Figma je Screen einen Frame, dazu den Link zum Frame.
 
-Fehlt dir etwas Wichtiges, stell mir zuerst höchstens drei Fragen.
-Verwende nur Farben, Schriften, Abstände und Komponenten aus dem Design-System. Fehlt dir eine Komponente, markier sie im Entwurf als neu, statt still eine zu erfinden.
-Nimm echte, glaubwürdige Inhalte auf Deutsch statt Platzhaltertext.
-Mach den Weg bis zum Höhepunkt als Prototyp durchklickbar.
-Zeig für den Höhepunkt-Screen zusätzlich: keine Daten, Laden, Fehler.
-Schreib am Ende auf, was du angenommen hast, weil Story und Issue es nicht sagen.`;
+Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. In jedes Issue aus der Tabelle hängst du ans Ende die Zeilen „Skizze:“ und „Entwurf:“; den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
 
-const TOKENS_ISSUE = `Leg in meinem Linear-Projekt (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) ein Issue an:
-
-Titel: Design-Tokens übernehmen
-Ziel: Die App sieht aus wie mein Entwurf in Claude Design – Farben, Schriften, Abstände und Radien stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx.
-Kontext: Entwurf in Claude Design: [privater Link]
-Nicht im Umfang: neue Screens, dunkler Modus.
-Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Entwurf. Kein Farbwert steht direkt in einer Komponente.
-Fertig, wenn: die Vorschau die Startseite im neuen Look zeigt.
-
-Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang; den Rest der Beschreibung lässt du stehen. Zeig mir das Issue und die neue Zeile zuerst und warte auf mein Okay.`;
-
-// Weg A: dasselbe Issue, nur Ziel und Kontext nennen Figma (zwei Zeilen anders als TOKENS_ISSUE).
-const TOKENS_ISSUE_FIGMA = `Leg in meinem Linear-Projekt (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) ein Issue an:
-
-Titel: Design-Tokens übernehmen
-Ziel: Die App sieht aus wie mein Entwurf in Figma – Farben, Schriften, Abstände und Radien stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx.
-Kontext: Entwurf in Figma: [Link zum Frame]. Lies Variablen und Styles über den Figma-MCP; gibt es keine, lies Farben, Schriften, Abstände und Radien aus dem Frame und zeig mir die Zuordnung zu den Tokens als Tabelle, bevor du etwas änderst. Desktop-Frames überträgst du aufs Handy (375 px).
-Nicht im Umfang: neue Screens, dunkler Modus.
-Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Entwurf. Kein Farbwert steht direkt in einer Komponente.
-Fertig, wenn: die Vorschau die Startseite im neuen Look zeigt.
-
-Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang; den Rest der Beschreibung lässt du stehen. Zeig mir das Issue und die neue Zeile zuerst und warte auf mein Okay.`;
-
-// Ein Prompt nach dem Design-Schritt (Markus 11.12.2026): Claude schreibt den Link zum Entwurf als Zeile „Entwurf:“ in jedes
-// Issue mit eigenem Screen; /ndu-issue der Vorlage (78ca976) liest diese Zeile zuerst. Ihr tippt danach nur /ndu-issue INN-n.
-const ENTWUERFE_VERLINKEN = `Verlinke meine Entwürfe in meinen Linear-Issues. Mein Link: [Link]
-
-Ist es ein Figma-Link: Lies über den Figma-MCP (get_metadata) die Frames dieser Seite und bau je Frame den Link https://www.figma.com/design/<fileKey>/…?node-id=<id> (in der id „-“ statt „:“). Ist es ein privater Link aus Claude Design: Lies den Entwurf mit deinem Artifact-Werkzeug; jedes Issue bekommt denselben Link.
-
-Lies über den Linear-MCP die Issues in meinem Projekt (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) und zeig mir eine Tabelle: Frame oder Screen → Issue. Nur Issues mit eigenem Screen bekommen einen Link. Dann warte auf mein Okay.
-
-Nach meinem Okay hängst du in jedem dieser Issues ans Ende der Beschreibung die Zeile „Entwurf:“ mit seinem Link; den Rest der Beschreibung lässt du stehen. Steht dort schon eine Zeile „Entwurf:“, ersetzt du nur sie. In Figma änderst du nichts.`;
-
-const SPRINT_ZIEL = `Schreib in die Beschreibung meines Linear-Projekts (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) die Zeile „Sprint-Ziel (bis Tag 6): [mein Satz]“. Steht dort schon eine Zeile, die mit „Sprint-Ziel“ beginnt, ersetzt du sie; den Rest der Beschreibung lässt du stehen. Zeig mir die neue Beschreibung zuerst und warte auf mein Okay.`;
+// Weg B, wenn Claude Code den privaten Link nicht lesen kann: die Werte direkt aus Claude Design holen.
+const CSS_VARIABLEN = `Gib mir Farben, Schriften, Abstände und Radien als CSS-Variablen in einem Codeblock.`;
 
 // „Use this template“ mit der Innolab-Vorlage (Screenshots 11.12.2026, 1456 × 832, dunkles GitHub wie im Coding-Kurs).
 // Eine Quelle für beides: die Schritte im Handout (#innolab-repo) und die Bilder, die im Beamer auf #repo nacheinander erscheinen.
@@ -226,18 +195,13 @@ const FIGMA_BILDER = [
   { img: bild('tag2/mcp-9-verbunden'), alt: 'Claude meldet „Authentication successful. Connected to supabase.“', text: 'Zurück in Claude Code: „Authentication successful“. Im Bild Supabase – bei euch <em>plugin:figma:figma</em>. Dann der Prompt „Figma-Konto prüfen“.', marks: [{ x: 398, y: 688, w: 395, h: 18 }] },
 ];
 
-// Claude Design (#design-system und #design-screen): Bilder aus tag-3#uebung-9 (System „Leihbar“, Issue „Meine Gegenstände“).
-// Ohne cd-2-repo (nur bei Sync from GitHub), cd-6/cd-7 (Prototyp abspielen) und cd-8 (Eigenschaften-Feld): Link auf Übung 9d reicht.
+// Claude Design (#design-system, Weg B): Bilder aus tag-3#uebung-9 (System „Leihbar“, Issue „Meine Gegenstände“).
+// Ohne cd-2-repo (nur bei Sync from GitHub) und ohne die Bilder eines eigenen Entwurfs (cd-4 bis cd-9): Das Design-System zeigt
+// den Höhepunkt-Screen schon; cd-10 (Share → Copy private link) gilt fürs System genauso.
 const DESIGN_SYSTEM_BILDER = [
   { img: bild('tag3/cd-1-system'), alt: 'Claude mit neuem Design-System: Auswahl „Sync from GitHub“, „Build from connectors“, „Upload brand files“', text: 'Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann die Kachel <em>Design System</em>. Claude fragt, woraus es entstehen soll. Gibt es schon Logo oder Bilder, <em>Upload brand files</em> (2); sonst <em>Sync from GitHub</em> (1) mit der Adresse eures neuen Repos. Dann der Prompt „Branding“.', kurz: 'Weg B: Marke hochladen (2) oder <em>Sync from GitHub</em> (1)', marks: [{ x: 316, y: 316, w: 377, h: 84, n: 1 }, { x: 316, y: 508, w: 377, h: 84, n: 2 }], beamer: { x: 300, y: 90, w: 410, h: 520 } },
   { img: bild('tag3/cd-3-ergebnis'), alt: 'Fertiges Design-System: links die Zusammenfassung, rechts das Markenbuch mit Logo und Farben', text: 'Fertig, wenn links die Zusammenfassung steht (1) und rechts das Markenbuch. Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt. Passen Farben, Schrift und Buttons zu eurem Produkt? Was nicht passt, schreibt ihr in den Chat.', kurz: 'Prüfen: links die Zusammenfassung – im Bild Leihbar, bei euch euer Produkt', marks: [{ x: 316, y: 300, w: 377, h: 350, n: 1 }], beamer: { x: 300, y: 280, w: 410, h: 390 } },
-];
-
-const DESIGN_SCREEN_BILDER = [
-  { img: bild('tag3/cd-4-prompt'), alt: 'Neues Design in Claude: Auftrag im Eingabefeld, darunter „Claude Design“ und das gewählte Design-System', text: 'Links <em>Design</em>, dann die Kachel <em>Design</em> → <em>Start with a prompt</em>. Unter dem Eingabefeld euer Design-System wählen (1) – im Bild „Leihbar“, bei euch eures; sonst entwirft Claude mit einer eigenen Optik. Prompt „Weg bis zum Höhepunkt“ einfügen, die Bilder von Miro hineinziehen, abschicken (2).', kurz: 'Unter dem Feld <strong>euer System</strong> wählen (1), abschicken (2)', marks: [{ x: 812, y: 611, w: 74, h: 26, n: 1 }, { x: 1170, y: 563, w: 36, h: 36, n: 2 }], beamer: { x: 690, y: 330, w: 550, h: 330 } },
-  { img: bild('tag3/cd-5-canvas'), alt: 'Arbeitsfläche mit den Screens nebeneinander; links Claudes Annahmen unter „Was ich angenommen habe“', text: 'Fertig: Rechts liegen die Screens nebeneinander. Links schreibt Claude, was es angenommen hat (1) – das sind die Stellen, die eure Story und euer Issue offenlassen. Lest sie genau.', kurz: 'Links: <strong>was Claude angenommen hat</strong> – lesen', marks: [{ x: 316, y: 155, w: 377, h: 340, n: 1 }], beamer: { x: 300, y: 140, w: 410, h: 420 } },
-  { img: bild('tag3/cd-9-kommentar'), alt: 'Kommentar an einem Button auf der Arbeitsfläche, mit „@Claude“ und „Send to Claude“', text: 'Ändern per Kommentar: oben rechts die Sprechblase (1), an die Stelle klicken, die sich ändern soll, den Wunsch schreiben, <em>Send to Claude</em> (2). Keinen neuen Entwurf.', kurz: 'Ändern: Kommentar, <em>Send to Claude</em>', marks: [{ x: 1324, y: 8, w: 30, h: 32, n: 1 }, { x: 1112, y: 407, w: 300, h: 123, n: 2 }], beamer: { x: 960, y: 0, w: 500, h: 545 } },
-  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2). Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in die Prompts „Issue Design-Tokens“ und „Entwürfe verlinken“.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
+  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Passt das System: oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2). Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in den Prompt „Design übernehmen“. Im Bild ein Entwurf aus Leihbar.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
 ];
 
 // Tag 5 (Entscheidung Markus 12.12.2026): Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen. Claude schaltet die
@@ -249,24 +213,23 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
 <Layout title="Tag 5 · Backlog & Sprint">
   <span class="eyebrow">Innolab · Tag 5 · Samstag, 12. Dezember 2026 · 09:15–17:00 · online in Teams</span>
   <h1>Tag 5 · Backlog & Sprint</h1>
-  <p class="lead">Heute wird aus eurem Papier-Prototyp ein echtes Produkt: Ihr richtet Repo, Claude Code und Linear ein, schreibt eure Issues mit Akzeptanzkriterien, entwerft am Nachmittag das Design in Figma oder Claude Design und baut das erste Issue bis zur Vorschau im Browser. Jede*r arbeitet am eigenen Produkt.</p>
+  <p class="lead">Heute wird aus eurem Papier-Prototyp ein echtes Produkt: Ihr richtet Repo, Claude Code und Linear ein, schreibt eure Issues mit Akzeptanzkriterien, übernehmt am Nachmittag euren Look aus Figma oder Claude Design und baut das erste Issue bis zur Vorschau im Browser. Jede*r arbeitet am eigenen Produkt.</p>
   <p>Heute seid ihr online in einer Teams-Besprechung; den Link findet ihr in Teams.</p>
   <Orientierung seite="innolab/tag-5" />
 
   <h2 id="ablauf">Ablauf</h2>
   <div class="schedule" data-kurstag="2026-12-12">
-    <Block time="09:15–09:25" type="plenum" title="Eine Experiment-Karte lesen" href="#debrief">Theorie an der Karte E1 der Kaffeebar: vier Zeilen, eine Schwelle – und was nach dem Zählen käme.</Block>
-    <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, was welches Werkzeug tut, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
+    <Block time="09:15–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, was welches Werkzeug tut, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
     <Block time="10:10–10:15" type="uebung" title="Definition of Done" href="#dod">Drei feste Zeilen, für jedes Issue gleich.</Block>
     <Block time="10:15–10:25" type="pause" title="Pause" />
     <Block time="10:25–11:00" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Claude schlägt Issues und Reihenfolge aus Slice 1 vor, ihr entscheidet und prüft sie in Linear.</Block>
     <Block time="11:00–11:20" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Claude schreibt die Kriterien, ihr prüft jedes in der Vorschau – erst nach eurem Okay kommen sie ins Issue.</Block>
     <Block time="11:20–12:15" type="uebung" title="Technik und Datenbank" href="#technik">Technik-Entscheidung und das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
     <Block time="12:15–13:15" type="pause" title="Mittagspause" />
-    <Block time="13:15–14:25" type="uebung" title="Design" href="#design-system">Ab jetzt mit Opus: euer Look aus Figma oder neu in Claude Design, dann der Weg bis zum Höhepunkt als Entwurf.</Block>
-    <Block time="14:25–14:30" type="uebung" title="Sprint-Ziel" href="#sprint">Ein Satz in Linear: was bis Tag 6 jemand am Handy kann.</Block>
+    <Block time="13:15–13:50" type="uebung" title="Design" href="#design-system">Ab jetzt mit Opus: euer Look aus Figma oder Claude Design – Claude Code legt daraus das erste Issue an.</Block>
+    <Block time="13:50–14:30" type="uebung" title="Bauen" href="#bauen-skizzen">Das erste Issue „Design-Tokens übernehmen“ einmal durch den Takt: Plan, Bau bis zur Vorschau, Prüfen in der Vorschau, Merge.</Block>
     <Block time="14:30–14:40" type="pause" title="Pause" />
-    <Block time="14:40–15:35" type="uebung" title="Bauen" href="#bauen-skizzen">Ein Issue aus Linear umsetzen: Plan, Bau bis zur Vorschau, Prüfen in der Vorschau, Merge.</Block>
+    <Block time="14:40–15:35" type="uebung" title="Bauen" href="#bauen">Das Issue mit eurem Höhepunkt, gleicher Takt.</Block>
     <Block time="15:35–15:45" type="pause" title="Pause" />
     <Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Nächstes Issue, gleicher Ablauf.</Block>
     <Block time="16:45–17:00" type="plenum" title="Abschluss" href="#abschluss">Der Sprint läuft – bis Tag 6.</Block>
@@ -284,7 +247,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     '<strong>Linear:</strong> Der <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> zeigt links das Team „Innolab“ und euer Projekt „Produkt n · …“.',
     '<strong>Start-Check:</strong> Claude meldet „Alles grün“ – diese Zeile sagt ihr laut.',
     '<strong>Cheat Sheet:</strong> Das <a href="/innolab/cheatsheet">Cheat Sheet</a> fürs Bauen ist in einem zweiten Fenster offen.',
-    '<strong>Figma:</strong> Habt ihr Screens in Figma, ist die Datei mit Markus geteilt (Leserechte).',
+    '<strong>Figma:</strong> Steht euer Look in Figma (Farben und Schrift), ist die Datei mit Markus geteilt (Leserechte).',
     '<strong>Bis zur Mittagspause, wenn Slice 1 etwas speichert:</strong> Auf supabase.com gibt es ein neues Projekt für euer Produkt (sind beide alten aus dem Oktober aktiv, eins pausieren, nicht löschen).',
   ]} />
 
@@ -302,21 +265,23 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   </ul>
 
   <hr />
-  {/* 09:15: Reine Theorie, zwei Folien (Markus 11.12.): Die Studierenden haben keine eigene Karte E1 geschrieben, getestet wird
+  {/* Seit 11.12.2026 spät nur im Handout, keine Folie (Markus): Tag 4 hat die Karte schon behandelt (experiment#karte,
+      #vorher-entscheiden, #karte-e1, #lernkarte), und E1 läuft nicht. Der Tag beginnt um 09:15 mit dem Einrichten.
+      Vorher: Reine Theorie, zwei Folien (Markus 11.12.): Die Studierenden haben keine eigene Karte E1 geschrieben, getestet wird
       nicht. Erst die Karte E1 der Kaffeebar lesen (#debrief), dann, was nach dem Zählen käme (#debrief-danach). Seit 11.12.2026
       abends ohne Messung im Produkt (Markus: den Ablauf für die Studierenden so einfach wie möglich); ein Satz blickt voraus. Kein Timer, kein Miro. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter
       darauf zeigen. Karte und Lernkarte kommen aus innolab-beispiel.ts, wie auf experiment#karte-e1 und #lernkarte. */}
-  <Folie>
+  <div class="nur-handout">
     <h2 id="debrief">Eine Experiment-Karte lesen</h2>
     <p class="folie-satz">Vier Zeilen, eine Schwelle – am Beispiel der Kaffeebar.</p>
     <BildText>
       <Karte label="Beispiel · Experiment-Karte E1 der Kaffeebar" text={KAFFEEBAR_KARTE_E1} />
       <ul class="karte-lesen">
-        <li data-schritt><strong>Wir glauben, dass …</strong> – genau eine Annahme.<span class="bsp">A5: bei Schlange Aufsteller statt Automat</span></li>
-        <li data-schritt><strong>Um das zu prüfen …</strong> – wer, wo, was, so genau, dass es jemand wiederholen kann.<span class="bsp">Aufsteller an der Hallentür, drei Morgen</span></li>
-        <li data-schritt><strong>Wir messen …</strong> – eine Handlung, keine Meinung.<span class="bsp">Einträge am Aufsteller und Strichliste am Automaten</span></li>
-        <li data-schritt><strong>Wir haben recht, wenn …</strong> – die Schwelle als Zahl.<span class="bsp">10 von 30</span></li>
-        <li data-schritt class="vorher"><strong>Wir entscheiden vorher</strong> – zu jedem Ergebnis die Handlung:
+        <li><strong>Wir glauben, dass …</strong> – genau eine Annahme.<span class="bsp">A5: bei Schlange Aufsteller statt Automat</span></li>
+        <li><strong>Um das zu prüfen …</strong> – wer, wo, was, so genau, dass es jemand wiederholen kann.<span class="bsp">Aufsteller an der Hallentür, drei Morgen</span></li>
+        <li><strong>Wir messen …</strong> – eine Handlung, keine Meinung.<span class="bsp">Einträge am Aufsteller und Strichliste am Automaten</span></li>
+        <li><strong>Wir haben recht, wenn …</strong> – die Schwelle als Zahl.<span class="bsp">10 von 30</span></li>
+        <li class="vorher"><strong>Wir entscheiden vorher</strong> – zu jedem Ergebnis die Handlung:
           <span class="baender-klein"><span class="b-ueber">ab 10 → Concierge</span><span class="b-mitte">5–9 → wiederholen, eine Sache ändern</span><span class="b-unter">unter 5 → Wartezeit-Anzeige</span></span>
         </li>
       </ul>
@@ -325,25 +290,23 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <p><strong>Die vier Zeilen</strong> folgen Blands Test Card: Hypothese, Experiment, Messgröße, Kriterium – und genau festgelegt, wer getestet wird, wo und womit ({BLAND}, Test Card, S. 44–46). Die Zeile „Wir entscheiden vorher“ ist Thomkes Gegenmittel gegen das Nachjustieren: „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ ({THOMKE}, S. 86). Wer die Schwelle erst nach dem Ergebnis setzt, findet immer eine passende.</p>
       <p><strong>Die drei Bänder</strong> sind eine Setzung des Kurses: Die Grenze nach unten liegt bei etwa der halben Schwelle, dazwischen ist das Ergebnis unklar und ihr testet weiter. Ausführlich mit Skala auf der Seite <a href="/innolab/methoden/experiment#vorher-entscheiden">Experiment-Karte</a>; die ganze Karte E1 der Kaffeebar steht unter <a href="/innolab/methoden/experiment#karte-e1">Die Karte E1</a>.</p>
     </div>
-  </Folie>
 
-  <Folie>
     <h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>
     <p class="folie-satz">Liefe E1, käme nach drei Morgen eine Zahl – und das Band von vorher sagt, was ihr tut.</p>
     <ol class="gross dicht danach">
-      <li data-schritt><strong>Zählen, nicht überreden:</strong> was Menschen tun, nicht was sie sagen – wer die Handlung wählt, und die Gegenseite.<span class="bsp">Einträge am Aufsteller · Strichliste am Automaten</span></li>
-      <li data-schritt><strong>Lernkarte:</strong> die Zahl gegen die Schwelle.<span class="bsp">„Wir haben beobachtet: 8 von 30 trugen einen Zug ein“ – Schwelle 10 von 30</span></li>
-      <li data-schritt><strong>Das Band entscheidet:</strong> 8 liegt in 5–9.<span class="bsp">„darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür“</span></li>
+      <li><strong>Zählen, nicht überreden:</strong> was Menschen tun, nicht was sie sagen – wer die Handlung wählt, und die Gegenseite.<span class="bsp">Einträge am Aufsteller · Strichliste am Automaten</span></li>
+      <li><strong>Lernkarte:</strong> die Zahl gegen die Schwelle.<span class="bsp">„Wir haben beobachtet: 8 von 30 trugen einen Zug ein“ – Schwelle 10 von 30</span></li>
+      <li><strong>Das Band entscheidet:</strong> 8 liegt in 5–9.<span class="bsp">„darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür“</span></li>
     </ol>
-    <p data-schritt class="bruecke">Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.</p>
+    <p class="bruecke">Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.</p>
     <div class="nur-handout">
       <p><strong>Zu 1:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Gezählt wird beides, wer die Handlung wählt und wer nicht – sonst misst ihr nur, wer sich ohnehin interessiert. <strong>Zu 2:</strong> Die Lernkarte schließt jede Experiment-Karte ab: geglaubt, beobachtet, gelernt, darum – mit einem Feld für die Verlässlichkeit der Daten (S. 55). <strong>Zu 3:</strong> Erst, was der Beleg mit der Annahme gemacht hat – gestützt, widerlegt, unklar, neue Einsicht (S. 63) –, dann, was ihr deshalb tut: weitermachen, umschwenken oder verwerfen (S. 61). Bei 8 von 30 steht die Handlung schon auf der Karte: wiederholen, eine Sache ändern.</p>
       <Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />
       <p>Wie E1 Schritt für Schritt liefe und wie die ganze Lernkarte aussieht: <a href="/innolab/methoden/experiment#so-liefe-e1">So würde E1 laufen</a> und <a href="/innolab/methoden/experiment#lernkarte">So sähe die Lernkarte aus</a>.</p>
     </div>
-  </Folie>
+  </div>
 
-  {/* 09:25–10:10 Einrichten: Claude Pro (10) → Was macht was (5, Werkzeugkarte) → Repo aus ndu-innolab-projekt (15 für #repo, #repo-oeffnen, #repo-einladen,
+  {/* 09:15–10:10 Einrichten: Claude Pro (10) → Was macht was (5, Werkzeugkarte) → Repo aus ndu-innolab-projekt (15 für #repo, #repo-oeffnen, #repo-einladen,
       #claude-starten) → App lokal und auf Vercel durch Claude (5) → Linear mit Start-Check (10). Fertig: localhost und ….vercel.app im eigenen Browser (Handy optional), „Alles grün“. Technik und
       Datenbank kommen im Puffer um 11:20. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
   <Folie>
@@ -570,108 +533,48 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 13:15–14:25 Design mit Opus. Zwei Wege (Markus 11.12.2026): Farben und Schrift stehen in Figma → Weg A, Claude Code
-      liest Figma über den MCP, ohne Claude Design. Sonst (auch graue Frames von Tag 4) → Weg B, Branding in Claude Design.
-      Im Beamer von Weg A nur Verbinden und Prüfen; Frame, Tokens-Issue und „Entwürfe verlinken“ auf #design-screen. */}
+  {/* 13:15–13:50 Design mit Opus (Markus 11.12.2026, vereinfacht): eine Folie. Farben und Schrift stehen in Figma → Weg A,
+      Claude Code liest Figma über den MCP. Sonst (auch graue Frames von Tag 4) → Weg B, Branding in Claude Design. Die Screens
+      kommen vom Papier-Prototyp; der Prompt „Design übernehmen“ legt das erste Issue an, gebaut wird es im Takt (#bauen-skizzen). */}
   <Folie>
-    <h2 id="design-system">Design: zuerst euer Look</h2>
-    <p class="folie-satz">Ab jetzt mit Opus. Euer Look kommt aus Figma – oder entsteht neu in Claude Design.</p>
+    <h2 id="design-system">Design: euer Look</h2>
+    <p class="folie-satz">Ab jetzt mit Opus. Ihr entscheidet den Look – die Screens kommen von eurem Papier-Prototyp.</p>
     <div class="repo-folie">
       <ol class="gross">
       <li data-schritt><strong>In Claude Code:</strong> <code>/model opus</code> – ab jetzt bei jedem Neustart.</li>
-      <li data-schritt><strong>Farben und Schrift stehen in Figma → Weg A:</strong> Claude liest Figma direkt.
-        <ul class="teile">
-        <li data-schritt><strong>Verbinden:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>, im Browser <em>Allow Access</em>.</li>
-        <li data-schritt><strong>Prüfen:</strong> Prompt „Figma-Konto prüfen“ – steht dort Education: weiter.</li>
-        </ul>
-      </li>
-      <li data-schritt><strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“.</li>
+      <li data-schritt><strong>Farben und Schrift stehen in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.</li>
+      <li data-schritt><strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.</li>
       </ol>
       <BeamerBilder bilder={DESIGN_SYSTEM_BILDER} />
       <ol class="gross" start="4">
-      <li data-schritt><strong>Weg B prüfen:</strong> Passt es zu eurem Produkt? Was nicht passt, sagt ihr im Chat.</li>
+      <li data-schritt><strong>Screenshot</strong> eures Prototyp-Frames von Miro.</li>
+      <li data-schritt><strong>Prompt „Design übernehmen“</strong> in Claude Code – Link und Screenshot hinein, Tabelle lesen, „Okay“.</li>
       </ol>
     </div>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>
     <div class="nur-handout">
-      <p><strong>Ab jetzt mit Opus:</strong> in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein.</p>
+      <p><strong>Ab jetzt mit Opus:</strong> in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein. Den Look entscheidet ihr; welche Screens es gibt und wie man durch sie geht, kommt aus eurem Papier-Prototyp von Tag 4 – nicht aus Figma und nicht aus Claude Design.</p>
       <h3 id="weg-a">Weg A – Farben und Schrift stehen schon in Figma</h3>
       <p>Claude Code liest eure Figma-Datei direkt über den Figma-MCP; Claude Design braucht ihr dann nicht. Das Figma-Plugin hat das Setup-Skript schon installiert. Graue Frames von Tag 4 haben noch keinen Look – dann Weg B.</p>
-      <p><strong>1. Verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>. Im Browser meldet ihr euch mit eurem Figma-Konto der Hochschule an (Education) und klickt <em>Allow Access</em>.</p>
+      <p><strong>Verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>. Im Browser meldet ihr euch mit eurem Figma-Konto der Hochschule an (Education) und klickt <em>Allow Access</em>.</p>
       <Schritte id="innolab-figma" steps={FIGMA_BILDER} />
-      <p><strong>2. Prüfen:</strong> Claude sagt, mit welchem Konto, Plan und Seat es verbunden ist. Steht dort Education: weiter. Sonst Markus rufen. Mit Education habt ihr 200 Abrufe am Tag über den MCP.</p>
+      <p><strong>Link:</strong> in Figma oben rechts <em>Share</em> → <em>Copy link</em> – der Link zur Seite mit euren Screens. Er kommt in den Prompt „Design übernehmen“.</p>
+      <p><strong>Lehnt der Figma-MCP ab</strong> (kein Zugriff, Limit erreicht): Lasst Claude das Konto prüfen. Steht dort Education: weiter. Sonst Markus rufen. Mit Education habt ihr 200 Abrufe am Tag über den MCP.</p>
       <Prompt label="Figma-Konto prüfen · Claude Code, mit Opus">{FIGMA_CHECK}</Prompt>
-      <p><strong>3. bis 5.</strong> folgen auf der nächsten Folie: Höhepunkt-Frame fürs Handy, Prompt „Issue Design-Tokens“, Prompt „Entwürfe verlinken“. Aus Figma kommt nur der Look: Welche Screens es gibt und wie man durch sie geht, kommt aus Usage Story und Papier-Prototyp.</p>
       <h3 id="weg-b">Weg B – Branding in Claude Design</h3>
-      <p>Habt ihr noch keinen eigenen Look (graue Wireframes, keine Farben), entwerft ihr ihn jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Der Prompt fragt nach einer Richtung; wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst.</p>
+      <p>Habt ihr noch keinen eigenen Look (graue Wireframes, keine Farben), entwerft ihr ihn jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Er zeigt euren Höhepunkt-Screen im neuen Look – nur diesen einen. Wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst. Passt er: <em>Share</em> → <em>Copy private link</em>.</p>
       <Schritte id="innolab-design-system" steps={DESIGN_SYSTEM_BILDER} />
       <Prompt label="Branding · Claude Design" note="Statt der Klammer euer Produkt in einem Satz aus dem Produkt-Brief, die Zielgruppe aus dem Kundenprofil und das Gefühl am Höhepunkt eurer Usage Story.">{BRANDING}</Prompt>
-      <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Design-System, ein Entwurf, Änderungen per Kommentar statt neuer Entwürfe.</p>
+      <p><strong>Kann Claude Code den privaten Link nicht lesen:</strong> im Design-System <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen und statt des Links den Dateinamen nennen – Claude liest die Datei aus dem Ordner Downloads, nicht ins Repo legen. Oder ihr fragt Claude Design mit dem Satz unten und fügt den Codeblock statt des Links in den Prompt „Design übernehmen“ ein.</p>
+      <Prompt label="Falls der Link nicht geht · Claude Design">{CSS_VARIABLEN}</Prompt>
+      <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Entwurf in einer Richtung, Änderungen per Kommentar statt neuer Entwürfe.</p>
+      <h3 id="design-uebernehmen">Design übernehmen – beide Wege</h3>
+      <p>Macht ein Bildschirmfoto eures Papier-Prototyps auf Miro (<MiroLink name="T4 · 6 · Prototyp · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 3">3</MiroLink>; <kbd>⌘</kbd> <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>4</kbd>) und fügt es im Terminal unter dem Prompt mit <kbd>⌃</kbd> <kbd>V</kbd> ein. Claude zeigt drei Dinge: das neue Issue, die Tokens als Tabelle und welches Blatt eures Prototyps zu welchem Issue gehört. Lest die Tabellen; passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an, setzt es an den Anfang der Reihenfolge und hängt in die Issues mit Screen die Zeilen „Skizze:“ und „Entwurf:“. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code> – der erste Durchlauf des Takts.</p>
+      <Prompt label="Design übernehmen · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma oder der private Link aus Claude Design – oder der Codeblock mit den CSS-Variablen.">{DESIGN_UEBERNEHMEN}</Prompt>
     </div>
   </Folie>
 
-  <Folie>
-    <h2 id="design-screen">Den Weg bis zum Höhepunkt entwerfen</h2>
-    <p class="folie-satz">Ein Entwurf von Slice 1 – der Bauplan, den Claude Code nachher liest.</p>
-    <div class="repo-folie">
-      <ol class="gross">
-      <li data-schritt><strong>Weg A – Figma:</strong> ein Frame mit eurem Höhepunkt, fürs Handy (375 px).</li>
-      <li data-schritt><strong>Weg B – Claude Design:</strong>
-        <ul class="teile">
-        <li data-schritt><strong>Neues Design</strong> mit eurem System, Prompt „Weg bis zum Höhepunkt“, Bilder von Miro.</li>
-        <li data-schritt><strong>Annahmen lesen,</strong> ändern per Kommentar.</li>
-        <li data-schritt><strong>Share → Copy private link.</strong></li>
-        </ul>
-      </li>
-      </ol>
-      <BeamerBilder bilder={DESIGN_SCREEN_BILDER} />
-      <ol class="gross" start="3">
-      <li data-schritt><strong>Prompt „Issue Design-Tokens“</strong> in Claude Code: das erste Issue, gleich gebaut.</li>
-      <li data-schritt><strong>Prompt „Entwürfe verlinken“:</strong> Claude setzt euren Link in jedes Issue mit Screen.</li>
-      </ol>
-    </div>
-    <div class="nur-handout">
-      <p><strong>Weg A – Figma:</strong> Ihr entwerft in Figma weiter. <strong>3.</strong> Legt einen Frame mit eurem Höhepunkt-Screen an, fürs Handy (375 px breit), in euren Farben und Schriften. Welche Screens es gibt und wie man durch sie geht, kommt aus Usage Story, Story Map und Papier-Prototyp – nicht aus alten Figma-Frames. Den Link zum Frame kopiert ihr in Figma mit Rechtsklick auf den Frame → <em>Copy/Paste as</em> → <em>Copy link to selection</em>. <strong>4.</strong> Prompt „Issue Design-Tokens · Figma“ unten, Link zum Frame statt der Klammer. <strong>5.</strong> Prompt „Entwürfe verlinken“ mit dem Link zur ganzen Figma-Seite (oben rechts <em>Share</em> → <em>Copy link</em>).</p>
-      <p><strong>Weg B – Claude Design:</strong></p>
-      <p><strong>Neues Design:</strong> in Claude Design <em>Design</em> → <em>Start with a prompt</em>; unter dem Eingabefeld euer Design-System wählen – sonst entwirft Claude mit einer eigenen Optik (wie in <a href="/tag-3#uebung-9-b">Übung 9b</a>). <strong>Bilder:</strong> Screenshots von Miro hineinziehen – eure Usage Story (<MiroLink name="T4 · 5 · Usage Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 3">3</MiroLink>), von der Story Map nur Backbone und Slice 1 (<MiroLink name="T5 · 1 · Story Map · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 2">2</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 3">3</MiroLink>) und die korrigierten Blätter eures Papier-Prototyps mit den cyan Markierungen (<MiroLink name="T4 · 6 · Prototyp · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 3">3</MiroLink>). Den Text des Issues mit eurem Höhepunkt kopiert ihr in Linear im Browser und fügt ihn in den Prompt ein.</p>
-      <Prompt label="Weg bis zum Höhepunkt · Claude Design" note="Erst schicken, wenn die Bilder und der Issue-Text drin sind.">{DESIGN_SCREEN}</Prompt>
-      <Schritte id="innolab-design-screen" steps={DESIGN_SCREEN_BILDER} />
-      <p><strong>Ändern:</strong> Lest, was Claude angenommen hat – das sind die Stellen, die eure Story und euer Issue offenlassen. Kleine Änderungen per Kommentar am Entwurf (<em>Send to Claude</em>) oder mit dem Eigenschaften-Feld (<a href="/tag-3#uebung-9-d">Übung 9d</a>), keinen neuen Entwurf.</p>
-      <p><strong>Link:</strong> oben rechts <em>Share</em> → <em>Copy private link</em>. Der Link bleibt privat; Claude Code kann ihn mit eurem Konto lesen (<a href="/tag-3#uebung-9-e">Übung 9e</a>). Er kommt in beide Prompts unten.</p>
-      <h3 id="erstes-issue">Erstes Issue und Links – beide Wege</h3>
-      <p>In Claude Code legt der Prompt „Issue Design-Tokens“ das Issue „Design-Tokens übernehmen“ an und setzt es an den Anfang eurer Reihenfolge. Es ist klein und wird als Erstes gebaut und gleich gemergt; danach haben alle weiteren Issues euren Look.</p>
-      <Prompt label="Issue Design-Tokens · Figma · Claude Code, mit Opus" note="Weg A. Statt der Klammer der Link zu eurem Höhepunkt-Frame.">{TOKENS_ISSUE_FIGMA}</Prompt>
-      <Prompt label="Issue Design-Tokens · Claude Code, mit Opus" note="Weg B. Statt der Klammer der private Link aus Claude Design.">{TOKENS_ISSUE}</Prompt>
-      <p>Dann <strong>„Entwürfe verlinken“</strong>: Ihr gebt einen Link – die Figma-Seite mit euren Screens oder den privaten Link aus Claude Design. Claude zeigt eine Tabelle, welcher Frame zu welchem Issue gehört; ihr lest sie und sagt Okay. Erst dann schreibt Claude in jedes Issue mit eigenem Screen die Zeile „Entwurf:“. Beim Bauen tippt ihr nur <code>/ndu-issue INN-n</code> – den Entwurf findet Claude im Issue.</p>
-      <Prompt label="Entwürfe verlinken · Claude Code, mit Opus" note="Statt [Link] die Figma-Seite oder der private Link aus Claude Design.">{ENTWUERFE_VERLINKEN}</Prompt>
-    </div>
-  </Folie>
-
-  <Folie>
-    <h2 id="sprint">Sprint-Ziel: ein Satz in Linear</h2>
-    <p class="folie-satz">Was kann jemand am Ende von Tag 6 mit eurem Produkt am Handy tun?</p>
-    <ol class="gross">
-      <li data-schritt><strong>Ein Satz,</strong> kein Stapel Issues: wer danach was kann.</li>
-      <li data-schritt><strong>Prompt „Sprint-Ziel“:</strong> Claude schreibt ihn in die Beschreibung eures Projekts.</li>
-    </ol>
-    <p class="small">Der Sprint läuft von heute bis zu Review und Retro an Tag 6, am 19. Dezember.</p>
-    <div class="nur-handout">
-      <p>Das Sprint-Ziel ist ein Satz, der sagt, was danach jemand kann – keine Liste von Issues (<a href="/innolab/methoden/sprint#planning">Sprint Planning</a>). Es steht in Linear, in der Beschreibung eures Projekts, neben Definition of Done und Reihenfolge; eine eigene Datei gibt es nicht. Welches Issue als Nächstes dran ist, sagt die Zeile „Reihenfolge:“.</p>
-      <Prompt label="Sprint-Ziel · Claude Code" note="Statt der Klammer euer Satz.">{SPRINT_ZIEL}</Prompt>
-      <h3 id="stoerfall">Optional: ein Störfall</h3>
-      <p>Wer schneller fertig ist, zieht eine Störfall-Karte. Solche Karten gibt es in jedem echten Projekt:</p>
-      <ul>
-        <li>Ein Stakeholder will eine Funktion, die ihr im Produkt-Brief unter „Was macht es NICHT?“ ausgeschlossen habt.</li>
-        <li>Eine Person aus dem Team fällt für die Hälfte des Sprints aus.</li>
-        <li>Vor dem ersten Speichern von Daten muss ein Datenschutzhinweis stehen – ab sofort.</li>
-      </ul>
-      <p>Als Product Owner entscheidet ihr: annehmen und etwas anderes dafür herausnehmen, eine kleinere Variante, oder begründet ablehnen. Was nicht geht: alles zusätzlich machen. Die Entscheidung kommt mit Grund in <code>docs/ENTSCHEIDUNGEN.md</code>; das Sprint-Ziel bleibt ein Satz.</p>
-      <Callout type="info" title="Wofür die Störung gut ist">
-        <p>Störungen mit Absicht einzubauen, stammt von Alexey Krivitsky: Er nennt es „Design for Failure“; Misserfolge seien „große Katalysatoren des Lernens“ (Krivitsky, „lego4scrum“, deutsche Ausgabe 2023, S. 41, 95). Die Karten sind ein Zusatz des Kurses. Im Sprint selbst gilt: keine Änderungen, die das Sprint-Ziel gefährden (Scrum Guide, S. 7). Genau das ist eure Rolle: Nein sagen können, mit einem Grund.</p>
-      </Callout>
-    </div>
-  </Folie>
-
-  {/* 14:40: Takt pro Issue mit den Befehlen der Innolab-Vorlage (/ndu-issue, /ndu-merge; 53ea6a9). Die Regeln stehen in
+  {/* 13:50: Takt pro Issue (erster Durchlauf: „Design-Tokens übernehmen“) mit den Befehlen der Innolab-Vorlage (/ndu-issue, /ndu-merge; 53ea6a9). Die Regeln stehen in
       docs/INNOLAB.md; die kurzen Prompts bleiben im Handout als Rückfall. id „bauen-skizzen“ bleibt (Links von tag-4,
       prototyp-spike, scrum). */}
   <Folie weiter="#abschluss" weiterTitel="Abschluss">
@@ -702,13 +605,25 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   </Folie>
 
   <h2 id="bauen">Weiterbauen: Gewohnheiten gegen das Limit</h2>
-  <p>Ab 15:45 dasselbe mit dem nächsten Issue. Euer Pro-Kontingent reicht für heute, wenn ihr sparsam arbeitet:</p>
+  <p>Ab 14:40 dasselbe mit dem nächsten Issue – zuerst dem mit eurem Höhepunkt. Euer Pro-Kontingent reicht für heute, wenn ihr sparsam arbeitet:</p>
   <ul>
     <li><strong>Ein Issue je Gespräch,</strong> danach <code>/clear</code>.</li>
     <li><strong>Erst der Plan, dann bauen</strong> – ein falscher Plan kostet weniger als ein falscher Bau.</li>
     <li><strong>Screenshots zuschneiden:</strong> nur den Ausschnitt, um den es geht.</li>
     <li><strong><code>/usage</code></strong> in der Mittagspause und um 15:35. Steht es über etwa 70 %: nur noch das laufende Issue fertig machen.</li>
   </ul>
+  {/* Störfall: seit dem Umbau 11.12.2026 ohne eigene Sprint-Folie hier; der Anker bleibt (methoden/sprint zeigt darauf). */}
+  <h3 id="stoerfall">Optional: ein Störfall</h3>
+  <p>Wer schneller fertig ist, zieht eine Störfall-Karte. Solche Karten gibt es in jedem echten Projekt:</p>
+  <ul>
+    <li>Ein Stakeholder will eine Funktion, die ihr im Produkt-Brief unter „Was macht es NICHT?“ ausgeschlossen habt.</li>
+    <li>Eine Person aus dem Team fällt für die Hälfte des Sprints aus.</li>
+    <li>Vor dem ersten Speichern von Daten muss ein Datenschutzhinweis stehen – ab sofort.</li>
+  </ul>
+  <p>Als Product Owner entscheidet ihr: annehmen und etwas anderes dafür herausnehmen, eine kleinere Variante, oder begründet ablehnen. Was nicht geht: alles zusätzlich machen. Die Entscheidung kommt mit Grund in <code>docs/ENTSCHEIDUNGEN.md</code>; das Sprint-Ziel bleibt ein Satz.</p>
+  <Callout type="info" title="Wofür die Störung gut ist">
+    <p>Störungen mit Absicht einzubauen, stammt von Alexey Krivitsky: Er nennt es „Design for Failure“; Misserfolge seien „große Katalysatoren des Lernens“ (Krivitsky, „lego4scrum“, deutsche Ausgabe 2023, S. 41, 95). Die Karten sind ein Zusatz des Kurses. Im Sprint selbst gilt: keine Änderungen, die das Sprint-Ziel gefährden (Scrum Guide, S. 7). Genau das ist eure Rolle: Nein sagen können, mit einem Grund.</p>
+  </Callout>
 
   <h2 id="abschluss">Abschluss & bis Tag 6</h2>
   {/* -v3 seit dem Umbau 12.12.2026: ohne docs/TEAM.md, docs/SPRINTS.md, Störfall-Pflicht und Testpersonen. -v4 (11.12.):
@@ -716,7 +631,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Checklist id="il-tag5-sprint-v4" items={[
     'Linear: Issues mit Akzeptanzkriterien; in der Projektbeschreibung Reihenfolge, Definition of Done und Sprint-Ziel',
     'Technik-Entscheidung in <code>docs/ENTSCHEIDUNGEN.md</code>',
-    'Design-System und ein Entwurf bis zum Höhepunkt in Claude Design',
+    'Look in Figma oder Claude Design',
     '„Design-Tokens übernehmen“ gemergt; das nächste Issue als Pull Request mit Vorschau-Link',
     'Daily bis Tag 6: an jedem Arbeitstag ein Kommentar in Linear – was euch dem Sprint-Ziel nähergebracht hat, was als Nächstes kommt, was blockiert',
   ]} />

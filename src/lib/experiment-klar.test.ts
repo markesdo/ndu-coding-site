@@ -509,16 +509,18 @@ describe('E1 nur Theorie: Spitzenreiter-Handout, Slice im Baum, Umschwenken', ()
     expect(f).not.toContain('entschieden wird nach den Tests');
     expect(f).toContain('Ihr seid drei, jede*r mit einem eigenen Produkt, und Story Map, Usage Story und Prototyp von heute brauchen eine Idee.');
     expect(f).toContain('entschieden würde nach einem Test');
-    expect(f).toContain('an Tag 5 lest ihr das gemeinsam an der Karte E1 der Kaffeebar');
+    expect(f).toContain('zum Nachlesen an der Karte E1 der Kaffeebar');
     expect(f).toContain('(S. 117 PDF)');
     expect(f).toContain('Dazu kommt eine Kursregel: Die riskanteste Annahme jeder anderen Idee steht als eine Zeile unter eurer Karte');
     expect(f).toContain('heißt Lernkarte – bei uns nur für E2, falls ihr mit dem Prototyp testet');
   });
   it('tag-4 #slice-im-baum: Beamer-Zeile und Handout im Konjunktiv', () => {
     const t4 = seite('/innolab/tag-4');
-    expect(t4).toContain('<p class="nur-beamer">An Tag 5, im Gespräch über E1: Hätte die Annahme gehalten, bleibt der Slice. Sonst geht ihr zurück in den Baum.</p>');
+    // Seit 11.12.2026 spät: kein Gespräch über E1 an Tag 5; #debrief nur noch zum Nachlesen.
+    expect(t4).toContain('<p class="nur-beamer">Spricht nichts gegen die Annahmen, bleibt Slice 1 – an Tag 5 wird er gebaut. Sonst geht ihr zurück in den Baum.</p>');
+    expect(t4).not.toMatch(/An Tag 5 sprecht ihr|im Gespräch über E1|Wie würdet ihr testen\?/);
     expect(t4).not.toContain('Nach den Tests');
-    expect(t4).toContain('An Tag 5 sprecht ihr über eure Karte E1: Wie würdet ihr sie testen, und was würde euch umstimmen');
+    expect(t4).toContain('(<a href="/innolab/tag-5#debrief">Eine Experiment-Karte lesen</a>)');
     expect(t4).not.toMatch(/Test-Debrief|im Debrief/);
     // Seit Review #483: Die live-Zeile nennt die drei Bänder der Karte E1 statt zwei Ausgänge; der Konjunktiv steht in kern.
     expect(NOTIZEN['/innolab/tag-4']['slice-im-baum'].live).toContain('Tag 5: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
