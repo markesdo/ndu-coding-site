@@ -51,8 +51,8 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   'repo-oeffnen': {
     live: [
-      'Zeile aus dem Handout kopieren, Repo-Namen statt NAME-EURES-REPOS.',
-      'Falle: Name vergessen – dann holt das Skript Leihbar.',
+      'Die Zeile mit der eigenen Produktnummer kopieren – der Repo-Name steht schon drin.',
+      'Falle: Zeile eines anderen Produkts – dann holt das Skript das falsche Repo.',
       'Prüfen: links über der Dateiliste das neue Repo.',
     ],
     ablauf: {
