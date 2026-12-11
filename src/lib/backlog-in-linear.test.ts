@@ -42,6 +42,14 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(f.match(/<li data-schritt>/g)?.length).toBe(2);
     expect(f).not.toMatch(/[Nn]ummer|Warum hier|Stichwort/);
     expect(f).toContain('<li data-schritt><strong>Issues aus Slice 1:</strong> Screenshot von Backbone und Slice 1 an Claude; Claude schlägt die Issues und ihre Reihenfolge vor – je Issue ein Halbsatz, warum es dort steht. Ihr sagt Okay oder ändert die Reihenfolge; erst dann legt Claude an.</li>');
+    // Folie und Handout sagen dasselbe: Linear-Liste manuell sortiert, bei Bedarf ziehen (Claude kann die Sortierung nicht setzen).
+    expect(f).toContain('<li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert (Ordering: Manual), bei Bedarf ziehen; Definition of Done in der Projektbeschreibung.</li>');
+    expect(f).toContain('„Ordering: Manual“');
+    expect(f).toContain('zieht es an seinen Platz');
+    // Der Puffer nach den Akzeptanzkriterien liegt seit 11.12.2026 spät um 11:35.
+    const akz = quellen['/src/pages/innolab/methoden/akzeptanzkriterien.astro'] ?? '';
+    expect(akz).toContain('macht ihr im Puffer um 11:35.');
+    expect(akz).not.toContain('11:50');
     expect(f).toContain('<p class="folie-satz">Claude schreibt die Issues aus eurem Slice 1 und schlägt die Reihenfolge vor – ihr entscheidet.</p>');
     // Der Screenshot braucht den Frame: der Miro-Link bleibt.
     expect(f).toContain('<MiroLink name="T5 · 1 · Story Map · Produkt 1">');
@@ -68,6 +76,9 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(nachLinear).toContain('Ordne so: zuerst, was Slice 1 braucht, damit jemand den Höhepunkt der Usage Story erreicht, dann das Issue mit dem Höhepunkt oder dem größten Risiko; bei gleichem Wert entscheidet das Risiko.');
     expect(nachLinear).toContain('„Design-Tokens übernehmen“ legst du hier nicht an – das Issue kommt am Nachmittag dazu und steht dann ganz vorn.');
     expect(nachLinear).toContain('Dann warte auf mein Okay; ich sage Okay oder ändere die Reihenfolge.');
+    // Weicht die Product Ownerin ab, steht ihr Grund im Issue (backlog-reihenfolge): eine Frage nach dem Warum, Halbsatz neu.
+    expect(nachLinear).toContain('Ändere ich sie, frag mich in einer Frage, warum, und schreib den Halbsatz jedes verschobenen Issues in meinen Worten neu; zeig mir die neue Liste, bevor du anlegst.');
+    expect(nachLinear.indexOf('verschobenen Issues')).toBeLessThan(nachLinear.indexOf('in Linear an'));
     expect(nachLinear.indexOf('warte auf mein Okay')).toBeLessThan(nachLinear.indexOf('in Linear an'));
     expect(nachLinear).toContain('Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge');
     expect(nachLinear).toContain('„Warum hier: …“ als erste Zeile unter Kontext (dein Halbsatz, wie ich ihn freigegeben habe)');
