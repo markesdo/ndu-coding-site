@@ -383,7 +383,7 @@ describe('Begleiter folgt auch außerhalb von Tag 1, wo es Notizen gibt', () => 
     expect(beamer('/innolab/methoden/experiment', 'gegen-den-beleg').z.index).toBe(a + 1);
     // Die Origin Story steht seit dem 26.11.2026 im Abschluss von Tag 4, nicht mehr auf der Experiment-Seite.
     expect(folien[beamer('/innolab/methoden/experiment', 'lernkarte').z.index].id).toBe('lernkarte');
-    expect(folien[beamer('/innolab/tag-5', 'debrief').z.index].id).toBe('debrief');
+    expect(folien[beamer('/innolab/tag-5', 'claude-pro-jetzt').z.index].id).toBe('claude-pro-jetzt');
   });
   // Alle echten Seiten mit Notizen haben inzwischen eine Notiz je Folie (begleiter-tag-4.test.ts u. a.); den Fall
   // „Folie ohne eigene Notiz“ prüft darum eine kleine Seite als Fixture: Die Folie zählt mit, der Begleiter folgt.

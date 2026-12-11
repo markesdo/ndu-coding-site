@@ -39,12 +39,16 @@ describe('Werkzeugkarte, Kurs-Variante (Standard) unverändert', () => {
 });
 
 describe('Werkzeugkarte, Innolab-Variante', () => {
-  it('hat genau die Werkzeuge der Innolab-Vorlage – ohne Figma und ohne docs/BACKLOG.md', () => {
+  // Seit 11.12.2026 (PR #514) mit Figma: der Look kommt aus Figma (Weg A) oder Claude Design (Weg B).
+  it('hat genau die Werkzeuge der Innolab-Vorlage – mit Figma (Weg A) und Claude Design (Weg B), ohne docs/BACKLOG.md', () => {
     expect(INNOLAB.werkzeuge.map((w) => w.name)).toStrictEqual([
-      'VS Code', 'Claude Code', 'claude.ai', 'Projektordner · Git', 'GitHub', 'Browser · localhost', 'Vercel', '.env.local', 'Supabase', 'Linear', 'Claude Design',
+      'VS Code', 'Claude Code', 'claude.ai', 'Projektordner · Git', 'GitHub', 'Browser · localhost', 'Vercel', '.env.local', 'Supabase', 'Linear', 'Figma', 'Claude Design',
     ]);
     const alles = JSON.stringify(INNOLAB);
-    expect(alles).not.toMatch(/Figma|BACKLOG|\/ndu-linear|Playwright/);
+    expect(alles).not.toMatch(/BACKLOG|\/ndu-linear|Playwright/);
+    const rolle = (id: string) => INNOLAB.werkzeuge.find((w) => w.id === id)!.rolle;
+    expect(rolle('figma')).toBe('Look und Frames, Claude liest per MCP (Weg A).');
+    expect(rolle('claude-design')).toBe('Euer Look: Farben und Schrift (Weg B).');
     expect(INNOLAB.werkzeuge.find((w) => w.id === 'supabase')!.hinweis).toBe('nur, wenn Slice 1 Daten speichert');
   });
 
@@ -54,7 +58,8 @@ describe('Werkzeugkarte, Innolab-Variante', () => {
     expect(text('github', 'ordner', 'code')).toContain('holt Claude den neuen Stand');
     expect(text('claude-code', 'github', 'claude')).toContain('(/ndu-merge)');
     expect(text('claude-code', 'linear', 'claude')).toBe('Claude liest das Issue und setzt den Status (/ndu-issue, Linear-MCP).');
-    expect(text('claude-code', 'claude-design', 'claude')).toBe('Claude liest den Entwurf über den privaten Link.');
+    expect(text('claude-code', 'claude-design', 'claude')).toBe('Claude liest euren Look über den privaten Link (Weg B).');
+    expect(text('claude-code', 'figma', 'claude')).toBe('Claude liest Farben, Schrift und Frames aus eurer Figma-Datei (Figma-MCP, Weg A).');
     // Kein Playwright in der Vorlage: Claude öffnet localhost nicht.
     expect(text('claude-code', 'localhost', 'claude')).toBeUndefined();
     // Jedes Werkzeug ist verbunden, jede Linie führt zwischen bekannten Werkzeugen, jede Ebene hat Linien.

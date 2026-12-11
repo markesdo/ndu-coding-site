@@ -212,7 +212,7 @@ const ROH: Omit<Station, 'zeile'>[] = [
     kommtAus: ['Baum mit Chancen', 'Ziel-Chance', 'Drei Lückensätze', 'Karte E1', 'Karte E2'],
     von: ['baum', 'ziel-chance', 'ideation', 'experiment', 'prototyp-spike'],
     satz: 'Unter den Stern kommen eure drei Ideen, unter den Spitzenreiter die riskanteste Annahme mit E1 und E2 – der Baum wächst bis zu den Tests.',
-    gebrauchtIn: 'Lernkarten · Test-Debrief an Tag 5',
+    gebrauchtIn: 'Lernkarten · Slice 1 bleibt oder ändert sich',
   },
   {
     // Lego4Scrum ist dieses Kursjahr stillgelegt (Markus, 25.11.): Die Station ist nur der Input Agil & Scrum.
@@ -231,7 +231,7 @@ const ROH: Omit<Station, 'zeile'>[] = [
     satz: 'Der Text, mit dem jemand euren Wert zum ersten Mal sieht – er führt zu genau einer Handlung.',
     gebrauchtIn: 'Text von E1 (die Handlung ist die Messgröße) · Pitch',
   },
-  // Tag 5–7 (Test-Debrief, Team und Definition of Done, Backlog … Pitch)
+  // Tag 5–7 (Einrichten, Definition of Done, Backlog … Pitch)
   {
     id: 'lernkarten', kurz: 'Lernkarten aus E1, E2', linien: ['annahme'], spalte: 5, href: '/innolab/methoden/experiment#lernkarte',
     von: ['experiment', 'prototyp-spike', 'baum-loesungen'],

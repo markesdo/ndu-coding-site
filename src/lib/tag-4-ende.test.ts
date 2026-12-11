@@ -256,12 +256,12 @@ describe('Tag 4: Folien des Abschlusses', () => {
     expect(fs.at(-1)).toStrictEqual({ id: 'ende-tag-4', weiter: undefined, zurueck: undefined, ende: true });
     expect(fs.filter((f) => f.ende).map((f) => f.id)).toStrictEqual(['ende-tag-4']);
     const erster = bloeckeAus(seite('/innolab/tag-5'))[0];
-    // Seit 11.12.2026 beginnt Tag 5 mit Theorie an der Karte E1 der Kaffeebar. Tag 4 ist gelaufen und bleibt, wie es war
-    // (Markus): Sein Link führt weiter auf den ersten Block von Tag 5, nur der Linktext nennt noch das alte Gespräch.
-    expect(erster.titel).toBe('Eine Experiment-Karte lesen');
-    expect(erster.href).toBe('#debrief');
+    // Seit 11.12.2026 spät beginnt Tag 5 um 09:15 mit dem Einrichten; die Theorie zur Karte E1 steht nur im Handout.
+    expect(erster.titel).toBe('Einrichten');
+    expect(erster.href).toBe('#claude-pro-jetzt');
     const f = folie('/innolab/tag-4', 'ende-tag-4');
-    expect(f).toContain(`<p class="nur-beamer">Tag 5 beginnt am 12. Dezember mit der Frage <a href="/innolab/tag-5${erster.href}">Wie würdet ihr testen?</a> – ein Gespräch über eure Karte E1.</p>`);
+    expect(f).toContain('<p class="nur-beamer"><a href="/innolab/tag-5">Tag 5</a> am 12. Dezember: Claude Code einrichten, dann baut ihr Slice 1.</p>');
+    expect(f).not.toMatch(/Wie würdet ihr testen|Gespräch über eure Karte E1/);
     expect(seite('/innolab/tag-5')).toContain('Samstag, 12. Dezember 2026');
   });
 });
@@ -274,19 +274,19 @@ describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', ()
     const weg = route('/innolab/tag-5', 60, '/innolab/methoden/backlog');
     expect(weg.at(-1)).toBe('/innolab/methoden/backlog');
     expect(weg).toStrictEqual([
-      '/innolab/tag-5#debrief', '/innolab/tag-5#debrief-danach', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#was-macht-was', '/innolab/tag-5#repo', '/innolab/tag-5#repo-oeffnen', '/innolab/tag-5#repo-einladen', '/innolab/tag-5#claude-starten', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
+      '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#was-macht-was', '/innolab/tag-5#repo', '/innolab/tag-5#repo-oeffnen', '/innolab/tag-5#repo-einladen', '/innolab/tag-5#claude-starten', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
       '/innolab/methoden/backlog',
     ]);
     expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);
   });
 
   // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer (seit 11.12. nachts um 11:20) hat Technik und Datenbank.
-  it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Datenbank, Design, Sprint-Ziel, Bauen, dann der Abschluss', () => {
+  it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Datenbank, Design, Bauen, dann der Abschluss', () => {
     // route folgt nur Pfaden mit Seite; das letzte weiter="#abschluss" (Anker auf derselben Seite, kein Folie) prüft die Zeile danach.
     const weg = route('/innolab/methoden/akzeptanzkriterien#vorgehen', 60);
     expect(weg.slice(0, -1)).toStrictEqual([
       '/innolab/methoden/akzeptanzkriterien#vorgehen', '/innolab/tag-5#technik', '/innolab/tag-5#datenbank',
-      '/innolab/tag-5#design-system', '/innolab/tag-5#design-screen', '/innolab/tag-5#sprint', '/innolab/tag-5#bauen-skizzen',
+      '/innolab/tag-5#design-system', '/innolab/tag-5#bauen-skizzen',
     ]);
     expect(folienMit('/innolab/tag-5').at(-1)).toStrictEqual({ id: 'bauen-skizzen', weiter: '#abschluss', zurueck: undefined, ende: false });
     expect(seite('/innolab/tag-5')).toContain('<h2 id="abschluss">');
@@ -331,7 +331,7 @@ describe('Handout ohne Beamer-Sätze', () => {
     const ohneBeamer = weiter.replace(/<p class="[^"]*\bnur-beamer\b[^"]*">[\s\S]*?<\/p>/g, '');
     expect(ohneBeamer.match(/folgt an/g)).toHaveLength(1);
     const ende = folie('/innolab/tag-4', 'ende-tag-4').replace(/<p class="[^"]*\bnur-beamer\b[^"]*">[\s\S]*?<\/p>/g, '');
-    expect(ende.match(/beginnt mit einem Gespräch/g)).toHaveLength(1);
+    expect(ende.match(/beginnt mit dem Einrichten/g)).toHaveLength(1);
     expect(folie('/innolab/tag-4', 'hausaufgabe')).toContain('<ol class="gross dicht nur-beamer">');
   });
 });

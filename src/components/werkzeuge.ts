@@ -199,10 +199,11 @@ export function besteEbenen(d: KartenDaten = KURS): Record<string, Ebene> {
 }
 
 // ── Innolab (Tag 5, Folie „Was macht was“) ────────────────────────────────────────────────────────────────────────────
-// Gleiche Karte, Werkzeuge der Innolab-Vorlage (markesdo/ndu-innolab-projekt): kein Figma, kein docs/BACKLOG.md – Issues
-// liegen von Anfang an in Linear. Ihr arbeitet nur in VS Code mit Claude; Claude committet, pusht und merged (/ndu-merge,
-// danach git pull), liest Issues über den Linear-MCP (/ndu-issue), deployt über den Vercel-MCP und liest den Entwurf aus
-// Claude Design über den privaten Link (docs/INNOLAB.md). Kein Playwright in der Vorlage: keine Linie Claude → localhost.
+// Gleiche Karte, Werkzeuge der Innolab-Vorlage (markesdo/ndu-innolab-projekt): kein docs/BACKLOG.md – Issues liegen von
+// Anfang an in Linear. Ihr arbeitet nur in VS Code mit Claude; Claude committet, pusht und merged (/ndu-merge, danach
+// git pull), liest Issues über den Linear-MCP (/ndu-issue) und deployt über den Vercel-MCP. Den Look liest Claude seit
+// 11.12.2026 auf einem von zwei Wegen (tag-5#design-system): Weg A aus Figma über den Figma-MCP, Weg B aus Claude Design
+// über den privaten Link (docs/INNOLAB.md). Kein Playwright in der Vorlage: keine Linie Claude → localhost.
 
 const INNOLAB_WERKZEUGE: Werkzeug[] = [
   {
@@ -274,9 +275,16 @@ const INNOLAB_WERKZEUGE: Werkzeug[] = [
     link: { t: 'Team Innolab', href: 'https://linear.app/leihbar-team/team/INN/projects' },
   },
   {
+    id: 'figma', name: 'Figma', icon: 'PenTool', zone: 'netz', reihe: 'design',
+    rolle: 'Look und Frames, Claude liest per MCP (Weg A).',
+    wann: 'Am Nachmittag, wenn Farben und Schrift schon in Figma stehen. Der Link geht in den Prompt „Design übernehmen“.',
+    konto: 'Euer Figma-Education-Konto.',
+    link: { t: 'Folie Design', href: '/innolab/tag-5#design-system' },
+  },
+  {
     id: 'claude-design', name: 'Claude Design', icon: 'Palette', zone: 'netz', reihe: 'design',
-    rolle: 'Euer Design-System und der Entwurf bis zum Höhepunkt.',
-    wann: 'Am Nachmittag. Der private Link zum Entwurf geht ins erste Issue.',
+    rolle: 'Euer Look: Farben und Schrift (Weg B).',
+    wann: 'Am Nachmittag, wenn ihr noch keinen Look habt. Der private Link geht in den Prompt „Design übernehmen“.',
     konto: 'Euer Claude-Pro-Konto, auf claude.ai unter Design.',
     link: { t: 'Folie Design', href: '/innolab/tag-5#design-system' },
   },
@@ -299,7 +307,8 @@ const INNOLAB_VERBINDUNGEN: Verbindung[] = [
   { von: 'claude-code', nach: 'vercel', ebene: 'claude', kurz: 'MCP', text: 'Claude deployt, wartet auf den Build und nennt euch die Vorschau-Adresse (Vercel-MCP).' },
   { von: 'claude-code', nach: 'supabase', ebene: 'claude', kurz: 'MCP', text: 'Claude prüft die Verbindung und legt nach eurem Okay Tabellen an (Supabase-MCP).' },
   { von: 'claude-code', nach: 'linear', ebene: 'claude', kurz: 'MCP', text: 'Claude liest das Issue und setzt den Status (/ndu-issue, Linear-MCP).' },
-  { von: 'claude-code', nach: 'claude-design', ebene: 'claude', kurz: 'Link', text: 'Claude liest den Entwurf über den privaten Link.' },
+  { von: 'claude-code', nach: 'figma', ebene: 'claude', kurz: 'MCP', text: 'Claude liest Farben, Schrift und Frames aus eurer Figma-Datei (Figma-MCP, Weg A).' },
+  { von: 'claude-code', nach: 'claude-design', ebene: 'claude', kurz: 'Link', text: 'Claude liest euren Look über den privaten Link (Weg B).' },
 ];
 
 const INNOLAB_EBENEN: KartenDaten['ebenen'] = [

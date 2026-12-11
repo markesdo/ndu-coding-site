@@ -1,62 +1,10 @@
 import type { Notiz } from './typen';
 
 // Begleiter-Notizen zu /innolab/tag-5 (12.12.). Seit dem Umbau am 11./12.12.2026: kein Debrief, keine Teamaufstellung, kein
-// Planning zu dritt. 09:15 Theorie „Eine Experiment-Karte lesen“ (ids debrief, debrief-danach; seit 11.12. ohne Gespräch), 09:25 Einrichten (claude-pro-jetzt, was-macht-was, repo,
+// Planning zu dritt. 09:15 Einrichten (die Theorie zur Karte E1, ids debrief und debrief-danach, seit 11.12. spät nur im Handout) (claude-pro-jetzt, was-macht-was, repo,
 // repo-oeffnen, repo-einladen, claude-starten, vercel, linear-einrichten), 10:10 Definition of Done (5 min, seit 11.12. abends ohne Messung im Produkt), 11:20 Puffer (technik, datenbank; seit 11.12. nachts 55 min), 13:15 Design (design-system,
-// design-screen), 14:25 Sprint-Ziel, 14:40 Bauen (bauen-skizzen). Kurz gehalten: live, Fallen, Überleitung.
+// seit 11.12. spät eine Folie; Sprint-Ziel im Backlog), 13:50 Bauen (bauen-skizzen), 14:40 und 15:45 Bauen. Kurz gehalten: live, Fallen, Überleitung.
 export const NOTIZEN_TAG_5: Record<string, Notiz> = {
-  debrief: {
-    live: [
-      'Reine Theorie, 10 min, keine eigenen Karten – niemand hat getestet.',
-      'Vier Zeilen der Kaffeebar-Karte nacheinander aufdecken.',
-      'Schwelle als Zahl: 10 von 30, vorher festgelegt.',
-      'Zuletzt die drei Bänder: ab 10 Concierge, 5–9 wiederholen, unter 5 Wartezeit-Anzeige.',
-    ],
-    kern: [
-      {
-        text: 'Die Test Card hat vier Teile – Hypothese, Experiment, Messgröße, Kriterium – und legt genau fest, wer getestet wird, wo und womit. Auf der Karte: „Wir glauben“, „Um das zu prüfen“, „Wir messen“, „Wir haben recht, wenn“.',
-        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 44–46 (Test Card S. 46)',
-      },
-      {
-        text: 'Gegenmittel gegen das Nachjustieren: „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ – auf der Karte die Zeile „Wir entscheiden vorher“.',
-        quelle: 'Stefan H. Thomke, The Scientific Mindset, S. 86',
-      },
-      {
-        text: 'Ohne echten Ort liefe E1 als simulierter Moment: Bild am Handy, Situation in einem Satz – „A strong assumption test simulates an experience“.',
-        quelle: 'Teresa Torres, Continuous Discovery Habits, S. 135, 142–144',
-      },
-      {
-        text: 'Vorsicht beim Erzählen: Die drei Bänder mit der Grenze bei etwa der halben Schwelle sind eine Setzung des Kurses; Bland bindet „Unclear Insight“ nicht an Zahlen.',
-        quelle: 'Kursseite experiment#vorher-entscheiden; David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 63',
-      },
-    ],
-    ueberleitung: 'Und wenn E1 liefe: Was käme nach dem Zählen?',
-  },
-
-  'debrief-danach': {
-    live: [
-      'Zählen, nicht überreden: was Menschen tun, beide Seiten zählen.',
-      'Lernkarte: 8 von 30 gegen die Schwelle 10.',
-      'Das Band entscheidet: 5–9 → wiederholen, eine Sache ändern.',
-      'Ausblick: später so eine Zählung ins Produkt.',
-    ],
-    kern: [
-      {
-        text: 'Die Learning Card schließt jede Test Card ab: geglaubt, beobachtet, gelernt, darum – mit dem Feld „Data Reliability“ (drei Stufen).',
-        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 55',
-      },
-      {
-        text: 'Erst der Befund („Evidence Supports Hypothesis“, „Evidence Refutes Hypothesis“, „Unclear Insight“, „New Insight“), dann die Handlung: weitermachen, umschwenken (Pivot) oder verwerfen (Kill).',
-        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 61, 63',
-      },
-      {
-        text: 'Vorsicht beim Erzählen: Blands vier Fragen (Meinung oder Tatsache, sagen oder tun, Labor oder echt, kleiner oder großer Einsatz) sind ein Maßstab für die Stärke eines Belegs; zu einer Stufe rechnet er sie nicht zusammen. Schwach, mittel, stark ist unsere Einordnung.',
-        quelle: 'David J. Bland & Alexander Osterwalder, Testing Business Ideas, S. 52; Einordnung: Kurs',
-      },
-    ],
-    ueberleitung: 'Slice 1 baut ihr ohne diesen Beleg – jetzt richtet ihr ein, womit ihr baut.',
-  },
-
   'claude-pro-jetzt': {
     live: [
       'Wer Pro oder Max hat: gleich zu Schritt 3.',
@@ -174,9 +122,15 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Zeile 2: Claude prüft den Pull Request, du siehst ihn danach an.',
       'Keine Messung: bis Tag 6 testet niemand mit Menschen.',
       'Nichts auf Miro – den Block schreibt gleich der Backlog-Prompt.',
+      '„Was steht an eurem Höhepunkt wörtlich am Bildschirm?“',
     ],
     ablauf: {
-      achten: ['Backlog gleich: Claude schlägt die Reihenfolge vor – lasst sie den Halbsatz je Issue laut lesen und entscheiden.'],
+      achten: [
+        'Backlog gleich: Claude schlägt die Reihenfolge vor – lasst sie den Halbsatz je Issue laut lesen und entscheiden.',
+        'Die Frage zum Höhepunkt vor dem Backlog an jede Person einzeln.',
+        'Kommt eine Funktion statt eines Bildschirms: Station 5 der Usage Story gemeinsam lesen.',
+        'Sprint-Ziel endet am Höhepunkt – daran misst das Review an Tag 6.',
+      ],
     },
     ueberleitung: 'In Linear schreibt es gleich der Backlog-Prompt – weiter mit den Issues.',
   },
@@ -236,40 +190,22 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   'design-system': {
     live: [
       '„Ab jetzt /model opus – bei jedem Neustart wieder.“',
-      'Look in Figma: Weg A. Sonst Weg B, Branding.',
-      'Den Look entscheidet jede*r selbst.',
-      'Falle: Figma bestimmt den Ablauf – nur den Look.',
-      'Bilder zeigen das System Leihbar – bei euch euer Produkt.',
+      'Farben und Schrift in Figma: Weg A, per MCP. Sonst Weg B.',
+      'Screens kommen vom Papier, nicht aus dem Design.',
+      'Prompt „Design übernehmen“: Tabellen lesen, dann Okay.',
+      'Bilder zeigen Weg B mit dem System Leihbar.',
     ],
-    uebung: { dauer: '30 min', form: 'jede*r allein in Claude Design' },
+    uebung: { dauer: '35 min', form: 'jede*r allein – Figma-MCP oder Claude Design' },
     ablauf: {
       achten: [
-        'Desktop-Frames aus Figma: Claude soll den Look aufs Handy übertragen.',
-        'Kontingent: ein System, ein Entwurf, Änderungen per Kommentar.',
+        'Graue Frames von Tag 4 haben keinen Look: Weg B.',
+        'Figma-MCP lehnt ab: Konto prüfen lassen – Education = 200 Abrufe am Tag.',
+        'Keine Variablen in Figma: Claude schlägt Tokens aus dem Frame vor, Tabelle zuerst.',
+        'Link aus Claude Design nicht lesbar: HTML-Export oder CSS-Variablen aus Claude Design.',
+        'Kontingent: ein Entwurf in einer Richtung, Änderungen per Kommentar.',
       ],
     },
-    ueberleitung: 'Das System steht – jetzt der Weg bis zum Höhepunkt.',
-  },
-
-  'design-screen': {
-    live: [
-      'Neues Design mit dem eigenen System, Bilder von Miro dazu.',
-      'Annahmen am Ende lesen – dort fehlt etwas im Issue.',
-      'Privaten Link kopieren, Issue „Design-Tokens übernehmen“ anlegen.',
-      'Bilder: eigenes System wählen, Annahmen, Kommentar, privater Link.',
-    ],
-    uebung: { dauer: '35 min', form: 'jede*r allein in Claude Design' },
-    ueberleitung: 'Der Bauplan steht – noch ein Satz als Sprint-Ziel.',
-  },
-
-  sprint: {
-    live: [
-      'Ein Satz: wer kann bis Tag 6 was am Handy?',
-      'Claude schreibt ihn in die Projektbeschreibung.',
-      'Störfall nur, wer schneller ist.',
-    ],
-    uebung: { dauer: '5 min', form: 'jede*r allein' },
-    ueberleitung: 'Jetzt wird gebaut – zuerst die Design-Tokens.',
+    ueberleitung: 'Das Issue steht ganz oben – jetzt einmal durch den Takt.',
   },
 
   'bauen-skizzen': {
@@ -280,7 +216,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Fragen: Habt ihr jedes Kriterium in der Vorschau gesehen?',
       'Um 15:35: /usage – über 70 % nur noch das laufende Issue.',
     ],
-    uebung: { dauer: '55 + 60 min (zwei Bau-Blöcke)', form: 'jede*r am eigenen Produkt' },
+    uebung: { dauer: '40 + 55 + 60 min (drei Bau-Blöcke)', form: 'jede*r am eigenen Produkt' },
     ablauf: {
       achten: [
         'Dreht sich Claude zweimal am selben Fehler: hingehen, nicht weiter probieren lassen.',

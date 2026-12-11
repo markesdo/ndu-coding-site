@@ -30,6 +30,7 @@ const ARBEIT_OHNE_UHR: Record<string, string[]> = {
   'tag-4': ['hausaufgabe'], // Arbeit bis Tag 5, ohne Uhr
   // Seit 11.12.2026 spät haben Tag 5 und Tag 6 keine Uhren mehr (Markus: „Take out all time counters from day 5 and day 6“).
   'methoden/backlog': ['vorgehen'],
+  'tag-5': ['design-system'], // Design übernehmen: Usage Story auf Miro (Höhepunkt bei Station 5), seit 11.12.2026 spät
   'methoden/pitch': ['vorgehen'],
 };
 

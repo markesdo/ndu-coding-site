@@ -139,21 +139,23 @@ const liste = (name: string) => {
 const konst = (p: string, name: string) => seite(p).match(new RegExp(`const ${name} = \`([^\`]+)\`;`))?.[1] ?? '';
 
 describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
-  it('Ablauf 09:15–17:00: Theorie zur Karte E1, Einrichten, DoD, Backlog, Kriterien, Puffer, Design, Sprint-Ziel, Bauen', () => {
+  // Seit 11.12.2026 spät (Markus): Die Theorie zur Karte E1 steht nur im Handout, der Tag beginnt um 09:15 mit dem Einrichten;
+  // Design ist eine Folie (13:15–13:50), das Sprint-Ziel steht im Backlog-Prompt, das erste Bauen beginnt um 13:50.
+  it('Ablauf 09:15–17:00: Einrichten, DoD, Backlog, Kriterien, Puffer, Design, Bauen', () => {
     const b = bloeckeAus(seite(T5));
+    expect(b[0]).toMatchObject({ von: 9 * 60 + 15, titel: 'Einrichten', href: '#claude-pro-jetzt' });
     expect(b.map((x) => `${hhmm(x.von)}–${hhmm(x.bis)} ${x.titel} ${x.href ?? ''}`)).toStrictEqual([
-      '09:15–09:25 Eine Experiment-Karte lesen #debrief',
-      '09:25–10:10 Einrichten #claude-pro-jetzt',
+      '09:15–10:10 Einrichten #claude-pro-jetzt',
       '10:10–10:15 Definition of Done #dod',
       '10:15–10:25 Pause ',
       '10:25–11:00 Backlog aus Issues /innolab/methoden/backlog',
       '11:00–11:20 Akzeptanzkriterien /innolab/methoden/akzeptanzkriterien',
       '11:20–12:15 Technik und Datenbank #technik',
       '12:15–13:15 Mittagspause ',
-      '13:15–14:25 Design #design-system',
-      '14:25–14:30 Sprint-Ziel #sprint',
+      '13:15–13:50 Design #design-system',
+      '13:50–14:30 Bauen #bauen-skizzen',
       '14:30–14:40 Pause ',
-      '14:40–15:35 Bauen #bauen-skizzen',
+      '14:40–15:35 Bauen #bauen',
       '15:35–15:45 Pause ',
       '15:45–16:45 Bauen #bauen',
       '16:45–17:00 Abschluss #abschluss',
@@ -167,21 +169,21 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
 
   it('Folien in Beamer-Reihenfolge mit den alten ids; #faden und #methoden stehen vor der ersten Folie', () => {
     expect(folienAus(T5, seite(T5)).map((f) => f.id)).toStrictEqual([
-      'debrief', 'debrief-danach', 'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'design-screen', 'sprint', 'bauen-skizzen',
+      'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten', 'dod', 'technik', 'datenbank', 'design-system', 'bauen-skizzen',
     ]);
     expect(folienTag(T5, 'dod')).toBe('<Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">');
     expect(folienTag(T5, 'technik')).toBe('<Folie zurueck="/innolab/methoden/akzeptanzkriterien#vorgehen">');
     expect(folienTag(T5, 'bauen-skizzen')).toBe('<Folie weiter="#abschluss" weiterTitel="Abschluss">');
-    for (const id of ['debrief', 'debrief-danach', 'claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'linear-einrichten', 'vercel', 'datenbank', 'design-system', 'design-screen', 'sprint']) expect(folienTag(T5, id), id).toBe('<Folie>');
+    for (const id of ['claude-pro-jetzt', 'was-macht-was', 'repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'linear-einrichten', 'vercel', 'datenbank', 'design-system']) expect(folienTag(T5, id), id).toBe('<Folie>');
     const t5 = seite(T5);
     const erste = t5.indexOf('<Folie');
     for (const id of ['ablauf', 'alles-da', 'faden', 'methoden']) expect(t5.indexOf(`<h2 id="${id}">`), id).toBeLessThan(erste);
     expect(t5.indexOf('<h2 id="alles-da">')).toBeGreaterThan(t5.indexOf('<h2 id="ablauf">'));
-    // Störfall bleibt als Anker (sprint.astro zeigt darauf), optional im Handout des Sprint-Ziels, nicht im Beamer.
-    const sprint = folie(T5, 'sprint');
-    expect(sprint).toContain('<h3 id="stoerfall">Optional: ein Störfall</h3>');
-    expect(sprint.indexOf('<h3 id="stoerfall">')).toBeGreaterThan(sprint.indexOf('<div class="nur-handout">'));
-    expect(sprint).not.toContain('Ein Testbefund aus dem Debrief');
+    // Störfall bleibt als Anker (sprint.astro zeigt darauf); seit 11.12.2026 spät ohne Sprint-Folie unter #bauen, nicht im Beamer.
+    const bauen = t5.slice(t5.indexOf('<h2 id="bauen">'), t5.indexOf('<h2 id="abschluss">'));
+    expect(bauen).toContain('<h3 id="stoerfall">Optional: ein Störfall</h3>');
+    expect(t5).not.toContain('Ein Testbefund aus dem Debrief');
+    expect(seite('/innolab/methoden/sprint')).toContain("next={{ href: '/innolab/tag-5#stoerfall', t: 'Tag 5 · Störfall' }}");
     // Die Kette des Tages: tag-5 → Backlog → Akzeptanzkriterien → tag-5#technik.
     expect(seite('/innolab/methoden/akzeptanzkriterien')).toContain("next={{ href: '/innolab/tag-5#technik', t: 'Tag 5 · Technik-Entscheidung' }}");
     expect(seite(T5)).toContain("next={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }}");
@@ -297,12 +299,28 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
   });
 
   // Seit 11.12.2026 (Markus): keine eigenen Karten, kein Test – der Einstieg ist reine Theorie an der Karte E1 der Kaffeebar.
+  // Seit 11.12.2026 spät nur im Handout (Tag 4 hat die Karte schon behandelt, E1 läuft nicht): keine Folie, nicht in der Kette.
+  const abschnitt = (id: string) => {
+    const q = seite(T5);
+    const a = q.indexOf(`<h2 id="${id}">`);
+    const ende = [q.indexOf('<h2 id=', a + 5), q.indexOf('{/* 09:15–10:10 Einrichten', a)].filter((x) => x > 0);
+    return a < 0 ? '' : q.slice(a, Math.min(...ende));
+  };
+  it('#debrief und #debrief-danach stehen nur im Handout, nicht in der Beamer-Kette', () => {
+    const t5 = ohneKommentare(seite(T5));
+    const ids = folienAus(T5, seite(T5)).map((f) => f.id);
+    expect(ids).not.toContain('debrief');
+    expect(ids).not.toContain('debrief-danach');
+    expect(t5).toMatch(/<div class="nur-handout">\s*<h2 id="debrief">/);
+    expect(abschnitt('debrief') + abschnitt('debrief-danach')).not.toContain('data-schritt');
+    expect(Object.keys(NOTIZEN[T5])).not.toContain('debrief');
+  });
   it('#debrief: Karte E1 der Kaffeebar lesen – vier Zeilen, dann „Wir entscheiden vorher“ mit drei Bändern; ohne Uhr und Miro', () => {
-    const f = folie(T5, 'debrief');
+    const f = abschnitt('debrief');
     expect(f).toContain('<h2 id="debrief">Eine Experiment-Karte lesen</h2>');
     expect(f).toContain('<p class="folie-satz">Vier Zeilen, eine Schwelle – am Beispiel der Kaffeebar.</p>');
     expect(f).toContain('<Karte label="Beispiel · Experiment-Karte E1 der Kaffeebar" text={KAFFEEBAR_KARTE_E1} />');
-    const schritte = [...f.matchAll(/<li data-schritt[^>]*><strong>([^<]+)<\/strong>[\s\S]*?<\/li>/g)];
+    const schritte = [...f.matchAll(/<li[^>]*><strong>([^<]+)<\/strong>[\s\S]*?<\/li>/g)];
     expect(schritte.map((x) => x[1])).toStrictEqual(['Wir glauben, dass …', 'Um das zu prüfen …', 'Wir messen …', 'Wir haben recht, wenn …', 'Wir entscheiden vorher']);
     expect(schritte.map((x) => x[0].match(/<span class="bsp">([^<]+)<\/span>/)?.[1] ?? '')).toStrictEqual([
       'A5: bei Schlange Aufsteller statt Automat', 'Aufsteller an der Hallentür, drei Morgen', 'Einträge am Aufsteller und Strichliste am Automaten', '10 von 30', '',
@@ -313,17 +331,16 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(f).toContain('Test Card, S. 44–46');
     expect(f).toContain('({THOMKE}, S. 86)');
     for (const id of ['debrief', 'debrief-danach']) {
-      expect(folie(T5, id), id).not.toMatch(/<Timer|<MiroLink|<MiroFrame|Höchstens 5 Minuten|Warum ein Gespräch/);
+      expect(abschnitt(id), id).not.toMatch(/<Timer|<MiroLink|<MiroFrame|Höchstens 5 Minuten|Warum ein Gespräch/);
     }
   });
 
   it('#debrief-danach: zählen, Lernkarte, Band – dann ein Satz Ausblick (seit 11.12. abends ohne Messung im Produkt); Handout mit Links', () => {
-    const f = folie(T5, 'debrief-danach');
+    const f = abschnitt('debrief-danach');
     expect(f).toContain('<h2 id="debrief-danach">Vom Zählen zur Entscheidung</h2>');
-    expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Zählen, nicht überreden:', 'Lernkarte:', 'Das Band entscheidet:']);
-    // Der Ausblick ist der letzte aufgedeckte Schritt – ein Satz, keine Aufgabe.
-    const letzter = [...f.matchAll(/<(?:li|p)\b[^>]*data-schritt[^>]*>([\s\S]*?)<\/(?:li|p)>/g)].at(-1)?.[1] ?? '';
-    expect(letzter).toBe('Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.');
+    expect([...f.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Zählen, nicht überreden:', 'Lernkarte:', 'Das Band entscheidet:']);
+    // Der Ausblick ist ein Satz, keine Aufgabe.
+    expect(f).toContain('<p class="bruecke">Später, mit echten Nutzerinnen und Nutzern, baut ihr so eine Zählung ins Produkt ein.</p>');
     expect(f).toContain('<Karte label="Beispiel · Lernkarte E1 der Kaffeebar" text={KAFFEEBAR_LERNKARTE_E1} />');
     expect(f).not.toContain('<strong>Zu 4:</strong>');
     expect(f).toContain('href="/innolab/methoden/experiment#so-liefe-e1"');
@@ -352,23 +369,30 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(seite(T5)).not.toContain('nicht pausiert (Gratis-Projekte');
   });
 
-  it('Design ab 13:15 mit Opus: Weg A aus Figma oder Weg B Branding; Entwurf bis zum Höhepunkt; Tokens-Issue zuerst', () => {
+  // Seit 11.12.2026 spät (Markus, vereinfacht): eine Design-Folie, ein Prompt „Design übernehmen“ für beide Wege.
+  it('Design ab 13:15 mit Opus: Weg A aus Figma oder Weg B Branding; „Design übernehmen“ legt das Tokens-Issue an', () => {
     const ds = folie(T5, 'design-system');
+    expect(ds).toContain('<h2 id="design-system">Design: euer Look</h2>');
     expect(ds).toContain('<code>/model opus</code>');
-    expect(ds).toContain('<strong>Habt ihr in Figma schon einen Look → Weg A:</strong>');
-    expect(ds).toContain('<strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr.');
-    expect(konst(T5, 'DESIGN_FIGMA')).toContain('Figma liefert nur den Look.');
+    expect(ds).toContain('<p class="folie-satz">Ab jetzt mit Opus. Ihr entscheidet den Look – die Screens kommen von eurem Papier-Prototyp.</p>');
+    expect(ds).toContain('<strong>Farben und Schrift stehen in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.');
+    expect(ds).toContain('<strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.');
+    expect(ds).toContain('<strong>Screenshot</strong> eures ganzen Prototyp-Frames von Miro.');
+    expect(ds).toContain('<p class="small hoehepunkt">Euer Höhepunkt: das Sticky bei Station 5 eurer Usage Story – den Satz braucht ihr im Prompt.</p>');
+    expect(ds).toContain('<MiroLink name="T4 · 5 · Usage Story · Produkt 1">');
+    expect(ds).toContain('auch das Feld „Markus · Vorschlag · fehlende Blätter“ – dort liegt das Blatt mit dem Stern.');
+    expect(konst(T5, 'BRANDING')).toContain('[Produkt in einem Satz, für wen. Am Höhepunkt steht am Bildschirm: … Das Gefühl dabei: …]');
+    expect(ds).toContain('<strong>Prompt „Design übernehmen“</strong> in Claude Code – Link und Screenshot hinein, Tabelle lesen, „Okay“.');
+    expect(ds).toContain('<p class="wo-fertig repo-weiter"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>');
     expect(konst(T5, 'BRANDING')).toContain('ein Branding in einer Richtung');
+    expect(konst(T5, 'BRANDING')).toContain('– den Höhepunkt-Screen unserer App, wie oben beschrieben, im neuen Look, auf dem Handy (375 px) – nur diesen einen Screen');
     expect(ds).toContain('rechnet damit, dass es vom selben Pro-Kontingent zehrt');
-    const screen = konst(T5, 'DESIGN_SCREEN');
-    expect(screen).toContain('fürs Handy (375 px)');
-    expect(screen).toContain('Zeig für den Höhepunkt-Screen zusätzlich: keine Daten, Laden, Fehler.');
-    expect(konst(T5, 'TOKENS_ISSUE')).toContain('Titel: Design-Tokens übernehmen');
-    expect(konst(T5, 'TOKENS_ISSUE')).toContain('Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang');
-    // Jeder Nachmittags-Prompt in Claude Code nennt Opus; Sprint-Ziel ist kurz und ohne Label.
-    expect(folie(T5, 'design-screen')).toContain('<Prompt label="Issue Design-Tokens · Claude Code, mit Opus">');
-    const sprint = folie(T5, 'sprint');
-    expect(sprint).not.toMatch(/Label <code>Sprint<\/code>|Label „Sprint“/);
+    expect(ds).toContain('Darum: ein Entwurf in einer Richtung');
+    // Jeder Nachmittags-Prompt in Claude Code nennt Opus.
+    expect(ds).toContain('<Prompt label="Design übernehmen · Claude Code, mit Opus" ');
+    // Link aus Claude Design nicht lesbar: HTML-Export oder CSS-Variablen statt des Links.
+    expect(konst(T5, 'CSS_VARIABLEN')).toBe('Gib mir Farben, Schriften, Abstände und Radien als CSS-Variablen in einem Codeblock.');
+    expect(ds).toContain('<em>Share</em> → <em>Export</em> → <em>HTML</em>');
   });
 
   // Seit 11.12.2026 spät (Vorlage 53ea6a9): /ndu-issue und /ndu-merge. Die Folie zeigt den Takt als Kreis mit vier Stationen;
@@ -396,17 +420,17 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(takt).not.toMatch(/data-kopieren|kopierbar|gross/);
     expect(takt).not.toContain('--bg-soft');
     expect(takt).toContain('@media (max-width: 700px)');
-    // Helfer, Link aus Claude Design und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
-    // und auf dem Cheat Sheet (Befehle-Liste, Kasten „Nur beim ersten Issue mit Oberfläche“), nicht mehr im Beamer.
+    // Helfer, Zeile „Entwurf:“ und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
+    // und auf dem Cheat Sheet (Befehle-Liste, Zeile „Entwurf:“ unter Schritt 1), nicht mehr im Beamer.
     expect(f).toContain('<code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>');
-    expect(seite('/innolab/cheatsheet')).toContain('<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span>');
+    expect(seite('/innolab/cheatsheet')).toContain('<p class="entwurf">Der Link zum Entwurf steht im Issue (Zeile „Entwurf:“) – Claude liest ihn selbst.</p>');
     // /usage gehört nicht mehr zum Takt: nur noch die Zeile „Pro-Kontingent aufgebraucht“ auf der Folie.
     expect(f.match(/\/usage/g)).toHaveLength(1);
     expect(f).toContain('→ <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue.');
     expect(f).toContain('7. Ihr öffnet die Live-Adresse, dann <code>/clear</code>');
     expect(seite(T5)).toContain('<Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Nächstes Issue, gleicher Ablauf.</Block>');
     expect(f).toContain('href="/innolab/cheatsheet"');
-    expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>');
+    expect(f).toContain('<Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Den Entwurf liest Claude aus der Zeile „Entwurf:“ im Issue.">Setz INN-n um.</Prompt>');
     expect(f).toContain('<Prompt label="2 · nach dem Plan">Okay.</Prompt>');
     expect(f).toContain('<Prompt label="3 · nach dem Prüfen der Vorschau">Passt, merge.</Prompt>');
     // Zwei verschiedene Grenzen: kein Opus → Standardmodell; Pro-Kontingent aufgebraucht → /usage, Markus rufen.
@@ -415,7 +439,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(f).toContain('zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt');
     expect(konst(T5, 'OHNE_INNOLAB')).toContain('curl -fsSL ${INNOLAB_URL}');
     const b = bloeckeAus(seite(T5)).filter((x) => x.titel === 'Bauen');
-    expect(b.map((x) => [hhmm(x.von), hhmm(x.bis), x.href])).toStrictEqual([['14:40', '15:35', '#bauen-skizzen'], ['15:45', '16:45', '#bauen']]);
+    expect(b.map((x) => [hhmm(x.von), hhmm(x.bis), x.href])).toStrictEqual([['13:50', '14:30', '#bauen-skizzen'], ['14:40', '15:35', '#bauen'], ['15:45', '16:45', '#bauen']]);
     // Gewohnheiten gegen das Limit unter #bauen.
     const t5 = seite(T5);
     const gew = t5.slice(t5.indexOf('<h2 id="bauen">'), t5.indexOf('<h2 id="abschluss">'));
@@ -440,6 +464,10 @@ describe('public/innolab/INNOLAB.md', () => {
   it('kennt /ndu-issue und /ndu-merge wie die Vorlage (Zeile 7 gleich wie docs/INNOLAB.md in ndu-innolab-projekt)', () => {
     expect(INNOLAB).toContain('- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa mit `/ndu-issue INN-12` oder „Setz INN-12 um“. „Passt, merge“ und `/ndu-merge` bedeuten dasselbe. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.');
   });
+  it('„Entwurf: Tokens im Issue INN-x“ zählt als Entwurf (Vorlage ede6b33)', () => {
+    expect(readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8')).toContain('– oder „Tokens im Issue INN-x“: Dann stehen die Tokens als Tabelle unter Kontext in jenem Issue; das zählt als Entwurf. Fehlt beim ersten Issue mit Oberfläche ein Entwurf, frag');
+  });
+
   // Gegen die Vorlage auf GitHub nur auf Wunsch (Netz): PRUEF_VORLAGE=1 npx vitest run src/lib/tag-5-claude-pro.test.ts
   it.skipIf(!process.env.PRUEF_VORLAGE)('ist gleich wie docs/INNOLAB.md der Vorlage, bis auf den ersten Absatz', async () => {
     // Über die API statt raw.githubusercontent.com: Dort liegt die Datei einige Minuten im Cache.
@@ -576,7 +604,7 @@ describe('/innolab/cheatsheet', () => {
     // Was ihr tippt, steht im Kasten mit Kopier-Knopf; /ndu-issue kopiert ohne Nummer.
     expect(st[0]).toContain('<code class="tippen" data-kopieren data-wert="/ndu-issue INN-" data-label="/ndu-issue INN-">/ndu-issue INN-n</code> <span class="notiz">n = Nummer eures Issues in Linear</span>');
     for (const w of ['Okay.', '/ndu-merge', '/clear']) expect(takte(), w).toContain(`<code class="tippen" data-kopieren>${w}</code>`);
-    expect(st[0]).toContain('<p class="erstes">Nur beim ersten Issue mit Oberfläche: Link aus Claude Design anhängen.<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span></p>');
+    expect(st[0]).toContain('<p class="entwurf">Der Link zum Entwurf steht im Issue (Zeile „Entwurf:“) – Claude liest ihn selbst.</p>');
     expect(st[1]).toContain('<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen.</span>');
     expect(st[3]).toContain('Weiter mit dem nächsten Issue bei Schritt 1.</p>');
     expect(takte()).not.toMatch(/\/usage|Halt \d/);
@@ -669,7 +697,8 @@ describe('/innolab/cheatsheet', () => {
     expect(s).not.toMatch(/Markus holen|Markus fragen/);
     const wo = abschnitt('wo');
     expect(wo).toContain('<li><strong>Miro</strong><span>Story Map, Usage Story, Prototyp (Tag 4/5).</span></li>');
-    expect(wo).toContain('<li><strong>Claude Design</strong><span>Design-System und Entwurf.</span></li>');
+    expect(wo).toContain('<li><strong>Figma</strong><span>euer Look, wenn Farben und Schrift dort stehen (Weg A); Claude liest per MCP.</span></li>');
+    expect(wo).toContain('<li><strong>Claude Design</strong><span>euer Look: Farben und Schrift (Weg B).</span></li>');
     expect(wo).toContain('<li><strong>Vercel</strong><span>Live-Adresse <span class="erwaehnung">….vercel.app</span> unter <em>Domains</em>. Aufs Handy: Chrome → Rechtsklick → QR-Code.</span></li>');
     expect(s).toContain(':global(.kopieren-btn)');
   });
@@ -724,11 +753,11 @@ describe('Vorschau im Browser statt am Handy', () => {
     // Ein Fenster lässt sich in Chrome nicht auf 375 px ziehen: Geräte-Ansicht statt „schmal ziehen“.
     for (const t of [seite(T5), seite('/innolab/cheatsheet'), takt(), JSON.stringify(NOTIZEN[T5])]) expect(t).not.toMatch(/schmal ziehen/);
     expect(t5).toContain('Plan, Bau bis zur Vorschau, Prüfen in der Vorschau, Merge.');
-    expect(t5).toContain('Fertig, wenn: die Vorschau die Startseite im neuen Look zeigt.');
+    expect(konst(T5, 'DESIGN_UEBERNEHMEN')).toContain('Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design.');
     expect(JSON.stringify(NOTIZEN[T5]['bauen-skizzen'])).toContain('Habt ihr jedes Kriterium in der Vorschau gesehen?');
-    // Bleibt: Design fürs Handy und das Sprint-Ziel.
-    expect(t5).toContain('fürs Handy (375 px)');
-    expect(t5).toContain('Was kann jemand am Ende von Tag 6 mit eurem Produkt am Handy tun?');
+    // Bleibt: Design fürs Handy und das Sprint-Ziel (seit 11.12.2026 spät im Backlog-Prompt).
+    expect(t5).toContain('auf dem Handy (375 px)');
+    expect(seite('/innolab/methoden/backlog')).toContain('der am Höhepunkt endet: wer am Handy was sieht');
   });
 });
 
@@ -761,7 +790,7 @@ describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
 describe('tag-5: Einrichten in Folien mit Bildern', () => {
   const NEU = ['repo-oeffnen', 'repo-einladen', 'claude-starten'];
   // Seit 11.12.2026 spät auch Pro, Linear, Datenbank und Claude Design mit Bildern im Beamer (VERCEL_BILDER nur im Handout).
-  const LISTEN: Record<string, string[]> = { 'claude-pro-jetzt': ['PRO_BILDER'], repo: ['REPO_BILDER'], 'repo-oeffnen': ['OEFFNEN_BILDER'], 'repo-einladen': ['EINLADEN_BILDER'], 'claude-starten': ['CLAUDE_BILDER'], vercel: ['QR_BILDER'], 'linear-einrichten': ['LINEAR_BILDER'], datenbank: ['DATENBANK_BILDER'], 'design-system': ['DESIGN_SYSTEM_BILDER'], 'design-screen': ['DESIGN_SCREEN_BILDER'] };
+  const LISTEN: Record<string, string[]> = { 'claude-pro-jetzt': ['PRO_BILDER'], repo: ['REPO_BILDER'], 'repo-oeffnen': ['OEFFNEN_BILDER'], 'repo-einladen': ['EINLADEN_BILDER'], 'claude-starten': ['CLAUDE_BILDER'], vercel: ['QR_BILDER'], 'linear-einrichten': ['LINEAR_BILDER'], datenbank: ['DATENBANK_BILDER'], 'design-system': ['DESIGN_SYSTEM_BILDER'] };
 
   it('Reihenfolge #repo → #repo-oeffnen → #repo-einladen → #claude-starten → #vercel; ohne Timer', () => {
     const ids = folienAus(T5, seite(T5)).map((f) => f.id);
@@ -795,7 +824,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
         }
       }
     }
-    expect(n).toBe(4 + 3 + 1 + 3 + 5 + 2 + 3 + 5 + 2 + 4);
+    expect(n).toBe(4 + 3 + 1 + 3 + 5 + 2 + 3 + 5 + 3);
     // Die Komponente deckt jedes Bild einzeln auf und bricht den Build ab, wenn eine Markierung außerhalb liegt.
     const k = readFileSync(new URL('../components/BeamerBilder.astro', import.meta.url), 'utf8');
     expect(k).toContain('<figure class="beamer-bild" data-schritt>');
@@ -890,8 +919,7 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     vercel: { liste: 'VERCEL_BILDER', bilder: ['tag2/vc-mcp-1-team', 'tag2/vc-mcp-2-authorize', 'tag2/vc-mcp-3-allow', 'tag2/vc-mcp-4-erfolg'], beamer: false },
     'linear-einrichten': { liste: 'LINEAR_BILDER', bilder: ['tag2/mcp-5-liste', 'tag2/mcp-6-authenticate', 'tag3/lin-2-konto'], beamer: true },
     datenbank: { liste: 'DATENBANK_BILDER', bilder: ['neu/sb-1-org', 'tag2/sb-6-projekt', 'tag2/mcp-1-connect', 'tag2/mcp-4-gefunden', 'tag2/mcp-6-authenticate'], beamer: true },
-    'design-system': { liste: 'DESIGN_SYSTEM_BILDER', bilder: ['tag3/cd-1-system', 'tag3/cd-3-ergebnis'], beamer: true },
-    'design-screen': { liste: 'DESIGN_SCREEN_BILDER', bilder: ['tag3/cd-4-prompt', 'tag3/cd-5-canvas', 'tag3/cd-9-kommentar', 'tag3/cd-10-link'], beamer: true },
+    'design-system': { liste: 'DESIGN_SYSTEM_BILDER', bilder: ['tag3/cd-1-system', 'tag3/cd-3-ergebnis', 'tag3/cd-10-link'], beamer: true },
   };
   const handout = (f: string) => f.slice(f.indexOf('<div class="nur-handout">'));
   const ohneHandout = (f: string) => f.slice(0, f.indexOf('<div class="nur-handout">'));
@@ -918,8 +946,7 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(folie(T5, 'linear-einrichten')).toContain('<ol class="gross" start="13">');
     expect(schritte(folie(T5, 'datenbank'))).toStrictEqual(['Neues Projekt', 'Supabase-MCP', 'Prüffrage:']);
     expect(folie(T5, 'datenbank')).toContain('<ol class="gross" start="3">');
-    expect(schritte(folie(T5, 'design-system'))).toHaveLength(4);
-    expect(schritte(folie(T5, 'design-screen'))).toHaveLength(4);
+    expect(schritte(folie(T5, 'design-system'))).toStrictEqual(['In Claude Code:', 'Farben und Schrift stehen in Figma → Weg A:', 'Sonst → Weg B:', 'Screenshot', 'Prompt „Design übernehmen“']);
     expect(folie(T5, 'vercel')).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
     expect(folie(T5, 'vercel')).not.toContain('href="/tag-2#vercel-plugin"');
   });
@@ -937,11 +964,11 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(db).toContain('Name wie euer Repo (1) – im Bild noch <code>leihbar</code>.');
     expect(db).toContain('Im Bild der Ordner Leihbar, bei euch euer neues Repo.');
     expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt.');
-    expect(liste('DESIGN_SCREEN_BILDER')).toContain('im Bild „Leihbar“, bei euch eures');
+    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Er kommt in den Prompt „Design übernehmen“. Im Bild ein Entwurf aus Leihbar.');
     // Kein Codespace in den neuen Bildtexten (Alt-Texte ausgenommen).
     const texte = Object.values(BILDER).map((b) => liste(b.liste)).join('\n').replace(/alt: '[^']*'/g, '');
     expect(texte).not.toMatch(/Codespace/i);
-    for (const id of ['claude-pro-jetzt', 'linear-einrichten', 'datenbank', 'design-system', 'design-screen']) expect(NOTIZEN[T5][id]?.live.join(' '), id).toMatch(/Beamer|Bilder/);
+    for (const id of ['claude-pro-jetzt', 'linear-einrichten', 'datenbank', 'design-system']) expect(NOTIZEN[T5][id]?.live.join(' '), id).toMatch(/Beamer|Bilder/);
   });
 });
 
@@ -961,5 +988,70 @@ describe('tag-5#bauen-skizzen: Beamer nur Takt, Knopf zum Cheat Sheet, „Fertig
   it('vercel.com und supabase.com sind Links aufs Dashboard', () => {
     expect(folie(T5, 'vercel').match(/<a href="https:\/\/vercel\.com\/dashboard" target="_blank" rel="noopener">vercel\.com<\/a>/g)).toHaveLength(2);
     expect(folie(T5, 'datenbank')).toContain('<strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name');
+  });
+});
+
+// Markus 11.12.2026 spät (vereinfacht): eine Design-Folie und ein Prompt „Design übernehmen“ für beide Wege. Claude zeigt
+// Issue, Tokens und je Issue das Blatt aus dem Papier-Prototyp, wartet auf das Okay und hängt dann „Skizze:“ und „Entwurf:“ an.
+// Ihr tippt danach nur /ndu-issue INN-n. Das Sprint-Ziel kommt mit der Reihenfolge im Backlog.
+describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeilen „Skizze:“ und „Entwurf:“ im Issue', () => {
+  it('nur eine Design-Folie; keine Folien #design-screen und #sprint, keine alten Prompts', () => {
+    const t5 = seite(T5);
+    expect(folienAus(T5, t5).map((f) => f.id).filter((id) => id.startsWith('design'))).toStrictEqual(['design-system']);
+    expect(t5).not.toMatch(/id="design-screen"|id="sprint"/);
+    expect(t5).not.toMatch(/DESIGN_FIGMA|DESIGN_SCREEN|TOKENS_ISSUE|ENTWUERFE_VERLINKEN|SPRINT_ZIEL/);
+    expect(Object.keys(NOTIZEN[T5])).not.toContain('design-screen');
+    expect(Object.keys(NOTIZEN[T5])).not.toContain('sprint');
+  });
+
+  it('nirgends auf Tag 5 und dem Cheat Sheet ein Link oder [Link] hinter /ndu-issue; kein „privater Link dahinter“', () => {
+    for (const p of [T5, '/innolab/cheatsheet']) {
+      const q = seite(p);
+      expect(q, p).not.toMatch(/\/ndu-issue INN-n\s*(https?:|\[Link)/);
+      expect(q, p).not.toMatch(/privaten Link aus Claude Design dahinter|hinter die Kennung den|Link aus Claude Design anhängen/);
+    }
+    expect(readFileSync(new URL('../components/bild/IssueTakt.astro', import.meta.url), 'utf8')).not.toMatch(/\[Link\]|https:/);
+  });
+
+  it('„Design übernehmen“: erst zeigen, auf Okay warten, dann Issue anlegen und „Skizze:“/„Entwurf:“ anhängen; Claude baut nichts', () => {
+    const d = konst(T5, 'DESIGN_UEBERNEHMEN');
+    expect(d.startsWith('Übernimm mein Design: [Link]\nUnter dieser Nachricht: ein Bild meines Papier-Prototyps von Miro.')).toBe(true);
+    expect(d).toContain('Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug');
+    expect(d).toContain('Zeig mir dann, ohne etwas zu ändern:');
+    expect(d).toContain('2. die Tokens als Tabelle: Name → Wert.');
+    expect(d).toContain('3. eine Tabelle meiner Issues mit eigenem Screen: Issue → Blatt aus dem Prototyp');
+    const okay = d.indexOf('Warte auf mein Okay.');
+    expect(okay).toBeGreaterThan(d.indexOf('3. eine Tabelle'));
+    // Angelegt und angehängt wird erst nach dem Okay; danach nichts bauen.
+    expect(d.indexOf('Danach legst du das Issue an')).toBeGreaterThan(okay);
+    expect(d.indexOf('die Zeilen „Skizze:“ und „Entwurf:“')).toBeGreaterThan(okay);
+    expect(d).toContain('den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.');
+    expect(d).toContain('Letzte Zeile: „Entwurf:“ mit dem Link.');
+    // Ohne Link (CSS-Variablen oder HTML-Export): Tokens als Tabelle im neuen Issue, „Entwurf:“ verweist darauf.
+    expect(d).toContain('Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen.');
+    expect(d).toContain('Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.');
+    expect(d).toContain('– ohne Link heißt sie „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues;');
+    expect(d.indexOf('„Entwurf: Tokens im Issue“ mit der Kennung')).toBeGreaterThan(okay);
+    expect(folie(T5, 'design-system')).toContain('Ohne Link schreibt Claude die Tokens als Tabelle ins Issue „Design-Tokens übernehmen“');
+    // Nur eine Lücke zum Ausfüllen: der Link oben.
+    expect(d.match(/\[[^\]]+\]/g)).toStrictEqual(['[Link]']);
+  });
+
+  it('Weg A: /mcp im Beamer; Konto-Prüfung nur im Handout, wenn der Figma-MCP ablehnt; Bilder von /mcp aus Tag 2', () => {
+    const ds = folie(T5, 'design-system');
+    expect(konst(T5, 'FIGMA_CHECK')).toBe('Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.');
+    const handout = ds.slice(ds.indexOf('<div class="nur-handout">'));
+    expect(ds.slice(0, ds.indexOf('<div class="nur-handout">'))).not.toContain('FIGMA_CHECK');
+    expect(handout).toContain('<strong>Lehnt der Figma-MCP ab</strong>');
+    expect(handout).toContain('{FIGMA_CHECK}</Prompt>');
+    expect(handout).toContain('Steht dort Education: weiter. Sonst Markus rufen.');
+    expect(handout).toContain('<Schritte id="innolab-figma" steps={FIGMA_BILDER} />');
+    expect([...liste('FIGMA_BILDER').matchAll(/img: bild\('([^']+)'\)/g)].map((x) => x[1])).toStrictEqual(['tag2/mcp-5-liste', 'tag2/pl-3-mcp', 'tag2/mcp-9-verbunden']);
+    for (const z of liste('FIGMA_BILDER').split('\n').filter((l) => l.includes('img: bild('))) expect(z).toMatch(/Im Bild (Supabase|Vercel) – bei euch <em>plugin:figma:figma<\/em>/);
+  });
+
+  it('INNOLAB.md: Entwurf-Zeile im Issue, Screens aus der Zeile „Skizze:“', () => {
+    expect(INNOLAB).toContain('Den Entwurf findest du im Issue in der Zeile `Entwurf:`');
+    expect(INNOLAB).toContain('Aus dem Entwurf kommt nur der Look; Screens und Ablauf kommen aus dem Issue und seiner Zeile `Skizze:` (der Papier-Prototyp von Tag 4).');
   });
 });

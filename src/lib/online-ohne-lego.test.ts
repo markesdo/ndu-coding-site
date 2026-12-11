@@ -78,9 +78,9 @@ describe('Lego4Scrum dieses Kursjahr stillgelegt (NDU-72)', () => {
     expect(seite(m('scrum'))).toContain('<h2 id="vorgehen">So geht ihr vor (80 min)</h2>');
   });
 
-  // Seit dem Umbau von Tag 5 (12.12.2026): Störfall optional im Handout von #sprint. Seit 11.12.2026 ist der Einstieg reine
+  // Seit dem Umbau von Tag 5 (12.12.2026): Störfall optional; seit 11.12.2026 spät unter #bauen (ohne Sprint-Folie). Seit 11.12.2026 ist der Einstieg reine
   // Theorie ohne Uhr: Der Block im Ablauf hat 10 Minuten, die Folien keinen Timer.
-  it('Tag 5: Störfall ohne Lego-Bezug, Krivitsky nur als Quelle der Idee; die Theorie zur Karte E1 hat 10 Minuten im Ablauf, keine Uhr', () => {
+  it('Tag 5: Störfall ohne Lego-Bezug, Krivitsky nur als Quelle der Idee; die Theorie zur Karte E1 steht nur im Handout, keine Uhr', () => {
     const t5 = seite('/innolab/tag-5');
     const stoer = t5.slice(t5.indexOf('<Callout type="info" title="Wofür die Störung gut ist">'), t5.indexOf('</Callout>', t5.indexOf('title="Wofür die Störung gut ist"')));
     expect(stoer).toContain('Störungen mit Absicht einzubauen, stammt von Alexey Krivitsky');
@@ -89,7 +89,8 @@ describe('Lego4Scrum dieses Kursjahr stillgelegt (NDU-72)', () => {
     const theorie = t5.slice(t5.indexOf('<h2 id="debrief">'), t5.indexOf('<h2 id="claude-pro-jetzt">'));
     expect(theorie).toContain('<h2 id="debrief-danach">');
     expect(theorie).not.toContain('<Timer');
-    expect(t5).toContain('<Block time="09:15–09:25" type="plenum" title="Eine Experiment-Karte lesen" href="#debrief">');
+    // Seit 11.12.2026 spät nur im Handout, ohne eigenen Block im Ablauf.
+    expect(t5).not.toContain('title="Eine Experiment-Karte lesen"');
   });
 
   it('Ab hier: Tag 5 – an Tag 4 geht es nach Scrum um 17:15 direkt in die Origin Story', () => {

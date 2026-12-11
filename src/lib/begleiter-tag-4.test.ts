@@ -111,7 +111,7 @@ describe('Begleiter Tag 4: Slice 1 im Baum', () => {
     expect(n.live.length).toBeGreaterThanOrEqual(3);
     expect(n.live.length).toBeLessThanOrEqual(5);
     expect(n.live.filter(zuLang)).toStrictEqual([]);
-    expect(n.live).toContain('Tag 5: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
+    expect(n.live).toContain('Theorie: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
   });
   it('Debrief im Konjunktiv: E1 läuft nicht, die Bänder der Karte E1 mit der Wartezeit-Anzeige als Weg zurück in den Baum', () => {
     const debrief = kern.find((k) => k.text.startsWith('Warum „Hätte … gehalten“'))?.text ?? '';
@@ -120,7 +120,8 @@ describe('Begleiter Tag 4: Slice 1 im Baum', () => {
     // Unter 5 folgt laut „Wir entscheiden vorher“ die Wartezeit-Anzeige; der Kaffeewagen ist erst der weitere Ausweg.
     expect(debrief).toContain('Unter 5 wäre A5 widerlegt: zurück in den Baum zur Geschwister-Idee Wartezeit-Anzeige an der Tür (sie hängt an A6), so steht es in „Wir entscheiden vorher“.');
     expect(debrief).toContain('Der Kaffeewagen am Bahnsteig ist erst der weitere Ausweg aus der Zeile „Falls E1 scheitert“');
-    expect(quellen['/innolab/tag-4']).toContain('Hätte die Annahme gehalten, bleibt der Slice. Sonst geht ihr zurück in den Baum.');
+    // Seit 11.12.2026 spät ohne Gespräch über E1 an Tag 5.
+    expect(quellen['/innolab/tag-4']).toContain('Spricht nichts gegen die Annahmen, bleibt Slice 1 – an Tag 5 wird er gebaut. Sonst geht ihr zurück in den Baum.');
   });
   it('was die Quellen nicht sagen: mindestens drei „Vorsicht beim Erzählen“, jede mit Quelle, kein „Kursregel“', () => {
     const vorsicht = kern.filter((k) => k.text.startsWith('Vorsicht beim Erzählen: '));

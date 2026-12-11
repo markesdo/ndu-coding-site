@@ -41,9 +41,9 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     ]);
     expect(f.match(/<li data-schritt>/g)?.length).toBe(2);
     expect(f).not.toMatch(/[Nn]ummer|Warum hier|Stichwort/);
-    expect(f).toContain('<li data-schritt><strong>Issues aus Slice 1:</strong> Screenshot von Backbone und Slice 1 an Claude; Claude schlägt die Issues und ihre Reihenfolge vor – je Issue ein Halbsatz, warum es dort steht. Ihr sagt Okay oder ändert die Reihenfolge; erst dann legt Claude an.</li>');
+    expect(f).toContain('<li data-schritt><strong>Issues aus Slice 1:</strong> zwei Screenshots an Claude – Backbone und Slice 1, dazu eure Usage Story (<MiroLink name="T4 · 5 · Usage Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 3">3</MiroLink>); Claude schlägt die Issues und ihre Reihenfolge vor – je Issue ein Halbsatz, warum es dort steht. Ihr sagt Okay oder ändert die Reihenfolge; erst dann legt Claude an.</li>');
     // Folie und Handout sagen dasselbe: Linear-Liste manuell sortiert, bei Bedarf ziehen (Claude kann die Sortierung nicht setzen).
-    expect(f).toContain('<li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert (Ordering: Manual), bei Bedarf ziehen; Definition of Done in der Projektbeschreibung.</li>');
+    expect(f).toContain('<li data-schritt><strong>In Linear nachsehen:</strong> Liste manuell sortiert (Ordering: Manual), bei Bedarf ziehen; Sprint-Ziel und Definition of Done in der Projektbeschreibung.</li>');
     expect(f).toContain('„Ordering: Manual“');
     expect(f).toContain('zieht es an seinen Platz');
     // Der Puffer nach den Akzeptanzkriterien liegt seit 11.12.2026 nachts um 11:20 (spät: 11:35).
@@ -73,10 +73,23 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(nachLinear).toContain('1. Zähl mir zuerst auf, welche Stickys von Slice 1 du liest');
     expect(nachLinear).toContain('2. Dann schlag mir die Issues und ihre Reihenfolge vor');
     expect(nachLinear).toContain('dazu je Issue ein Halbsatz, warum es an dieser Stelle steht.');
-    // Gleiche Regel wie backlog#reihenfolge und tag-5#bauen-skizzen; Design-Tokens kommt erst am Nachmittag (TOKENS_ISSUE) nach vorn.
-    expect(nachLinear).toContain('Ordne so: zuerst, was Slice 1 braucht, damit jemand den Höhepunkt der Usage Story erreicht, dann das Issue mit dem Höhepunkt oder dem größten Risiko; bei gleichem Wert entscheidet das Risiko.');
+    // Gleiche Regel wie backlog#reihenfolge und tag-5#bauen-skizzen; Design-Tokens kommt erst am Nachmittag (DESIGN_UEBERNEHMEN) nach vorn.
+    // Seit 11.12.2026 spät (Markus): Höhepunkt zuerst – mit festen Beispieldaten, wo der Weg noch fehlt; Claude liest ihn wörtlich
+    // von der Usage Story ab (zweites Bild), sein Halbsatz beginnt mit „Höhepunkt:“.
+    expect(nachLinear).toContain('Darunter ein zweites Bild: mein Frame „T4 · 5 · Usage Story · Produkt n“.');
+    expect(nachLinear).toContain('Schreib mir dann meinen Höhepunkt wörtlich ab: das große Sticky unter „5 Höhepunkt“; kleinere Stickys daneben zählen nicht. Ich bestätige oder ändere ihn.');
+    expect(nachLinear).toContain('Ordne so: zuerst das Issue mit dem Höhepunkt – mit festen Beispieldaten, wo der Weg dorthin noch fehlt –, dann, was Slice 1 braucht, damit jemand ihn selbst erreicht; bei gleichem Wert entscheidet das Risiko.');
+    expect(nachLinear).toContain('Beim Issue, das diesen Bildschirm liefert, beginnt der Halbsatz mit „Höhepunkt:“ und sagt, was dort am Bildschirm steht.');
+    expect(nachLinear.indexOf('wörtlich ab')).toBeLessThan(nachLinear.indexOf('warte auf mein Okay'));
+    expect(nachLinear.indexOf('„Höhepunkt:“')).toBeLessThan(nachLinear.indexOf('warte auf mein Okay'));
     expect(nachLinear).toContain('„Design-Tokens übernehmen“ legst du hier nicht an – das Issue kommt am Nachmittag dazu und steht dann ganz vorn.');
-    expect(nachLinear).toContain('Dann warte auf mein Okay; ich sage Okay oder ändere die Reihenfolge.');
+    expect(nachLinear).toContain('Dann warte auf mein Okay; ich sage Okay oder ändere die Reihenfolge oder das Sprint-Ziel.');
+    // Seit 11.12.2026 spät (Markus): Das Sprint-Ziel schlägt Claude mit der Reihenfolge vor – vor dem Okay – und schreibt es danach
+    // als Zeile in die Projektbeschreibung; eine eigene Folie auf Tag 5 gibt es nicht mehr.
+    expect(nachLinear).toContain('Schlag dazu die Zeile „Sprint-Ziel:“ vor: ein Satz aus Slice 1, der am Höhepunkt endet: wer am Handy was sieht – keine Liste von Issues. Zeig mir Reihenfolge und Sprint-Ziel zusammen.');
+    expect(nachLinear.indexOf('„Sprint-Ziel:“')).toBeGreaterThan(-1);
+    expect(nachLinear.indexOf('„Sprint-Ziel:“')).toBeLessThan(nachLinear.indexOf('warte auf mein Okay'));
+    expect(nachLinear).toContain('darunter die Zeile „Sprint-Ziel:“, wie ich sie freigegeben habe');
     // Weicht die Product Ownerin ab, steht ihr Grund im Issue (backlog-reihenfolge): eine Frage nach dem Warum, Halbsatz neu.
     expect(nachLinear).toContain('Ändere ich sie, frag mich in einer Frage, warum, und schreib den Halbsatz jedes verschobenen Issues in meinen Worten neu; zeig mir die neue Liste, bevor du anlegst.');
     expect(nachLinear.indexOf('verschobenen Issues')).toBeLessThan(nachLinear.indexOf('in Linear an'));
@@ -89,7 +102,7 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     // Die Definition of Done steht in Linear, Zeile 2 neutral: Claude prüft, Markus sieht danach. Seit 11.12.2026 abends drei Zeilen.
     expect(nachLinear).toContain('einen Block „Definition of Done“ mit genau diesen drei Zeilen:');
     expect(nachLinear).toContain('2. Pull Request geprüft: Claude prüft ihn, Markus sieht ihn danach an.');
-    expect(nachLinear).toContain('Steht dort schon eine Zeile „Reihenfolge:“ oder ein Block „Definition of Done“, ersetzt du sie; den Rest der Beschreibung lässt du stehen.');
+    expect(nachLinear).toContain('Steht dort schon eine Zeile „Reihenfolge:“ oder „Sprint-Ziel:“ oder ein Block „Definition of Done“, ersetzt du sie; den Rest der Beschreibung lässt du stehen.');
   });
 
   it('Vorlage und Beispiel tragen „Warum hier“ unter Kontext; die Zeile in docs/BACKLOG.md passt zu docs/LINEAR.md', () => {

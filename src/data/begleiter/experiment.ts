@@ -494,7 +494,7 @@ export const NOTIZEN_EXPERIMENT: Record<string, Notiz> = {
       },
       {
         frage: 'Welcher Test passt zu uns?',
-        antwort: 'Blands Faustregeln von der Folie davor: am Anfang schnell und billig, dann der stärkste Beleg, den ihr euch leisten könnt (S. 93). Habt ihr keinen Ort und keine Besucher*innen, bleibt der simulierte Moment: Bild am Handy, Situation in einem Satz (Torres, S. 135, 142–144). Concierge kostet vor allem Zeit (Bland S. 250); ein Mock Sale braucht einen durchgerechneten Preis – „If you test a ridiculously low price, then you’ll receive false positives“ (S. 290). Vorgabe des Kurses: E1 führt ihr nicht durch. Heute beschreibt ihr auf der Karte, welcher Test es wäre und wie er liefe; an Tag 5 besprecht ihr, was er gezeigt hätte.',
+        antwort: 'Blands Faustregeln von der Folie davor: am Anfang schnell und billig, dann der stärkste Beleg, den ihr euch leisten könnt (S. 93). Habt ihr keinen Ort und keine Besucher*innen, bleibt der simulierte Moment: Bild am Handy, Situation in einem Satz (Torres, S. 135, 142–144). Concierge kostet vor allem Zeit (Bland S. 250); ein Mock Sale braucht einen durchgerechneten Preis – „If you test a ridiculously low price, then you’ll receive false positives“ (S. 290). Vorgabe des Kurses: E1 führt ihr nicht durch. Heute beschreibt ihr auf der Karte, welcher Test es wäre und wie er liefe; was er gezeigt hätte, bleibt Theorie.',
       },
       {
         frage: 'Wie sähe der Mock Sale an der Kaffeebar aus – und was ist mit der Person, die klickt und keinen Kaffee bekommt?',
@@ -709,7 +709,7 @@ export const NOTIZEN_EXPERIMENT: Record<string, Notiz> = {
       'Learning Card zeigen: geglaubt, beobachtet, gelernt, darum.',
       'Kaffeebar: 8 von 30 – Band 5–9 – wiederholen, eine Sache ändern.',
       'Erst der Beleg (gestützt, widerlegt, unklar, neu), dann die Handlung.',
-      'E1 läuft nicht: an Tag 5 besprechen, was die Karte gezeigt hätte.',
+      'E1 läuft nicht: Was die Karte gezeigt hätte, bleibt Theorie.',
     ],
     verstaendnis: {
       frage: 'E1 ist widerlegt, ihr schwenkt auf die Wartezeit-Anzeige um. Was müsst ihr mit euren alten Belegen tun?',
