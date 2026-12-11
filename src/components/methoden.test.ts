@@ -277,7 +277,7 @@ describe('methoden', () => {
   it('neu geschriebene Prüflisten bekommen eine neue Checklisten-ID – alte Häkchen hängen sonst an neuen Punkten', () => {
     const id = (slug: string) => pruefChecklisteId(METHODEN.find((m) => m.slug === slug)!);
     expect(['experiment', 'prototyp-spike', 'scrum', 'sprint', 'backlog', 'akzeptanzkriterien', 'schneiden', 'pitch'].map(id)).toStrictEqual(
-      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-2', 'il-backlog-3', 'il-akzeptanzkriterien-3', 'il-schneiden-2', 'il-pitch-2'],
+      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-3', 'il-backlog-4', 'il-akzeptanzkriterien-3', 'il-schneiden-2', 'il-pitch-2'],
     );
     const ids = METHODEN.map(pruefChecklisteId);
     expect(new Set(ids).size).toBe(ids.length);

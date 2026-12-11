@@ -445,11 +445,11 @@ export const METHODEN: Methode[] = [
     quelle: 'Schwaber & Sutherland, Scrum Guide 2020; Manifesto for Agile Software Development (2001); Alexey Krivitsky, lego4scrum (2023); Ron Jeffries, The Nature of Software Development (2015)',
   },
   {
-    slug: 'backlog', name: 'Backlog aus Issues', tag: 5, dauer: 40, prueflisteStand: 3,
+    slug: 'backlog', name: 'Backlog aus Issues', tag: 5, dauer: 40, prueflisteStand: 4,
     frage: 'Welche Issues ergeben sich aus dem ersten Slice – und in welcher Reihenfolge?',
     braucht: ['storymap', 'usage', 'spike', 'experimente', 'team'], ergibt: ['issues'],
     pruefliste: [
-      { id: 'backlog-herkunft', text: 'Jedes Issue kommt aus Slice 1 der Story Map, aus einem Testbefund oder aus der Definition of Done und nennt seine Quelle (Slice 1, U-Kennung oder DoD).' },
+      { id: 'backlog-herkunft', text: 'Jedes Issue kommt aus einem nummerierten Sticky in Slice 1 der Story Map; ein Testbefund steht vorher als Sticky in Slice 1. Das Mess-Ereignis hat kein eigenes Issue, sondern steht als Zeile „Mess-Ereignis: …“ im ersten Issue, dessen Screen den Schritt enthält.' },
       { id: 'backlog-titel-ziel', text: 'Jedes Issue hat einen kurzen Titel als Verb-Satz und ein Ziel, das sagt, wer danach was kann und warum.' },
       { id: 'backlog-senkrecht', text: 'Jedes Issue ist ein senkrechter Schnitt: Danach kann jemand etwas, das vorher nicht ging – kein Issue heißt „Datenbank“ oder „Oberfläche“.' },
       { id: 'backlog-nicht-im-umfang', text: 'Unter Nicht im Umfang steht, was ihr bewusst weggelassen habt; offene Fragen stehen unter „Fragen aus dem Gespräch“, nicht als stille Annahmen.' },
@@ -489,12 +489,12 @@ export const METHODEN: Methode[] = [
     quelle: 'Vasco Duarte, NoEstimates (2016), S. 68–71, 80–88, 97; Ron Jeffries, The Nature of Software Development (2015), S. 37–40; Jeff Patton, User Story Mapping (2014), Kap. 4, 10–12, 16–17; Bill Wake, INVEST (2003); Gegenposition: James Grenning, Planning Poker (2002), und Mike Cohn, Agile Estimating and Planning (2005), S. 51–59; Teilen nach Cohn Kap. 12, S. 121–125',
   },
   {
-    slug: 'sprint', name: 'Sprint', tag: 5, dauer: 115, prueflisteStand: 2,
+    slug: 'sprint', name: 'Sprint', tag: 5, dauer: 115, prueflisteStand: 3,
     frage: 'Was liefern wir in diesem Sprint – und was lernen wir daraus?',
     braucht: ['geschnitten', 'team', 'brief'], ergibt: ['inkrement', 'sprintlog'],
     pruefliste: [
       { id: 'sprint-ziel', text: 'Jedes Produkt hat ein Sprint-Ziel in einem Satz, der sagt, was danach jemand kann – keine Liste von Issues.' },
-      { id: 'sprint-auswahl', text: 'Die ausgewählten Issues stehen mit Kennung und Anzahl da; das Mess-Issue ist dabei.' },
+      { id: 'sprint-auswahl', text: 'Die ausgewählten Issues stehen mit Kennung und Anzahl da; das Issue mit dem Mess-Ereignis ist dabei.' },
       { id: 'sprint-beleg', text: 'Jedes als fertig genannte Issue hat einen Beleg je Akzeptanzkriterium, den Link zum Pull Request und den Namen der prüfenden Person.' },
       { id: 'sprint-review', text: 'Das Review hält fest, ob das Sprint-Ziel erreicht ist, was Tests und Messung ergeben haben und welche Issues zurück in den Backlog gehen.' },
       { id: 'sprint-retro', text: 'Die Retro (Lightning Decision Jam) endet mit einer Maßnahme, einem ersten Schritt, der am selben Tag erledigt wurde, einer verantwortlichen Person und dem Datum der Prüfung.' },
@@ -535,7 +535,7 @@ export const TAGE: { n: number; datum?: string; titel: string; text: string }[] 
   { n: 2, datum: '2026-11-12', titel: 'Kunde & Erlebnis', text: 'Snapshots besprechen, Experience Map.' },
   { n: 3, datum: '2026-11-21', titel: 'Lösung & Story', text: 'Opportunity Solution Tree, Ziel-Chance, How Might We, Ideation; Kundenprofil und Value Map, der Story-Bogen als Theorie.' },
   { n: 4, datum: '2026-11-28', titel: 'Prototyp & Scrum', text: 'Value Map nachholen, Concept Story; Geschäftsmodell und Experiment-Karte; Story Map, Usage Story, erster Prototyp; drei Produkte, ein Takt: Agil und Scrum.' },
-  { n: 5, datum: '2026-12-12', titel: 'Backlog & Sprint', text: 'Test-Debrief, Team und Definition of Done, Backlog, Akzeptanzkriterien, Schneiden, Sprint-Planning mit Störfall – dann wird gebaut.' },
+  { n: 5, datum: '2026-12-12', titel: 'Backlog & Sprint', text: 'Gespräch „Wie würdet ihr testen?“, Einrichten (Repo, App lokal und auf Vercel, Linear), Definition of Done, Backlog, Akzeptanzkriterien, Technik und Datenbank, Design – dann wird gebaut.' },
   { n: 6, datum: '2026-12-19', titel: 'Bauen & Review', text: 'Fertig bauen, Usability-Tests über Kreuz, Sprint-Review und Retro: Der Prototyp steht. Danach der Pitch mit Probe.' },
   { n: 7, datum: '2027-01-16', titel: 'Präsentation', text: 'Präsentation an Stakeholder: Pitch, Live-Demo und Belege.' },
 ];

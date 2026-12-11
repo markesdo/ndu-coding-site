@@ -186,13 +186,13 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
       'Alles auf Miro oder in der Werkstatt – keine Dateien schreiben.',
       'Fragen: Steht bei allen „Wir entscheiden vorher“ auf der Karte E1?',
     ],
-    ueberleitung: 'Tag 5 beginnt mit eurer Karte E1 – und mit euren Tests, falls ihr getestet habt.',
+    ueberleitung: 'Tag 5 beginnt mit einem Gespräch über eure Karte E1: Wie würdet ihr es testen?',
   },
 
   // Letzte Folie des Tages: → bleibt stehen (Folie ende).
   'ende-tag-4': {
     live: [
-      '„Tag 5 beginnt mit dem Test-Debrief: Was hätte E1 gezeigt – und was eure Tests?“',
+      '„Tag 5 beginnt mit einem Gespräch: Wie würdet ihr eure Karte E1 testen?“',
       'Offene Fragen sammeln, dann Besprechung beenden.',
       'Pfeil → bleibt hier stehen.',
     ],

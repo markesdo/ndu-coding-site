@@ -324,10 +324,10 @@ describe('Handout ohne Beamer-Sätze', () => {
   it('„Jetzt: Origin Story“, der Tag-5-Satz und die Hausaufgaben-Schritte nur im Beamer; das Handout behält Hinweis und Checkliste', () => {
     const weiter = folie('/innolab/methoden/scrum', 'weiter-tag-4');
     expect(weiter).toMatch(/<p class="nur-beamer">Jetzt: Origin Story und Hausaufgabe/);
-    expect(weiter).toMatch(/<p class="nur-handout">Teamaufstellung und Definition of Done folgen an <a href="\/innolab\/tag-5">Tag 5<\/a>/);
-    // „folgen an Tag 5“ steht genau einmal außerhalb von .nur-beamer.
+    expect(weiter).toMatch(/<p class="nur-handout">Die Definition of Done folgt an <a href="\/innolab\/tag-5#dod">Tag 5<\/a> und steht dann in der Beschreibung eures Projekts in Linear\./);
+    // „folgt an Tag 5“ steht genau einmal außerhalb von .nur-beamer.
     const ohneBeamer = weiter.replace(/<p class="[^"]*\bnur-beamer\b[^"]*">[\s\S]*?<\/p>/g, '');
-    expect(ohneBeamer.match(/folgen an/g)).toHaveLength(1);
+    expect(ohneBeamer.match(/folgt an/g)).toHaveLength(1);
     const ende = folie('/innolab/tag-4', 'ende-tag-4').replace(/<p class="[^"]*\bnur-beamer\b[^"]*">[\s\S]*?<\/p>/g, '');
     expect(ende.match(/beginnt mit einem Gespräch/g)).toHaveLength(1);
     expect(folie('/innolab/tag-4', 'hausaufgabe')).toContain('<ol class="gross dicht nur-beamer">');
