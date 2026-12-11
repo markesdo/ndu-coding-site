@@ -652,6 +652,9 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(SETUP_MAC_ZEILE).toContain('_ NAME-EURES-REPOS');
     // Im <ol> der Folie, nicht im Handout-Teil: damit im Beamer und im Handout sichtbar.
     const ol = f.slice(f.indexOf('<ol class="gross" start="4">'), f.indexOf('</ol>'));
+    // Ein Schritt 4 mit drei Teilen ohne eigene Nummer.
+    expect(ol).toContain('<li><strong>Repo auf den Mac holen:</strong>\n        <ul class="teile">');
+    expect([...ol.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Terminal öffnen:', 'Diese Zeile einfügen,', 'VS Code fragt:']);
     expect(ol).toContain('<Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt>');
     expect(beamer(T5)).toContain('<Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt>');
     expect(ol).toContain('<kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“');
@@ -662,6 +665,28 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(np).toContain('<Prompt label="Terminal (macOS)" note="NAME-EURES-REPOS durch den Namen aus Schritt 1 ersetzen. Das _ davor bleibt so stehen.">{SETUP_MAC_ZEILE}</Prompt>');
     expect(np).toContain('>{DEPLOY_DURCH_CLAUDE}</Prompt>');
     expect(liste('OEFFNEN_BILDER')).toContain('nicht <code>leihbar</code>');
+  });
+
+  // Review PR #503: #repo-oeffnen zählte 4, 5, 6 – danach kamen 5 und 6 noch einmal. Die Schritte des Einrichtens laufen
+  // über alle Folien durch (3 → 4 → 5 → 6, 7 → 8–10 → 11–13), im Beamer wie in den Schritte-Labels des Handouts.
+  it('Schrittnummern von #repo bis #linear-einrichten steigen streng, ohne Doppel; Schritte-Labels passen dazu', () => {
+    const ids = ['repo', 'repo-oeffnen', 'repo-einladen', 'claude-starten', 'vercel', 'linear-einrichten'];
+    const nummern: number[] = [];
+    const labels: number[] = [];
+    for (const id of ids) {
+      const f = folie(T5, id);
+      for (const m of f.matchAll(/<ol class="gross" start="(\d+)">([\s\S]*?)<\/ol>/g)) {
+        // Teile ohne eigene Nummer (<ul>) zählen nicht mit.
+        const oben = m[2].replace(/<ul\b[\s\S]*?<\/ul>/g, '');
+        const n = (oben.match(/<li\b/g) ?? []).length;
+        expect(n, id).toBeGreaterThan(0);
+        for (let i = 0; i < n; i++) nummern.push(Number(m[1]) + i);
+      }
+      for (const m of f.matchAll(/<Schritte id="[^"]+" nummer="(\d+)"/g)) labels.push(Number(m[1]));
+    }
+    expect(nummern).toStrictEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    expect(labels).toStrictEqual([3, 4, 5, 6, 10]);
+    for (const l of labels) expect(nummern, String(l)).toContain(l);
   });
 
   it('#repo-einladen: markesdo kopierbar, Warnung vor ähnlichen Namen; #claude-starten: Pro-Konto, /login, Trust-Frage, Produkt einrichten', () => {

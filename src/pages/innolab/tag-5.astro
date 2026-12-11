@@ -303,9 +303,13 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p class="folie-satz">Ein Skript holt euer neues Repo und öffnet es in VS Code.</p>
     <div class="repo-folie oeffnen-folie">
       <ol class="gross" start="4">
-      <li data-schritt><strong>Terminal öffnen:</strong> <kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“, <kbd>Enter</kbd>.</li>
-      <li data-schritt><strong>Diese Zeile einfügen,</strong> statt <code>NAME-EURES-REPOS</code> der Name aus Schritt 3 – das <code>_</code> bleibt: <Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt></li>
-      <li data-schritt><strong>VS Code fragt:</strong> <em>Yes, I trust the authors</em>.</li>
+      <li><strong>Repo auf den Mac holen:</strong>
+        <ul class="teile">
+        <li data-schritt><strong>Terminal öffnen:</strong> <kbd>⌘</kbd> + <kbd>Leertaste</kbd>, „Terminal“, <kbd>Enter</kbd>.</li>
+        <li data-schritt><strong>Diese Zeile einfügen,</strong> statt <code>NAME-EURES-REPOS</code> der Name aus Schritt 3 – das <code>_</code> bleibt: <Prompt label="Terminal (macOS)">{SETUP_MAC_ZEILE}</Prompt></li>
+        <li data-schritt><strong>VS Code fragt:</strong> <em>Yes, I trust the authors</em>.</li>
+        </ul>
+      </li>
       </ol>
       <BeamerBilder bilder={OEFFNEN_BILDER} />
       <p class="nur-beamer small repo-weiter">Weiter: Markus einladen.</p>
@@ -591,6 +595,9 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer] .folie:has(> h2#repo)) { --bild-h: 60vh; }
   /* #repo-oeffnen: Die Zeile fürs Terminal braucht Breite; die lange Adresse darf umbrechen. */
   :global(html[data-beamer]) .oeffnen-folie { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  /* Schritt 4 hat drei Teile ohne eigene Nummer – die Nummern 5 und 6 gehören den nächsten Folien. */
+  .teile { list-style: none; padding-left: 0; margin: .2rem 0 0; }
+  .teile > li { margin-bottom: .3rem; }
   .oeffnen-folie :global(.prompt) { margin: .4rem 0 .2rem; }
   .oeffnen-folie :global(.prompt pre) { overflow-wrap: anywhere; }
   /* #debrief und #debrief-danach (Theorie zur Karte E1): Beispielzeile unter jedem Schritt, Bänder als drei kleine Kästen. */
