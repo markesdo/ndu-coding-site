@@ -263,10 +263,12 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
     const v = sichtbar('so-liefe-e1');
     expect(v).toContain('<p class="folie-satz">Ihr lauft E1 nicht – aber so sähe es aus, Schritt für Schritt.</p>');
     expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual(['Vorbereiten:', 'Menschen aus der Zielgruppe, in der echten Situation', 'Zählen, nicht überreden:', 'Erst danach fragen:', 'Lernkarte:']);
-    expect(v).toContain('Eure Karte E1 beschreibt genau das – an Tag 5 besprecht ihr, was sie gezeigt hätte.');
+    expect(v).toContain('Eine Karte E1 beschreibt genau das – an Tag 5 lest ihr es an der Karte der Kaffeebar.');
     expect(folie('so-liefe-e1')).toContain('<strong>Kurszusammenfassung</strong>');
     expect(sichtbar('lernkarte')).toContain('<h2 id="lernkarte">So sähe die Lernkarte aus</h2>');
-    expect(sichtbar('lernkarte')).toContain('<strong>Bei uns läuft E1 nicht</strong> – an Tag 5 besprecht ihr, was eure Karte gezeigt hätte und was ihr dann entschieden hättet.');
+    expect(sichtbar('lernkarte')).toContain('<strong>Bei uns läuft E1 nicht</strong> – an Tag 5 geht ihr an der Kaffeebar durch, was die Karte gezeigt hätte und was daraus folgt.');
+    // Seit PR #502: keine eigenen Karten, kein Test-Debrief mehr – die Experiment-Seite verweist auf die Theorie an Tag 5.
+    expect(seite('/innolab/methoden/experiment')).not.toMatch(/Test-Debrief|besprecht ihr, was eure Karte|Gedankenexperiment, was E1/);
     expect(seite(EX)).not.toMatch(/läuft bis|E1 laufen lassen|sobald E1 gelaufen/);
     expect(seite(EX)).toContain('<Karte label="Beispiel · Experiment-Karte E1" text={`E1 · A5 (wünschenswert)\n');
     expect(sichtbar('vorgehen-karte')).toContain('„Um das zu prüfen“ beschreibt, wie E1 laufen würde');
@@ -507,7 +509,7 @@ describe('E1 nur Theorie: Spitzenreiter-Handout, Slice im Baum, Umschwenken', ()
     expect(f).not.toContain('entschieden wird nach den Tests');
     expect(f).toContain('Ihr seid drei, jede*r mit einem eigenen Produkt, und Story Map, Usage Story und Prototyp von heute brauchen eine Idee.');
     expect(f).toContain('entschieden würde nach einem Test');
-    expect(f).toContain('an Tag 5 besprecht ihr als Gedankenexperiment, was E1 gezeigt hätte');
+    expect(f).toContain('an Tag 5 lest ihr das gemeinsam an der Karte E1 der Kaffeebar');
     expect(f).toContain('(S. 117 PDF)');
     expect(f).toContain('Dazu kommt eine Kursregel: Die riskanteste Annahme jeder anderen Idee steht als eine Zeile unter eurer Karte');
     expect(f).toContain('heißt Lernkarte – bei uns nur für E2, falls ihr mit dem Prototyp testet');
