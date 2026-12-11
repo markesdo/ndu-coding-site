@@ -1166,6 +1166,8 @@ describe('Tag 5 #claude-starten: Produkt einrichten je Produkt', () => {
     expect(f).toContain('<summary>Produkt {p.produkt} · {p.produktName}</summary>');
     expect(f).toContain('den Prompt mit eurer Produktnummer kopieren – euer Produkt-Brief steht schon drin, aus Werkstatt und Miro zusammengeführt.');
     expect(f).not.toContain('Darunter den Text');
+    // Die Checkliste „Habt ihr alles?“ verlangt den Brief nicht mehr – er steckt im Prompt.
+    expect(seite(T5)).not.toContain('den Produkt-Brief braucht ihr beim Einrichten');
     expect(f).not.toContain('darunter euer Produkt-Brief');
     expect(f).not.toContain('den Text des Produkt-Briefs kopieren');
     expect(seite(T5)).not.toContain('PRODUKT_EINRICHTEN');
