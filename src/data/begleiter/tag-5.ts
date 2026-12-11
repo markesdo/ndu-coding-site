@@ -57,7 +57,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ],
     ablauf: {
       achten: [
-        'Falle: falsches Fenster – VS Code zeigt leihbar oder „2026-…“. File → Open Recent → neues Projekt.',
+        'Falle: falsches Fenster – VS Code zeigt leihbar oder „2026-…“. File → Open Folder… → Ordner code → neues Repo.',
         'Falle: das _ gelöscht oder ohne Leerzeichen davor – dann fehlt der Repo-Name im Skript.',
         'Claude Code fehlt noch: Setup-Skript sofort starten, 15–25 min.',
       ],

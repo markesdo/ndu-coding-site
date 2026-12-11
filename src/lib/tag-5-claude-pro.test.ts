@@ -858,8 +858,10 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(ol).toContain('<li><strong>Repo auf den Mac holen:</strong>\n        <ul class="teile">');
     expect([...ol.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Terminal öffnen:', 'Diese Zeile einfügen', 'VS Code öffnet sich von selbst', 'VS Code fragt:']);
     // Wie im Bildtext von OEFFNEN_BILDER: derselbe Weg über das Menü, wenn VS Code nicht aufgeht oder Leihbar zeigt.
-    expect(ol).toContain('<li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Recent</em> → euer Repo.</li>');
-    expect(liste('OEFFNEN_BILDER')).toContain('Steht dort Leihbar: <em>File → Open Recent</em> →');
+    expect(ol).toContain('<li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> → euer Repo → <em>Open</em>.</li>');
+    // Seit Review #521: Ein frisch geklontes Repo steht nie in „Open Recent“ – darum Open Folder, auch in der Bildunterschrift.
+    expect(seite(T5)).not.toContain('Open Recent');
+    expect(liste('OEFFNEN_BILDER')).toContain('Steht dort Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> →');
     expect(ol).toContain('<strong>Diese Zeile einfügen</strong> – die mit eurer Produktnummer:');
     const prompt = '{INNOLAB_REPOS.map((r) => <Prompt label={`Terminal (macOS) · Produkt ${r.produkt}`}>{setupMacZeile(r.name)}</Prompt>)}';
     expect(ol).toContain(prompt);

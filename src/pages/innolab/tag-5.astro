@@ -121,7 +121,7 @@ const REPO_BILDER = [
 // da (setupMacZeile und INNOLAB_REPOS aus kurs-befehle.ts), ohne Platzhalter zum Ersetzen. Bild aus neues-projekt#holen
 // (lokal, Beispiel-Repo tischfeedback); hier nur die Markierung über der Dateiliste, damit der Ausschnitt lesbar bleibt.
 const OEFFNEN_BILDER = [
-  { img: bild('lokal/mac-neu-1'), alt: 'VS Code mit dem Projekt tischfeedback: Name über der Dateiliste', text: 'Prüfen: Links über der Dateiliste steht der Name eures <strong>neuen</strong> Repos (hier <code>tischfeedback</code>) – nicht <code>leihbar</code>. Steht dort Leihbar: <em>File → Open Recent</em> → das neue Projekt.', kurz: '<strong>Prüfen:</strong> Hier steht euer neues Repo – nicht <code>leihbar</code>.', marks: [{ x: 68, y: 148, w: 146, h: 28 }], beamer: { x: 56, y: 40, w: 380, h: 200 } },
+  { img: bild('lokal/mac-neu-1'), alt: 'VS Code mit dem Projekt tischfeedback: Name über der Dateiliste', text: 'Prüfen: Links über der Dateiliste steht der Name eures <strong>neuen</strong> Repos (hier <code>tischfeedback</code>) – nicht <code>leihbar</code>. Steht dort Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> → euer Repo → <em>Open</em>.', kurz: '<strong>Prüfen:</strong> Hier steht euer neues Repo – nicht <code>leihbar</code>.', marks: [{ x: 68, y: 148, w: 146, h: 28 }], beamer: { x: 56, y: 40, w: 380, h: 200 } },
 ];
 
 // Markus einladen (#repo-einladen): Bilder aus setup#collaborator (Beispiel-Repo campus-events).
@@ -363,7 +363,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
         <li data-schritt><strong>Diese Zeile einfügen</strong> – die mit eurer Produktnummer:
           {INNOLAB_REPOS.map((r) => <Prompt label={`Terminal (macOS) · Produkt ${r.produkt}`}>{setupMacZeile(r.name)}</Prompt>)}
         </li>
-        <li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Recent</em> → euer Repo.</li>
+        <li data-schritt><strong>VS Code öffnet sich von selbst</strong> mit eurem neuen Repo. Öffnet es sich nicht oder steht links Leihbar: <em>File → Open Folder…</em> → Ordner <code>code</code> → euer Repo → <em>Open</em>.</li>
         <li data-schritt><strong>VS Code fragt:</strong> <em>Yes, I trust the authors</em>.</li>
         </ul>
       </li>
