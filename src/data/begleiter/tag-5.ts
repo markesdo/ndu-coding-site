@@ -67,6 +67,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Wer Pro oder Max hat: gleich zu Schritt 3.',
       'Falle: Erstattung statt Kündigung – beendet Pro sofort.',
       'Bezahlseite: nie den ganzen Bildschirm teilen lassen.',
+      'Beamer: vier Bilder – Anmeldung, Yearly-Falle, Monthly, Bezahlseite.',
     ],
     uebung: { dauer: '10 min', form: 'alle zugleich, jede*r am eigenen Laptop' },
     ablauf: {
@@ -147,6 +148,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Team Innolab (INN) und die Projekte stehen schon – niemand legt etwas an.',
       'Link klicken: Seht ihr „Innolab“? Dann /mcp, Authenticate.',
       'Start-Check einfügen, Tabelle lesen, „Okay“.',
+      'Bilder zeigen Supabase im Ordner leihbar – bei euch plugin:linear:linear.',
       'Um 10:10: localhost, ….vercel.app im Browser, „Alles grün“ – eine Zeile laut.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein in Claude Code, eine Zeile laut' },
@@ -196,6 +198,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       achten: [
         'Falle: Claude will Leihbar deployen – Plan lesen, erst dann „Okay“.',
         'Falle: Vercel-MCP ohne Häkchen „Access to all current and future projects“ – Claude sieht das neue Projekt nicht.',
+        'Die Klicks fürs Vercel-Plugin stehen jetzt als Bilder im Handout (Schritt 9), nicht im Beamer.',
         'Vercel-CLI nicht angemeldet: im zweiten Terminal npx vercel login.',
         'Previews ohne Anmeldung: Der Prompt lässt Claude die Deployment Protection für Previews ausschalten, nur in diesem Projekt; sonst Dashboard → Settings → Deployment Protection.',
       ],
@@ -209,6 +212,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Neue MCP-Verbindung, Claude neu starten, Prüffrage.',
       'Zwei aktive Projekte: altes pausieren, nicht löschen.',
       'Nicht fertig: nach dem Mittag, vor dem ersten speichernden Issue.',
+      'Bilder zeigen leihbar: Name wie das Repo, Use this MCP server.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein' },
     ablauf: {
@@ -228,6 +232,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Look in Figma: Weg A. Sonst Weg B, Branding.',
       'Den Look entscheidet jede*r selbst.',
       'Falle: Figma bestimmt den Ablauf – nur den Look.',
+      'Bilder zeigen das System Leihbar – bei euch euer Produkt.',
     ],
     uebung: { dauer: '30 min', form: 'jede*r allein in Claude Design' },
     ablauf: {
@@ -244,6 +249,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       'Neues Design mit dem eigenen System, Bilder von Miro dazu.',
       'Annahmen am Ende lesen – dort fehlt etwas im Issue.',
       'Privaten Link kopieren, Issue „Design-Tokens übernehmen“ anlegen.',
+      'Bilder: eigenes System wählen, Annahmen, Kommentar, privater Link.',
     ],
     uebung: { dauer: '35 min', form: 'jede*r allein in Claude Design' },
     ueberleitung: 'Der Bauplan steht – noch ein Satz als Sprint-Ziel.',

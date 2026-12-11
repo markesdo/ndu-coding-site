@@ -719,7 +719,8 @@ describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
 // mit markierten Screenshots, die im Beamer einzeln aufgehen (BeamerBilder), und im Handout nur das Nötige als Schritte.
 describe('tag-5: Einrichten in Folien mit Bildern', () => {
   const NEU = ['repo-oeffnen', 'repo-einladen', 'claude-starten'];
-  const LISTEN: Record<string, string[]> = { repo: ['REPO_BILDER'], 'repo-oeffnen': ['OEFFNEN_BILDER'], 'repo-einladen': ['EINLADEN_BILDER'], 'claude-starten': ['CLAUDE_BILDER'], vercel: ['QR_BILDER'] };
+  // Seit 11.12.2026 spät auch Pro, Linear, Datenbank und Claude Design mit Bildern im Beamer (VERCEL_BILDER nur im Handout).
+  const LISTEN: Record<string, string[]> = { 'claude-pro-jetzt': ['PRO_BILDER'], repo: ['REPO_BILDER'], 'repo-oeffnen': ['OEFFNEN_BILDER'], 'repo-einladen': ['EINLADEN_BILDER'], 'claude-starten': ['CLAUDE_BILDER'], vercel: ['QR_BILDER'], 'linear-einrichten': ['LINEAR_BILDER'], datenbank: ['DATENBANK_BILDER'], 'design-system': ['DESIGN_SYSTEM_BILDER'], 'design-screen': ['DESIGN_SCREEN_BILDER'] };
 
   it('Reihenfolge #repo → #repo-oeffnen → #repo-einladen → #claude-starten → #vercel; Timer nur auf #repo', () => {
     const ids = folienAus(T5, seite(T5)).map((f) => f.id);
@@ -736,7 +737,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
       const f = folie(T5, id);
       for (const name of namen) {
         expect(f, `${id} ${name}`).toContain(`<BeamerBilder bilder={${name}} />`);
-        expect(f.slice(f.indexOf('<div class="nur-handout">')), `${id} ${name}`).toMatch(new RegExp(`<Schritte id="innolab-[a-z]+" nummer="\\d+" steps=\\{${name}\\} />`));
+        expect(f.slice(f.indexOf('<div class="nur-handout">')), `${id} ${name}`).toMatch(new RegExp(`<Schritte id="innolab-[a-z-]+"( nummer="\\d+")? steps=\\{${name}\\} />`));
         const zeilen = liste(name).split('\n').filter((l) => l.includes('img: bild('));
         expect(zeilen.length, name).toBeGreaterThan(0);
         for (const z of zeilen) {
@@ -753,7 +754,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
         }
       }
     }
-    expect(n).toBe(3 + 1 + 3 + 5 + 2);
+    expect(n).toBe(4 + 3 + 1 + 3 + 5 + 2 + 3 + 5 + 2 + 4);
     // Die Komponente deckt jedes Bild einzeln auf und bricht den Build ab, wenn eine Markierung außerhalb liegt.
     const k = readFileSync(new URL('../components/BeamerBilder.astro', import.meta.url), 'utf8');
     expect(k).toContain('<figure class="beamer-bild" data-schritt>');
@@ -799,7 +800,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
       for (const m of f.matchAll(/<Schritte id="[^"]+" nummer="(\d+)"/g)) labels.push(Number(m[1]));
     }
     expect(nummern).toStrictEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
-    expect(labels).toStrictEqual([3, 4, 5, 6, 10]);
+    expect(labels).toStrictEqual([3, 4, 5, 6, 9, 10, 12]);
     for (const l of labels) expect(nummern, String(l)).toContain(l);
   });
 
@@ -837,5 +838,68 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     expect(v).toContain('Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“');
     expect(v).toContain('AirDrop ans eigene iPhone');
     expect(seite(T5)).not.toMatch(/qrcode|npx qr/i);
+  });
+});
+
+// Markus 11.12.2026 spät: Auch wo ihr an Tag 5 in anderen Werkzeugen klickt (Pro, Vercel-Plugin, Linear, Supabase, Claude Design),
+// stehen markierte Bilder aus dem Coding-Kurs im Handout – nur die, die zählen; wo ein Bild Leihbar zeigt, sagt es der Text.
+describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', () => {
+  const BILDER: Record<string, { liste: string; bilder: string[]; beamer: boolean }> = {
+    'claude-pro-jetzt': { liste: 'PRO_BILDER', bilder: ['setup/pro-1-login', 'setup/pro-4-yearly', 'setup/pro-5-monthly', 'setup/pro-6-checkout'], beamer: true },
+    vercel: { liste: 'VERCEL_BILDER', bilder: ['tag2/vc-mcp-1-team', 'tag2/vc-mcp-2-authorize', 'tag2/vc-mcp-3-allow', 'tag2/vc-mcp-4-erfolg'], beamer: false },
+    'linear-einrichten': { liste: 'LINEAR_BILDER', bilder: ['tag2/mcp-5-liste', 'tag2/mcp-6-authenticate', 'tag3/lin-2-konto'], beamer: true },
+    datenbank: { liste: 'DATENBANK_BILDER', bilder: ['neu/sb-1-org', 'tag2/sb-6-projekt', 'tag2/mcp-1-connect', 'tag2/mcp-4-gefunden', 'tag2/mcp-6-authenticate'], beamer: true },
+    'design-system': { liste: 'DESIGN_SYSTEM_BILDER', bilder: ['tag3/cd-1-system', 'tag3/cd-3-ergebnis'], beamer: true },
+    'design-screen': { liste: 'DESIGN_SCREEN_BILDER', bilder: ['tag3/cd-4-prompt', 'tag3/cd-5-canvas', 'tag3/cd-9-kommentar', 'tag3/cd-10-link'], beamer: true },
+  };
+  const handout = (f: string) => f.slice(f.indexOf('<div class="nur-handout">'));
+  const ohneHandout = (f: string) => f.slice(0, f.indexOf('<div class="nur-handout">'));
+
+  it('jede Folie hat im Handout einen Schritte-Block mit mindestens zwei Bildern; die Bilder sind genau die gewählten', () => {
+    for (const [id, { liste: name, bilder }] of Object.entries(BILDER)) {
+      const f = folie(T5, id);
+      const m = handout(f).match(new RegExp(`<Schritte id="innolab-[a-z-]+"(?: nummer="\\d+")? steps=\\{${name}\\} />`));
+      expect(m, id).not.toBeNull();
+      const imgs = [...liste(name).matchAll(/img: bild\('([^']+)'\)/g)].map((x) => x[1]);
+      expect(imgs.length, id).toBeGreaterThanOrEqual(2);
+      expect(imgs, id).toStrictEqual(bilder);
+    }
+  });
+
+  it('im Beamer: Bilder zwischen den Schritten, ohne die Nummern zu verschieben; #vercel bleibt ohne Plugin-Bilder', () => {
+    const schritte = (f: string) => [...ohneHandout(f).matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1]);
+    for (const [id, { liste: name, beamer }] of Object.entries(BILDER)) {
+      const f = folie(T5, id);
+      expect(ohneHandout(f).includes(`<BeamerBilder bilder={${name}} />`), id).toBe(beamer);
+      if (beamer) expect(ohneHandout(f), id).toContain('<div class="repo-folie">');
+    }
+    expect(schritte(folie(T5, 'linear-einrichten'))).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im neuen Repo:']);
+    expect(folie(T5, 'linear-einrichten')).toContain('<ol class="gross" start="13">');
+    expect(schritte(folie(T5, 'datenbank'))).toStrictEqual(['Neues Projekt', 'Supabase-MCP', 'Prüffrage:']);
+    expect(folie(T5, 'datenbank')).toContain('<ol class="gross" start="3">');
+    expect(schritte(folie(T5, 'design-system'))).toHaveLength(4);
+    expect(schritte(folie(T5, 'design-screen'))).toHaveLength(4);
+    expect(folie(T5, 'vercel')).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
+    expect(folie(T5, 'vercel')).not.toContain('href="/tag-2#vercel-plugin"');
+  });
+
+  it('Bilder aus Leihbar sagen es im Text; Pro: Monthly, 21,60 €, kein neues Konto; Linear: welche Zeile in /mcp', () => {
+    const pro = liste('PRO_BILDER');
+    expect(pro).toContain('<strong>demselben Konto wie im Oktober</strong>');
+    expect(pro).toContain('Auf <em>Monthly</em> klicken (2).');
+    expect(pro).toContain('21,60 €');
+    expect(pro).not.toMatch(/pro-2-konto|pro-3-geburtstag/);
+    expect(liste('LINEAR_BILDER')).toContain('Im Bild stehen nur context7 und supabase aus Leihbar; bei euch steht dort auch <em>plugin:linear:linear</em>.');
+    expect(liste('LINEAR_BILDER')).toContain('Im Bild das Menü von Supabase – bei Linear sieht es gleich aus.');
+    const db = liste('DATENBANK_BILDER');
+    expect(db).toContain('Dort liegt <code>leihbar</code> aus dem Coding-Kurs – nicht anfassen.');
+    expect(db).toContain('Name wie euer Repo (1) – im Bild noch <code>leihbar</code>.');
+    expect(db).toContain('Im Bild der Ordner Leihbar, bei euch euer neues Repo.');
+    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt.');
+    expect(liste('DESIGN_SCREEN_BILDER')).toContain('im Bild „Leihbar“, bei euch eures');
+    // Kein Codespace in den neuen Bildtexten (Alt-Texte ausgenommen).
+    const texte = Object.values(BILDER).map((b) => liste(b.liste)).join('\n').replace(/alt: '[^']*'/g, '');
+    expect(texte).not.toMatch(/Codespace/i);
+    for (const id of ['claude-pro-jetzt', 'linear-einrichten', 'datenbank', 'design-system', 'design-screen']) expect(NOTIZEN[T5][id]?.live.join(' '), id).toMatch(/Beamer|Bilder/);
   });
 });

@@ -158,6 +158,61 @@ const QR_BILDER = [
   { img: bild('innolab/qr-2-code'), alt: 'Chrome-Fenster „Scan QR Code“ mit dem QR-Code der Seite', text: 'Mit der Handy-Kamera scannen, Link antippen.', kurz: 'Mit der Handy-Kamera scannen, Link antippen.', marks: [{ x: 1096, y: 50, w: 252, h: 252 }], beamer: { x: 1062, y: 0, w: 322, h: 430 } },
 ];
 
+// Weitere Klicks des Tages mit Bildern aus dem Coding-Kurs (Markus 11.12.2026): je Folie nur die Bilder, die zählen; Marken
+// aus setup#claude-pro, tag-2 (Supabase, MCP, Vercel-Plugin), tag-3 (Linear, Claude Design). Wo ein Bild Leihbar zeigt, sagt der
+// Text es. beamer: enger Ausschnitt fürs Beamer-Bild (höchstens 560 px breit, alle Markierungen darin) – wie REPO_BILDER.
+
+// Claude Pro (#claude-pro-jetzt, Schritt 1): Anmeldung mit dem Konto vom Oktober, Monthly statt Yearly, Bezahlseite.
+// Ohne pro-2-konto und pro-3-geburtstag: Ein neues Konto legt heute niemand an.
+const PRO_BILDER = [
+  { img: bild('setup/pro-1-login'), alt: 'Anmeldeseite von claude.ai mit „Continue with Google“, „Continue with Apple“ und E-Mail-Feld', text: 'Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> mit <strong>demselben Konto wie im Oktober</strong> anmelden – meist <em>Continue with Google</em>. Chats und Einstellungen bleiben; ein neues Konto braucht ihr nicht.', kurz: 'claude.ai: <strong>dasselbe Konto</strong> wie im Oktober', marks: [{ x: 240, y: 351, w: 355, h: 36 }], beamer: { x: 200, y: 300, w: 440, h: 240 } },
+  { img: bild('setup/pro-4-yearly'), alt: 'Tarifübersicht Free, Pro, Max; bei Pro ist „Yearly“ ausgewählt, 15 € pro Monat, jährlich 180 € abgerechnet', text: 'Die Tarife zeigt <a href="https://claude.ai/upgrade" target="_blank" rel="noopener">claude.ai/upgrade</a>. <strong>Achtung, Falle:</strong> Bei Pro ist <em>Yearly</em> vorausgewählt – 180 € auf einmal (1). Auf <em>Monthly</em> klicken (2).', kurz: '<strong>Falle:</strong> <em>Yearly</em> ist vorausgewählt – auf <em>Monthly</em>', marks: [{ x: 603, y: 315, w: 185, h: 33, n: 1 }, { x: 722, y: 186, w: 60, h: 23, n: 2 }], beamer: { x: 585, y: 160, w: 330, h: 250 } },
+  { img: bild('setup/pro-5-monthly'), alt: 'Tarifübersicht, bei Pro ist jetzt „Monthly“ ausgewählt, 18 € pro Monat', text: 'Jetzt steht dort „billed monthly“ (1). <em>Get Pro plan</em> (2).', kurz: '„billed monthly“ – dann <em>Get Pro plan</em>', marks: [{ x: 603, y: 315, w: 160, h: 33, n: 1 }, { x: 605, y: 364, w: 287, h: 36, n: 2 }], beamer: { x: 585, y: 160, w: 330, h: 250 } },
+  { img: bild('setup/pro-6-checkout'), alt: 'Bezahlseite „Pro plan“: links Rechnungsadresse und Kartendaten, rechts Pro monthly mit Gesamtbetrag 21,60 € und Button „Subscribe and Pay“', text: 'Oben links muss <em>Pro · Monthly</em> stehen, rechts der Betrag mit Steuer: 21,60 € (1). Name, Adresse und Karte eintragen, das Häkchen unter dem Betrag setzen, <em>Subscribe and Pay</em> (2). Die Rechnung aus der E-Mail aufheben – die NDU erstattet sie. Beim Bezahlen nie den ganzen Bildschirm teilen.', kurz: '21,60 €, dann <em>Subscribe and Pay</em> – nie den ganzen Bildschirm teilen', marks: [{ x: 795, y: 150, w: 380, h: 115, n: 1 }, { x: 800, y: 524, w: 369, h: 36, n: 2 }], beamer: { x: 780, y: 90, w: 415, h: 490 } },
+];
+
+// Vercel-Plugin verbinden (#vercel, Schritt 9): nur im Handout – die Folie ist mit den QR-Bildern voll. Bilder aus tag-2#vercel-plugin
+// (Konto markusd-ndu); ohne vc-mcp-5-url und vc-mcp-6-fehler, die gab es nur im Codespace.
+const VERCEL_BILDER = [
+  { img: bild('tag2/vc-mcp-1-team'), alt: 'Vercel: „An MCP client is requesting access to your Vercel account“, unten das eigene Team und ein noch grauer Button Allow Access', text: 'In Claude <code data-kopieren>/mcp</code> → <em>plugin:vercel:vercel</em>. Steht dort „needs authentication“: <em>Authenticate</em>, der Browser öffnet Vercel. <em>Allow Access</em> ist noch grau: erst unten auf euer Team klicken (im Bild <code>markusd-ndu</code>, bei euch euer Vercel-Konto).', marks: [{ x: 98, y: 670, w: 466, h: 40 }] },
+  { img: bild('tag2/vc-mcp-2-authorize'), alt: 'Team-Ansicht mit dem Häkchen „Access to all current and future projects“ und dem Button Authorize', text: 'Häkchen bei <em>Access to all current and future projects</em> (1) – sonst sieht Claude das Projekt nicht, das es gleich anlegt. Dann <em>Authorize</em> (2).', marks: [{ x: 79, y: 622, w: 450, h: 48, n: 1 }, { x: 288, y: 758, w: 116, h: 46, n: 2 }] },
+  { img: bild('tag2/vc-mcp-3-allow'), alt: 'Das Team ist als Authorized markiert, der Button Allow Access ist jetzt aktiv', text: 'Beim Team steht jetzt „Authorized“ (1). <em>Allow Access</em> (2).', marks: [{ x: 69, y: 670, w: 452, h: 36, n: 1 }, { x: 274, y: 917, w: 143, h: 46, n: 2 }] },
+  { img: bild('tag2/vc-mcp-4-erfolg'), alt: 'Browserseite „Authentication successful – You can close this tab and return to Claude Code.“', text: '„Authentication successful“ – Tab schließen, zurück zu Claude. Dann der Prompt „Deploy durch Claude“.', crop: false as const },
+];
+
+// Claude mit Linear verbinden (#linear-einrichten, Schritt 12): /mcp und Authenticate aus tag-2#supabase-mcp (dort Supabase im
+// Ordner leihbar – der Text sagt, welche Zeile es bei Linear ist), Google-Konto aus tag-3#linear. Kein Bild von Linear-Projekten:
+// lin-10/lin-11 zeigen das Projekt Leihbar mit LEI-Issues, nicht das Team Innolab.
+const LINEAR_BILDER = [
+  { img: bild('tag2/mcp-5-liste'), alt: 'Ausgabe von /mcp in Claude Code: Liste der MCP-Server, bei supabase „needs authentication“', text: 'In Claude Code <code data-kopieren>/mcp</code>, <kbd>Enter</kbd>. Mit <kbd>↓</kbd> auf <em>plugin:linear:linear</em> – die Zeile mit „needs authentication“ (1) –, <kbd>Enter</kbd>. Im Bild stehen nur context7 und supabase aus Leihbar; bei euch steht dort auch <em>plugin:linear:linear</em>.', kurz: '<code>/mcp</code> → <em>plugin:linear:linear</em> – im Bild heißt die Zeile supabase', marks: [{ x: 588, y: 676, w: 148, h: 19, n: 1 }], beamer: { x: 370, y: 600, w: 520, h: 150 } },
+  { img: bild('tag2/mcp-6-authenticate'), alt: 'Menü eines MCP-Servers in Claude Code mit „1. Authenticate“', text: '<em>1. Authenticate</em>, <kbd>Enter</kbd>. Im Bild das Menü von Supabase – bei Linear sieht es gleich aus.', kurz: '<em>1. Authenticate</em> – bei Linear dasselbe Menü', marks: [{ x: 383, y: 747, w: 130, h: 17 }], beamer: { x: 370, y: 610, w: 520, h: 160 } },
+  { img: bild('tag3/lin-2-konto'), alt: 'Google-Kontoauswahl „Choose an account to continue to Linear“', text: 'Der Browser öffnet Linear. Fragt Linear nach der Anmeldung: <strong>dasselbe Google-Konto</strong> wie im Coding-Kurs (1) – das, mit dem ihr eben „Innolab“ gesehen habt. Workspace „Leihbar Team“, den Zugriff bestätigen, zurück zu Claude Code.', kurz: 'Im Browser: <strong>dasselbe Konto</strong> wie im Coding-Kurs', marks: [{ x: 772, y: 436, w: 488, h: 64, n: 1 }], beamer: { x: 740, y: 400, w: 540, h: 170 } },
+];
+
+// Datenbank (#datenbank, Schritte 1–2): neues Supabase-Projekt und MCP-Verbindung, Bilder aus neues-projekt#datenbank und tag-2
+// (dort Leihbar). Ohne sb-5-region (Frankfurt steht im Formular) und mcp-2-einfuegen/mcp-3-angelegt (der Text reicht).
+const DATENBANK_BILDER = [
+  { img: bild('neu/sb-1-org'), alt: 'Supabase-Organisation mit dem Projekt leihbar und dem grünen Button „New project“', text: '<a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a> → eure Organisation. Dort liegt <code>leihbar</code> aus dem Coding-Kurs – nicht anfassen. <em>New project</em>.', kurz: '<em>New project</em> – <code>leihbar</code> bleibt, wie es ist', marks: [{ x: 823, y: 155, w: 100, h: 25 }], beamer: { x: 560, y: 80, w: 400, h: 200 } },
+  { img: bild('tag2/sb-6-projekt'), alt: 'Ausgefülltes Projektformular mit Name, Passwort, Region Frankfurt und Security-Optionen', text: 'Name wie euer Repo (1) – im Bild noch <code>leihbar</code>. <em>Generate a password</em>, dann <em>Copy</em> (2) und im Passwortmanager speichern. Region <em>Central EU (Frankfurt)</em> (3), <em>Enable automatic RLS</em> anhaken (4), <em>Create new project</em> (5).', kurz: 'Name wie euer Repo, Frankfurt, <em>Enable automatic RLS</em>', marks: [{ x: 638, y: 310, w: 356, h: 30, n: 1 }, { x: 929, y: 371, w: 64, h: 22, n: 2 }, { x: 638, y: 457, w: 356, h: 30, n: 3 }, { x: 637, y: 651, w: 150, h: 20, n: 4 }, { x: 885, y: 778, w: 109, h: 22, n: 5 }], beamer: { x: 450, y: 300, w: 555, h: 510 } },
+  { img: bild('tag2/mcp-1-connect'), alt: 'Connect-Dialog, Tab MCP, Client Claude Code, Schritt 1 mit dem Befehl claude mcp add', text: 'Im neuen Projekt oben <em>Connect</em>, dann der Tab <em>MCP</em> (1); Client <em>Claude Code</em> ist vorausgewählt. Bei Schritt 1 den ganzen Befehl mit dem Kopier-Knopf rechts im Kasten kopieren (2).', kurz: '<em>Connect</em> → <em>MCP</em> → Befehl kopieren', marks: [{ x: 1290, y: 105, w: 134, h: 78, n: 1 }, { x: 1052, y: 540, w: 372, h: 44, n: 2 }], beamer: { x: 900, y: 95, w: 545, h: 500 } },
+  { img: bild('tag2/mcp-4-gefunden'), alt: 'Claude meldet „New MCP server found in this project: supabase“, vorausgewählt ist „Continue without using this MCP server“', text: 'Im Terminal mit Claude: Claude beenden (<code>/exit</code>), den Befehl einfügen, <kbd>Enter</kbd>, <code>claude</code> neu starten. Claude meldet den neuen Server. <strong>Achtung:</strong> Vorausgewählt ist <em>Continue without using this MCP server</em> – zweimal <kbd>↑</kbd> auf <em>Use this MCP server</em>, <kbd>Enter</kbd>. Im Bild der Ordner Leihbar, bei euch euer neues Repo.', kurz: '<strong>Nicht Enter:</strong> zweimal <kbd>↑</kbd> auf <em>Use this MCP server</em>', marks: [{ x: 392, y: 648, w: 145, h: 18 }], beamer: { x: 370, y: 585, w: 540, h: 140 } },
+  { img: bild('tag2/mcp-6-authenticate'), alt: 'Menü des Supabase-MCP-Servers mit „1. Authenticate“', text: '<code data-kopieren>/mcp</code> → <em>supabase</em> („needs authentication“) → <em>1. Authenticate</em>, <kbd>Enter</kbd>. Im Browser <em>Authorize Claude Code (supabase)</em>; danach springt er zurück zu Claude.', kurz: '<code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>', marks: [{ x: 383, y: 747, w: 130, h: 17 }], beamer: { x: 370, y: 615, w: 520, h: 160 } },
+];
+
+// Claude Design (#design-system und #design-screen): Bilder aus tag-3#uebung-9 (System „Leihbar“, Issue „Meine Gegenstände“).
+// Ohne cd-2-repo (nur bei Sync from GitHub), cd-6/cd-7 (Prototyp abspielen) und cd-8 (Eigenschaften-Feld): Link auf Übung 9d reicht.
+const DESIGN_SYSTEM_BILDER = [
+  { img: bild('tag3/cd-1-system'), alt: 'Claude mit neuem Design-System: Auswahl „Sync from GitHub“, „Build from connectors“, „Upload brand files“', text: 'Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann die Kachel <em>Design System</em>. Claude fragt, woraus es entstehen soll. <strong>Weg A:</strong> <em>Upload brand files</em> (2) mit euren Figma-Screenshots. <strong>Weg B:</strong> Gibt es schon Logo oder Bilder, ebenfalls <em>Upload brand files</em> (2); sonst <em>Sync from GitHub</em> (1) mit der Adresse eures neuen Repos. Dann der Prompt.', kurz: 'Weg A: <em>Upload brand files</em> (2) · Weg B: Marke hochladen oder <em>Sync from GitHub</em> (1)', marks: [{ x: 316, y: 316, w: 377, h: 84, n: 1 }, { x: 316, y: 508, w: 377, h: 84, n: 2 }], beamer: { x: 300, y: 90, w: 410, h: 520 } },
+  { img: bild('tag3/cd-3-ergebnis'), alt: 'Fertiges Design-System: links die Zusammenfassung, rechts das Markenbuch mit Logo und Farben', text: 'Fertig, wenn links die Zusammenfassung steht (1) und rechts das Markenbuch. Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt. Passen Farben, Schrift und Buttons zu eurem Produkt? Was nicht passt, schreibt ihr in den Chat.', kurz: 'Prüfen: links die Zusammenfassung – im Bild Leihbar, bei euch euer Produkt', marks: [{ x: 316, y: 300, w: 377, h: 350, n: 1 }], beamer: { x: 300, y: 280, w: 410, h: 390 } },
+];
+
+const DESIGN_SCREEN_BILDER = [
+  { img: bild('tag3/cd-4-prompt'), alt: 'Neues Design in Claude: Auftrag im Eingabefeld, darunter „Claude Design“ und das gewählte Design-System', text: 'Links <em>Design</em>, dann die Kachel <em>Design</em> → <em>Start with a prompt</em>. Unter dem Eingabefeld euer Design-System wählen (1) – im Bild „Leihbar“, bei euch eures; sonst entwirft Claude mit einer eigenen Optik. Prompt „Weg bis zum Höhepunkt“ einfügen, die Bilder von Miro hineinziehen, abschicken (2).', kurz: 'Unter dem Feld <strong>euer System</strong> wählen (1), abschicken (2)', marks: [{ x: 812, y: 611, w: 74, h: 26, n: 1 }, { x: 1170, y: 563, w: 36, h: 36, n: 2 }], beamer: { x: 690, y: 330, w: 550, h: 330 } },
+  { img: bild('tag3/cd-5-canvas'), alt: 'Arbeitsfläche mit den Screens nebeneinander; links Claudes Annahmen unter „Was ich angenommen habe“', text: 'Fertig: Rechts liegen die Screens nebeneinander. Links schreibt Claude, was es angenommen hat (1) – das sind die Stellen, die eure Story und euer Issue offenlassen. Lest sie genau.', kurz: 'Links: <strong>was Claude angenommen hat</strong> – lesen', marks: [{ x: 316, y: 155, w: 377, h: 340, n: 1 }], beamer: { x: 300, y: 140, w: 410, h: 420 } },
+  { img: bild('tag3/cd-9-kommentar'), alt: 'Kommentar an einem Button auf der Arbeitsfläche, mit „@Claude“ und „Send to Claude“', text: 'Ändern per Kommentar: oben rechts die Sprechblase (1), an die Stelle klicken, die sich ändern soll, den Wunsch schreiben, <em>Send to Claude</em> (2). Keinen neuen Entwurf.', kurz: 'Ändern: Kommentar, <em>Send to Claude</em>', marks: [{ x: 1324, y: 8, w: 30, h: 32, n: 1 }, { x: 1112, y: 407, w: 300, h: 123, n: 2 }], beamer: { x: 960, y: 0, w: 500, h: 545 } },
+  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2). Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in den Prompt „Issue Design-Tokens“.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
+];
+
 // Tag 5 (Entscheidung Markus 12.12.2026): Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen. Claude schaltet die
 // Deployment Protection nur hier, weil die Person es im Prompt verlangt (INNOLAB.md Schritt 7 gilt für die Issues).
 const DEPLOY_INNOLAB = `${DEPLOY_DURCH_CLAUDE} Schalte danach im Vercel-Projekt die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.`;
@@ -269,14 +324,20 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen</h2>
     <p class="folie-satz">Alle zugleich – ab heute braucht ihr Claude Code, und dafür Pro.</p>
     <p class="schon-pro"><strong>Ihr habt schon Pro oder Max?</strong> Dann nichts abschließen, nichts kündigen: weiter mit Schritt 3.</p>
-    <ol class="gross">
+    <div class="repo-folie">
+      <ol class="gross">
       <li data-schritt><strong>Claude Pro neu abschließen,</strong> mit demselben Konto: <em>Monthly</em>, 21,60 €; die NDU erstattet ihn (<a href="/setup#claude-pro">wie</a>). <Timer minuten={10} /></li>
+      </ol>
+      <BeamerBilder bilder={PRO_BILDER} />
+      <ol class="gross" start="2">
       <li data-schritt><strong>Gleich wieder kündigen:</strong> Settings → Billing. Pro läuft trotzdem bis etwa 12. Jänner.</li>
-    </ol>
-    <p class="nur-beamer small">Weiter: ein Repo für euer Produkt.</p>
+      </ol>
+      <p class="nur-beamer small repo-weiter">Weiter: ein Repo für euer Produkt.</p>
+    </div>
     <div class="nur-handout">
       <p><strong>Warum jetzt:</strong> Bis hierher lief alles auf Papier, Miro und in der Werkstatt. Ab jetzt braucht ihr Claude Code: für Linear, den Backlog, die Akzeptanzkriterien und am Nachmittag zum Bauen. Der bezahlte Monat reicht bis etwa 12. Jänner: über Tag 5 und Tag 6, den Bautag am 19. Dezember.</p>
-      <p><strong>Pro abschließen</strong> (<a href="/setup#claude-pro">Setup, Schritt 2</a>): auf claude.ai mit demselben Konto anmelden wie im Oktober – Chats und Einstellungen bleiben. Bei Pro ist die jährliche Zahlung vorausgewählt: auf <em>Monthly</em> klicken, dann <em>Get Pro plan</em>. Auf der Bezahlseite muss <em>Pro · Monthly</em> stehen; mit Steuer sind es 21,60 €. Die Rechnung aus der E-Mail aufheben, die NDU erstattet sie. Teilt beim Bezahlen nie den ganzen Bildschirm.</p>
+      <p><strong>Pro abschließen</strong> wie im <a href="/setup#claude-pro">Setup, Schritt 2</a> – nur ohne neues Konto:</p>
+      <Schritte id="innolab-pro" nummer="1" steps={PRO_BILDER} />
       <p><strong>Kündigen:</strong> unten links auf euren Namen → <em>Settings</em> → <em>Billing</em>. Nur kündigen, keine Erstattung anfordern: Eine Erstattung beendet Pro sofort, und Claude Code meldet sich ab.</p>
     </div>
   </Folie>
@@ -370,7 +431,9 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
     <div class="nur-handout">
       <p><strong>Lokal:</strong> Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen, <code>npm run dev</code>, dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code> – wie im Coding-Kurs, <a href="/neues-projekt#starten">Schritt 3 „App starten“</a>. Ihr seht die leere Startseite; nach „Produkt einrichten“ steht dort euer Produktname. Das Terminal mit <code>npm run dev</code> bleibt offen.</p>
-      <p><strong>Vercel durch Claude:</strong> Das Setup-Skript hat das Vercel-Plugin installiert. In Claude <code data-kopieren>/mcp</code> → <em>plugin:vercel:vercel</em>. Steht dort „needs authentication“: <em>Authenticate</em>, im Browser euer Team anklicken, Häkchen bei <em>Access to all current and future projects</em>, <em>Authorize</em>, <em>Allow Access</em> (Bilder: <a href="/tag-2#vercel-plugin">Tag 2, Übung 5b</a>). Dann der Prompt: Claude nennt seinen Plan und wartet auf euer Okay; nach ein, zwei Minuten meldet es die Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
+      <p><strong>Vercel durch Claude:</strong> Das Setup-Skript hat das Vercel-Plugin installiert. Ist es schon verbunden (in <code>/mcp</code> steht bei <em>plugin:vercel:vercel</em> kein „needs authentication“), geht es gleich mit dem Prompt weiter. Sonst:</p>
+      <Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />
+      <p>Dann der Prompt: Claude nennt seinen Plan und wartet auf euer Okay; nach ein, zwei Minuten meldet es die Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
       <Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>
       <p class="small">Klappt der Deploy nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
       <p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</p>
@@ -384,15 +447,21 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="linear-einrichten">Dann: Linear einrichten</h2>
     <p class="folie-satz">Team und Projekte stehen schon – ihr verbindet nur noch Claude Code und euer Repo damit.</p>
-    <ol class="gross" start="11">
+    <div class="repo-folie">
+      <ol class="gross" start="11">
       <li data-schritt><strong>Linear im Browser:</strong> Konten habt ihr aus dem Coding-Kurs. <a href="https://linear.app/leihbar-team/team/INN/projects">Team „Innolab“ öffnen</a> – ihr seht euer Projekt „Produkt n · …“.</li>
       <li data-schritt><strong>Claude mit Linear verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:linear:linear</em> → <em>Authenticate</em>. Workspace: „Leihbar Team“ (<a href="/konzepte/linear#verbinden">wie</a>).</li>
+      </ol>
+      <BeamerBilder bilder={LINEAR_BILDER} />
+      <ol class="gross" start="13">
       <li data-schritt><strong>Start-Check im neuen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={10} /></li>
-    </ol>
+      </ol>
+    </div>
     <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> und die <code>….vercel.app</code>-Adresse in eurem Browser aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
     <div class="nur-handout">
       <p><strong>Warum jetzt:</strong> Der Prompt „Issues aus Slice 1“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay. Die Innolab-Regeln in <code>docs/INNOLAB.md</code> (<a href={INNOLAB_URL}>so sehen sie aus</a>) bringt die Vorlage schon mit: wie Claude ein Issue aus Linear umsetzt, wo es anhält und wann es mergt. Sie gehen vor, wo <code>CLAUDE.md</code> etwas anderes sagt. Der Start-Check meldet sie nur grün; fehlen sie (ein Repo aus der älteren Vorlage), holt er sie nach eurem Okay nach.</p>
       <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten.</p>
+      <Schritte id="innolab-linear" nummer="12" steps={LINEAR_BILDER} />
       <p><strong>Start-Check:</strong> Claude liest zuerst nur, nennt den Namen eures Repos, zeigt eine Tabelle und was es ändern würde – bei einem Repo aus der Innolab-Vorlage nur <code>docs/BACKLOG.md</code> und <code>docs/ENTSCHEIDUNGEN.md</code> –, und wartet auf euer Okay. Ist es das falsche Repo (Leihbar, ein anderes aus dem Coding-Kurs oder der Werkstatt-Ordner), ändert es nichts. Für die Prüfung, ob Markus eingeladen ist, fragt Claude um Erlaubnis für <code>gh</code> – „Ja“. Danach committet es nur diese Dateien und pusht sie zu GitHub. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr um 10:10 laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Ein Supabase-Projekt braucht ihr dafür noch nicht.</p>
       <Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>
     </div>
@@ -437,15 +506,21 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="datenbank">Datenbank: ein Supabase-Projekt für euer Produkt</h2>
     <p class="folie-satz">Euer Mess-Ereignis ist eine Zeile in Supabase – darum braucht jedes Produkt heute eine Datenbank.</p>
-    <ol class="gross">
+    <div class="repo-folie">
+      <ol class="gross">
       <li data-schritt><strong>Neues Projekt</strong> auf supabase.com: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>). <Timer minuten={10} /></li>
       <li data-schritt><strong>Supabase-MCP</strong> für dieses Projekt, Claude neu starten (<a href="/neues-projekt#datenbank-mcp">7b</a>).</li>
+      </ol>
+      <BeamerBilder bilder={DATENBANK_BILDER} />
+      <ol class="gross" start="3">
       <li data-schritt><strong><code>.env.local</code></strong> mit den neuen Werten (<a href="/neues-projekt#datenbank-env">7c</a>), dieselben bei Vercel (<a href="/neues-projekt#datenbank-vercel">7d</a>).</li>
       <li data-schritt><strong>Prüffrage:</strong> Claude nennt euer neues Projekt, noch ohne Tabellen.</li>
       <li data-schritt><strong><code>/ndu-commit</code>:</strong> die geänderte <code>.mcp.json</code> ins Repo.</li>
-    </ol>
+      </ol>
+    </div>
     <div class="nur-handout">
       <p>Den Weg kennt ihr aus dem Coding-Kurs (Tag 2, Übung 3b); er steht auf <a href="/neues-projekt#datenbank">Neues Projekt, Schritt 7 a–d</a>. Neu ist nur: Euer neues Repo braucht ein <strong>neues</strong> Supabase-Projekt und eine <strong>neue</strong> MCP-Verbindung. Der Befehl aus dem <em>Connect</em>-Dialog des neuen Projekts gilt nur für diesen Ordner (er steht danach in <code>.mcp.json</code> des Repos): Claude beenden, Befehl einfügen, <code>claude</code> neu starten, <em>Use this MCP server</em>, dann <code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>.</p>
+      <Schritte id="innolab-datenbank" steps={DATENBANK_BILDER} />
       <Prompt label="Prüfen in Claude" note="Die Antwort muss euer neues Projekt nennen. Nennt Claude Tabellen aus Leihbar, ist es mit dem alten Projekt verbunden.">Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.</Prompt>
       <ul>
         <li><strong>Zwei aktive Projekte</strong> erlaubt der Gratis-Plan. Die Projekte aus dem Oktober sind vermutlich pausiert. Sind beide aktiv: eins pausieren, nicht löschen.</li>
@@ -464,14 +539,20 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="design-system">Design: zuerst euer Design-System</h2>
     <p class="folie-satz">Ab jetzt mit Opus. Claude Design baut euer System – aus eurem Look in Figma oder als neues Branding.</p>
-    <ol class="gross">
+    <div class="repo-folie">
+      <ol class="gross">
       <li data-schritt><strong>In Claude Code:</strong> <code>/model opus</code> – ab jetzt bei jedem Neustart.</li>
       <li data-schritt><strong>Habt ihr in Figma schon einen Look → Weg A:</strong> Screenshots der Frames, Prompt „Design-System aus Figma“.</li>
       <li data-schritt><strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr. <Timer minuten={30} /></li>
+      </ol>
+      <BeamerBilder bilder={DESIGN_SYSTEM_BILDER} />
+      <ol class="gross" start="4">
       <li data-schritt><strong>Prüfen:</strong> Passt es zu eurem Produkt? Was nicht passt, sagt ihr im Chat.</li>
-    </ol>
+      </ol>
+    </div>
     <div class="nur-handout">
       <p><strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Ab jetzt arbeitet ihr mit Opus: in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein.</p>
+      <Schritte id="innolab-design-system" steps={DESIGN_SYSTEM_BILDER} />
       <p><strong>Weg A – ihr habt in Figma schon einen Look</strong> (Farben, Schrift, eigene Komponenten): In Figma die Frames eures Prototyps nacheinander groß anzeigen und Screenshots machen (am Mac <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>4</kbd>). In Claude Design → <em>Design System</em> → <em>Upload brand files</em> → die Screenshots, dann der Prompt. Figma liefert nur den Look: Welche Screens es gibt und wie man durch sie geht, kommt aus Usage Story und Papier-Prototyp – im nächsten Schritt.</p>
       <Prompt label="Design-System aus Figma · Claude Design">{DESIGN_FIGMA}</Prompt>
       <p><strong>Weg B – Branding:</strong> Habt ihr noch keinen eigenen Look (graue Wireframes, keine Farben), entwerft ihr ihn jetzt. In Claude Design → <em>Design System</em>: Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Der Prompt fragt nach einer Richtung; wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst.</p>
@@ -483,15 +564,21 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="design-screen">Den Weg bis zum Höhepunkt entwerfen</h2>
     <p class="folie-satz">Ein klickbarer Entwurf von Slice 1 – der Bauplan, den Claude Code nachher liest.</p>
-    <ol class="gross">
+    <div class="repo-folie">
+      <ol class="gross">
       <li data-schritt><strong>Neues Design</strong> mit eurem System, Prompt „Weg bis zum Höhepunkt“, darunter die Bilder von Miro. <Timer minuten={35} /></li>
       <li data-schritt><strong>Annahmen lesen,</strong> Änderungen per Kommentar am Entwurf.</li>
       <li data-schritt><strong>Share → Copy private link</strong> – der Link geht ins erste Issue.</li>
+      </ol>
+      <BeamerBilder bilder={DESIGN_SCREEN_BILDER} />
+      <ol class="gross" start="4">
       <li data-schritt><strong>Prompt „Issue Design-Tokens“</strong> in Claude Code: das erste Issue, gleich gebaut.</li>
-    </ol>
+      </ol>
+    </div>
     <div class="nur-handout">
       <p><strong>Neues Design:</strong> in Claude Design <em>Design</em> → <em>Start with a prompt</em>; unter dem Eingabefeld euer Design-System wählen – sonst entwirft Claude mit einer eigenen Optik (wie in <a href="/tag-3#uebung-9-b">Übung 9b</a>). <strong>Bilder:</strong> Screenshots von Miro hineinziehen – eure Usage Story (<MiroLink name="T4 · 5 · Usage Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 3">3</MiroLink>), von der Story Map nur Backbone und Slice 1 (<MiroLink name="T5 · 1 · Story Map · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 2">2</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 3">3</MiroLink>) und die korrigierten Blätter eures Papier-Prototyps mit den cyan Markierungen (<MiroLink name="T4 · 6 · Prototyp · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 3">3</MiroLink>). Den Text des Issues mit eurem Höhepunkt kopiert ihr in Linear im Browser und fügt ihn in den Prompt ein.</p>
       <Prompt label="Weg bis zum Höhepunkt · Claude Design" note="Erst schicken, wenn die Bilder und der Issue-Text drin sind.">{DESIGN_SCREEN}</Prompt>
+      <Schritte id="innolab-design-screen" steps={DESIGN_SCREEN_BILDER} />
       <p><strong>Ändern:</strong> Lest, was Claude angenommen hat – das sind die Stellen, die eure Story und euer Issue offenlassen. Kleine Änderungen per Kommentar am Entwurf (<em>Send to Claude</em>) oder mit dem Eigenschaften-Feld (<a href="/tag-3#uebung-9-d">Übung 9d</a>), keinen neuen Entwurf.</p>
       <p><strong>Link und erstes Issue:</strong> oben rechts <em>Share</em> → <em>Copy private link</em>. Der Link bleibt privat; Claude Code kann ihn mit eurem Konto lesen (<a href="/tag-3#uebung-9-e">Übung 9e</a>). Dann in Claude Code den Prompt unten, Link statt der Klammer: Claude legt das Issue „Design-Tokens übernehmen“ an und setzt es an den Anfang eurer Reihenfolge. Es ist klein und wird als Erstes gebaut und gleich gemergt; danach haben alle weiteren Issues euren Look.</p>
       <Prompt label="Issue Design-Tokens · Claude Code, mit Opus">{TOKENS_ISSUE}</Prompt>
