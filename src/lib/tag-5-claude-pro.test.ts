@@ -787,14 +787,61 @@ describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
     // INNOLAB.md Schritt 7 (gleich wie die Vorlage, Commit 863cca4): von sich aus nichts umstellen, auf ausdrückliche Bitte schon.
     expect(INNOLAB).toContain('7. Gib die lokale Adresse und die Vorschau-Adresse von Vercel für diesen Branch. Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell von dir aus nichts um. Bittet die Person ausdrücklich darum, schaltest du die Deployment Protection (Vercel Authentication) für Previews in genau diesem Vercel-Projekt aus; klappt das nicht, nenn ihr den Weg im Dashboard: Settings → Deployment Protection → Vercel Authentication aus → Save.');
     expect(INNOLAB).not.toContain('stell selbst nichts um');
-    // Rückfall von Hand, falls Claude es nicht schafft: auf #vercel und im Cheat Sheet.
-    const weg = 'Klappt das nicht: <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.';
-    expect(v).toContain(`<p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? ${weg}</p>`);
+    // Seit 12.12.2026 (Handout vereinfacht): auf #vercel kein Weg durchs Dashboard mehr – der verstümmelte Satz „Vorschau verlangt
+    // danach trotzdem eine Anmeldung? Klappt das nicht: …“ ist weg; es bleibt der Verweis auf den Satz im Cheat Sheet.
+    expect(v).not.toContain('Vorschau verlangt danach trotzdem eine Anmeldung? Klappt das nicht');
+    expect(v).not.toContain('Settings → Deployment Protection');
     // Im Cheat Sheet steht statt des Wegs „Klappt nicht: Markus rufen.“ (Markus 12.12.2026).
     expect(seite('/innolab/cheatsheet')).toContain('{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>');
     // Handy beim Einrichten optional: Schritt 10 im Browser, QR-Code als Option.
     expect(v).toContain('<li data-schritt><strong>Im Browser öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>');
-    expect(v).toContain('<p><strong>Optional: aufs Handy</strong>');
+    expect(v).toContain('<summary>Optional: aufs Handy</summary>');
+  });
+});
+
+// Markus 12.12.2026: Das Handout von #vercel war eng (5690 px bei 1440 px Breite, jeder Schritt dreimal erzählt). Jetzt drei
+// Blöcke unter <h3>, je mit dem Ergebnis des Schritts; was nur manchmal oder gar nicht nötig ist, liegt eingeklappt in
+// <details class="fallback">. Zuerst der Prompt – das Verbinden des Vercel-Plugins ist die Ausnahme. Die Folie bleibt, wie sie war.
+describe('tag-5: #vercel im Handout – drei Blöcke, der Rest eingeklappt', () => {
+  const v = folie(T5, 'vercel');
+  const h = v.slice(v.indexOf('<div class="nur-handout">'));
+  const folieOben = v.slice(0, v.indexOf('<div class="nur-handout">'));
+
+  it('drei <h3> (Schritt 8, 9, 10) und drei Aufklapper, in dieser Reihenfolge', () => {
+    expect([...h.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1])).toStrictEqual(['Schritt 8 · Lokal starten', 'Schritt 9 · Vercel durch Claude', 'Schritt 10 · Im Browser öffnen']);
+    expect([...h.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1])).toStrictEqual(['Vercel ist noch nicht verbunden', 'Optional: aufs Handy', 'Wenn es hakt']);
+    expect(h.match(/<details class="fallback">/g)?.length).toBe(3);
+    // Die Folie selbst hat weder Zwischenüberschriften noch Aufklapper.
+    expect(folieOben).not.toMatch(/<h3|<details/);
+    expect(folieOben).toContain('<div class="repo-folie">');
+    expect(seite(T5)).not.toContain('vercel-folie');
+  });
+
+  it('Schritt 9: erst der Prompt mit der Prüfung des Plans, das Verbinden als eingeklappte Ausnahme danach', () => {
+    expect(h).toContain('Steht dort der Name eures Repos – nicht <code>leihbar</code> –, antwortet ihr „Okay“.');
+    expect(h).toContain('und trägt sie oben in <code>README.md</code> ein.');
+    const prompt = h.indexOf('<Prompt label="Deploy durch Claude · Claude Code"');
+    const verbinden = h.indexOf('<summary>Vercel ist noch nicht verbunden</summary>');
+    expect(prompt).toBeGreaterThan(h.indexOf('<h3>Schritt 9 · Vercel durch Claude</h3>'));
+    expect(verbinden).toBeGreaterThan(prompt);
+    // Die Bilder zum Verbinden und zum QR-Code liegen je in ihrem Aufklapper.
+    const klapper = [...h.matchAll(/<details class="fallback">[\s\S]*?<\/details>/g)].map((m) => m[0]);
+    expect(klapper[0]).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
+    expect(klapper[0]).toContain('Danach den Prompt noch einmal schicken.');
+    expect(klapper[1]).toContain('<Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />');
+    expect(klapper[2]).toContain('Klappt der Deploy nicht:');
+    expect(klapper[2]).toContain('<strong>Vorschau ohne Anmeldung:</strong>');
+  });
+
+  it('nichts doppelt: „wie im Coding-Kurs“ nur auf der Folie, die Erfolgsseite nur als Satz in 9.3', () => {
+    expect(v.match(/href="\/neues-projekt#starten"/g)?.length).toBe(1);
+    expect(h).not.toContain('<strong>Lokal:</strong>');
+    expect(liste('VERCEL_BILDER')).not.toContain('vc-mcp-4-erfolg');
+    expect(liste('VERCEL_BILDER')).toContain('<em>Allow Access</em> (2). Bei „Authentication successful“: Tab schließen, zurück zu Claude.');
+  });
+
+  it('Bilder in den Aufklappern sind so breit wie der Text', () => {
+    expect(seite(T5)).toContain(':global(.folie:has(> h2#vercel)) details.fallback :global(.shots) { max-width: 36em; }');
   });
 });
 
@@ -946,7 +993,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
 describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', () => {
   const BILDER: Record<string, { liste: string; bilder: string[]; beamer: boolean }> = {
     'claude-pro-jetzt': { liste: 'PRO_BILDER', bilder: ['setup/pro-1-login', 'setup/pro-4-yearly', 'setup/pro-5-monthly', 'setup/pro-6-checkout'], beamer: true },
-    vercel: { liste: 'VERCEL_BILDER', bilder: ['tag2/vc-mcp-1-team', 'tag2/vc-mcp-2-authorize', 'tag2/vc-mcp-3-allow', 'tag2/vc-mcp-4-erfolg'], beamer: false },
+    vercel: { liste: 'VERCEL_BILDER', bilder: ['tag2/vc-mcp-1-team', 'tag2/vc-mcp-2-authorize', 'tag2/vc-mcp-3-allow'], beamer: false },
     'linear-einrichten': { liste: 'LINEAR_BILDER', bilder: ['tag2/mcp-5-liste', 'tag2/mcp-6-authenticate', 'tag3/lin-2-konto'], beamer: true },
     datenbank: { liste: 'DATENBANK_BILDER', bilder: ['neu/sb-1-org', 'tag2/sb-6-projekt', 'tag2/mcp-1-connect', 'tag2/mcp-4-gefunden', 'tag2/mcp-6-authenticate'], beamer: true },
     'design-system': { liste: 'DESIGN_SYSTEM_BILDER', bilder: ['tag3/cd-1-system', 'tag3/cd-3-ergebnis', 'tag3/cd-10-link'], beamer: true },
@@ -1016,7 +1063,7 @@ describe('tag-5#bauen-skizzen: Beamer nur Takt, Knopf zum Cheat Sheet, „Fertig
     expect(b).toContain('<strong>Fertig, wenn:</strong>');
   });
   it('vercel.com und supabase.com sind Links aufs Dashboard', () => {
-    expect(folie(T5, 'vercel').match(/<a href="https:\/\/vercel\.com\/dashboard" target="_blank" rel="noopener">vercel\.com<\/a>/g)).toHaveLength(2);
+    expect(folie(T5, 'vercel').match(/<a href="https:\/\/vercel\.com\/dashboard" target="_blank" rel="noopener">vercel\.com<\/a>/g)).toHaveLength(1);
     expect(folie(T5, 'datenbank')).toContain('<strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name');
   });
 });

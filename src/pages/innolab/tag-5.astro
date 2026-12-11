@@ -160,13 +160,13 @@ const PRO_BILDER = [
   { img: bild('setup/pro-6-checkout'), alt: 'Bezahlseite „Pro plan“: links Rechnungsadresse und Kartendaten, rechts Pro monthly mit Gesamtbetrag 21,60 € und Button „Subscribe and Pay“', text: 'Oben links muss <em>Pro · Monthly</em> stehen, rechts der Betrag mit Steuer: 21,60 € (1). Name, Adresse und Karte eintragen, das Häkchen unter dem Betrag setzen, <em>Subscribe and Pay</em> (2). Die Rechnung aus der E-Mail aufheben – die NDU erstattet sie. Beim Bezahlen nie den ganzen Bildschirm teilen.', kurz: '21,60 €, dann <em>Subscribe and Pay</em> – nie den ganzen Bildschirm teilen', marks: [{ x: 795, y: 150, w: 380, h: 115, n: 1 }, { x: 800, y: 524, w: 369, h: 36, n: 2 }], beamer: { x: 780, y: 90, w: 415, h: 490 } },
 ];
 
-// Vercel-Plugin verbinden (#vercel, Schritt 9): nur im Handout – die Folie ist mit den QR-Bildern voll. Bilder aus tag-2#vercel-plugin
-// (Konto markusd-ndu); ohne vc-mcp-5-url und vc-mcp-6-fehler, die gab es nur im Codespace.
+// Vercel-Plugin verbinden (#vercel, Schritt 9): nur im Handout und dort eingeklappt – die Ausnahme, wenn Claude nach dem Prompt
+// eine Anmeldung braucht; die Folie ist mit den QR-Bildern voll. Bilder aus tag-2#vercel-plugin (Konto markusd-ndu); ohne
+// vc-mcp-4-erfolg (nur die Erfolgsseite, steht im Text von 9.3) und ohne vc-mcp-5-url und vc-mcp-6-fehler, die gab es nur im Codespace.
 const VERCEL_BILDER = [
   { img: bild('tag2/vc-mcp-1-team'), alt: 'Vercel: „An MCP client is requesting access to your Vercel account“, unten das eigene Team und ein noch grauer Button Allow Access', text: 'In Claude <code data-kopieren>/mcp</code> → <em>plugin:vercel:vercel</em>. Steht dort „needs authentication“: <em>Authenticate</em>, der Browser öffnet Vercel. <em>Allow Access</em> ist noch grau: erst unten auf euer Team klicken (im Bild <code>markusd-ndu</code>, bei euch euer Vercel-Konto).', marks: [{ x: 98, y: 670, w: 466, h: 40 }] },
   { img: bild('tag2/vc-mcp-2-authorize'), alt: 'Team-Ansicht mit dem Häkchen „Access to all current and future projects“ und dem Button Authorize', text: 'Häkchen bei <em>Access to all current and future projects</em> (1) – sonst sieht Claude das Projekt nicht, das es gleich anlegt. Dann <em>Authorize</em> (2).', marks: [{ x: 79, y: 622, w: 450, h: 48, n: 1 }, { x: 288, y: 758, w: 116, h: 46, n: 2 }] },
-  { img: bild('tag2/vc-mcp-3-allow'), alt: 'Das Team ist als Authorized markiert, der Button Allow Access ist jetzt aktiv', text: 'Beim Team steht jetzt „Authorized“ (1). <em>Allow Access</em> (2).', marks: [{ x: 69, y: 670, w: 452, h: 36, n: 1 }, { x: 274, y: 917, w: 143, h: 46, n: 2 }] },
-  { img: bild('tag2/vc-mcp-4-erfolg'), alt: 'Browserseite „Authentication successful – You can close this tab and return to Claude Code.“', text: '„Authentication successful“ – Tab schließen, zurück zu Claude. Dann der Prompt „Deploy durch Claude“.', crop: false as const },
+  { img: bild('tag2/vc-mcp-3-allow'), alt: 'Das Team ist als Authorized markiert, der Button Allow Access ist jetzt aktiv', text: 'Beim Team steht jetzt „Authorized“ (1). <em>Allow Access</em> (2). Bei „Authentication successful“: Tab schließen, zurück zu Claude.', marks: [{ x: 69, y: 670, w: 452, h: 36, n: 1 }, { x: 274, y: 917, w: 143, h: 46, n: 2 }] },
 ];
 
 // Claude mit Linear verbinden (#linear-einrichten, Schritt 12): /mcp und Authenticate aus tag-2#supabase-mcp (dort Supabase im
@@ -416,7 +416,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   <Folie>
     <h2 id="vercel">Eure App: lokal und im Netz</h2>
     <p class="folie-satz">Solange die App fast leer ist, wisst ihr: Sie läuft bei euch und im Netz, bevor etwas kaputt gehen kann.</p>
-    <div class="repo-folie vercel-folie">
+    <div class="repo-folie">
       <ol class="gross" start="8">
       <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>).</li>
       <li data-schritt><strong>Vercel durch Claude:</strong> <code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.</li>
@@ -426,17 +426,32 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <p class="nur-beamer small repo-weiter">Weiter: Linear einrichten.</p>
     </div>
     <div class="nur-handout">
-      <p><strong>Lokal:</strong> Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen, <code>npm run dev</code>, dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code> – wie im Coding-Kurs, <a href="/neues-projekt#starten">Schritt 3 „App starten“</a>. Ihr seht die leere Startseite; nach „Produkt einrichten“ steht dort euer Produktname. Das Terminal mit <code>npm run dev</code> bleibt offen.</p>
-      <p><strong>Vercel durch Claude:</strong> Das Setup-Skript hat das Vercel-Plugin installiert. Ist es schon verbunden (in <code>/mcp</code> steht bei <em>plugin:vercel:vercel</em> kein „needs authentication“), geht es gleich mit dem Prompt weiter. Sonst:</p>
-      <Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />
-      <p>Dann der Prompt: Claude nennt seinen Plan und wartet auf euer Okay; nach ein, zwei Minuten meldet es die Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
+      <h3>Schritt 8 · Lokal starten</h3>
+      <p>Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen und <code>npm run dev</code> eingeben.</p>
+      <p>Dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code>: Ihr seht die Startseite mit eurem Produktnamen. Dieses Terminal bleibt offen.</p>
+
+      <h3>Schritt 9 · Vercel durch Claude</h3>
+      <p>Den Prompt in Claude einfügen. Claude nennt zuerst seinen Plan. Steht dort der Name eures Repos – nicht <code>leihbar</code> –, antwortet ihr „Okay“.</p>
       <Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>
-      <p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
-      <p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? Klappt das nicht: <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</p>
-      <p><strong>Optional: aufs Handy</strong> – geprüft wird im Browser am Mac; wer die App auch am Handy sehen will, nimmt den QR-Code:</p>
-      <Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />
-      <p class="small">Kein Rechtsklick-Eintrag: Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“. Ohne Chrome: Safari → Teilen → AirDrop ans eigene iPhone, oder die kurze Adresse eintippen.</p>
-      <p><strong>Vorschau ohne Anmeldung:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Vorschau-Links eines Pull Requests verlangen sonst eine Anmeldung bei Vercel – darum schaltet Claude mit dem Prompt die Deployment Protection für Previews aus, nur in diesem Projekt. Verlangt eine Vorschau trotzdem eine Anmeldung: der Satz aus dem <a href="/innolab/cheatsheet#hakt">Cheat Sheet</a>.</p>
+      <p>Nach ein, zwei Minuten meldet Claude die Adresse <code>….vercel.app</code> und trägt sie oben in <code>README.md</code> ein. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live.</p>
+      <details class="fallback">
+        <summary>Vercel ist noch nicht verbunden</summary>
+        <p>In Claude <code>/mcp</code>: Steht bei <em>plugin:vercel:vercel</em> „needs authentication“, verbindet ihr es so. Danach den Prompt noch einmal schicken.</p>
+        <Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />
+      </details>
+
+      <h3>Schritt 10 · Im Browser öffnen</h3>
+      <p>Die <code>….vercel.app</code>-Adresse im Browser am Mac öffnen. Ihr seht dieselbe Seite wie auf <code>localhost</code>.</p>
+      <details class="fallback">
+        <summary>Optional: aufs Handy</summary>
+        <Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />
+        <p class="small">Kein Rechtsklick-Eintrag: Menü ⋮ → „Streamen, speichern und teilen“ → „QR-Code erstellen“. Ohne Chrome: Safari → Teilen → AirDrop ans eigene iPhone, oder die kurze Adresse eintippen.</p>
+      </details>
+      <details class="fallback">
+        <summary>Wenn es hakt</summary>
+        <p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>
+        <p><strong>Vorschau ohne Anmeldung:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Vorschau-Links eines Pull Requests verlangen sonst eine Anmeldung bei Vercel – darum schaltet Claude mit dem Prompt die Deployment Protection für Previews aus, nur in diesem Projekt. Verlangt eine Vorschau trotzdem eine Anmeldung: der Satz aus dem <a href="/innolab/cheatsheet#hakt">Cheat Sheet</a>.</p>
+      </details>
     </div>
   </Folie>
 
@@ -660,6 +675,8 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer]) .repo-folie > .repo-weiter { grid-column: 1; grid-row: 3; margin: .4rem 0 0; }
   :global(html[data-beamer]) .repo-folie > :global(.beamer-bilder) { grid-column: 2; grid-row: 1 / span 3; }
   :global(html[data-beamer]) .repo-folie ol.gross > li { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
+  /* #vercel im Handout: Bilder in den Aufklappern so breit wie der Text. */
+  :global(.folie:has(> h2#vercel)) details.fallback :global(.shots) { max-width: 36em; }
   /* #design-system: fünf Schritte und „Fertig, wenn“ links – die linke Spalte etwas breiter, der Höhepunkt-Satz in einer Zeile. */
   :global(html[data-beamer] .folie:has(> h2#design-system)) .repo-folie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   :global(html[data-beamer] .folie:has(> h2#design-system)) .hoehepunkt { max-width: none; margin: 0 0 .6rem; }
