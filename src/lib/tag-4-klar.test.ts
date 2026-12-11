@@ -197,9 +197,9 @@ describe('Tag 5 liest Tag 4 von Miro', () => {
     // Seit 12.12.2026 liegen die Story Maps kopiert in „T5 · 1 · Story Map · Produkt n“, Slice 1 ist dort geschnitten.
     for (const p of T5) expect(seite(p), p).not.toContain('T4 · 4 · Story Map');
     const t5 = seite('/innolab/tag-5');
-    // Seit 11.12.2026 spät: „Design übernehmen“ bekommt ein Bild des Papier-Prototyps; die Screens kommen von dort.
-    expect(t5).toContain('Unter dieser Nachricht: ein Bild meines Papier-Prototyps von Miro.');
-    for (const n of [1, 2, 3]) expect(t5).toContain(`<MiroLink name="T4 · 6 · Prototyp · Produkt ${n}">`);
+    // Seit 12.12.2026 (Markus): „Design übernehmen“ ohne Bild des Papier-Prototyps – was gebaut wird, steht in den Issues.
+    expect(t5).not.toContain('ein Bild meines Papier-Prototyps');
+    expect(t5).not.toContain('<MiroLink name="T4 · 6 · Prototyp');
     expect(seite('/innolab/methoden/prototyp-spike')).toContain('<h2 id="beispiel-befunde">');
   });
 });

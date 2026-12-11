@@ -83,20 +83,21 @@ Die Richtung bekommt:
 
 Bau unser Design-System danach – mit Farben nach Zweck, allen Zuständen jeder Komponente, sichtbarem Tastatur-Fokus und Tippflächen von mindestens 44 px.`;
 
-// Ein Prompt für beide Wege (Markus 11.12.2026, vereinfacht): Link zum Look und ein Bild des Papier-Prototyps. Claude zeigt
-// das Issue „Design-Tokens übernehmen“, die Tokens und je Issue mit Screen das Blatt aus dem Prototyp; nach dem Okay legt es
-// das Issue an, setzt es an den Anfang der Reihenfolge und hängt „Skizze:“ und „Entwurf:“ an. Gebaut wird mit /ndu-issue.
+// Ein Prompt für beide Wege (Markus 12.12.2026): nur der Link zum Look, kein Bild des Papier-Prototyps – was gebaut wird
+// und welche Screens es gibt, steht in den Issues (Ziel, Akzeptanzkriterien). Claude zeigt das Issue „Design-Tokens
+// übernehmen“, die Tokens und welche Issues mit Screen die Zeile „Entwurf:“ bekommen (Review #524: das Okay sieht die
+// Liste); nach dem Okay legt es das Issue an, setzt es an den Anfang der Reihenfolge und hängt „Entwurf:“ genau an diese
+// Issues. Gebaut wird mit /ndu-issue.
 const DESIGN_UEBERNEHMEN = `Übernimm mein Design: [Link]
-Unter dieser Nachricht: ein Bild meines Papier-Prototyps von Miro.
 
 Lies den Link – Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug. Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen. Kannst du den Link nicht lesen, sag es und warte.
 
 Zeig mir dann, ohne etwas zu ändern:
 1. das neue Issue „Design-Tokens übernehmen“ für mein Linear-Projekt (Zeile „Issues: Linear ·“ in docs/BACKLOG.md). Ziel: Farben, Schriften, Abstände und Radien aus dem Design stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx. Nicht im Umfang: neue Screens, dunkler Modus. Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design. Kein Farbwert steht direkt in einer Komponente. Letzte Zeile: „Entwurf:“ mit dem Link. Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.
 2. die Tokens als Tabelle: Name → Wert.
-3. eine Tabelle meiner Issues mit eigenem Screen: Issue → Blatt aus dem Prototyp, in einem Satz, was darauf steht und wohin die Knöpfe führen. Hat Figma je Screen einen Frame, dazu den Link zum Frame.
+3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen und die Zeile „Entwurf:“ bekommen, je mit ihrem Link: der Frame aus Figma, wenn einer zu diesem Screen passt, sonst der Link oben – ohne Link „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues.
 
-Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. In jedes Issue aus der Tabelle hängst du ans Ende die Zeilen „Skizze:“ und „Entwurf:“ – ohne Link heißt sie „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues; den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
+Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
 
 // Weg B, wenn Claude Code den privaten Link nicht lesen kann: die Werte direkt aus Claude Design holen.
 const CSS_VARIABLEN = `Gib mir Farben, Schriften, Abstände und Radien als CSS-Variablen in einem Codeblock.`;
@@ -543,45 +544,46 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     </div>
   </Folie>
 
-  {/* 13:15–13:50 Design mit Opus (Markus 11.12.2026, vereinfacht): eine Folie. Farben und Schrift stehen in Figma → Weg A,
-      Claude Code liest Figma über den MCP. Sonst (auch graue Frames von Tag 4) → Weg B, Branding in Claude Design. Die Screens
-      kommen vom Papier-Prototyp; der Prompt „Design übernehmen“ legt das erste Issue an, gebaut wird es im Takt (#bauen-skizzen). */}
+  {/* 13:15–13:50 Design mit Opus (Markus 12.12.2026): eine Folie. Euer Design aus UI/UX-Design steht in Figma → Weg A,
+      Claude Code liest Figma über den MCP. Gibt es noch kein eigenes Design → Weg B, Branding in Claude Design. Die
+      Prototyp-Dateien von Tag 4 sind nicht das Design, und es gibt keine Bindung an den Papier-Prototyp: Was gebaut wird,
+      steht in den Issues. Der Prompt „Design übernehmen“ legt das erste Issue an, gebaut wird es im Takt (#bauen-skizzen). */}
   <Folie>
     <h2 id="design-system">Design: euer Look</h2>
-    <p class="folie-satz">Ab jetzt mit Opus. Ihr entscheidet den Look – die Screens kommen von eurem Papier-Prototyp.</p>
+    <p class="folie-satz">Ab jetzt mit Opus. Ihr bringt euren Look mit – was gebaut wird, steht in euren Issues.</p>
     <p class="small miro-zeile">Usage Story auf Miro: <MiroLink name="T4 · 5 · Usage Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 3">3</MiroLink></p>
     <p class="small hoehepunkt">Euer Höhepunkt: das Sticky bei Station 5 eurer Usage Story – den Satz braucht ihr im Prompt.</p>
     <div class="repo-folie">
       <ol class="gross">
       <li data-schritt><strong>In Claude Code:</strong> <code>/model opus</code> – ab jetzt bei jedem Neustart.</li>
-      <li data-schritt><strong>Farben und Schrift stehen in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.</li>
-      <li data-schritt><strong>Sonst → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.</li>
+      <li data-schritt><strong>Euer Design aus UI/UX-Design steht in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.</li>
+      <li data-schritt><strong>Noch kein eigenes Design → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.</li>
       </ol>
       <BeamerBilder bilder={DESIGN_SYSTEM_BILDER} />
       <ol class="gross" start="4">
-      <li data-schritt><strong>Screenshot</strong> eures ganzen Prototyp-Frames von Miro.</li>
-      <li data-schritt><strong>Prompt „Design übernehmen“</strong> in Claude Code – Link und Screenshot hinein, Tabelle lesen, „Okay“.</li>
+      <li data-schritt><strong>Prompt „Design übernehmen“</strong> in Claude Code – Link hinein, Tabelle lesen, „Okay“.</li>
       </ol>
       <p class="wo-fertig repo-weiter"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>
     </div>
     <div class="nur-handout">
-      <p><strong>Ab jetzt mit Opus:</strong> in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein. Den Look entscheidet ihr; welche Screens es gibt und wie man durch sie geht, kommt aus eurem Papier-Prototyp von Tag 4 – nicht aus Figma und nicht aus Claude Design.</p>
-      <h3 id="weg-a">Weg A – Farben und Schrift stehen schon in Figma</h3>
-      <p>Claude Code liest eure Figma-Datei direkt über den Figma-MCP; Claude Design braucht ihr dann nicht. Das Figma-Plugin hat das Setup-Skript schon installiert. Graue Frames von Tag 4 haben noch keinen Look – dann Weg B.</p>
+      <p><strong>Ab jetzt mit Opus:</strong> in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein.</p>
+      <p>Aus dem Design kommt der Look. Was gebaut wird und welche Screens es gibt, steht in euren Issues in Linear – Ziel und Akzeptanzkriterien. Wir wollen mehr bauen als den Prototyp.</p>
+      <h3 id="weg-a">Weg A – euer Design aus UI/UX-Design steht in Figma</h3>
+      <p>Aus dem Kurs UI/UX-Design habt ihr eure eigene Figma-Datei: Farben, Schrift, Komponenten, vielleicht schon Screens. Das ist euer Look. Claude Code liest sie direkt über den Figma-MCP; Claude Design braucht ihr dann nicht. Das Figma-Plugin hat das Setup-Skript schon installiert. Die Prototyp-Dateien von Tag 4 sind nicht das Design.</p>
       <p><strong>Verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>. Im Browser meldet ihr euch mit eurem Figma-Konto der Hochschule an (Education) und klickt <em>Allow Access</em>.</p>
       <Schritte id="innolab-figma" steps={FIGMA_BILDER} />
-      <p><strong>Link:</strong> in Figma oben rechts <em>Share</em> → <em>Copy link</em> – der Link zur Seite mit euren Screens. Er kommt in den Prompt „Design übernehmen“.</p>
+      <p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Oben rechts <em>Share</em> → <em>Copy link</em>. Der Link kommt in den Prompt „Design übernehmen“.</p>
       <p><strong>Lehnt der Figma-MCP ab</strong> (kein Zugriff, Limit erreicht): Lasst Claude das Konto prüfen. Steht dort Education: weiter. Sonst Markus rufen. Mit Education habt ihr 200 Abrufe am Tag über den MCP.</p>
       <Prompt label="Figma-Konto prüfen · Claude Code, mit Opus">{FIGMA_CHECK}</Prompt>
       <h3 id="weg-b">Weg B – Branding in Claude Design</h3>
-      <p>Habt ihr noch keinen eigenen Look (graue Wireframes, keine Farben), entwerft ihr ihn jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Er zeigt euren Höhepunkt-Screen im neuen Look – nur diesen einen. Wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst. Passt er: <em>Share</em> → <em>Copy private link</em>.</p>
+      <p>Habt ihr noch kein eigenes Design, entwerft ihr es jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Er zeigt euren Höhepunkt-Screen im neuen Look – nur diesen einen. Wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst. Passt er: <em>Share</em> → <em>Copy private link</em>.</p>
       <Schritte id="innolab-design-system" steps={DESIGN_SYSTEM_BILDER} />
       <Prompt label="Branding · Claude Design" note="Statt der Klammer euer Produkt in einem Satz aus dem Produkt-Brief, die Zielgruppe aus dem Kundenprofil und von Station 5 eurer Usage Story, was am Höhepunkt am Bildschirm steht.">{BRANDING}</Prompt>
       <p><strong>Kann Claude Code den privaten Link nicht lesen:</strong> im Design-System <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen und statt des Links den Dateinamen nennen – Claude liest die Datei aus dem Ordner Downloads, nicht ins Repo legen. Oder ihr fragt Claude Design mit dem Satz unten und fügt den Codeblock statt des Links in den Prompt „Design übernehmen“ ein. Ohne Link schreibt Claude die Tokens als Tabelle ins Issue „Design-Tokens übernehmen“; in den Issues mit Screen verweist die Zeile „Entwurf:“ dann auf dieses Issue.</p>
       <Prompt label="Falls der Link nicht geht · Claude Design">{CSS_VARIABLEN}</Prompt>
       <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Entwurf in einer Richtung, Änderungen per Kommentar statt neuer Entwürfe.</p>
       <h3 id="design-uebernehmen">Design übernehmen – beide Wege</h3>
-      <p>Macht ein Bildschirmfoto eures ganzen Frames „T4 · 6 · Prototyp · Produkt n“ auf Miro (<MiroLink name="T4 · 6 · Prototyp · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 3">3</MiroLink>; <kbd>⌘</kbd> <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>4</kbd>). Nehmt den ganzen Frame auf, auch das Feld „Markus · Vorschlag · fehlende Blätter“ – dort liegt das Blatt mit dem Stern. Fügt es im Terminal unter dem Prompt mit <kbd>⌃</kbd> <kbd>V</kbd> ein. Claude zeigt drei Dinge: das neue Issue, die Tokens als Tabelle und welches Blatt eures Prototyps zu welchem Issue gehört. Lest die Tabellen; passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an, setzt es an den Anfang der Reihenfolge und hängt in die Issues mit Screen die Zeilen „Skizze:“ und „Entwurf:“. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code> – der erste Durchlauf des Takts.</p>
+      <p>Claude zeigt drei Dinge: das neue Issue, die Tokens als Tabelle und welche Issues die Zeile „Entwurf:“ bekommen. Lest alles; passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an, setzt es an den Anfang der Reihenfolge und hängt an genau diese Issues die Zeile „Entwurf:“. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code> – der erste Durchlauf des Takts.</p>
       <Prompt label="Design übernehmen · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma oder der private Link aus Claude Design – oder der Codeblock mit den CSS-Variablen.">{DESIGN_UEBERNEHMEN}</Prompt>
     </div>
   </Folie>
@@ -677,7 +679,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
   :global(html[data-beamer]) .repo-folie ol.gross > li { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
   /* #vercel im Handout: Bilder in den Aufklappern so breit wie der Text. */
   :global(.folie:has(> h2#vercel)) details.fallback :global(.shots) { max-width: 36em; }
-  /* #design-system: fünf Schritte und „Fertig, wenn“ links – die linke Spalte etwas breiter, der Höhepunkt-Satz in einer Zeile. */
+  /* #design-system: vier Schritte und „Fertig, wenn“ links – die linke Spalte etwas breiter, der Höhepunkt-Satz in einer Zeile. */
   :global(html[data-beamer] .folie:has(> h2#design-system)) .repo-folie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   :global(html[data-beamer] .folie:has(> h2#design-system)) .hoehepunkt { max-width: none; margin: 0 0 .6rem; }
   /* #repo: die drei festen Repo-Namen als kleine Liste unter „Name:“. */

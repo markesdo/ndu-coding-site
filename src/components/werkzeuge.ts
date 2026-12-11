@@ -277,7 +277,7 @@ const INNOLAB_WERKZEUGE: Werkzeug[] = [
   {
     id: 'figma', name: 'Figma', icon: 'PenTool', zone: 'netz', reihe: 'design',
     rolle: 'Look und Frames, Claude liest per MCP (Weg A).',
-    wann: 'Am Nachmittag, wenn Farben und Schrift schon in Figma stehen. Der Link geht in den Prompt „Design übernehmen“.',
+    wann: 'Am Nachmittag, wenn euer Design aus UI/UX-Design in Figma steht. Der Link geht in den Prompt „Design übernehmen“.',
     konto: 'Euer Figma-Education-Konto.',
     link: { t: 'Folie Design', href: '/innolab/tag-5#design-system' },
   },

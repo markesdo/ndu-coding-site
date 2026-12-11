@@ -192,15 +192,15 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
   'design-system': {
     live: [
       '„Ab jetzt /model opus – bei jedem Neustart wieder.“',
-      'Farben und Schrift in Figma: Weg A, per MCP. Sonst Weg B.',
-      'Screens kommen vom Papier, nicht aus dem Design.',
-      'Prompt „Design übernehmen“: Tabellen lesen, dann Okay.',
+      'Design aus UI/UX in Figma: Weg A, per MCP. Sonst Weg B.',
+      'Was gebaut wird, steht in den Issues – mehr als der Prototyp.',
+      'Prompt „Design übernehmen“: nur der Link, Tabelle lesen, dann Okay.',
       'Bilder zeigen Weg B mit dem System Leihbar.',
     ],
     uebung: { dauer: '35 min', form: 'jede*r allein – Figma-MCP oder Claude Design' },
     ablauf: {
       achten: [
-        'Graue Frames von Tag 4 haben keinen Look: Weg B.',
+        'Prototyp-Dateien von Tag 4 sind nicht das Design: Link zur UI/UX-Datei.',
         'Figma-MCP lehnt ab: Konto prüfen lassen – Education = 200 Abrufe am Tag.',
         'Keine Variablen in Figma: Claude schlägt Tokens aus dem Frame vor, Tabelle zuerst.',
         'Link aus Claude Design nicht lesbar: HTML-Export oder CSS-Variablen aus Claude Design.',
