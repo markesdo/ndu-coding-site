@@ -19,6 +19,8 @@ const GRUPPEN: { titel: string; zeilen: Zeile[] }[] = [
     { befehl: '/ndu-beratung', kopieren: true, wann: 'Festgefahren: ein frischer Blick aufs Problem.' },
   ]},
 ];
+// Vorschau-Links sollen am Handy ohne Vercel-Anmeldung aufgehen (Tag 5, Prompt „Deploy durch Claude“); hakt es trotzdem, sagt ihr es Claude.
+const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung am Handy aufgehen – nur in diesem Projekt.';
 const KREIS = 'Stopp. Sag mir in zwei Sätzen, was nicht klappt und was du schon versucht hast. Ändere nichts.';
 const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.';
 ---
@@ -74,7 +76,8 @@ const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche T
   <h2 id="hakt">Wenn etwas hakt</h2>
   <ul class="liste hakt">
     <li><strong>„Gesperrt in der Innolab-Vorlage“</strong> → Markus rufen.</li>
-    <li><strong>Vorschau verlangt Vercel-Anmeldung</strong> → am Handy mit demselben Vercel-Konto anmelden.</li>
+    <li><strong>Vorschau verlangt Vercel-Anmeldung</strong> → Claude sagen: <code data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.</li>
+    <li><strong>Adresse aufs Handy</strong> → in Chrome Rechtsklick auf die Seite → „QR-Code für diese Seite erstellen“, mit der Kamera scannen.</li>
     <li><strong>Claude dreht sich zweimal im Kreis</strong> → <code data-kopieren>/ndu-beratung</code> oder diesen Satz: <code data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code> Hilft nichts: Markus rufen.</li>
     <li><strong>Kein Opus</strong> → <code data-kopieren>/model</code>, vorgeschlagenes Standardmodell.</li>
     <li><strong>Pro-Kontingent aufgebraucht</strong> → <code>/usage</code> zeigt, wann es zurückkommt; Markus rufen.</li>

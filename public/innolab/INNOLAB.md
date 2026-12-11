@@ -35,7 +35,7 @@ Dazwischen hältst du nur an, wenn etwas fehlt oder nicht geht, wenn eine Regel 
 4. **Prüfung bei Login, Datenbank oder Formular (Pflicht).** Hat das Issue eins davon berührt, machst du vor dem Pull Request selbst die Prüfung aus `.claude/commands/ndu-review.md`, Schritte 1 bis 3. Funde mit „Muss“ behebst du vor dem Pull Request; Änderungen an der Datenbank nur nach Okay. Funde mit „Kann warten“ und „Frag Markus“ kommen in den Kommentar im Issue.
 5. Vor dem Commit prüfst du wie `/ndu-commit`, dass keine `.env*`-Datei und keine Secrets dabei sind. Dann Commit, Push, Pull Request nach `main`.
 6. In Linear: Issue auf In Review, ein Kommentar mit dem Link zum Pull Request und den Belegen.
-7. Gib die lokale Adresse und die Vorschau-Adresse von Vercel für diesen Branch. Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell selbst nichts um.
+7. Gib die lokale Adresse und die Vorschau-Adresse von Vercel für diesen Branch. Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell von dir aus nichts um. Bittet die Person ausdrücklich darum, schaltest du die Deployment Protection (Vercel Authentication) für Previews in genau diesem Vercel-Projekt aus; klappt das nicht, nenn ihr den Weg im Dashboard: Settings → Deployment Protection → Vercel Authentication aus → Save.
 
 Dann warte auf „Passt, merge“.
 

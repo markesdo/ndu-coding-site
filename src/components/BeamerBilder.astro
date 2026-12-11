@@ -1,0 +1,50 @@
+---
+// Screenshots nur für den Beamer: je Bild ein enger Ausschnitt (beamer, Bildpixel), damit Knopf und Text bei 1280 × 720
+// so groß wie der Folientext werden. Jedes Bild ist ein Aufdeck-Schritt (data-schritt) und liegt über dem vorigen in
+// derselben Zelle – sichtbar ist immer nur der aktuelle Klick. Hohe Ausschnitte werden schmaler, damit die Folie bei
+// 1280 × 720 nicht überläuft (Höhe höchstens --bild-h, sonst die halbe Bildschirmhöhe). kurz: eine Zeile darunter, was zu tun ist. Im Handout
+// stehen dieselben Bilder als <Schritte> (eigener Ausschnitt, ganzer Text).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { cropStyle, markStyle, type Crop, type Mark } from './screenshot-steps';
+
+export type BeamerBild = { img: ImageMetadata; alt: string; text: string; marks: Mark[]; beamer: Crop; kurz?: string };
+const { bilder } = Astro.props as { bilder: BeamerBild[] };
+
+// Lesbar heißt: der Ausschnitt liegt im Bild, ist höchstens so breit wie die Spalte (560 px, nie verkleinert) und
+// enthält jede Markierung ganz – sonst bricht der Build ab.
+for (const b of bilder) {
+  const c = b.beamer;
+  const name = b.img.src.split('/').pop();
+  if (c.x < 0 || c.y < 0 || c.x + c.w > b.img.width || c.y + c.h > b.img.height) throw new Error(`BeamerBilder: Ausschnitt außerhalb des Bildes (${name}): ${JSON.stringify(c)}`);
+  if (c.w > 560) throw new Error(`BeamerBilder: Ausschnitt breiter als 560 Bildpixel (${name}): ${c.w}`);
+  for (const m of b.marks) {
+    if (m.x < c.x || m.y < c.y || m.x + m.w > c.x + c.w || m.y + m.h > c.y + c.h) throw new Error(`BeamerBilder: Markierung außerhalb des Ausschnitts (${name}): ${JSON.stringify(m)}`);
+  }
+}
+---
+<div class="beamer-bilder nur-beamer">
+  {bilder.map((b) => {
+    const c = b.beamer;
+    return (
+      <figure class="beamer-bild" data-schritt>
+        <span class="shot-crop"><span class="shot-crop-box" style={`aspect-ratio: ${c.w} / ${c.h}; width: min(100%, calc(var(--bild-h, 50vh) * ${+(c.w / c.h).toFixed(3)}))`}>
+          <span class="shot-frame" style={cropStyle(c, b.img.width, b.img.height)}>
+            <Image src={b.img} alt={b.alt} widths={[1280, b.img.width]} sizes="1300px" loading="eager" />
+            {b.marks.map((m) => <span class="mark" style={markStyle(m, b.img.width, b.img.height)} aria-hidden="true">{m.n && <span class="mark-n">{m.n}</span>}</span>)}
+          </span>
+        </span></span>
+        {b.kurz && <figcaption set:html={b.kurz} />}
+      </figure>
+    );
+  })}
+</div>
+
+<style>
+  :global(html[data-beamer]) .beamer-bilder { display: grid; width: 100%; max-width: 560px; justify-self: end; }
+  .beamer-bild { grid-area: 1 / 1; margin: 0; background: var(--bg); }
+  .beamer-bild .shot-crop { margin: 0; padding: .7rem; background: var(--bg); }
+  .beamer-bild figcaption { margin: .2rem .7rem 0; font-size: .95rem; line-height: 1.35; }
+  /* Ist ein späteres Bild aufgedeckt, verschwindet das frühere ganz (samt Markierungen und Zeile). */
+  :global(html[data-beamer]) .beamer-bild:global(.gezeigt):has(~ .beamer-bild:global(.gezeigt)) { visibility: hidden; }
+</style>
