@@ -470,7 +470,7 @@ export const METHODEN: Methode[] = [
       { id: 'akzeptanzkriterien-zeigbar', text: 'Jedes Kriterium lässt sich zeigen – im Browser am Handy oder als Zeile in der Tabelle –, und unter „Fertig, wenn“ steht, womit und mit welchen Daten ihr es im Review vorführt.' },
       { id: 'akzeptanzkriterien-ki', text: 'Hat das Produkt eine KI-Funktion: Es gibt eine Liste von Eingaben mit erwartetem Verhalten, Grenzfälle eingeschlossen, und eine Schwelle „x von y“.' },
     ],
-    ki: 'Schreibt aus dem Issue den Normalfall mit echten Werten und höchstens drei Was-wenn-Fälle; ihr prüft jedes Kriterium – lässt es sich in der Vorschau nachmachen? – und sagt Okay oder korrigiert. Ins Issue schreibt es erst nach eurem Okay.',
+    ki: 'Schreibt aus dem Issue den Normalfall mit echten Werten und mindestens einen, höchstens drei Was-wenn-Fälle; ihr prüft jedes Kriterium – lässt es sich in der Vorschau nachmachen? – und sagt Okay oder korrigiert. Ins Issue schreibt es erst nach eurem Okay.',
     quelle: 'Jeff Patton, User Story Mapping (O’Reilly 2014), Kap. 6, 7, 11, 12, 16; Dan North, Introducing BDD (2006); Cucumber, Gherkin Reference; Bill Wake, INVEST (2003); Jeffries (2015), S. 44; Cohn (2005), S. 222; Duarte (2016), S. 70–71; Evals als Ergänzung des Kurses nach Anthropic, Define success criteria and build evaluations',
   },
   {

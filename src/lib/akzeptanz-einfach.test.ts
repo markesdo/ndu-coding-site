@@ -27,7 +27,14 @@ describe('Akzeptanzkriterien einfach (11.12.2026 nachts)', () => {
     expect(f).toContain('<strong>Prompt „Kriterien ins Issue“:</strong>');
     const prompt = q().match(/const KRITERIEN = `([\s\S]*?)`;/)?.[1] ?? '';
     expect(prompt).toContain('Schreib daraus selbst die Akzeptanzkriterien');
-    expect(prompt).toContain('höchstens drei „Was wäre, wenn“');
+    // Mindestens ein Was-wenn je Issue, wie der Prüfpunkt akzeptanzkriterien-grenzfall verlangt; höchstens drei.
+    const mindestens = 'mindestens einen, höchstens drei „Was wäre, wenn“';
+    expect(prompt).toContain(mindestens);
+    expect(ohneHandout(f)).toContain(mindestens);
+    const ak = METHODEN.find((m) => m.slug === 'akzeptanzkriterien')!;
+    expect(ak.ki).toContain('mindestens einen, höchstens drei Was-wenn-Fälle');
+    expect(ak.pruefliste!.find((p) => p.id === 'akzeptanzkriterien-grenzfall')!.text).toMatch(/mindestens einen Fehler- oder Grenzfall/);
+    expect(q().replace(/mindestens einen, höchstens drei/g, '')).not.toMatch(/höchstens drei/);
     expect(prompt).toContain('warte auf mein Okay');
     for (const text of [f, prompt]) expect(text).not.toMatch(/zu zweit|allein|Testerin|meine Stichworte/i);
   });
@@ -61,6 +68,20 @@ describe('Akzeptanzkriterien einfach (11.12.2026 nachts)', () => {
     // Dieselbe Zeile wie in der Ansicht für die Bar im Prototyp, dasselbe „abgeholt“ wie Issue 6 im Backlog.
     expect(quellen['/innolab/methoden/prototyp-spike']).toContain('7:38 · Cappuccino · Nr. 17 · fertig 7:31');
     expect(quellen['/innolab/methoden/backlog']).toContain('Die Bar tippt bei der Übergabe auf „abgeholt“, und die Bestellung verschwindet aus ihrer Liste.');
+  });
+
+  it('#worum und #beispiel ohne Workshop und Rollen: Claude entwirft, ihr prüft', () => {
+    const worum = ohneHandout(folie('worum'));
+    expect(worum).toContain('„If we build what we agree to, what will we check to see that we’re done?“');
+    expect(worum).toContain('„When it comes time to demonstrate this later at a product review, how will we do that?“');
+    expect(worum).toContain('<li data-schritt><strong>Claude schreibt</strong> die Kriterien, ihr prüft jedes.</li>');
+    expect(worum).not.toMatch(/Gemeinsam|während ihr redet/);
+    expect(q()).not.toContain('gemeinsam festgelegt');
+    const b = folie('beispiel');
+    expect(b).toContain('7:27');
+    expect(b).toContain('von Claude entworfen, von der Product Ownerin geprüft');
+    expect(b).toContain('Die 3 Minuten hat die Product Ownerin beim Prüfen festgelegt');
+    expect(b).not.toMatch(/Workshop|\(Product Ownerin\)|\(Tester\)|Developer|entstehen im Gespräch/);
   });
 
   it('Puffer: endet der Block Akzeptanzkriterien, beginnt er – überall dieselbe Uhrzeit', () => {
