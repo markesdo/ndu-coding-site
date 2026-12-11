@@ -7,7 +7,6 @@ import Prompt from '../../../components/Prompt.astro';
 import Callout from '../../../components/Callout.astro';
 import FooterNav from '../../../components/FooterNav.astro';
 import Folie from '../../../components/Folie.astro';
-import Timer from '../../../components/Timer.astro';
 import BuchAbbildung from '../../../components/bild/BuchAbbildung.astro';
 import BildText from '../../../components/bild/BildText.astro';
 import { MCP_WERKZEUGE } from '../../../werkstatt/vertrag';
@@ -60,10 +59,10 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
     <h2 id="planning">Sprint Planning</h2>
     <p class="folie-satz">Warum, was, wie – für jedes Produkt, in dieser Reihenfolge.</p>
     <ol class="gross">
-      <li data-schritt><strong>Warum:</strong> Der Product Owner schlägt ein Sprint-Ziel vor, ihr einigt euch auf einen Satz. <Timer minuten={2} /></li>
-      <li data-schritt><strong>Was:</strong> Die Developers wählen von oben aus dem Backlog – knapp. <Timer minuten={4} /></li>
-      <li data-schritt><strong>Wie:</strong> Wer nimmt was zuerst? Jede*r baut in mindestens einem fremden Produkt. <Timer minuten={2} /></li>
-      <li data-schritt><strong>Festhalten:</strong> Label <code>Sprint</code> in Linear, <code>docs/SPRINTS.md</code> anlegen. <Timer minuten={2} /></li>
+      <li data-schritt><strong>Warum:</strong> Der Product Owner schlägt ein Sprint-Ziel vor, ihr einigt euch auf einen Satz.</li>
+      <li data-schritt><strong>Was:</strong> Die Developers wählen von oben aus dem Backlog – knapp.</li>
+      <li data-schritt><strong>Wie:</strong> Wer nimmt was zuerst? Jede*r baut in mindestens einem fremden Produkt.</li>
+      <li data-schritt><strong>Festhalten:</strong> Label <code>Sprint</code> in Linear, <code>docs/SPRINTS.md</code> anlegen.</li>
     </ol>
     <div class="nur-handout">
       <p>Zehn Minuten pro Produkt. Zu 1: „The Product Owner proposes how the product could increase its value and utility in the current Sprint. The whole Scrum Team then collaborates to define a Sprint Goal“ ({GUIDE}, S. 8). Das Ziel sagt, was danach jemand kann – nicht, welche Issues erledigt sind. Zu 2: „the Developers select items from the Product Backlog“; je mehr sie über „their past performance, their upcoming capacity, and their Definition of Done“ wissen, desto sicherer die Prognose (S. 8). Weil jedes Issue in einen Durchgang mit Claude passt, zählt ihr einfach Issues. Zu 3: „How this is done is at the sole discretion of the Developers“ (S. 8); dass jede*r in einem fremden Produkt baut, ist eine Regel des Kurses.</p>
@@ -116,10 +115,10 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
     <BildText>
       <BuchAbbildung src="/quellen/ldj/sailboat.jpg" alt="Gezeichnetes Quadrat, waagrecht geteilt von einer Wellenlinie: oben ein Segelboot mit Segel, unten ein Anker unter Wasser" quelle={`Das Segelboot: oben, was gut läuft, unten, was uns zurückhält. ${LDJ}, S. 16.`} schmal />
       <ol>
-        <li data-schritt><strong>Was lief gut:</strong> still, dann vorlesen und ans Segel. <Timer minuten={4} /></li>
-        <li data-schritt><strong>Was hat gebremst:</strong> still, alle zugleich zum Anker. <Timer minuten={4} /></li>
-        <li data-schritt><strong>Gewichten:</strong> drei Punkte pro Person. <Timer minuten={3} /></li>
-        <li data-schritt><strong>HMW:</strong> Der Scrum Master formuliert den Spitzenreiter um. <Timer minuten={2} /></li>
+        <li data-schritt><strong>Was lief gut:</strong> still, dann vorlesen und ans Segel.</li>
+        <li data-schritt><strong>Was hat gebremst:</strong> still, alle zugleich zum Anker.</li>
+        <li data-schritt><strong>Gewichten:</strong> drei Punkte pro Person.</li>
+        <li data-schritt><strong>HMW:</strong> Der Scrum Master formuliert den Spitzenreiter um.</li>
       </ol>
     </BildText>
     <div class="nur-handout">
@@ -134,10 +133,10 @@ const SPRINT_ZIEL = `Lies docs/SPRINTS.md, aus der Werkstatt meinen Produkt-Brie
     <BildText>
       <BuchAbbildung src="/quellen/ldj/quadranten.jpg" alt="Raster mit den Achsen Impact (senkrecht) und Effort (waagrecht), vier Felder: oben links gelb Do Now, oben rechts Make a project, unten links Make a task, unten rechts Forget for now" quelle={`Wirkung und Aufwand. ${LDJ}, S. 36.`} schmal />
       <ol start="5">
-        <li data-schritt><strong>Lösungen:</strong> still, so viele wie möglich. <Timer minuten={5} /></li>
-        <li data-schritt><strong>Gewichten:</strong> sechs Punkte; was nur einen hat, fällt weg. <Timer minuten={3} /></li>
-        <li data-schritt><strong>Wirkung, dann Aufwand:</strong> höchstens 20 Sekunden reden. <Timer minuten={5} /></li>
-        <li data-schritt><strong>Eine Maßnahme</strong> oben links: drei Schritte, der erste heute. <Timer minuten={4} /></li>
+        <li data-schritt><strong>Lösungen:</strong> still, so viele wie möglich.</li>
+        <li data-schritt><strong>Gewichten:</strong> sechs Punkte; was nur einen hat, fällt weg.</li>
+        <li data-schritt><strong>Wirkung, dann Aufwand:</strong> höchstens 20 Sekunden reden.</li>
+        <li data-schritt><strong>Eine Maßnahme</strong> oben links: drei Schritte, der erste heute.</li>
       </ol>
     </BildText>
     <div class="nur-handout">

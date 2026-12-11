@@ -31,7 +31,7 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
   // Umbau Tag 5 (12.12.2026): drei Schritte, 33 Minuten – nummerieren auf Miro, Claude schreibt die Issues, Prüfen in Linear.
   // Seit 11.12.2026 abends 43: Die 10 Minuten vom Mess-Ereignis gehen ans Schreiben der Issues (20 → 30).
   // Kein Erzählen zu dritt, keine Karten von Hand.
-  it('die Folie „So geht ihr vor“ hat keine Pille, dafür drei Schritte mit zusammen 43 Minuten', () => {
+  it('die Folie „So geht ihr vor“ hat keine Pille, dafür drei Schritte, 43 Minuten im Titel', () => {
     const f = folie('vorgehen');
     expect(f.length).toBeGreaterThan(1000);
     expect(f).not.toContain('<MiroFrame');
@@ -39,8 +39,10 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual([
       'Slice 1 nummerieren, allein:', 'Issues aus Slice 1:', 'In Linear nachsehen:',
     ]);
-    const minuten = [...f.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
-    expect(minuten).toStrictEqual([8, 30, 5]);
+    // Seit 11.12.2026 spät ohne Uhren je Schritt (Markus: „Take out all time counters from day 5 and day 6“); die 43 Minuten
+    // stehen nur noch im Titel.
+    expect(f).toContain('<h2 id="vorgehen">So geht ihr vor (43 min Übung)</h2>');
+    expect(f).not.toContain('<Timer');
     expect(f).toContain('Wie viel bringt es fürs Outcome? Wie riskant ist es – was wissen wir noch nicht?');
     expect(f).toContain('<Prompt label="Issues aus Slice 1 · Claude Code"');
     expect(BACKLOG).not.toContain('docs/TEAM.md');
