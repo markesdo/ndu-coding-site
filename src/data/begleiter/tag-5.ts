@@ -92,7 +92,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
         'Falle: Enter bei der Trust-Frage beendet Claude – einfach claude neu starten.',
         'Falle: anderes Konto angemeldet (ohne Pro) – /login mit dem Pro-Konto.',
         'Falle: Claude läuft im alten Fenster (Leihbar) – Ordner im Startbild prüfen.',
-        'Produkt-Brief aus der Mappe kopieren; der Connector ist kein Muss.',
+        'Falle: Prompt einer anderen Produktnummer kopiert – der Brief steckt im Prompt, nichts aus der Mappe einfügen.',
       ],
     },
     ueberleitung: 'Claude läuft und kennt euer Produkt – jetzt die App lokal und auf Vercel.',
