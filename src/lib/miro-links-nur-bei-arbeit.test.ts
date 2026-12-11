@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // Dozent 27.11.2026: „the link is too early. we only want to have links where we really starting to work. so i dont miss
@@ -106,7 +106,7 @@ const ERÖFFNEN: { s: string; id: string; pille: string; links: string[] }[] = [
   { s: 'methoden/prototyp-spike', id: 'vorgehen', pille: 'T4 · 6 · Anleitung Prototyp', links: [...P('T4 · 6 · Prototyp'), 'T4 · 6 · Prototyp · Kaffeebar'] },
   { s: 'methoden/scrum', id: 'team', pille: 'T5 · 0 · Teamaufstellung & DoD', links: [] },
   { s: 'methoden/backlog', id: 'vorgehen', pille: 'T5 · 1 · Backlog-Reihenfolge', links: P('T5 · 1 · Story Map') },
-  { s: 'methoden/pitch', id: 'vorgehen', pille: 'T5 · 2 · Wertkurve & ERRC', links: [] },
+  { s: 'methoden/pitch', id: 'vorgehen', pille: 'T6 · 1 · Wertkurve & ERRC', links: [] },
   { s: 'tag-4', id: 'hausaufgabe', pille: 'T4 · 8 · Anleitung Origin Story', links: [...P('T4 · 8 · Origin Story'), 'T4 · 8 · Origin Story · Kaffeebar'] },
 ];
 
@@ -160,5 +160,19 @@ describe('imBeamer und folien', () => {
   it('Folien ohne Überschrift-id heißen nach ihrer Stelle', () => {
     const q = '<Folie><h2 id="a">A</h2></Folie><Folie><p>ohne</p></Folie><Folie zurueck="/x"><h3 id="c">C</h3></Folie>';
     expect(folien(q).map((f) => f.id)).toStrictEqual(['a', '#2', 'c']);
+  });
+});
+
+// Dozent 11.12.2026: Der Frame der Wertkurve heißt auf dem Board jetzt „T6 · 1 · Wertkurve & ERRC“ (Pitch läuft an Tag 6).
+// Der alte Name darf nirgends mehr stehen, sonst zeigt eine Pille ins Leere. Der Suchtext ist zusammengesetzt, damit diese
+// Datei sich nicht selbst findet.
+describe('alter Frame-Name der Wertkurve', () => {
+  it('keine Quelle in src nennt den T5-Namen', () => {
+    const alt = ['T5', '2', 'Wertkurve'].join(' · ');
+    const src = new URL('..', import.meta.url);
+    const treffer = (readdirSync(src, { recursive: true }) as string[])
+      .filter((p) => /\.(astro|ts|tsx|js|mjs|md|mdx|json)$/.test(p))
+      .filter((p) => readFileSync(new URL(p, src), 'utf8').includes(alt));
+    expect(treffer).toStrictEqual([]);
   });
 });

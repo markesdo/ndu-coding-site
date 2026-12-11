@@ -103,7 +103,8 @@ export const MIRO_FRAMES: Readonly<Record<string, string>> = {
   'T5 · 1 · Story Map · Produkt 1': '3458764693172393920',
   'T5 · 1 · Story Map · Produkt 2': '3458764693172613080',
   'T5 · 1 · Story Map · Produkt 3': '3458764693172734974',
-  'T5 · 2 · Wertkurve & ERRC': '3458764687968975610',
+  // Tag 6: Methode Pitch. Der Frame stand bis 11.12.2026 unter T5 auf dem Board und wurde mit gleicher ID umbenannt.
+  'T6 · 1 · Wertkurve & ERRC': '3458764687968975610',
 };
 
 // PLATZHALTER: Frames, die auf dem Board noch angelegt werden und deren ID noch fehlt. Die Pille bleibt Text, bis die ID
