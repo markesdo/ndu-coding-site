@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import Werkzeugkarte from './Werkzeugkarte.astro';
 import { INNOLAB, KURS, VERBINDUNGEN, WERKZEUGE, besteEbene, kartenDaten, verbindungenVon } from './werkzeuge';
 import { folienAus } from '../lib/begleiter';
+import { FIGMA_CHECK } from './kurs-befehle';
 
 // Innolab Tag 5 (Folie „Was macht was“): dieselbe Werkzeugkarte wie auf Unser Stack, mit den Werkzeugen der Innolab-Vorlage.
 // Die Kurs-Variante (Standard) bleibt unverändert – Unser Stack und Tag 3 zeigen genau, was sie vorher zeigten.
@@ -96,5 +97,19 @@ describe('Tag 5: Folie „Was macht was“ und das Cheat Sheet', () => {
   it('das Cheat Sheet verlinkt die Werkzeugkarte unter „Wo liegt was“', () => {
     const wo = CHEAT.slice(CHEAT.indexOf('<h2 id="wo">'), CHEAT.indexOf('</section>', CHEAT.indexOf('<h2 id="wo">')));
     expect(wo).toContain('<li><strong>Was macht was</strong><span><a href="/innolab/tag-5#was-macht-was">die Werkzeugkarte</a>');
+  });
+
+  it('das Cheat Sheet deckt Figma ab (Weg A): /mcp nennt Figma, „Wenn etwas hakt“ prüft das Konto mit demselben Prompt wie Tag 5', () => {
+    const hakt = CHEAT.slice(CHEAT.indexOf('<h2 id="hakt">'), CHEAT.indexOf('</section>', CHEAT.indexOf('<h2 id="hakt">')));
+    expect(CHEAT).toContain('<li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear, Supabase oder Figma neu verbinden: <em>Authenticate</em>.</span></li>');
+    expect(hakt).toContain('<li><strong>Claude kann Figma nicht lesen</strong><span>Fragen: <code class="satz" data-kopieren data-label="Figma-Konto prüfen">{FIGMA_CHECK}</code> Steht dort Education: weiter. Sonst Markus rufen.</span></li>');
+    // Ein Prompt, eine Quelle: beide Seiten importieren FIGMA_CHECK aus kurs-befehle.ts, keine Seite hat eine eigene Kopie.
+    expect(FIGMA_CHECK).toBe('Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.');
+    for (const q of [CHEAT, T5]) {
+      expect(q).toMatch(/^import \{[^}]*\bFIGMA_CHECK\b[^}]*\} from '\.\.\/\.\.\/components\/kurs-befehle';$/m);
+      expect(q).not.toMatch(/const FIGMA_CHECK\b/);
+      expect(q).not.toContain(FIGMA_CHECK);
+    }
+    expect(T5).toContain('{FIGMA_CHECK}</Prompt>');
   });
 });

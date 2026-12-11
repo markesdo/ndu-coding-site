@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { bloeckeAus, folienAus, hhmm, quellenAusGlob } from './begleiter';
 import { METHODEN } from '../components/methoden';
 import { NOTIZEN } from '../data/begleiter';
-import { DEPLOY_DURCH_CLAUDE, SETUP_MAC_ZEILE } from '../components/kurs-befehle';
+import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, SETUP_MAC_ZEILE } from '../components/kurs-befehle';
 import { TAKT_STATIONEN } from '../components/issue-takt';
 
 // Entscheidung Markus 26.11.2026 nachts: Tag 4 ganz ohne Claude – der Prototyp entsteht auf Papier. Claude Pro und Claude
@@ -698,7 +698,7 @@ describe('/innolab/cheatsheet', () => {
     const s = q();
     const hakt = abschnitt('hakt');
     expect([...hakt.matchAll(/<li><strong>([^<]+)<\/strong><span>/g)].map((m) => m[1])).toStrictEqual([
-      'Claude fragt um Erlaubnis', 'Claude dreht sich zweimal im Kreis', '„Unknown command“ bei /ndu-issue', 'Vorschau verlangt Vercel-Anmeldung', 'Kein Opus', 'Pro-Kontingent aufgebraucht', '„Gesperrt in der Innolab-Vorlage“', 'Supabase richtig verbunden?',
+      'Claude fragt um Erlaubnis', 'Claude dreht sich zweimal im Kreis', '„Unknown command“ bei /ndu-issue', 'Vorschau verlangt Vercel-Anmeldung', 'Kein Opus', 'Pro-Kontingent aufgebraucht', '„Gesperrt in der Innolab-Vorlage“', 'Supabase richtig verbunden?', 'Claude kann Figma nicht lesen',
     ]);
     expect(stil()).toContain('.stoerungen > li { display: flex; flex-direction: column;');
     expect(hakt).toContain('<li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-n um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>');
@@ -707,7 +707,7 @@ describe('/innolab/cheatsheet', () => {
     expect(s).toContain("const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.';");
     expect(hakt).toContain('<code class="satz" data-kopieren data-label="Supabase-Prüffrage">{PRUEFFRAGE}</code>');
     expect(hakt).toContain('<code class="satz" data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code>');
-    expect(s.match(/Markus rufen/g)).toHaveLength(4);
+    expect(s.match(/Markus rufen/g)).toHaveLength(5);
     expect(s).not.toMatch(/Markus holen|Markus fragen/);
     const wo = abschnitt('wo');
     expect(wo).toContain('<li><strong>Miro</strong><span>Story Map, Usage Story, Prototyp (Tag 4/5).</span></li>');
@@ -1052,7 +1052,7 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeilen „Skizze:�
 
   it('Weg A: /mcp im Beamer; Konto-Prüfung nur im Handout, wenn der Figma-MCP ablehnt; Bilder von /mcp aus Tag 2', () => {
     const ds = folie(T5, 'design-system');
-    expect(konst(T5, 'FIGMA_CHECK')).toBe('Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.');
+    expect(FIGMA_CHECK).toBe('Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.');
     const handout = ds.slice(ds.indexOf('<div class="nur-handout">'));
     expect(ds.slice(0, ds.indexOf('<div class="nur-handout">'))).not.toContain('FIGMA_CHECK');
     expect(handout).toContain('<strong>Lehnt der Figma-MCP ab</strong>');

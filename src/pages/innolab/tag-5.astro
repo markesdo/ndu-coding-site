@@ -17,7 +17,7 @@ import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1, KAFFEEBAR_LERNKARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
 import BeamerBilder from '../../components/BeamerBilder.astro';
-import { DEPLOY_DURCH_CLAUDE, SETUP_MAC_ZEILE } from '../../components/kurs-befehle';
+import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, SETUP_MAC_ZEILE } from '../../components/kurs-befehle';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
 const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
@@ -74,8 +74,8 @@ Dann warte auf meine Entscheidung. Danach schreibst du je Entscheidung einen Ein
 
 // Weg A (Entscheidung Markus 11.12.2026): Farben und Schrift stehen schon in Figma – Claude Code liest Figma direkt über den
 // Figma-MCP (Plugin plugin:figma:figma, installiert vom Setup-Skript), ohne Claude Design. Education-Konto = Professional-Plan,
-// 200 Abrufe am Tag über den MCP. Nur im Handout: wenn der Figma-MCP ablehnt, prüft Claude Konto, Plan und Seat.
-const FIGMA_CHECK = `Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.`;
+// 200 Abrufe am Tag über den MCP. Nur im Handout: wenn der Figma-MCP ablehnt, prüft Claude Konto, Plan und Seat
+// (FIGMA_CHECK aus kurs-befehle.ts, gleich lautend im Cheat Sheet unter „Wenn etwas hakt“).
 
 const BRANDING = `Entwickle für unsere App ein Branding in einer Richtung. Ausgangspunkt: [Produkt in einem Satz, für wen. Am Höhepunkt steht am Bildschirm: … Das Gefühl dabei: …]. Der Name der App bleibt. Was es von der Marke schon gibt – Logo, Farben, Bilder –, habe ich hochgeladen; das bleibt erkennbar.
 
