@@ -150,8 +150,8 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   vercel: {
     live: [
-      'Zweites Terminal: npm run dev, localhost im eigenen Browser.',
-      'Vercel durch Claude: /mcp → plugin:vercel:vercel → Authenticate, dann Deploy-Prompt.',
+      'Claude startet die App – kein zweites Terminal.',
+      'Zuerst der Deploy-Prompt; anmelden nur, wenn Claude fragt.',
       'Optional aufs Handy: Chrome, Rechtsklick → QR-Code, Kamera.',
       'Dashboard-Import nur, wenn der Prompt hängt.',
     ],
@@ -161,7 +161,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
         'Falle: Claude will Leihbar deployen – Plan lesen, erst dann „Okay“.',
         'Falle: Vercel-MCP ohne Häkchen „Access to all current and future projects“ – Claude sieht das neue Projekt nicht.',
         'Die Klicks fürs Vercel-Plugin stehen im Handout unter Schritt 9, eingeklappt – nicht im Beamer.',
-        'Vercel-CLI nicht angemeldet: im zweiten Terminal npx vercel login.',
+        'Vercel-CLI nicht angemeldet: + neues Terminal, npx vercel login, zurück ins erste.',
         'Previews ohne Anmeldung: Der Prompt lässt Claude die Deployment Protection für Previews ausschalten, nur in diesem Projekt; sonst Dashboard → Settings → Deployment Protection.',
       ],
     },

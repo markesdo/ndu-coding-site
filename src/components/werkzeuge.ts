@@ -209,7 +209,7 @@ const INNOLAB_WERKZEUGE: Werkzeug[] = [
   {
     id: 'vscode', name: 'VS Code', icon: 'SquareTerminal', zone: 'mac', reihe: 'steuern',
     rolle: 'Euer Fenster auf den Projektordner. Im Terminal darin arbeitet Claude.',
-    wann: 'Immer: im ersten Terminal claude, im zweiten npm run dev.',
+    wann: 'Immer: im Terminal unten läuft Claude – Claude startet auch die App.',
     konto: 'Kein Konto nötig.',
     link: { t: 'Repo auf den Mac holen', href: '/innolab/tag-5#repo-oeffnen' },
   },
@@ -243,7 +243,7 @@ const INNOLAB_WERKZEUGE: Werkzeug[] = [
   {
     id: 'localhost', name: 'Browser · localhost', icon: 'Monitor', zone: 'mac', reihe: 'app',
     rolle: 'Eure App, wie sie gerade auf eurem Mac läuft – nur ihr seht sie.',
-    wann: 'Nach npm run dev unter localhost:3000.',
+    wann: 'Nach dem Prompt „App starten“ unter localhost:3000.',
     konto: 'Kein Konto.',
   },
   {

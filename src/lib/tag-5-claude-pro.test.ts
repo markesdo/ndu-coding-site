@@ -132,6 +132,8 @@ describe('Tag 4 ohne Claude (Markus 26.11.2026 nachts)', () => {
 // Start-Check als docs/INNOLAB.md von der Site. Folien-ids debrief, claude-pro-jetzt, linear-einrichten, bauen-skizzen und
 // stoerfall bleiben, weil andere Seiten darauf zeigen.
 const INNOLAB = readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8');
+// Erster Prompt in der README der Vorlage (Schritt 4 „App starten“); tag-5#vercel und das Cheat Sheet nutzen ihn wörtlich.
+const APP_STARTEN = 'Starte die App und sag mir, wie ich sie im Browser öffne.';
 // Quelltext einer Bilder-Liste (const NAME = [ … ];) auf tag-5.
 const liste = (name: string) => {
   const q = seite('/innolab/tag-5');
@@ -286,12 +288,14 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     const v = folie(T5, 'vercel');
     expect(v).toContain('<h2 id="vercel">Eure App: lokal und im Netz</h2>');
     expect([...v.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Lokal starten:', 'Vercel durch Claude:', 'Im Browser öffnen:']);
-    expect(v).toContain('<ol class="gross" start="8">');
-    expect(v).toContain('href="/neues-projekt#starten"');
-    // Vercel durch Claude (Plugin vercel aus setup-mac.sh, MCP-Server plugin:vercel:vercel wie auf tag-2#vercel-plugin); das
-    // Dashboard nur als Rückfall im Handout.
-    expect(v).toContain('<code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.');
-    expect(v).toContain('<Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>');
+    // Seit 12.12.2026: Die Kurzfassung steht nur im Beamer; das Handout erzählt die Schritte unter <h3>.
+    expect(v).toContain('<ol class="gross nur-beamer" start="8">');
+    expect(v).not.toContain('href="/neues-projekt#starten"');
+    // Claude startet die App; der Deploy-Prompt kommt zuerst, anmelden nur, wenn Claude fragt (kein /mcp auf der Folie).
+    expect(v).toContain('<li data-schritt><strong>Lokal starten:</strong> Prompt „App starten“ aus dem Handout – Claude startet die App und nennt die Adresse.</li>');
+    expect(v).toContain('<li data-schritt><strong>Vercel durch Claude:</strong> Prompt „Deploy durch Claude“ aus dem Handout. Plan lesen: Steht dort euer Repo, „Okay“.</li>');
+    expect(v.slice(0, v.indexOf('<div class="nur-handout">'))).not.toMatch(/\/mcp|npm run dev|zweites Terminal/);
+    expect(v).toContain('<Prompt label="Deploy durch Claude · Claude Code">{DEPLOY_INNOLAB}</Prompt>');
     expect(beamer(T5)).not.toContain('Add New…');
     expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
@@ -700,12 +704,15 @@ describe('/innolab/cheatsheet', () => {
     const s = q();
     const hakt = abschnitt('hakt');
     expect([...hakt.matchAll(/<li><strong>([^<]+)<\/strong><span>/g)].map((m) => m[1])).toStrictEqual([
-      'Claude fragt um Erlaubnis', 'Claude dreht sich zweimal im Kreis', '„Unknown command“ bei /ndu-issue', 'Vorschau verlangt Vercel-Anmeldung', 'Kein Opus', 'Pro-Kontingent aufgebraucht', '„Gesperrt in der Innolab-Vorlage“', 'Supabase richtig verbunden?', 'Claude kann Figma nicht lesen',
+      'Claude fragt um Erlaubnis', 'Claude dreht sich zweimal im Kreis', '„Unknown command“ bei /ndu-issue', 'localhost geht nicht auf', 'Vorschau verlangt Vercel-Anmeldung', 'Kein Opus', 'Pro-Kontingent aufgebraucht', '„Gesperrt in der Innolab-Vorlage“', 'Supabase richtig verbunden?', 'Claude kann Figma nicht lesen',
     ]);
     expect(stil()).toContain('.stoerungen > li { display: flex; flex-direction: column;');
     expect(hakt).toContain('<li><strong>„Unknown command“ bei /ndu-issue</strong><span>Als Satz schreiben: <code class="tippen">Setz INN-n um.</code> – später: <code data-kopieren>Passt, merge.</code></span></li>');
     expect(hakt).not.toMatch(/QR|aufs Handy|vercel\.com →/);
     expect(hakt).toContain('<li><strong>Vorschau verlangt Vercel-Anmeldung</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zur Vercel-Vorschau">{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>');
+    // Seit 12.12.2026: derselbe Satz wie der Prompt „App starten“ auf tag-5#vercel.
+    expect(hakt).toContain(`<li><strong>localhost geht nicht auf</strong><span>Claude sagen: <code class="satz" data-kopieren data-label="Satz zum lokalen Start">${APP_STARTEN}</code></span></li>`);
+    expect(s).toContain('<li><span class="zelle"><code data-kopieren>/mcp</code></span><span>Linear, Vercel, Supabase oder Figma neu verbinden: <em>Authenticate</em>.</span></li>');
     expect(s).toContain("const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.';");
     expect(hakt).toContain('<code class="satz" data-kopieren data-label="Supabase-Prüffrage">{PRUEFFRAGE}</code>');
     expect(hakt).toContain('<code class="satz" data-kopieren data-label="Satz gegen das Im-Kreis-Drehen">{KREIS}</code>');
@@ -796,7 +803,7 @@ describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
     // Im Cheat Sheet steht statt des Wegs „Klappt nicht: Markus rufen.“ (Markus 12.12.2026).
     expect(seite('/innolab/cheatsheet')).toContain('{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>');
     // Handy beim Einrichten optional: Schritt 10 im Browser, QR-Code als Option.
-    expect(v).toContain('<li data-schritt><strong>Im Browser öffnen:</strong> die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>');
+    expect(v).toContain('<li data-schritt><strong>Im Browser öffnen:</strong> <code>localhost:3000</code> und die <code>….vercel.app</code>-Adresse, die Claude meldet. Optional aufs Handy: QR-Code aus Chrome.</li>');
     expect(v).toContain('<summary>Optional: aufs Handy</summary>');
   });
 });
@@ -811,8 +818,8 @@ describe('tag-5: #vercel im Handout – drei Blöcke, der Rest eingeklappt', () 
 
   it('drei <h3> (Schritt 8, 9, 10) und drei Aufklapper, in dieser Reihenfolge', () => {
     expect([...h.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1])).toStrictEqual(['Schritt 8 · Lokal starten', 'Schritt 9 · Vercel durch Claude', 'Schritt 10 · Im Browser öffnen']);
-    expect([...h.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1])).toStrictEqual(['Vercel ist noch nicht verbunden', 'Optional: aufs Handy', 'Wenn es hakt']);
-    expect(h.match(/<details class="fallback">/g)?.length).toBe(3);
+    expect([...h.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1])).toStrictEqual(['Ohne Claude starten', 'Vercel fragt nach einer Anmeldung', 'Optional: aufs Handy', 'Wenn es hakt']);
+    expect(h.match(/<details class="fallback">/g)?.length).toBe(4);
     // Die Folie selbst hat weder Zwischenüberschriften noch Aufklapper.
     expect(folieOben).not.toMatch(/<h3|<details/);
     expect(folieOben).toContain('<div class="repo-folie">');
@@ -823,20 +830,26 @@ describe('tag-5: #vercel im Handout – drei Blöcke, der Rest eingeklappt', () 
     expect(h).toContain('Steht dort der Name eures Repos – nicht <code>leihbar</code> –, antwortet ihr „Okay“.');
     expect(h).toContain('und trägt sie oben in <code>README.md</code> ein.');
     const prompt = h.indexOf('<Prompt label="Deploy durch Claude · Claude Code"');
-    const verbinden = h.indexOf('<summary>Vercel ist noch nicht verbunden</summary>');
+    const verbinden = h.indexOf('<summary>Vercel fragt nach einer Anmeldung</summary>');
+    expect(h).toContain('Fragt Claude um Erlaubnis: lesen, dann <em>Yes</em>.');
     expect(prompt).toBeGreaterThan(h.indexOf('<h3>Schritt 9 · Vercel durch Claude</h3>'));
     expect(verbinden).toBeGreaterThan(prompt);
     // Die Bilder zum Verbinden und zum QR-Code liegen je in ihrem Aufklapper.
     const klapper = [...h.matchAll(/<details class="fallback">[\s\S]*?<\/details>/g)].map((m) => m[0]);
-    expect(klapper[0]).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
-    expect(klapper[0]).toContain('Danach den Prompt noch einmal schicken.');
-    expect(klapper[1]).toContain('<Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />');
-    expect(klapper[2]).toContain('Klappt der Deploy nicht:');
-    expect(klapper[2]).toContain('<strong>Vorschau ohne Anmeldung:</strong>');
+    expect(klapper[1]).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
+    expect(klapper[1]).toContain('Danach den Prompt noch einmal schicken.');
+    // Ein Aufklapper für beide Anmeldungen: zuerst die CLI (neues Terminal, zurück ins erste, „weiter“), dann das Plugin.
+    expect(klapper[1]).toContain('<strong>Die Vercel-CLI ist nicht angemeldet:</strong> Im Terminal von VS Code mit <em>+</em> ein neues Terminal öffnen, <code data-kopieren>npx vercel login</code> eingeben und im Browser bestätigen. Zurück ins erste Terminal und „weiter“ schreiben.');
+    expect(klapper[1].indexOf('npx vercel login')).toBeLessThan(klapper[1].indexOf('<Schritte id="innolab-vercel"'));
+    // npx vercel login nur als Kopier-Knopf im Aufklapper, nicht mehr in der Notiz des Prompts.
+    expect(v.match(/npx vercel login/g)).toHaveLength(1);
+    expect(klapper[2]).toContain('<Schritte id="innolab-qr" nummer="10" steps={QR_BILDER} />');
+    expect(klapper[3]).toContain('Klappt der Deploy nicht:');
+    expect(klapper[3]).toContain('<strong>Vorschau ohne Anmeldung:</strong>');
   });
 
-  it('nichts doppelt: „wie im Coding-Kurs“ nur auf der Folie, die Erfolgsseite nur als Satz in 9.3', () => {
-    expect(v.match(/href="\/neues-projekt#starten"/g)?.length).toBe(1);
+  it('nichts doppelt: kein Weg über neues-projekt#starten, die Erfolgsseite nur als Satz in 9.3', () => {
+    expect(v).not.toContain('href="/neues-projekt#starten"');
     expect(h).not.toContain('<strong>Lokal:</strong>');
     expect(liste('VERCEL_BILDER')).not.toContain('vc-mcp-4-erfolg');
     expect(liste('VERCEL_BILDER')).toContain('<em>Allow Access</em> (2). Bei „Authentication successful“: Tab schließen, zurück zu Claude.');
@@ -844,6 +857,53 @@ describe('tag-5: #vercel im Handout – drei Blöcke, der Rest eingeklappt', () 
 
   it('Bilder in den Aufklappern sind so breit wie der Text', () => {
     expect(seite(T5)).toContain(':global(.folie:has(> h2#vercel)) details.fallback :global(.shots) { max-width: 36em; }');
+  });
+});
+
+// Markus 12.12.2026 (Fable-Konsult, „build it“): Claude startet die App – Prompt „App starten“ wörtlich wie in der README der
+// Vorlage. Die Kurzfassung der Schritte 8–10 nur im Beamer; Kopier-Knöpfe für Befehle im Handout.
+describe('tag-5: #vercel – Claude startet die App, eine Anmelde-Hilfe, Kopier-Knöpfe', () => {
+  const v = folie(T5, 'vercel');
+  const h = v.slice(v.indexOf('<div class="nur-handout">'));
+
+  it('Schritt 8: Prompt „App starten“, dann localhost:3000 als Link; ohne Claude nur eingeklappt', () => {
+    expect(h).toContain(`<Prompt label="App starten · Claude Code">${APP_STARTEN}</Prompt>`);
+    expect(h).toContain('Dann <a href="http://localhost:3000" target="_blank" rel="noopener">localhost:3000</a> öffnen: Ihr seht die Startseite mit eurem Produktnamen. Nennt Claude eine andere Adresse, nehmt die.');
+    const acht = h.slice(h.indexOf('<h3>Schritt 8'), h.indexOf('<h3>Schritt 9'));
+    // npm run dev nur im Aufklapper „Ohne Claude starten“, als Kopier-Knopf; danach zurück ins erste Terminal.
+    const ohne = acht.slice(acht.indexOf('<details class="fallback">'));
+    expect(ohne).toContain('<summary>Ohne Claude starten</summary>');
+    expect(ohne).toContain('<code data-kopieren>npm run dev</code>');
+    expect(ohne).toContain('Dann zurück ins erste Terminal – in der Liste rechts das oberste, dort läuft Claude.');
+    expect(acht.slice(0, acht.indexOf('<details class="fallback">'))).not.toMatch(/npm run dev|zweites|<kbd>⌘<\/kbd> \+ Klick/);
+  });
+
+  it('„App starten“ ist wörtlich der Satz aus der README der Vorlage (Schritt 4)', () => {
+    expect(APP_STARTEN).toBe('Starte die App und sag mir, wie ich sie im Browser öffne.');
+    expect(darfKopierbarSein(APP_STARTEN)).toBe(true);
+  });
+  // Gegen die Vorlage auf GitHub nur auf Wunsch (Netz): PRUEF_VORLAGE=1 npx vitest run src/lib/tag-5-claude-pro.test.ts
+  it.skipIf(!process.env.PRUEF_VORLAGE)('README der Vorlage enthält den Satz „App starten“', async () => {
+    const readme = await (await fetch('https://api.github.com/repos/markesdo/ndu-innolab-projekt/contents/README.md', { headers: { Accept: 'application/vnd.github.raw' } })).text();
+    expect(readme).toContain(`   > ${APP_STARTEN}\n`);
+  });
+
+  it('die Kurzfassung 8–10 steht nur im Beamer', () => {
+    const ol = v.match(/<ol class="([^"]+)" start="8">/);
+    expect(ol?.[1].split(' ')).toStrictEqual(['gross', 'nur-beamer']);
+  });
+
+  it('Kopier-Knöpfe: /ndu-commit in Schritt 7, /plugin install und /mcp im Linear-Absatz – je einmal', () => {
+    const start = folie(T5, 'claude-starten');
+    expect(start).toContain('danach <code data-kopieren>/ndu-commit</code>.</p>');
+    const lin = folie(T5, 'linear-einrichten');
+    const absatz = lin.slice(lin.indexOf('<p><strong>Team und Projekte:</strong>'), lin.indexOf('</p>', lin.indexOf('<p><strong>Team und Projekte:</strong>')));
+    expect(absatz.match(/<code data-kopieren>\/mcp<\/code>/g)).toHaveLength(1);
+    expect(absatz.match(/<code data-kopieren>\/plugin install linear@claude-plugins-official<\/code>/g)).toHaveLength(1);
+    expect(absatz).not.toMatch(/<code>\/(mcp|plugin)/);
+    for (const w of ['/ndu-commit', '/mcp', '/plugin install linear@claude-plugins-official', 'npx vercel login', 'npm run dev']) expect(darfKopierbarSein(w), w).toBe(true);
+    // Keine Knöpfe auf Platzhaltern wie ….vercel.app.
+    expect(v).not.toMatch(/<code data-kopieren>[^<]*…/);
   });
 });
 
@@ -936,7 +996,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
     const labels: number[] = [];
     for (const id of ids) {
       const f = folie(T5, id);
-      for (const m of f.matchAll(/<ol class="gross" start="(\d+)">([\s\S]*?)<\/ol>/g)) {
+      for (const m of f.matchAll(/<ol class="gross(?: nur-beamer)?" start="(\d+)">([\s\S]*?)<\/ol>/g)) {
         // Teile ohne eigene Nummer (<ul>) zählen nicht mit.
         const oben = m[2].replace(/<ul\b[\s\S]*?<\/ul>/g, '');
         const n = (oben.match(/<li\b/g) ?? []).length;
