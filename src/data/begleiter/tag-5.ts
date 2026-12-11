@@ -160,7 +160,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       achten: [
         'Falle: Claude will Leihbar deployen – Plan lesen, erst dann „Okay“.',
         'Falle: Vercel-MCP ohne Häkchen „Access to all current and future projects“ – Claude sieht das neue Projekt nicht.',
-        'Die Klicks fürs Vercel-Plugin stehen jetzt als Bilder im Handout (Schritt 9), nicht im Beamer.',
+        'Die Klicks fürs Vercel-Plugin stehen im Handout unter Schritt 9, eingeklappt – nicht im Beamer.',
         'Vercel-CLI nicht angemeldet: im zweiten Terminal npx vercel login.',
         'Previews ohne Anmeldung: Der Prompt lässt Claude die Deployment Protection für Previews ausschalten, nur in diesem Projekt; sonst Dashboard → Settings → Deployment Protection.',
       ],
