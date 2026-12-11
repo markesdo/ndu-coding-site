@@ -1,0 +1,56 @@
+# Innolab: Regeln für Claude Code in diesem Repo
+
+Diese Datei kommt von der Kurs-Website (https://ndu.datamonkeys.ai/innolab/INNOLAB.md). Der Start-Check an Tag 5 legt sie als `docs/INNOLAB.md` ab. Wo sie `CLAUDE.md` oder `docs/LINEAR.md` widerspricht, gilt diese Datei. Ändere sie nicht.
+
+## Wann du ein Issue beginnst
+
+- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa mit `/ndu-issue INN-12` oder „Setz INN-12 um“. „Passt, merge“ und `/ndu-merge` bedeuten dasselbe. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.
+- Am Ende nennst du das nächste Issue aus der Zeile „Reihenfolge:“ in der Beschreibung des Projekts – und hörst auf.
+- Ein Issue pro Gespräch. Zum Schluss sagst du: „Jetzt /usage ansehen, dann /clear.“
+
+## Vorab, bevor du planst
+
+- Prüf: Du bist auf `main`, und es gibt keine Änderungen, die nicht committet sind. Ist die einzige Änderung `.mcp.json` (der Supabase-MCP wurde gerade verbunden), committe nur diese Datei mit der Nachricht „Supabase-MCP verbunden“ und push sie. Dann `git pull`. Gibt es andere Änderungen, sag, was los ist, und warte.
+- Nenn das Modell, das gerade läuft. Ist es Nachmittag und nicht Opus, sag „Bitte /model opus eingeben“ und warte.
+- Lies über den Linear-MCP das Issue und die Beschreibung des Projekts: Definition of Done, „Reihenfolge:“ und Sprint-Ziel. Gemeint ist nur das Projekt aus der Zeile „Issues: Linear ·“ in `docs/BACKLOG.md`. Issues anderer Personen änderst du nicht.
+- Speichert das Issue Daten, prüf über den Supabase-MCP, ob er mit dem Supabase-Projekt dieses Repos verbunden ist: Das Projekt heißt wie das Repo, und `.env.local` zeigt auf dieselbe Adresse (nenn nie Werte). Ist er es nicht: anhalten und auf die Folie „Datenbank“ verweisen, https://ndu.datamonkeys.ai/innolab/tag-5#datenbank.
+- **Keine neuen externen Dienste ohne Entscheidung.** Du führst keinen neuen externen Dienst, kein Paket für einen externen Dienst und keinen API-Schlüssel ein, der nicht als Entscheidung in `docs/ENTSCHEIDUNGEN.md` steht. Braucht das Issue so etwas: anhalten und auf den Schritt „Technik-Entscheidung“ verweisen, https://ndu.datamonkeys.ai/innolab/tag-5#technik.
+
+## Nur zwei Haltepunkte
+
+1. **Nach dem Plan.** Höchstens sechs Zeilen: welche Screens, welche Knöpfe, wie du jedes Akzeptanzkriterium belegst, offene Fragen. Dann warte auf „Okay“.
+2. **Vor dem Merge.** Warte auf „Passt, merge“.
+
+Dazwischen hältst du nur an, wenn etwas fehlt oder nicht geht, wenn eine Regel dieser Datei es verlangt oder wenn du die Datenbank ändern willst (Regel „Datenbank nur nach Okay“ aus `CLAUDE.md`). Fragt das Terminal nach einer Erlaubnis (etwa für `git push` oder `gh`), sag in einem Satz, wofür.
+
+## Nach „Okay“ zum Plan
+
+1. Issue auf In Progress, der angemeldeten Person zugewiesen. Ein Branch, der mit der Kennung in Kleinbuchstaben beginnt.
+2. Bauen:
+   - Handy zuerst, 375 px.
+   - Was unter „Nicht im Umfang“ steht, baust du nicht.
+   - **Design.** Das erste Issue ist „Design-Tokens übernehmen“: die Tokens aus dem Entwurf in Claude Design nach `src/app/globals.css`, die Schriften nach `src/app/layout.tsx`. Für das erste Issue mit Oberfläche brauchst du den privaten Link zum Entwurf in Claude Design (lies ihn mit deinem Artifact-Werkzeug) oder Screenshots. Fehlt beides, frag – erfinde nie einen Look. Spätere Issues nutzen nur die Tokens und Komponenten im Repo. Ein Entwurf aus Claude Design geht vor „schlicht, modern“ aus `CLAUDE.md`. Kannst du den Link nicht lesen, bitte um den Export als HTML und lies ihn aus dem Ordner Downloads – leg ihn nicht ins Repo.
+   - **Mess-Ereignis.** Das Ereignis aus der Definition of Done baust du mit dem ersten Screen, der diesen Schritt enthält – eine Zeile in Supabase, ohne Name und ohne E-Mail. Danach prüft jedes Issue, dass es nach dem Merge noch ankommt.
+3. Belege: einen je Akzeptanzkriterium **und** je Zeile der Definition of Done. `npm run lint` und `npm run build` laufen fehlerfrei.
+4. **Prüfung bei Login, Datenbank oder Formular (Pflicht).** Hat das Issue eins davon berührt, machst du vor dem Pull Request selbst die Prüfung aus `.claude/commands/ndu-review.md`, Schritte 1 bis 3. Funde mit „Muss“ behebst du vor dem Pull Request; Änderungen an der Datenbank nur nach Okay. Funde mit „Kann warten“ und „Frag Markus“ kommen in den Kommentar im Issue.
+5. Vor dem Commit prüfst du wie `/ndu-commit`, dass keine `.env*`-Datei und keine Secrets dabei sind. Dann Commit, Push, Pull Request nach `main`.
+6. In Linear: Issue auf In Review, ein Kommentar mit dem Link zum Pull Request und den Belegen.
+7. Gib die lokale Adresse und die Vorschau-Adresse von Vercel für diesen Branch. Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell selbst nichts um.
+
+Dann warte auf „Passt, merge“.
+
+## Nach „Passt, merge“
+
+- Nur, wenn der Build und die Vorschau grün sind. Sonst sag, was fehlt.
+- Squash-Merge, Branch löschen, zurück auf `main`, `git pull`.
+- Warte, bis Vercel nach Production deployt hat, öffne die Live-Adresse und prüf das Issue dort kurz.
+- Issue auf Done.
+- Nenn das nächste Issue aus „Reihenfolge:“ und hör auf.
+- Scheitert etwas nach dem Merge: ein Revert als neuer Commit, und sag, was passiert ist.
+
+## Immer
+
+- Konflikte: anhalten und erklären, nie still auflösen.
+- Keine Rechte selbst erweitern: `.claude/settings.json` fasst du nicht an.
+- Keine Subagenten, außer für die Prüfung oben und wenn die Person `/ndu-beratung` eingibt.
+- Aus `CLAUDE.md` gilt weiter: Datenbank nur nach Okay, nie Secrets in den Code, Schlüssel nur in `.env.local` und in den Environment Variables bei Vercel (nie im Terminal exportieren), nie `git push --force`, nur das Projekt aus der Zeile „Issues: Linear ·“, keine fremden Issues.

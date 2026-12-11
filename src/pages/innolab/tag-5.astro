@@ -8,303 +8,454 @@ import Prompt from '../../components/Prompt.astro';
 import FooterNav from '../../components/FooterNav.astro';
 import Folie from '../../components/Folie.astro';
 import Timer from '../../components/Timer.astro';
-import BuchAbbildung from '../../components/bild/BuchAbbildung.astro';
-import BildText from '../../components/bild/BildText.astro';
 import MiroLink from '../../components/MiroLink.astro';
+import MiroFrame from '../../components/MiroFrame.astro';
+import Schritte from '../../components/Schritte.astro';
+import IssueTakt from '../../components/bild/IssueTakt.astro';
+import { bild } from '../../components/anleitung-bilder';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
+const THOMKE = 'Stefan H. Thomke, „The Scientific Mindset“ (2027)';
+// Adresse der Regeln für Claude Code (public/innolab/INNOLAB.md, ohne Anmeldung: middleware.ts). Der Start-Check holt sie.
+const INNOLAB_URL = 'https://ndu.datamonkeys.ai/innolab/INNOLAB.md';
+
+// Umbau 12.12.2026 (Änderungsliste Tag 5, v1–v4): Kein Debrief, keine Teamaufstellung, kein Planning zu dritt. Jede*r baut
+// das eigene Produkt in einem neuen Repo aus der Vorlage; Regeln für Claude stehen in docs/INNOLAB.md (Start-Check).
+const PRODUKT_EINRICHTEN = `Richte dieses neue Repo für mein Produkt ein. Unter dieser Nachricht steht mein Produkt-Brief aus der Werkstatt. Steht dort nichts und gibt es den Connector „ndu-werkstatt“, hol den Produkt-Brief aus meiner Mappe.
+
+1. Schreib docs/PRODUKT.md nach dem Aufbau von docs/PRODUKT-VORLAGE.md – nur aus dem, was im Brief steht. Was fehlt, bleibt als offene Frage in der Datei stehen; erfinde nichts dazu.
+2. Ersetz den Platzhalter „Mein Projekt“ überall durch den Namen meines Produkts aus dem Brief.
+
+Zeig mir zuerst, was du schreibst und wo du ersetzt, und warte auf mein Okay. Kein Brainstorm und keine Issues: Der Backlog entsteht heute in Linear. Wenn du fertig bist, sag mir, dass ich jetzt /ndu-commit eingebe.`;
+
+const START_CHECK = `Mach mit mir den Start-Check für heute. In den Schritten 1 bis 5 liest du nur: keine Datei ändern, in Linear nichts anlegen und nichts ändern, nichts installieren.
+
+1. Repo. Sag mir, in welchem Ordner du bist, wie das Repo auf GitHub heißt (Besitzer und Name aus „origin“), auf welchem Branch ich bin und ob es Änderungen gibt, die nicht committet sind. Prüf mit git fetch, ob die Verbindung zu GitHub klappt. Bin ich nicht auf main, sag das; dann schlägst du in Schritt 6 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main), und ich starte den Check neu. Gibt es hier weder CLAUDE.md noch den Ordner docs, bin ich im falschen Ordner: Sag das und hör auf.
+Das Repo ist rot, wenn es leihbar, prop-calc oder schichtplan heißt, wenn sein Name mit „2026-“ beginnt (das ist mein Werkstatt-Ordner) oder wenn in docs/BACKLOG.md schon Issues aus dem Coding-Kurs stehen. Dann sagst du mir, dass ich ein neues Repo aus der Vorlage brauche (Tag 5, Folie „Ein Repo für euer Produkt“), und änderst nichts.
+
+2. Collaborator. Prüf mit der GitHub-CLI, nur lesend, ob markesdo Zugriff auf dieses Repo hat: gh api repos/BESITZER/NAME/collaborators/markesdo (kommt kein Fehler, ist er Collaborator) und gh api repos/BESITZER/NAME/invitations (steht markesdo dort, ist die Einladung offen – das zählt auch als grün). Klappt gh nicht, schreib „nicht prüfbar“ in die Tabelle und mach weiter.
+
+3. Linear. Lies über den Linear-MCP, womit du verbunden bist: Workspace, mein Benutzername, Teams mit Kürzel. Erwartet sind der Workspace „Leihbar Team“ und das Team „Innolab“ mit dem Kürzel INN. Das Team LEI stammt aus dem Coding-Kurs und ist heute nicht gemeint. Such im Team INN das Projekt, dessen Lead ich bin; sein Name beginnt mit „Produkt“. Findest du keines oder mehrere, zeig mir alle Projekte im Team INN und frag, welches meines ist. Prüf, ob es im Team INN den Status „In Review“ gibt. Gibt es keinen Linear-MCP oder bin ich nicht angemeldet, schreib das in die Tabelle und mach weiter.
+
+4. Dateien. Gibt es docs/LINEAR.md und docs/INNOLAB.md, und beginnt docs/INNOLAB.md mit „# Innolab“? Steht direkt unter der ersten Überschrift von CLAUDE.md der Satz „In diesem Repo gilt docs/INNOLAB.md …“, und stehen dort die Zeilen „@docs/LINEAR.md“ und „@docs/INNOLAB.md“? Aus der Vorlage ndu-innolab-projekt ist das alles schon da. Steht in docs/BACKLOG.md eine Zeile, die mit „Issues: Linear ·“ beginnt, und was steht sonst dort? Gibt es .env.local mit Einträgen für Supabase? Nenn nur die Namen der Einträge, nie die Werte. Gibt es noch keine, ist das kein Fehler: Das Supabase-Projekt kommt später am Tag.
+
+5. Werkstatt. Gibt es den Connector „ndu-werkstatt“, ruf die Übersicht meiner Mappe auf und sag, ob etwas zurückkommt. Fehlt er, schreib das in die Tabelle.
+
+6. Zeig mir eine Tabelle mit einer Zeile je Punkt (Repo mit seinem Namen, GitHub, Collaborator, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md, docs/INNOLAB.md, Supabase-Einträge, Werkstatt) und „grün“ oder „rot“ mit einem Halbsatz. Team INN ist grün, wenn du das Team siehst und es dort den Status „In Review“ gibt. Darunter, was du ändern würdest:
+- docs/BACKLOG.md: Die Überschrift bleibt. Darunter genau die Zeile „Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]“ und darunter die Adresse des Projekts. Was sonst in der Vorlage stand, entfällt.
+- docs/LINEAR.md, docs/INNOLAB.md und CLAUDE.md: Ist alles aus Schritt 4 schon da, sind sie grün, und du änderst an ihnen nichts. Nur was fehlt (ein Repo aus der älteren Vorlage), holst du nach:
+  - docs/LINEAR.md fehlt: curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-innolab-projekt/main/docs/LINEAR.md -o docs/LINEAR.md
+  - docs/INNOLAB.md fehlt oder beginnt nicht mit „# Innolab“: curl -fsSL ${INNOLAB_URL} -o docs/INNOLAB.md – danach muss die erste Zeile mit „# Innolab“ beginnen; sonst ist docs/INNOLAB.md rot.
+  - In CLAUDE.md fehlt etwas: Direkt unter die erste Überschrift kommt der Satz „In diesem Repo gilt docs/INNOLAB.md; wo sie CLAUDE.md oder docs/LINEAR.md widerspricht, gilt docs/INNOLAB.md.“ Fehlende Zeilen „@docs/LINEAR.md“ oder „@docs/INNOLAB.md“ setzt du zu den anderen Zeilen, die mit „@“ beginnen. Unter „Projektstruktur“ kommt die Zeile „docs/INNOLAB.md — Regeln für das Innolab (gehen vor)“. Sonst änderst du dort nichts.
+- docs/ENTSCHEIDUNGEN.md: eine Zeile mit dem heutigen Datum: „Issues liegen in Linear, Team INN, Projekt [Name]; es gilt docs/INNOLAB.md“.
+Ist das Repo, die Linear-Verbindung oder mein Projekt rot, schlägst du keine Änderung vor. Dann warte auf mein Okay.
+
+7. Nach meinem Okay: Ändere genau die Dateien, die du vorgeschlagen hast, committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“. In Linear legst du nichts an.
+
+8. Deine letzte Zeile ist entweder „Alles grün: Leihbar Team · INN · [Projekt]“ oder „Hängt bei: [Punkt]“. „Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md und docs/INNOLAB.md grün sind; die beiden Dateien zählen auch als grün, wenn du sie nach meinem Okay nachgeholt hast. Collaborator, Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf – steht dort rot oder „nicht prüfbar“, schreib es als Hinweis unter die letzte Zeile. Die letzte Zeile lese ich laut vor.
+
+Sprache: Deutsch, einfache Worte.`;
+
+const TECHNIK = `Hilf mir bei der Technik-Entscheidung für mein Produkt. Du liest nur: nichts installieren, nichts anlegen, keine Datei ändern, bis ich entschieden habe.
+
+Lies docs/PRODUKT.md und über den Linear-MCP die Issues für Slice 1 in meinem Projekt – nur das Projekt aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md. Next.js, Supabase und Vercel aus der Vorlage stehen fest; die stellst du nicht zur Wahl.
+
+Zeig mir dann drei Teile:
+1. Was der feste Stack schon abdeckt (Seiten, Datenbank, Speicher für Dateien, Hosting) – je Issue ein Halbsatz.
+2. Welche externen Dienste darüber hinaus nötig sind, etwa ein KI-Modell über eine API, E-Mail-Versand, ein QR-Code oder Karten. Je Dienst: welches Issue ihn braucht, höchstens zwei Möglichkeiten mit Kosten oder Gratis-Kontingent und Grenzen, und welche die einfachste ist. Braucht kein Issue einen externen Dienst, sag das in einem Satz.
+3. Was dafür einzurichten ist: Konto, Schlüssel und wohin der Schlüssel gehört – nur in .env.local und in die Environment Variables bei Vercel, nie in den Code und nie mit export im Terminal.
+
+Dann warte auf meine Entscheidung. Danach schreibst du je Entscheidung einen Eintrag mit Datum und Grund in docs/ENTSCHEIDUNGEN.md, committest nur diese Datei mit der Nachricht „Technik-Entscheidung“ und pushst sie. Installieren und Schlüssel anlegen gehört zum Issue, das den Dienst braucht – nicht zu diesem Schritt.`;
+
+const DESIGN_FIGMA = `Die hochgeladenen Bilder sind Screens meiner App aus Figma. Bau daraus unser Design-System: Lies Farben, Schriften, Abstände, Radien und Komponenten (Buttons, Felder, Karten, Listen) aus den Screens. Der Charakter bleibt – erfinde keine neue Marke und keine Farbe, die in den Screens nicht vorkommt.
+
+Figma liefert nur den Look. Welche Screens es gibt und wie man durch sie geht, kommt später aus meiner Usage Story und meinem Papier-Prototyp, nicht aus diesen Bildern. Sind die Screens fürs Desktop-Format gezeichnet, übertrag den Look aufs Handy (375 px).
+
+Bring das System dabei auf den Stand von 2026: Textfarben mit mindestens 4,5:1 Kontrast, alle Zustände jeder Komponente (normal, Fokus deutlich sichtbar, gedrückt, deaktiviert, Laden, Fehler), Tippflächen mindestens 44 px, Abstände in festen Stufen.
+
+Zeig mir Vorher und Nachher nebeneinander und erklär jede Änderung in einem Satz ohne Fachbegriffe.`;
+
+const BRANDING = `Entwickle für unsere App ein Branding in einer Richtung. Ausgangspunkt: [Produkt in einem Satz, für wen, und welches Gefühl es am Höhepunkt auslösen soll]. Der Name der App bleibt. Was es von der Marke schon gibt – Logo, Farben, Bilder –, habe ich hochgeladen; das bleibt erkennbar.
+
+Die Richtung bekommt:
+– eine Idee in einem Satz und drei Stichworte zur Haltung
+– ein einfaches Logo, das auch klein als App-Symbol funktioniert (falls es noch keins gibt)
+– eine Farbpalette mit Haupt-, Akzent- und Statusfarben; Text mit mindestens 4,5:1 Kontrast
+– eine Schriftpaarung aus frei nutzbaren Schriften (Google Fonts)
+– den Ton der Texte, gezeigt an drei Beispielen: ein Button, eine leere Liste, eine Fehlermeldung
+– den wichtigsten Screen unserer App im neuen Look, auf dem Handy (375 px)
+
+Bau unser Design-System danach – mit Farben nach Zweck, allen Zuständen jeder Komponente, sichtbarem Tastatur-Fokus und Tippflächen von mindestens 44 px.`;
+
+const DESIGN_SCREEN = `Entwirf mit unserem Design-System den Weg durch Slice 1 meiner App bis zum Höhepunkt – fürs Handy (375 px).
+
+Unter dieser Nachricht: meine Usage Story, Backbone und Slice 1 meiner Story Map und die korrigierten Blätter meines Papier-Prototyps (die cyan markierten Stellen). Daraus kommen die Screens und ihre Reihenfolge; der Look kommt nur aus dem Design-System.
+
+Das Issue mit dem Höhepunkt, aus Linear:
+[Titel, Ziel und Akzeptanzkriterien hier einfügen]
+
+Fehlt dir etwas Wichtiges, stell mir zuerst höchstens drei Fragen.
+Verwende nur Farben, Schriften, Abstände und Komponenten aus dem Design-System. Fehlt dir eine Komponente, markier sie im Entwurf als neu, statt still eine zu erfinden.
+Nimm echte, glaubwürdige Inhalte auf Deutsch statt Platzhaltertext.
+Mach den Weg bis zum Höhepunkt als Prototyp durchklickbar.
+Zeig für den Höhepunkt-Screen zusätzlich: keine Daten, Laden, Fehler.
+Schreib am Ende auf, was du angenommen hast, weil Story und Issue es nicht sagen.`;
+
+const TOKENS_ISSUE = `Leg in meinem Linear-Projekt (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) ein Issue an:
+
+Titel: Design-Tokens übernehmen
+Ziel: Die App sieht aus wie mein Entwurf in Claude Design – Farben, Schriften, Abstände und Radien stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx.
+Kontext: Entwurf in Claude Design: [privater Link]
+Nicht im Umfang: neue Screens, dunkler Modus.
+Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Entwurf. Kein Farbwert steht direkt in einer Komponente.
+Fertig, wenn: die Vorschau am Handy die Startseite im neuen Look zeigt.
+
+Setz es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang; den Rest der Beschreibung lässt du stehen. Zeig mir das Issue und die neue Zeile zuerst und warte auf mein Okay.`;
+
+const SPRINT_ZIEL = `Schreib in die Beschreibung meines Linear-Projekts (aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md) die Zeile „Sprint-Ziel (bis Tag 6): [mein Satz]“. Steht dort schon eine Zeile, die mit „Sprint-Ziel“ beginnt, ersetzt du sie; den Rest der Beschreibung lässt du stehen. Zeig mir die neue Beschreibung zuerst und warte auf mein Okay.`;
+
+const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, lies sie ganz und halte dich in diesem Gespräch daran, als stünden sie in CLAUDE.md. Leg dafür keine Datei an. Dann: Setz [Kennung] um.`;
 ---
 <Layout title="Tag 5 · Backlog & Sprint">
-  <span class="eyebrow">Innolab · Tag 5 · Samstag, 12. Dezember 2026 · 09:00–17:00 · online in Teams</span>
+  <span class="eyebrow">Innolab · Tag 5 · Samstag, 12. Dezember 2026 · 09:15–17:00 · online in Teams</span>
   <h1>Tag 5 · Backlog & Sprint</h1>
-  <p class="lead">Ihr entscheidet nach euren Tests, stellt euch als Team für drei Produkte auf, baut Backlogs, die jede*r im Team abarbeiten kann, und plant euren Sprint. Am Nachmittag wird gebaut: Claude Code, das ihr heute gemeinsam einrichtet, baut Slice 1 nach euren Skizzen von Tag 4.</p>
+  <p class="lead">Heute wird aus eurem Papier-Prototyp ein echtes Produkt: Ihr richtet Repo, Claude Code und Linear ein, schreibt eure Issues mit Akzeptanzkriterien, entwerft am Nachmittag das Design in Claude Design und baut das erste Issue bis zur Vorschau am Handy. Jede*r arbeitet am eigenen Produkt.</p>
   <p>Heute seid ihr online in einer Teams-Besprechung; den Link findet ihr in Teams.</p>
   <Orientierung seite="innolab/tag-5" />
 
   <h2 id="ablauf">Ablauf</h2>
   <div class="schedule" data-kurstag="2026-12-12">
-    <Block time="09:00–09:25" type="plenum" title="Test-Debrief" href="#debrief">Karte E1 als Gedankenexperiment (und E2, falls ihr getestet habt): was der Beleg getan hätte, dann die Entscheidung.</Block>
-    <Block time="09:25–09:40" type="plenum" title="Claude Pro, Claude Code und Linear, gemeinsam" href="#claude-pro-jetzt">Alle zugleich: Claude Pro mit demselben Konto neu abschließen und gleich kündigen, Claude Code starten und anmelden, mit Opus (<code>/model opus</code>). Testprompt: Screenshot eures Concept-Story-Frames einfügen – „Sag mir in einem Satz, worum es in meiner Concept Story geht.“ Dann Linear: Claude Code verbinden, Start-Check im eigenen Repo.</Block>
-    <Block time="09:40–10:20" type="uebung" title="Teamaufstellung & Definition of Done" href="/innolab/methoden/scrum#team">Produktziele, Rollen, Linear-Projekte; „fertig“ aus eurem Papier-Prototyp und mit Mess-Ereignis.</Block>
-    <Block time="10:20–10:30" type="pause" title="Pause" />
-    <Block time="10:30–11:30" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 als Issues, INVEST, Reihenfolge nach Outcome und Risiko; jede*r erzählt, die anderen fragen, dann nach Linear.</Block>
-    <Block time="11:30–12:15" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Zwei Fragen der Confirmation; Story-Workshop je Product Owner: Normalfall, Was-wenn, Demo.</Block>
+    <Block time="09:15–09:25" type="plenum" title="Wie würdet ihr testen?" href="#debrief">Ein Gespräch je Person über Karte E1: worauf ihr wettet, wie ihr es prüfen würdet, was euch umstimmt.</Block>
+    <Block time="09:25–10:10" type="uebung" title="Einrichten" href="#claude-pro-jetzt">Claude Pro, ein neues Repo aus der Innolab-Vorlage, die App lokal und auf Vercel, Linear und der Start-Check – bis „Alles grün“.</Block>
+    <Block time="10:10–10:25" type="uebung" title="Definition of Done & Mess-Ereignis" href="#dod">Vier feste Zeilen; je Person das eigene Mess-Ereignis auf Miro.</Block>
+    <Block time="10:25–10:35" type="pause" title="Pause" />
+    <Block time="10:35–11:15" type="uebung" title="Backlog aus Issues" href="/innolab/methoden/backlog">Slice 1 auf Miro nummerieren, Claude entwirft die Issues, ihr prüft sie in Linear.</Block>
+    <Block time="11:15–11:50" type="uebung" title="Akzeptanzkriterien" href="/innolab/methoden/akzeptanzkriterien">Normalfall in Stichworten, „Was wäre, wenn?“ zu zweit, Claude schreibt die Kriterien ins Issue.</Block>
+    <Block time="11:50–12:15" type="uebung" title="Technik und Datenbank" href="#technik">Technik-Entscheidung und das Supabase-Projekt fürs Produkt – und Puffer fürs Einrichten.</Block>
     <Block time="12:15–13:15" type="pause" title="Mittagspause" />
-    <Block time="13:15–13:45" type="uebung" title="Schneiden statt Schätzen" href="/innolab/methoden/schneiden">Wer baut, schätzt; Plan-Check mit Claude, Geteiltes zeigen, die anderen prüfen.</Block>
-    <Block time="13:45–14:25" type="uebung" title="Sprint-Planning mit Störfall" href="#stoerfall">Sprint-Ziel, Auswahl, wer baut was – und eine Karte, die alles ändert.</Block>
-    <Block time="14:25–14:35" type="pause" title="Pause" />
-    <Block time="14:35–15:35" type="uebung" title="Bauen" href="#bauen-skizzen">Das Mess-Issue zuerst, Branding, dann das erste Issue mit Oberfläche – nach euren Skizzen von Tag 4.</Block>
+    <Block time="13:15–14:25" type="uebung" title="Design" href="#design-system">Ab jetzt mit Opus: Design-System in Claude Design, dann der Weg bis zum Höhepunkt als klickbarer Entwurf.</Block>
+    <Block time="14:25–14:30" type="uebung" title="Sprint-Ziel" href="#sprint">Ein Satz in Linear: was bis Tag 6 jemand am Handy kann.</Block>
+    <Block time="14:30–14:40" type="pause" title="Pause" />
+    <Block time="14:40–15:35" type="uebung" title="Bauen" href="#bauen-skizzen">Ein Issue aus Linear umsetzen: Plan, Bau bis zur Vorschau, Prüfen am Handy, Merge.</Block>
     <Block time="15:35–15:45" type="pause" title="Pause" />
-    <Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Issues, Belege, Pull Requests.</Block>
+    <Block time="15:45–16:45" type="uebung" title="Bauen" href="#bauen">Nächstes Issue, gleicher Ablauf; vorher <code>/usage</code> ansehen.</Block>
     <Block time="16:45–17:00" type="plenum" title="Abschluss" href="#abschluss">Der Sprint läuft – bis Tag 6.</Block>
   </div>
 
   <h2 id="alles-da">Habt ihr alles?</h2>
-  <p>Bevor es losgeht, sagt jede*r eine Zeile laut in der Besprechung: „alles grün“ oder „hängt bei …“ – keine Runde im Chat.</p>
-  <Checklist id="il-tag5-alles-da" items={[
+  <p>Am Ende des Einrichtens, um 10:10, sagt jede*r eine Zeile laut in der Besprechung: „alles grün“ oder „hängt bei …“ – keine Runde im Chat.</p>
+  <Checklist id="il-tag5-alles-da-v3" items={[
     '<strong>Teams:</strong> Ihr seid in der Besprechung, Mikro und Bildschirm-Teilen gehen.',
-    '<strong>Miro:</strong> Das Board ist offen; ihr findet „T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“ und „T4 · 6 · Prototyp · Produkt n“ mit euren Skizzen-Fotos.',
-    '<strong>Werkstatt:</strong> Eure <a href="/innolab/mappe">Mappe</a> geht auf.',
-    '<strong>Repo:</strong> VS Code zeigt euer Repo, im Terminal läuft <code>claude</code>, im Startbild steht „Claude Pro“, Modell Opus.',
+    '<strong>Miro:</strong> Das Board ist offen; ihr findet „T5 · 1 · Story Map · Produkt n“, „T4 · 5 · Usage Story · Produkt n“, „T4 · 6 · Prototyp · Produkt n“, „T4 · 3 · Annahmen der Idee“ mit eurer Karte E1 und „T4 · 8 · Lernkarten · Produkt n“.',
+    '<strong>Werkstatt:</strong> Eure <a href="/innolab/mappe">Mappe</a> geht auf; den Produkt-Brief braucht ihr beim Einrichten.',
+    '<strong>Repo:</strong> Ein neues Repo aus der Vorlage <code>ndu-innolab-projekt</code> für euer Produkt; VS Code zeigt es, Markus ist als Collaborator eingeladen.',
+    '<strong>App:</strong> Sie läuft lokal in eurem Browser und unter ihrer <code>….vercel.app</code>-Adresse am Handy.',
+    '<strong>Claude Code:</strong> Im Terminal läuft <code>claude</code>, im Startbild steht „Claude Pro“.',
     '<strong>Linear:</strong> Der <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> zeigt links das Team „Innolab“ und euer Projekt „Produkt n · …“.',
     '<strong>Start-Check:</strong> Claude meldet „Alles grün“ – diese Zeile sagt ihr laut.',
-    '<strong>Bis zur Mittagspause, für den Nachmittag:</strong> Auf vercel.com ist euer Projekt da; auf supabase.com ist es nicht pausiert (Gratis-Projekte pausieren nach etwa einer Woche ohne Nutzung; Wiederherstellen dauert ein paar Minuten).',
+    '<strong>Spickzettel:</strong> Der <a href="/innolab/spickzettel">Spickzettel</a> fürs Bauen ist in einem zweiten Fenster offen.',
+    '<strong>Figma:</strong> Habt ihr Screens in Figma, ist die Datei mit Markus geteilt (Leserechte).',
+    '<strong>Bis zur Mittagspause:</strong> Auf supabase.com gibt es ein neues Projekt für euer Produkt (sind beide alten aus dem Oktober aktiv, eins pausieren, nicht löschen).',
   ]} />
 
-  <hr />
-  <Folie>
-    <h2 id="debrief">Test-Debrief: erst der Beleg, dann die Entscheidung</h2>
-    <p class="folie-satz">Gestützt, widerlegt, unklar oder neu – erst dann: weitermachen, umschwenken, verwerfen.</p>
-    <BildText>
-      <BuchAbbildung src="/quellen/bland/entscheiden.jpg" alt="Zwei Kreise, Business Design und Test, verbunden über eine Raute „Decide“. Daran vier Befunde: Evidence Supports Hypothesis – nächste Hypothese oder derselbe Test stärker; Evidence Refutes Hypothesis – Kill, Pivot; Unclear Insight – Continue testing; New Insight – Kill, Pivot, Persevere" quelle={`Entscheiden nach dem Test. ${BLAND}, S. 63.`} />
-      <ul>
-        <li data-schritt><strong>Karte E1 vorstellen:</strong> Was hätte euch umstimmen können? Welches Band hättet ihr erwartet – und was hättet ihr dann getan?</li>
-        <li data-schritt><strong>Stützt der Beleg:</strong> nächste Annahme oder derselbe Test stärker.</li>
-        <li data-schritt><strong>Unklar:</strong> weiter testen. <strong>Widerlegt:</strong> umschwenken oder verwerfen.</li>
-        <li data-schritt><strong>Ihr empfehlt,</strong> die anderen beiden und Markus fragen je einmal, ihr entscheidet.</li>
-      </ul>
-    </BildText>
-    <div class="nur-handout">
-      <p>Bland trennt zwei Dinge, die man leicht vermischt: was der Beleg mit der Annahme gemacht hat, und was ihr deshalb tut. Die Schleife auf S. 63 kennt vier Befunde – „Evidence Supports Hypothesis“: „Test next critical hypothesis“ oder „Same hypothesis, next experiment, higher fidelity“; „Evidence Refutes Hypothesis“: „Kill“, „Pivot“; „Unclear Insight“: „Continue testing“; „New Insight“: „Kill“, „Pivot“, „Persevere“ ({BLAND}, S. 63). Die drei Entscheidungen definiert er so: Weitermachen ist „the decision to continue testing an idea based on evidence and insights. You persevere by further testing the same hypothesis with a stronger experiment, or by moving on to your next important hypothesis.“ Umschwenken ist „the decision to make a significant change to one or more elements of your ideas, value proposition, or business model“. Verwerfen ist „the decision to kill an idea based on evidence and insights“ (S. 61). Wer „weitermachen“ sagt, ohne den Befund zu nennen, lässt offen, ob die Annahme bestätigt ist oder nur noch nicht widerlegt.</p>
-      <p><strong>Verlässlichkeit.</strong> Die Lernkarte hat neben der Beobachtung ein Feld „Data Reliability“ mit drei Stufen (S. 55); wir schreiben dafür schwach, mittel oder stark – und warum. Maßstab sind Blands vier Fragen (Meinung oder Tatsache, sagen oder tun, Labor oder echt, kleiner oder großer Einsatz, S. 52) und die Zahl der Datenpunkte (S. 56). Wer nur Interviews oder Befragungen hat, ist „Not Really Confident“ (S. 57). Ein Usability-Test mit fünf Personen zeigt, was sie tun – aber im Test; ein Eintrag am Aufsteller ist eine echte Situation – aber ein kleiner Einsatz. Beides ist bestenfalls mittel.</p>
-      <p><strong>Was ihr mitbringt.</strong> Eure Karte E1 auf Miro, im Frame „T4 · 3 · Annahmen der Idee“ – E1 ist in diesem Kurs nicht gelaufen (Entscheidung des Dozenten, 27.11.2026). Ihr besprecht sie als Gedankenexperiment: Was hätte euch umstimmen können? Welches Band hättet ihr erwartet – und was hättet ihr dann getan? Die Lernkarte der Kaffeebar unten ist das ausgearbeitete Beispiel, wie so ein Ergebnis aussähe. Wer mit dem Prototyp getestet hat (freiwillig), bringt die Lernkarte E2 mit, im Frame „T4 · 8 · Lernkarten · Produkt n“, die Befunde im Frame „T4 · 6 · Prototyp · Produkt n“. Das Auswerten wäre bei Bland das „Weekly Learning“: „Have a conversation to interpret the evidence and turn it into action“ (S. 76). Hier ist das „Monthly Stakeholder Review“ im Kleinen: eine Zusammenfassung – „It’s important not to overwhelm the attendees with detailed breakdowns of every experiment“ – und eure Empfehlung: „Make your recommendation to Stakeholders on whether you should pivot, persevere, or kill the new business idea“ (S. 80). Bei Bland empfiehlt das Team, und ist das Gremium ein Geldgeber, entscheidet es in der Sitzung (S. 81); bei uns entscheidet die Product Ownerin selbst – eine Abweichung des Kurses: Ihr empfehlt, die anderen beiden und Markus fragen je einmal nach, dann haltet ihr eure Antwort als Zeile unter der Karte E1 fest (bei E2: „Beleg: … → darum: …“ auf der Lernkarte).</p>
-      <Prompt label="Beispiel · Lernkarten der Kaffeebar">Lernkarte E1 · A5
-Wir glaubten, dass Pendler*innen, die beim Betreten der Halle die Schlange sehen, am Aufsteller bestellen, statt zum Automaten zu gehen.
-Wir haben beobachtet: 8 von 30 trugen einen Zug ein, 22 gingen zum Automaten (Schwelle: 10 von 30).
-Verlässlichkeit: mittel – echte Situation, aber ein kleiner Einsatz.
-Daraus lernen wir: Es gibt sie, aber weniger als gedacht; offen ist, ob es am Aufsteller an der Tür liegt oder an der Idee.
-Beleg: unklar → darum: weiter testen – derselbe Test, eine Sache geändert: Aufsteller an der Schlange statt an der Tür; Schwelle bleibt 10 von 30. Spitzenreiter bleibt.
-Weicht ab von „Wir entscheiden vorher“? Nein – 8 liegt im Band 5–9: wiederholen, eine Sache ändern.
-
-Lernkarte E2 · A3
-Wir glaubten, dass Pendler*innen im Gehen innerhalb von 20 Sekunden bestellen können.
-Wir haben beobachtet: 4 von 5 erreichten den Höhepunkt ohne Hilfe (U1); alle fünf hingen beim Eintippen des Zugs (U2).
-Verlässlichkeit: mittel – sie haben es getan, aber im Test.
-Daraus lernen wir: Bedienbar ja – die Uhrzeit ist die Hürde.
-Beleg: gestützt → darum: nächste Annahme; Zugliste in Slice 1 (U2).</Prompt>
-      <p>E2 und U1–U3 stehen auf der Seite <a href="/innolab/methoden/prototyp-spike#beispiel-befunde">Prototyp auf Papier</a>; die Zahl bei E1 ist ausgedacht wie die Testbefunde dort. Usability-Tests bis Tag 5 waren freiwillig, und E1 ist bei euch nicht gelaufen: Die Lernkarte E1 der Kaffeebar ist das ausgearbeitete Beispiel. Nach der Karte ist E1 nicht bestanden: 8 sind weniger als 10. „Unklar“ ist der Befund, weil 8 im Band 5–9 liegt, das die Karte vor dem Test festgelegt hat (Zeile „Wir entscheiden vorher“) – nicht, weil man nachher einen Grund findet. Dieselbe Zeile sagt, was folgt: wiederholen, eine Sache ändern. Welche Sache, entscheidet die Kaffeebar erst jetzt: Der Aufsteller stand an der Tür, nicht dort, wo die Schlange beginnt – also wandert er an die Schlange. Die Schwelle bleibt, wo sie war: Wer sie jetzt senkt, damit E1 besteht, macht genau den Fehler, vor dem die <a href="/innolab/methoden/experiment#karte-e1">Experiment-Karte</a> warnt. Wären es 2 von 30 gewesen, hieße der Befund „widerlegt“ (unter 5) – dann käme die nächste Folie.</p>
-      <p><strong>Rückfrage an die Kaffeebar:</strong> Hättet ihr den Ort des Aufstellers auch hinterfragt, wenn 12 von 30 eingetragen hätten? „we tend to happily accept ‚good‘ results that confirm our beliefs because they feel right. But we challenge and thoroughly investigate ‚bad‘ results that go against our assumptions“ (Stefan H. Thomke, „The Scientific Mindset“, 2027, S. 14). Vergleicht die Lernkarte mit der Zeile „Wir entscheiden vorher“ auf der <a href="/innolab/methoden/experiment#karte-e1">Karte E1</a>.</p>
-    </div>
-  </Folie>
-
-  <Folie>
-    <h2 id="umschwenken">Umschwenken: die Lösung wechseln, die Belege prüfen</h2>
-    <p class="folie-satz">Kundin und Problem bleiben – die Idee wechselt, und ein Teil der Belege gilt weiter.</p>
-    <ul class="gross">
-      <li data-schritt><strong>Drei Arten:</strong> Kundschaft wechseln, Problem wechseln oder Lösung wechseln.</li>
-      <li data-schritt><strong>Bei euch meist die Lösung:</strong> Idee 2 aus der Zeile unter eurer Karte E1.</li>
-      <li data-schritt><strong>Was weiter gilt:</strong> Interviews, Kundenprofil, die geteilte Annahme. <strong>Neu zu testen:</strong> die riskanteste Annahme der neuen Idee.</li>
-      <li data-schritt><strong>Die Story Map</strong> ändert ihr gleich danach, im Backlog-Block – in eurem Frame „T5 · 1 · Story Map · Produkt n“.</li>
-    </ul>
-    <div class="nur-handout">
-      <p>„A pivot often means that some of your earlier evidence may be irrelevant to your new trajectory. It usually requires retesting elements of your business model that you’ve already tested“ ({BLAND}, S. 61). Die drei Arten: „The three major types of pivots we witness are based on the customer, problem, and solution. You can stick with the customer, pivot on the problem. You can stick with the problem and pivot on customer. You can stick with customer and problem, and pivot on the solution“ (S. 80).</p>
-      <p>Bei der Kaffeebar hieße umschwenken: weiter Pendler*innen, weiter „Ich weiß nicht, ob es sich ausgeht“ (P1) – aber die Wartezeit-Anzeige an der Hallentür statt „Im Gehen bestellen“. Weiter gilt, was alle drei Ideen teilen: die Interviews, das Kundenprofil und die geteilte Annahme (A8) (<a href="/innolab/methoden/experiment#spitzenreiter">Experiment-Karte</a>). Nicht mehr gilt, was nur der Spitzenreiter brauchte – A5 und die Zählung aus E1. Neu zu testen ist die Annahme, an der die Wartezeit-Anzeige hängt: A6. Die Story Map und Slice 1 zieht ihr dann neu, bevor um 10:30 die Issues entstehen.</p>
-    </div>
-  </Folie>
-
-  {/* Letzte Folie des Debriefs: → führt zur nächsten Folie der Seite, dem Claude-Pro-Block um 9:25. */}
-  <Folie>
-    <h2 id="debrief-ablauf">So läuft der Debrief (25 min)</h2>
-    <p class="folie-satz">Sechs Minuten je Product Ownerin, dann steht eure Antwort unter der Karte E1 und im Baum.</p>
-    <ol class="gross">
-      <li data-schritt><strong>Rahmen:</strong> die beiden Folien davor. <Timer minuten={2} /></li>
-      <li data-schritt><strong>Je Product Ownerin:</strong> Karte E1 und die zwei Fragen, E2 (falls getestet), Empfehlung, drei Rückfragen. <Timer minuten={6} /></li>
-      <li data-schritt><strong>Festhalten, allein:</strong> eure Antwort als Zeile unter der Karte E1 – E2 auf der Lernkarte, falls getestet –, Stichwort für die Story Map. <Timer minuten={3} /></li>
-      <li data-schritt><strong>Euer Baum:</strong> E1 als „nicht gelaufen“ markieren, E2 (falls getestet) mit ✓, ✗, „unklar“ oder „neue Einsicht“ – bleiben, zur Geschwister-Idee wechseln oder verwerfen. <Timer minuten={2} /></li>
-    </ol>
-    <div class="nur-handout">
-      <p>Zu 2, dreimal hintereinander: Karte E1 vorstellen und die zwei Fragen beantworten – Was hätte euch umstimmen können? Welches Band hättet ihr erwartet – und was hättet ihr dann getan? (2 Minuten) – Lernkarte E2, falls ihr getestet habt (1; sonst eine Minute mehr für die Empfehlung) – eure Empfehlung: Welche der drei Ideen würde der Beleg stützen, und was ändert sich an der Story Map? (1) – je eine Rückfrage der anderen beiden und von Markus (2). E2, falls getestet, fragt, wie viele den Höhepunkt ohne Hilfe erreicht haben und welcher Befund euch überrascht hat. Zu 3: Eure Antwort steht als Zeile unter der Karte E1 auf Miro („T4 · 3 · Annahmen der Idee“); bei E2 auf der Lernkarte („T4 · 8 · Lernkarten · Produkt n“, Befunde in „T4 · 6 · Prototyp · Produkt n“), mit Befund-IDs als Beleg („Beleg: unklar → darum: weiter testen“). Was sich an der Story Map ändert, notiert ihr als Stichwort für den Backlog-Block um 10:30. Zu 4: In eurem Baum auf Miro („Baum · Produkt n“) hängen seit Tag 4 unter der Ziel-Chance die drei Ideen und unter dem Spitzenreiter E1 und E2. E1 markiert ihr als „nicht gelaufen“; E2, falls getestet, wie den Befund auf der Lernkarte: ✓ (gestützt), ✗ (widerlegt), „unklar“ oder „neue Einsicht“. Dann entscheidet ihr: beim Spitzenreiter bleiben (weitermachen), zur Geschwister-Idee wechseln – einer anderen Lösung unter derselben Chance, das Umschwenken auf die Lösung von der Folie davor – oder die Idee verwerfen. Die Entscheidung steht damit im Baum und unter der Karte E1. Unter einer Chance mehrere Lösungen, darunter ihre Tests: So zeichnet Teresa Torres den Baum („Continuous Discovery Habits“, 2021, S. 25–27).</p>
-    </div>
-  </Folie>
-
   <h2 id="faden">Vom Entdecken zum Liefern</h2>
-  <p>Bis Tag 4 habt ihr herausgefunden, <em>was</em> ihr bauen solltet, und Scrum kennengelernt. Heute stellt ihr euch als Team auf, und ab heute geht es darum, es <em>gemeinsam</em> zu liefern – so, wie Produktteams in Unternehmen arbeiten. Das Entdecken hört dabei nicht auf: Euer Sprint endet an Tag 6 mit einem Review, in dem ihr wieder lernt.</p>
+  <p>Bis Tag 4 habt ihr herausgefunden, <em>was</em> ihr bauen solltet. Ab heute liefert ihr es – Issue für Issue, mit Claude Code. Jede*r ist Product Owner des eigenen Produkts und baut es selbst; Claude Code ist euer Entwicklungsteam. Darum müssen eure Issues und Kriterien so klar sein, dass Claude sie ohne Rückfrage umsetzen kann – das ist der Test für heute. Das Entdecken hört dabei nicht auf: Euer Sprint endet an Tag 6 mit Review und Retro.</p>
   <p>Wie die Ergebnisse aller Kurstage zusammenhängen, zeigt der <a href="/innolab/arbeitsfluss?tag=5">Arbeitsfluss</a>.</p>
-  <Callout type="tip" title="Drei Produkte, ein Takt">
-    <p>Jede*r ist Product Owner des eigenen Produkts und Developer in allen dreien – drei Scrum-Teams mit denselben drei Personen. Ihr baut also auch Issues, die ihr nicht geschrieben habt. Deshalb müssen eure Issues und Kriterien ohne Rückfrage verständlich sein – das ist der Test für heute.</p>
-  </Callout>
-  <p>Heute ist ein dichter Tag: Was ihr im Sprint braucht, steht am Abend. An Tag 6 baut ihr fertig, schließt den Sprint ab und legt am Nachmittag das Gerüst für euren Pitch; Tag 7 ist die Präsentation.</p>
 
   <h2 id="methoden">Die Methoden von heute</h2>
   <ul>
-    <li><a href="/innolab/methoden/scrum#team">Teamaufstellung &amp; Definition of Done</a> – der dritte Teil von „Scrum im Team“: Produktziele, Rollen, „fertig“ mit Mess-Ereignis</li>
     <li><a href="/innolab/methoden/backlog">Backlog aus Issues</a> – drei Cs, INVEST, Reihenfolge nach Outcome und Risiko</li>
-    <li><a href="/innolab/methoden/akzeptanzkriterien">Akzeptanzkriterien</a> – zwei Fragen, Gegeben/Wenn/Dann mit echten Werten, Story-Workshop</li>
-    <li><a href="/innolab/methoden/schneiden">Schneiden statt Schätzen</a> – Planning Poker als Gegenposition, Zählen, Plan-Check mit Claude</li>
-    <li><a href="/innolab/methoden/sprint">Sprint</a> – Issue als Spezifikation, Planning, Daily, Review, Retro</li>
+    <li><a href="/innolab/methoden/akzeptanzkriterien">Akzeptanzkriterien</a> – zwei Fragen, Gegeben/Wenn/Dann mit echten Werten, „Was wäre, wenn?“</li>
+    <li><a href="/innolab/methoden/sprint">Sprint</a> – Issue als Spezifikation, Sprint-Ziel, Daily, Review, Retro</li>
+    <li><a href="/innolab/methoden/scrum#dod">Definition of Done</a> – aus „Scrum im Team“, mit Mess-Ereignis</li>
+    <li><a href="/innolab/methoden/schneiden">Schneiden statt Schätzen</a> – heute nicht als eigener Block: Den Plan-Check macht Claude bei jedem Issue, bevor es baut</li>
   </ul>
 
-  {/* 9:25–9:40 (Entscheidung Markus 26.11.2026 nachts; Code-Review #459): Claude Code kommt von Tag 4 nach Tag 5. Tag 4
-      lief ohne Claude, auf Papier und Miro. Gebraucht wird Claude Code heute zuerst für Linear (der Start-Check verbindet das
-      Repo mit dem angelegten Projekt, Zeile in docs/BACKLOG.md), dann im Backlog,
-      für Grenzfälle, Plan-Check und zum Bauen – darum gleich nach dem Debrief. Drei Folien, damit jede bei 1280 × 720
-      passt; → von der letzten weiter nach scrum#team. Schritte wie /setup#claude-pro und #lokal-starten, Linear wie
-      konzepte/linear#umzug. */}
+  <hr />
+  {/* 09:15: Kein Debrief (Markus 11.12.): E1 und E2 laufen in diesem Kurs nicht. Ein Gespräch je Person, wie man E1 testen
+      würde. id „debrief“ bleibt, weil tag-4, experiment, pitch und der Begleiter darauf zeigen. */}
   <Folie>
-    <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen und Claude Code starten</h2>
-    <p class="folie-satz">Alle zugleich, 15 Minuten mit Linear – ab jetzt braucht ihr Claude Code.</p>
-    <p class="schon-pro"><strong>Ihr habt schon Pro oder Max?</strong> Dann nichts abschließen, nichts kündigen: nur Schritt 3 bis 5.</p>
+    <h2 id="debrief">Wie würdet ihr es testen?</h2>
+    <p class="folie-satz">Karte E1 ist nicht gelaufen – im Gespräch entwerft ihr, wie ihr sie prüfen würdet.</p>
+    <p class="small miro-zeile">Auf Miro: <MiroLink name="T4 · 3 · Annahmen der Idee">Karte E1</MiroLink> · Lernkarten <MiroLink name="T4 · 8 · Lernkarten · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 8 · Lernkarten · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 8 · Lernkarten · Produkt 3">3</MiroLink></p>
+    <ol class="gross">
+      <li data-schritt><strong>Worauf wettet ihr?</strong> Der Satz „Wir glauben …“ von Karte E1. <Timer minuten={10} /></li>
+      <li data-schritt><strong>Wie würdet ihr es herausfinden?</strong> Wo, mit wem, was zählt ihr – und misst es nur das eine?</li>
+      <li data-schritt><strong>Was würde euch umstimmen?</strong> Die Schwelle, festgelegt vorher.</li>
+      <li data-schritt><strong>Das Mess-Ereignis von Slice 1:</strong> Beantwortet es dieselbe Frage oder eine andere?</li>
+    </ol>
+    <p class="nur-beamer small">Höchstens 5 Minuten je Person.</p>
+    <div class="nur-handout">
+      <p><strong>Warum ein Gespräch statt eines Debriefs:</strong> E1 und E2 laufen in diesem Kurs nicht. Das Gespräch übt, einen Test zu entwerfen, bevor man ihn braucht: höchstens fünf Minuten je Person, Markus fragt nach. Slice 1 baut ihr heute ohne Beleg für eure riskanteste Annahme – das ist eine offene Entscheidung, kein Fehler. Sagt sie laut, damit ihr später wisst, worauf euer Produkt noch wartet.</p>
+      <p><strong>Zu 2:</strong> Bland misst die Stärke eines Belegs an vier Fragen: Meinung oder Tatsache, sagen oder tun, Labor oder echte Situation, kleiner oder großer Einsatz ({BLAND}, S. 52). Ein Test, bei dem Menschen etwas tun, in einer echten Situation, mit einem Einsatz, sagt mehr als eine Befragung. <strong>Zu 3:</strong> Die Schwelle legt ihr vorher fest – Thomke nennt das „a decision matrix that links possible outcomes to predetermined actions before any data comes in“ ({THOMKE}, S. 86); auf eurer Karte ist das die Zeile „Wir entscheiden vorher“. Wer die Schwelle erst nach dem Ergebnis setzt, findet immer eine passende. Legt ihr im Gespräch eine fest, schreibt sie als Zeile unter eure Karte E1.</p>
+      <p><strong>Zu 4:</strong> Euer Mess-Ereignis (nächste Folien) zählt, was Menschen in Slice 1 tun. Das kann dieselbe Annahme prüfen wie E1 – oder eine andere. Beides ist erlaubt; ihr solltet nur wissen, welches von beiden.</p>
+    </div>
+  </Folie>
+
+  {/* 09:25–10:10 Einrichten, vier Folien: Claude Pro (10) → Repo aus ndu-innolab-projekt (20) → App lokal und auf Vercel (5)
+      → Linear mit Start-Check (10). Fertig: localhost im eigenen Browser, ….vercel.app am Handy, „Alles grün“. Technik und
+      Datenbank kommen im Puffer um 11:50. Modell bis Mittag: Sonnet (Standard der Vorlage). */}
+  <Folie>
+    <h2 id="claude-pro-jetzt">Jetzt: Claude Pro abschließen</h2>
+    <p class="folie-satz">Alle zugleich – ab heute braucht ihr Claude Code, und dafür Pro.</p>
+    <p class="schon-pro"><strong>Ihr habt schon Pro oder Max?</strong> Dann nichts abschließen, nichts kündigen: weiter mit Schritt 3.</p>
     <ol class="gross">
       <li data-schritt><strong>Claude Pro neu abschließen,</strong> mit demselben Konto: <em>Monthly</em>, 21,60 €; die NDU erstattet ihn (<a href="/setup#claude-pro">wie</a>). <Timer minuten={10} /></li>
       <li data-schritt><strong>Gleich wieder kündigen:</strong> Settings → Billing. Pro läuft trotzdem bis etwa 12. Jänner.</li>
-      <li data-schritt><strong>Claude Code starten:</strong> im Terminal eures Repos <code>claude</code>; fragt es, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
     </ol>
-    <p class="nur-beamer small">Weiter: Opus wählen und testen.</p>
+    <p class="nur-beamer small">Weiter: ein Repo für euer Produkt.</p>
     <div class="nur-handout">
-      <p><strong>Warum jetzt:</strong> Bis hierher lief alles auf Papier, Miro und in der Werkstatt. Claude Code braucht ihr gleich für Linear: Die Teamaufstellung nennt je Produkt ein Linear-Projekt, und im <a href="/innolab/methoden/backlog#vorgehen">Backlog</a> legt Claude eure Issues dort an; danach für die Grenzfälle, den Plan-Check und am Nachmittag zum Bauen. Der bezahlte Monat reicht bis etwa 12. Jänner: über Tag 5 und Tag 6, den Bautag am 19. Dezember. Wer schon Pro oder Max hat, schließt nichts ab und kündigt nichts – nur starten, Opus wählen, testen.</p>
-      <p><strong>Pro abschließen</strong> (<a href="/setup#claude-pro">Setup, Schritt 2</a>): auf claude.ai mit demselben Konto anmelden wie im Oktober – Chats und Einstellungen bleiben. Bei Pro ist die jährliche Zahlung vorausgewählt: auf <em>Monthly</em> klicken, dann <em>Get Pro plan</em>. Auf der Bezahlseite muss <em>Pro · Monthly</em> stehen; mit Steuer sind es 21,60 €. Die Rechnung aus der E-Mail aufheben, die NDU erstattet sie.</p>
+      <p><strong>Warum jetzt:</strong> Bis hierher lief alles auf Papier, Miro und in der Werkstatt. Ab jetzt braucht ihr Claude Code: für Linear, den Backlog, die Akzeptanzkriterien und am Nachmittag zum Bauen. Der bezahlte Monat reicht bis etwa 12. Jänner: über Tag 5 und Tag 6, den Bautag am 19. Dezember.</p>
+      <p><strong>Pro abschließen</strong> (<a href="/setup#claude-pro">Setup, Schritt 2</a>): auf claude.ai mit demselben Konto anmelden wie im Oktober – Chats und Einstellungen bleiben. Bei Pro ist die jährliche Zahlung vorausgewählt: auf <em>Monthly</em> klicken, dann <em>Get Pro plan</em>. Auf der Bezahlseite muss <em>Pro · Monthly</em> stehen; mit Steuer sind es 21,60 €. Die Rechnung aus der E-Mail aufheben, die NDU erstattet sie. Teilt beim Bezahlen nie den ganzen Bildschirm.</p>
       <p><strong>Kündigen:</strong> unten links auf euren Namen → <em>Settings</em> → <em>Billing</em>. Nur kündigen, keine Erstattung anfordern: Eine Erstattung beendet Pro sofort, und Claude Code meldet sich ab.</p>
-      <p><strong>Claude Code starten:</strong> wie im Setup – VS Code mit eurem Repo öffnen (<em>File → Open Recent</em>), <em>Terminal → New Terminal</em>, <code>claude</code> eintippen (<a href="/setup#lokal-starten">wie</a>). Dateien schreibt ihr dort nicht selbst; das macht Claude Code. Fragt Claude nach der Anmeldung: <em>Claude account with subscription</em>, im Browser mit demselben Konto anmelden, <em>Authorize</em> (<a href="/setup#claude-code-browser">wie</a>). Am Mac springt der Browser danach von selbst zurück, einen Code kopieren müsst ihr nicht. Fehlt Claude Code noch auf eurem Mac, startet sofort das <a href="/setup#lokal-schnellweg">Setup-Skript</a> (15–25 Minuten) und sagt es.</p>
     </div>
   </Folie>
 
   <Folie>
-    <h2 id="claude-code-opus">Dann: Opus wählen und kurz testen</h2>
-    <p class="folie-satz">Ein Screenshot, ein Satz – dann läuft Claude Code.</p>
-    <ol class="gross" start="4">
-      <li data-schritt><strong>Modell auf Opus stellen:</strong> in Claude Code <code>/model opus</code>. In der Claude-App: im Modellmenü Opus wählen.</li>
-      <li data-schritt><strong>Kurzer Test:</strong> Screenshot eures Frames „T4 · 1 · Concept Story · Produkt n“ einfügen, dazu: „Sag mir in einem Satz, worum es in meiner Concept Story geht.“</li>
-      <li data-schritt><strong>Wer hängt,</strong> sagt es sofort – laut, in der Teams-Besprechung.</li>
+    <h2 id="repo">Ein Repo für euer Produkt</h2>
+    <p class="folie-satz">Neu aus der Vorlage – nicht Leihbar, nicht euer Werkstatt-Ordner „2026-…“.</p>
+    <ol class="gross" start="3">
+      <li data-schritt><strong>Vorlage:</strong> <a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> → <em>Use this template</em> → Name klein, mit Bindestrich. <Timer minuten={20} /></li>
+      <li data-schritt><strong>Setup-Skript mit dem Repo-Namen</strong> im Terminal (<a href="/neues-projekt#holen">Zeile für den Mac</a>).</li>
+      <li data-schritt><strong>Markus einladen:</strong> <em>Settings → Collaborators</em> → <code>markesdo</code> (<a href="/setup#collaborator">wie</a>).</li>
+      <li data-schritt><strong>Claude Code:</strong> im Terminal <code>claude</code>, mit demselben Konto anmelden (<a href="/setup#claude-code-browser">wie</a>).</li>
+      <li data-schritt><strong>Prompt „Produkt einrichten“</strong> aus dem Handout, darunter euer Produkt-Brief.</li>
     </ol>
-    <p class="small">Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> und das vorgeschlagene Standardmodell wählen, dann weiter.</p>
+    <p class="nur-beamer small">Weiter: die App lokal und im Netz.</p>
+    <div class="nur-handout">
+      <p><strong>Warum ein neues Repo:</strong> Ein Repo für euer Produkt gibt es noch nicht. Leihbar und die anderen Repos aus dem Coding-Kurs bleiben, wie sie sind, und der Ordner „2026-…“ ist eure Werkstatt – dort baut ihr nicht. Die Vorlage heißt <strong><code>ndu-innolab-projekt</code></strong>: Sie ist die Projekt-Vorlage aus dem Coding-Kurs plus die Innolab-Regeln für Claude (<code>docs/INNOLAB.md</code>) und die Erlaubnisse, die Claude heute braucht.</p>
+      <p><strong>Neues Repo aus der Vorlage</strong> – dieselben Klicks wie im Coding-Kurs; die Bilder stammen von dort und zeigen noch die alte Vorlage <code>ndu-projekt</code>. Achtet auf den Namen: Bei euch steht überall <code>ndu-innolab-projekt</code>.</p>
+      <Schritte id="innolab-repo" nummer="3" steps={[
+        { img: bild('setup/projekt-1-template'), alt: 'Template-Repository auf GitHub mit grünem Button „Use this template“ (im Bild die ältere Vorlage ndu-projekt)', text: '<a href="https://github.com/markesdo/ndu-innolab-projekt" target="_blank" rel="noopener">markesdo/ndu-innolab-projekt</a> öffnen – im Bild steht noch <code>ndu-projekt</code>, bei euch <code>ndu-innolab-projekt</code>. Oben rechts <em>Use this template</em>.', marks: [{ x: 1168, y: 104, w: 128, h: 32 }] },
+        { img: bild('setup/projekt-2-menue'), alt: 'Menü mit „Create a new repository“ und „Open in a codespace“', text: '<em>Create a new repository</em>.', marks: [{ x: 1122, y: 143, w: 166, h: 30 }] },
+        { img: bild('setup/projekt-3-formular'), alt: 'Formular „Create a new repository“ mit Name, „… is available“, Sichtbarkeit Public und Button „Create repository“ (im Bild die ältere Vorlage)', text: 'Oben muss <code>markesdo/ndu-innolab-projekt</code> als Vorlage stehen – im Bild steht noch die alte, <code>ndu-projekt</code>; steht sie bei euch, zurück zu Schritt 1. Den Namen eures Produkts eintragen (1), klein und mit Bindestrich; steht darunter grün „… is available“, ist er frei. <em>Public</em> lassen (2), <em>Create repository</em> (3).', marks: [{ x: 598, y: 357, w: 466, h: 34, n: 1 }, { x: 946, y: 588, w: 105, h: 34, n: 2 }, { x: 934, y: 653, w: 131, h: 34, n: 3 }] },
+      ]} />
+      <p><strong>Repo öffnen</strong> wie im Coding-Kurs (<a href="/neues-projekt#holen">das Repo öffnen</a>) mit dem Setup-Skript. Die Zeile braucht am Ende den <strong>Namen eures neuen Repos</strong>; ohne ihn holt das Skript wieder Leihbar. Das Skript erledigt GitHub-Anmeldung, Klonen, Pakete und Plugins und öffnet VS Code mit dem Projekt. Fragt VS Code: <em>Yes, I trust the authors</em>.</p>
+      <p><strong>Markus einladen</strong> (<a href="/setup#collaborator">Setup Schritt 8</a>): im neuen Repo <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → <code>markesdo</code>. Damit sieht er eure Pull Requests und kann helfen.</p>
+      <p><strong>Claude Code:</strong> im Terminal von VS Code <code>claude</code>. Fragt Claude nach der Anmeldung: <em>Claude account with subscription</em>, im Browser mit demselben Konto anmelden, <em>Authorize</em> (<a href="/setup#claude-code-browser">wie</a>). Im Startbild steht „Claude Pro“. Das Modell lasst ihr bis Mittag, wie es ist: Die Vorlage startet mit Sonnet, und das schont euer Kontingent. Ab 13:15 stellt ihr auf Opus um. Fehlt Claude Code noch auf eurem Mac, startet das <a href="/setup#lokal-schnellweg">Setup-Skript</a> (15–25 Minuten) und sagt es sofort.</p>
+      <p><strong>Produkt einrichten:</strong> Öffnet eure <a href="/innolab/mappe">Mappe</a> in der Werkstatt, kopiert den Text eures Produkt-Briefs und fügt ihn unter den Prompt. Claude schreibt daraus <code>docs/PRODUKT.md</code> und setzt euren Produktnamen statt „Mein Projekt“ ein – erst nach eurem Okay. Danach gebt ihr <code>/ndu-commit</code> ein.</p>
+      <Prompt label="Produkt einrichten · Claude Code" note="Darunter den Text eures Produkt-Briefs aus der Werkstatt einfügen.">{PRODUKT_EINRICHTEN}</Prompt>
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="vercel">Eure App: lokal und im Netz</h2>
+    <p class="folie-satz">Solange die App fast leer ist, wisst ihr: Sie läuft bei euch und im Netz, bevor etwas kaputt gehen kann.</p>
+    <ol class="gross" start="8">
+      <li data-schritt><strong>Lokal starten:</strong> zweites Terminal, <code>npm run dev</code>, <code>localhost:3000</code> im eigenen Browser (<a href="/neues-projekt#starten">wie</a>). <Timer minuten={5} /></li>
+      <li data-schritt><strong>Vercel:</strong> <em>Add New… → Project</em> → bei eurem neuen Repo <em>Import</em> → <em>Deploy</em>.</li>
+      <li data-schritt><strong>Am Handy öffnen:</strong> die <code>….vercel.app</code>-Adresse aus <em>Domains</em>.</li>
+    </ol>
     <p class="nur-beamer small">Weiter: Linear einrichten.</p>
     <div class="nur-handout">
-      <p><strong>Opus:</strong> Wo ihr in diesem Kurs Claude oder Claude Code benutzt, nehmt ab heute das Modell Opus. In Claude Code einmal <code>/model opus</code> eintippen; mit <code>/model</code> seht ihr, welches Modell läuft. In der Claude-App und auf claude.ai wählt ihr Opus im Modellmenü am Eingabefeld. Meldet Claude ein Limit oder gibt es Opus nicht: <code>/model</code> eintippen (in der App: das Modellmenü) und das vorgeschlagene Standardmodell wählen, dann weiter.</p>
-      <p><strong>Kurzer Test:</strong> Im Startbild von Claude Code steht „Claude Pro“. Dann macht ihr einen Screenshot eures Frames auf Miro: <MiroLink name="T4 · 1 · Concept Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 1 · Concept Story · Produkt 2">Produkt 2</MiroLink> · <MiroLink name="T4 · 1 · Concept Story · Produkt 3">Produkt 3</MiroLink>. Am Mac mit <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Ctrl</kbd> <kbd>4</kbd> in die Zwischenablage, in Claude Code mit <kbd>Ctrl</kbd> <kbd>V</kbd> einfügen (oder die Bilddatei ins Terminal ziehen), dann dieser Prompt. Kommt ein Satz, der zu eurer Story passt, seid ihr fertig.</p>
-      <Prompt label="Test · Claude Code, mit Opus">Sag mir in einem Satz, worum es in meiner Concept Story geht.</Prompt>
-      <p><strong>Wer hängt,</strong> sagt es sofort laut in der Teams-Besprechung, nicht erst nach dem Timer; Markus hilft gleich, auch noch während der Teamaufstellung. Die Teamaufstellung beginnt ihr trotzdem – das Linear-Projekt tragt ihr nach.</p>
+      <p><strong>Lokal:</strong> Claude läuft im ersten Terminal weiter. Im Terminal von VS Code mit <em>+</em> ein zweites öffnen, <code>npm run dev</code>, dann <kbd>⌘</kbd> + Klick auf <code>http://localhost:3000</code> – wie im Coding-Kurs, <a href="/neues-projekt#starten">Schritt 3 „App starten“</a>. Ihr seht die leere Startseite; nach „Produkt einrichten“ steht dort euer Produktname. Das Terminal mit <code>npm run dev</code> bleibt offen.</p>
+      <p><strong>Vercel:</strong> Euer GitHub-Konto ist seit dem Coding-Kurs mit Vercel verbunden. Auf vercel.com mit demselben Konto: <em>Add New…</em> → <em>Project</em> → in der Liste euer neues Repo → <em>Import</em>. Vercel erkennt Next.js; Environment Variables gibt es noch keine → <em>Deploy</em>. Nach ein, zwei Minuten: <em>Continue to Dashboard</em>; unter <em>Domains</em> steht die öffentliche Adresse <code>….vercel.app</code>. Ab jetzt geht jeder Merge nach <code>main</code> automatisch live. Fehlt euer Repo in der Liste oder klappt der Import nicht: der Prompt „Deploy durch Claude“ aus dem Coding-Kurs (<a href="/neues-projekt#deploy-frueh">Schritt 5 „Die leere App ins Netz“</a>) – Claude legt ein neues Vercel-Projekt mit dem Namen eures Repos an und fasst Leihbar nicht an.</p>
+      <p><strong>Deployment Protection:</strong> Die Adresse unter <em>Domains</em> ist öffentlich. Nur die Vorschau eines Pull Requests kann eine Anmeldung bei Vercel verlangen – dann meldet ihr euch am Handy mit demselben Vercel-Konto an. Damit die Frage gar nicht erst kommt, stellt ihr beim Einrichten einmal selbst um: auf vercel.com euer neues Projekt → <em>Settings</em> → <em>Deployment Protection</em> → <em>Vercel Authentication</em> aus → <em>Save</em> (wie an Coding-Tag 3). Claude stellt das nicht um.</p>
     </div>
   </Folie>
 
-  <Folie weiter="/innolab/methoden/scrum#team" weiterTitel="Teamaufstellung & Definition of Done">
+  <Folie>
     <h2 id="linear-einrichten">Dann: Linear einrichten</h2>
     <p class="folie-satz">Team und Projekte stehen schon – ihr verbindet nur noch Claude Code und euer Repo damit.</p>
-    <ol class="gross" start="7">
+    <ol class="gross" start="11">
       <li data-schritt><strong>Linear im Browser:</strong> Konten habt ihr aus dem Coding-Kurs. <a href="https://linear.app/leihbar-team/team/INN/projects">Team „Innolab“ öffnen</a> – ihr seht euer Projekt „Produkt n · …“.</li>
       <li data-schritt><strong>Claude mit Linear verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:linear:linear</em> → <em>Authenticate</em>. Workspace: „Leihbar Team“ (<a href="/konzepte/linear#verbinden">wie</a>).</li>
-      <li data-schritt><strong>Start-Check im eigenen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={5} /></li>
+      <li data-schritt><strong>Start-Check im neuen Repo:</strong> Prompt aus dem Handout; stimmt Claudes Tabelle: „Okay“. <Timer minuten={10} /></li>
     </ol>
-    <p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet – sagt die Zeile laut. Sonst: „Hängt bei …“ und nur das betroffene Fenster teilen.</p>
-    <p class="nur-beamer small">Weiter: Teamaufstellung und Definition of Done.</p>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> <code>localhost</code> in eurem Browser und die <code>….vercel.app</code>-Adresse am Handy aufgehen und Claude „Alles grün“ meldet – um 10:10 sagt ihr die Zeile laut. Sonst: „Hängt bei …“.</p>
     <div class="nur-handout">
-      <p><strong>Warum jetzt:</strong> Die Teamaufstellung nennt je Produkt ein Linear-Projekt, und der Prompt „Issues nach Linear“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay.</p>
-      <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. Das Team LEI aus dem Coding-Kurs bleibt, wie es ist. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten. <strong>Start-Check:</strong> Claude liest zuerst nur, zeigt eine Tabelle und was es in vier Dateien ändern würde, und wartet auf euer Okay. Danach committet es nur diese Dateien und pusht sie zu GitHub. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Rollen, Produktziel und Sprint-Label folgen in der Teamaufstellung.</p>
-      <Prompt label="Start-Check · Claude Code">Mach mit mir den Start-Check für heute. In den Schritten 1 bis 4 liest du nur: keine Datei ändern, in Linear nichts anlegen und nichts ändern, nichts installieren.
-
-1. Repo. Sag mir, in welchem Ordner du bist, ob er ein Git-Repo mit einem „origin“ auf GitHub ist, auf welchem Branch ich bin und ob es Änderungen gibt, die nicht committet sind. Prüf mit git fetch, ob die Verbindung zu GitHub klappt. Bin ich nicht auf main, sag das; dann schlägst du in Schritt 5 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main), und ich starte den Check neu. Gibt es hier weder CLAUDE.md noch den Ordner docs, bin ich im falschen Ordner: Sag das und hör auf.
-
-2. Linear. Lies über den Linear-MCP, womit du verbunden bist: Workspace, mein Benutzername, Teams mit Kürzel. Erwartet sind der Workspace „Leihbar Team“ und das Team „Innolab“ mit dem Kürzel INN. Das Team LEI stammt aus dem Coding-Kurs und ist heute nicht gemeint. Such im Team INN das Projekt, dessen Lead ich bin; sein Name beginnt mit „Produkt“. Findest du keines oder mehrere, zeig mir alle Projekte im Team INN und frag, welches meines ist. Prüf, ob es im Team INN den Status „In Review“ gibt. Gibt es keinen Linear-MCP oder bin ich nicht angemeldet, schreib das in die Tabelle und mach weiter.
-
-3. Dateien. Gibt es docs/LINEAR.md? Steht in CLAUDE.md die Zeile „@docs/LINEAR.md“? Steht in docs/BACKLOG.md eine Zeile, die mit „Issues: Linear ·“ beginnt, und was steht sonst dort? Gibt es .env.local mit Einträgen für Supabase? Nenn nur die Namen der Einträge, nie die Werte.
-
-4. Werkstatt. Gibt es den Connector „ndu-werkstatt“, ruf die Übersicht meiner Mappe auf und sag, ob etwas zurückkommt. Fehlt er, schreib das in die Tabelle.
-
-5. Zeig mir eine Tabelle mit einer Zeile je Punkt (Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt, docs/LINEAR.md, Supabase-Einträge, Werkstatt) und „grün“ oder „rot“ mit einem Halbsatz. Team INN ist grün, wenn du das Team siehst und es dort den Status „In Review“ gibt. Darunter, was du ändern würdest:
-- docs/BACKLOG.md: Die Überschrift bleibt. Darunter genau die Zeile „Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]“ und darunter die Adresse des Projekts. Was sonst in der Datei stand – Issues aus dem Coding-Kurs oder eine alte Zeile mit Team LEI – entfällt; es bleibt im Git-Verlauf. Übertrag nichts davon nach Linear.
-- docs/LINEAR.md: nur wenn die Datei fehlt, holst du sie aus der Kurs-Vorlage: curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md
-- CLAUDE.md: Fehlt die Zeile „@docs/LINEAR.md“, setzt du sie zu den anderen Zeilen, die mit „@“ beginnen. Ältere Fassungen sprechen an zwei Stellen nur von docs/BACKLOG.md; findest du sie, passt du sie an: „setzt du es im Backlog auf 🔧 in Arbeit“ wird „setzt du es auf in Arbeit (in docs/BACKLOG.md 🔧, in Linear In Progress)“, und „Akzeptanzkriterien aus docs/BACKLOG.md sind die Definition of Done“ wird „Die Akzeptanzkriterien des Issues – aus docs/BACKLOG.md oder aus Linear (siehe docs/LINEAR.md) – sind die Definition of Done“. Sonst änderst du dort nichts.
-- docs/ENTSCHEIDUNGEN.md: eine Zeile mit dem heutigen Datum: „Issues liegen in Linear, Team INN, Projekt [Name]“.
-Ist die Linear-Verbindung oder mein Projekt rot, schlägst du keine Änderung vor. Dann warte auf mein Okay.
-
-6. Nach meinem Okay: Ändere genau diese Dateien, committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“. In Linear legst du nichts an.
-
-7. Deine letzte Zeile ist entweder „Alles grün: Leihbar Team · INN · [Projekt]“ oder „Hängt bei: [Punkt]“. „Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt und docs/LINEAR.md grün sind; docs/LINEAR.md zählt auch als grün, wenn du sie nach meinem Okay geholt hast. Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf – steht dort rot, schreib es als Hinweis unter die letzte Zeile. Die letzte Zeile lese ich laut vor.
-
-Sprache: Deutsch, einfache Worte.</Prompt>
+      <p><strong>Warum jetzt:</strong> Der Prompt „Issues aus Slice 1“ im Backlog liest <code>docs/LINEAR.md</code> und die Zeile „Issues: Linear ·“ in <code>docs/BACKLOG.md</code>. Diese Zeile schreibt Claude im Start-Check – erst nach eurem Okay. Die Innolab-Regeln in <code>docs/INNOLAB.md</code> (<a href={INNOLAB_URL}>so sehen sie aus</a>) bringt die Vorlage schon mit: wie Claude ein Issue aus Linear umsetzt, wo es anhält und wann es mergt. Sie gehen vor, wo <code>CLAUDE.md</code> etwas anderes sagt. Der Start-Check meldet sie nur grün; fehlen sie (ein Repo aus der älteren Vorlage), holt er sie nach eurem Okay nach.</p>
+      <p><strong>Team und Projekte:</strong> Das Team „Innolab“ (Kürzel INN) und ein Projekt je Produkt sind im Workspace „Leihbar Team“ schon angelegt; ihr seid Mitglied und Lead eures Projekts. Ein neues Konto braucht niemand – ihr meldet euch mit eurem Linear-Konto aus dem Coding-Kurs an. <strong>Verbinden:</strong> zuerst den <a href="https://linear.app/leihbar-team/team/INN/projects">Link</a> im Browser öffnen; seht ihr „Innolab“, ist es das richtige Konto. Dann in Claude Code <code>/mcp</code>, <em>plugin:linear:linear</em>, <em>Authenticate</em> – im selben Browser. Fehlt der Eintrag: <code>/plugin install linear@claude-plugins-official</code>, Claude neu starten.</p>
+      <p><strong>Start-Check:</strong> Claude liest zuerst nur, nennt den Namen eures Repos, zeigt eine Tabelle und was es ändern würde – bei einem Repo aus der Innolab-Vorlage nur <code>docs/BACKLOG.md</code> und <code>docs/ENTSCHEIDUNGEN.md</code> –, und wartet auf euer Okay. Ist es das falsche Repo (Leihbar, ein anderes aus dem Coding-Kurs oder der Werkstatt-Ordner), ändert es nichts. Für die Prüfung, ob Markus eingeladen ist, fragt Claude um Erlaubnis für <code>gh</code> – „Ja“. Danach committet es nur diese Dateien und pusht sie zu GitHub. In Linear legt es nichts an. Die letzte Zeile – „Alles grün“ oder „Hängt bei …“ – sagt ihr um 10:10 laut in der Besprechung. Hängt etwas: nur das betroffene Fenster teilen (nie den ganzen Bildschirm), die anderen arbeiten weiter. Ein Supabase-Projekt braucht ihr dafür noch nicht.</p>
+      <Prompt label="Start-Check · Claude Code">{START_CHECK}</Prompt>
     </div>
   </Folie>
 
-  <h2 id="stoerfall">Sprint-Planning mit Störfall</h2>
-  <p>Ihr plant euren Sprint wie auf der Methodenseite (<a href="/innolab/methoden/sprint#planning">Sprint Planning</a>), zehn Minuten pro Produkt. Danach, mit dem ersten Entwurf in Linear, zieht jede*r Product Owner eine Störfall-Karte. Solche Karten gibt es in jedem echten Projekt:</p>
-  <ul>
-    <li>Ein Stakeholder will eine Funktion, die ihr im Produkt-Brief unter „Was macht es NICHT?“ ausgeschlossen habt.</li>
-    <li>Eine Person aus dem Team fällt für die Hälfte des Sprints aus.</li>
-    <li>Vor dem ersten Speichern von Daten muss ein Datenschutzhinweis stehen – ab sofort.</li>
-    <li>Ein Testbefund aus dem Debrief heute Morgen stellt euer Sprint-Ziel in Frage.</li>
-  </ul>
-  <p>Als Product Owner entscheidet ihr: annehmen und etwas anderes dafür herausnehmen, eine kleinere Variante, oder begründet ablehnen. Was nicht geht: alles zusätzlich machen. Die Entscheidung steht mit Begründung in <code>docs/SPRINTS.md</code> beim Sprint-Ziel; das Sprint-Ziel selbst bleibt ein Satz. Für die drei Karten zusammen habt ihr zehn Minuten; erst danach bekommen die Issues das Label <code>Sprint</code>.</p>
-  <Callout type="info" title="Wofür die Störung gut ist">
-    <p>Störungen mit Absicht einzubauen, stammt von Alexey Krivitsky: Er nennt es „Design for Failure“; Misserfolge seien „große Katalysatoren des Lernens“ (Krivitsky, „lego4scrum“, deutsche Ausgabe 2023, S. 41, 95). Die Karten heute sind ein Zusatz des Kurses, und sie kommen im Planning – dort, wo ein Product Owner sie abfangen kann. Im Sprint selbst gilt: keine Änderungen, die das Sprint-Ziel gefährden (Scrum Guide, S. 7). Genau das ist eure Rolle: Nein sagen können, mit einem Grund.</p>
-  </Callout>
-
-  <h2 id="bauen">Bauen</h2>
-  <p>Euer Sprint läuft vom Planning heute bis zu Review und Retro an Tag 6 am 19. Dezember – eine Woche, davon heute Nachmittag gemeinsam online. Jede*r baut Issues aus allen drei Produkten, so wie im Planning verteilt. Der Takt ist der aus dem Coding-Kurs – Issue holen, bauen lassen, Belege prüfen, Pull Request –, mit den Team-Regeln aus <a href="/innolab/methoden/sprint#spec">Das Issue ist die Spezifikation</a>.</p>
-  <Callout type="tip" title="Das Mess-Issue zuerst">
-    <p>Baut das Issue, das das Mess-Ereignis einführt, als eines der ersten. Jedes Issue danach prüft ihr gleich mit: Kommt das Ereignis nach dem Merge noch an?</p>
-  </Callout>
-
-  {/* 14:30: Der Bau, der bis 26.11. als Wegwerf-Spike an Tag 4 lief (prototyp-spike, Schritt 4), ist jetzt der Anfang des
-      echten Sprints: Claude Code baut Slice 1 Issue für Issue, und beim ersten Issue mit Oberfläche bekommt es die Bilder von
-      Tag 4 – Papier-Skizzen, Abnahmekriterien, Usage Story, Story Map. Prompts aus „Spike · Claude Code“ und „Spike
-      sichern“ abgeleitet; statt Wegwerf-Branch ein Branch je Issue und ein Pull Request (Coding-Kurs, konzepte/linear#prompts). */}
-  <Folie zurueck="/innolab/tag-5#stoerfall" weiter="#abschluss" weiterTitel="Abschluss">
-    <h2 id="bauen-skizzen">Bauen: das erste Issue nach euren Skizzen</h2>
-    <p class="folie-satz">Eure Skizzen von Tag 4 sind der Bauplan – Claude Code baut daraus Slice 1, Issue für Issue.</p>
+  {/* 10:10: DoD aus scrum#dod abgeleitet, Arbeit im Frame „T5 · 0 · Teamaufstellung & DoD“. → führt in den Backlog. */}
+  <Folie weiter="/innolab/methoden/backlog" weiterTitel="Backlog aus Issues">
+    <h2 id="dod">Definition of Done: vier Zeilen, eine davon misst</h2>
+    <p class="folie-satz">Fertig ist ein Issue erst, wenn alle vier Zeilen stimmen – für jedes Issue gleich.</p>
+    <MiroFrame name="T5 · 0 · Teamaufstellung & DoD" />
     <ol class="gross dicht">
-      <li data-schritt><strong>Claude Code, mit Opus:</strong> euer Repo, Terminal, <code>claude</code>, dann <code>/model opus</code>.</li>
-      <li data-schritt><strong>Prompt „Issue nach Skizzen“</strong> aus dem Handout, Kennung eintragen; darunter die Bilder aus eurem Frame „T4 · 6 · Prototyp · Produkt n“ (<code>ctrl</code> + <code>V</code>).</li>
-      <li data-schritt><strong>Claude nennt zuerst die Bildschirme.</strong> Stimmt die Liste mit euren Blättern: „Ja, los.“</li>
-      <li data-schritt><strong>Ansehen, schmal wie ein Handy:</strong> ein Satz je Fehler, mit dem Namen des Blatts – „… sonst nichts ändern.“</li>
-      <li data-schritt><strong>Prompt „Vorschau sichern“:</strong> Pull Request und Link fürs Handy in Feld „5 · Tag 5: gebaut“, Abnahmekriterien ankreuzen.</li>
+      <li><strong>Jedes Akzeptanzkriterium</strong> am Handy geprüft, Beleg im Issue.</li>
+      <li><strong>Pull Request geprüft:</strong> Claude prüft ihn, Markus sieht ihn danach an.</li>
+      <li><strong>Auf Vercel live.</strong></li>
+      <li><strong>Euer Mess-Ereignis</strong> kommt nach dem Merge an – ohne Name, ohne E-Mail.</li>
     </ol>
-    <p class="wo-fertig"><strong>Fertig, wenn:</strong> ihr am Handy bis zu eurem Höhepunkt kommt – oder das Issue mit Belegen auf In Review steht.</p>
+    <p data-schritt class="gross-satz"><strong>Jetzt, allein:</strong> euer Mess-Ereignis als Sticky – Name, Felder, wann es ausgelöst wird. <Timer minuten={10} /></p>
     <div class="nur-handout">
-      <p>An Tag 4 habt ihr den Ablauf auf Papier gebaut und getestet; heute baut Claude Code die echte Version, als Issues in eurem Sprint. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185). Bei euch wird daraus kein Wegwerf-Prototyp, sondern Slice 1 selbst – nach der Definition of Done, mit Pull Request.</p>
-      <p><strong>Reihenfolge:</strong> zuerst das Mess-Issue, dann das Branding (unten), dann das erste Issue mit Oberfläche – am besten das mit eurem Höhepunkt. <strong>Bilder:</strong> auf Miro so weit hineinzoomen, dass ihr die Stickys lesen könnt; am Mac <code>cmd</code> + <code>ctrl</code> + <code>shift</code> + <code>4</code>, Bereich aufziehen, im Claude-Terminal <code>ctrl</code> + <code>V</code> (wirklich <code>ctrl</code>, nicht <code>cmd</code>) – es erscheint <code>[Image #1]</code>. Usage Story (<MiroLink name="T4 · 5 · Usage Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 3">3</MiroLink>), von der Story Map nur Backbone und Slice 1 (<MiroLink name="T5 · 1 · Story Map · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 2">2</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 3">3</MiroLink>), Abnahmekriterien und Skizzen-Fotos aus „T4 · 6 · Prototyp · Produkt n“ (<MiroLink name="T4 · 6 · Prototyp · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 3">3</MiroLink>). Die Skizzen-Fotos zusätzlich direkt hineinziehen: Im Screenshot des Frames sind sie zu klein.</p>
-      <p><strong>Ansehen:</strong> Claude nennt eine Adresse wie <code>http://localhost:3000</code>; <code>cmd</code> + Klick öffnet sie. Schmal wie ein Handy: Fenster zusammenschieben oder die Geräte-Ansicht in Chrome. <strong>Nachbessern:</strong> Sagt, was ihr seht und was ihr erwartet, mit den Wörtern von euren Blättern – „Der Knopf ‚Weiter‘ auf dem Bildschirm Zug führt nicht zu ‚Fertig 7:31‘ – bitte so ändern, sonst nichts.“ Nicht verschönern lassen; Farben und Schrift kommen aus dem Branding. Dreht sich Claude zweimal am selben Fehler im Kreis: Markus rufen.</p>
-      <p><strong>Sichern:</strong> Prompt „Vorschau sichern“. Den Link tragt ihr in Feld „5 · Tag 5: gebaut“ ein und öffnet ihn am Handy. Verlangt das Handy eine Anmeldung bei Vercel: auf vercel.com euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save (wie an Coding-Tag 3) – sonst können eure Testpersonen an Tag 6 den Link nicht öffnen. Dann weiter wie immer: Pull Request ins Issue, eine andere Person prüft, der Product Owner setzt Done (<a href="/innolab/methoden/sprint#spec">Das Issue ist die Spezifikation</a>).</p>
-      <Prompt label="Issue nach Skizzen · Claude Code, mit Opus" note="Statt [Kennung] die Kennung des Issues. Erst schicken, wenn die Bilder unter dem Prompt stehen.">Hol dir über den Linear-MCP das Issue [Kennung]. Setz es auf In Progress, weis es mir zu und leg einen Branch an, der mit der Kennung beginnt.
-
-Unter dieser Nachricht stehen Bilder aus Miro: meine Usage Story mit sieben Stationen, meine Story Map mit Slice 1 (mein Frame „T5 · 1 · Story Map · Produkt n“), meine Abnahmekriterien und Fotos meiner Papier-Skizzen oder Bilder meiner Figma-Frames, ein Blatt oder Frame je Bildschirm. Die Pfeile auf den Skizzen zeigen, wohin ein Knopf führt; das Blatt oder der Frame mit dem Stern ist der Höhepunkt.
-
-Bevor du baust: Zähl mir in höchstens sechs Zeilen auf, welche Bildschirme dieses Issue betrifft, welcher Knopf wohin führt und wie du jedes Akzeptanzkriterium belegst. Was du auf den Bildern nicht lesen kannst oder was im Issue fehlt, fragst du, statt zu raten. Dann warte auf mein Okay.
-
-Beim Bauen:
-- Halte dich an die Skizzen und an die Akzeptanzkriterien des Issues. Erfinde keinen Bildschirm und keinen Knopf dazu.
-- Für die Breite eines Handys (375 px), mit unserem Design-System.
-- Was im Issue unter „Nicht im Umfang“ steht, baust du nicht.
-
-Starte die Seite lokal und gib mir die Adresse. Zeig mir für jedes Akzeptanzkriterium einen Beleg. Du mergst nichts.</Prompt>
-      <Prompt label="Vorschau sichern · Claude Code">Committe den Stand auf dem aktuellen Branch, push ihn zu GitHub und öffne einen Pull Request nach main – mergen tust du nicht. Gib mir dann die Vorschau-Adresse, die Vercel für diesen Branch baut. Prüf, ob sie ohne Vercel-Anmeldung aufgeht. Wenn nicht, sag mir in zwei Sätzen, wo ich das umstelle – stell selbst nichts um.</Prompt>
+      <p><strong>Die vier Zeilen</strong> kommen aus der <a href="/innolab/methoden/scrum#dod">Definition of Done in „Scrum im Team“</a>, angepasst an heute: Jede*r baut allein, darum prüft nicht eine andere Person den Pull Request, sondern Claude – berührt ein Issue Login, Datenbank oder ein Formular, macht Claude vor dem Pull Request die strenge Prüfung wie <code>/ndu-review</code> –, und Markus sieht ihn danach an. Die Definition of Done steht nicht in einer Datei, sondern in der Beschreibung eures Projekts in Linear; dort schreibt sie der Prompt im <a href="/innolab/methoden/backlog#vorgehen">Backlog</a> hinein, mit eurem Mess-Ereignis in Zeile 4.</p>
+      <p><strong>Mess-Ereignis:</strong> eine Zeile in einer Tabelle in Supabase, jedes Mal, wenn jemand in Slice 1 den Schritt tut, der zeigt, dass euer Produkt wirkt. Bei der Kaffeebar heißt es <em>abgeholt</em>: Die Bar tippt bei der Übergabe darauf; gespeichert werden Abholzeit, Abfahrtszeit und eine zufällige Kennung pro Gerät (<a href="/innolab/methoden/scrum#dod">Beispiel</a>). Auf euer Sticky im Frame „T5 · 0 · Teamaufstellung &amp; DoD“ schreibt ihr: den Namen des Ereignisses, die Felder (was gespeichert wird – nie Name oder E-Mail) und den Moment, in dem es ausgelöst wird. Gebaut wird es mit dem ersten Screen, der diesen Schritt enthält – ein eigenes Issue braucht es nicht.</p>
     </div>
   </Folie>
 
-  <h3 id="branding">Ein Gesicht für euer Produkt</h3>
-  <p>Bevor das erste Issue mit Oberfläche gebaut wird, wählt jede*r als Product Owner ein Branding für das eigene Produkt. In Claude Design legt ihr dafür ein Design-System aus eurem Repo an, wie in <a href="/tag-3#uebung-9-a">Coding-Tag 3, Übung 9a</a>, und schickt im Chat dieses System diesen Prompt:</p>
-  <Prompt label="Branding in drei Richtungen" note="Statt der Klammer euer Produkt in einem Satz aus dem Produkt-Brief in der Werkstatt, die Zielgruppe aus dem Kundenprofil und das Gefühl am Höhepunkt eurer Usage Story.">Entwickle für unsere App ein Branding in drei Richtungen, die sich deutlich voneinander unterscheiden. Ausgangspunkt: [Produkt in einem Satz, für wen, und welches Gefühl es auslösen soll]. Der Name der App bleibt.
+  {/* 11:50–12:15 Puffer: Technik-Entscheidung → Datenbank (Vercel ist seit 11.12. abends Teil des Einrichtens). Von akzeptanzkriterien (FooterNav next) hierher; ←
+      führt zurück zur letzten Folie dort. Wer im Einrichten hängt, holt es jetzt nach. */}
+  <Folie zurueck="/innolab/methoden/akzeptanzkriterien#uebertrag">
+    <h2 id="technik">Technik-Entscheidung: was euer Produkt zusätzlich braucht</h2>
+    <p class="folie-satz">Next.js, Supabase und Vercel stehen fest – entschieden wird nur, was darüber hinaus nötig ist.</p>
+    <ol class="gross">
+      <li data-schritt><strong>Prompt „Technik-Entscheidung“:</strong> Claude liest euren Brief und eure Issues und zeigt, was fehlt. <Timer minuten={10} /></li>
+      <li data-schritt><strong>Ihr entscheidet</strong> je Dienst eine Möglichkeit – etwa ein KI-Modell für Vorschläge, E-Mail-Versand, ein QR-Code.</li>
+      <li data-schritt><strong>Claude schreibt es</strong> in <code>docs/ENTSCHEIDUNGEN.md</code> und pusht; installiert wird erst im Issue.</li>
+    </ol>
+    <p class="nur-beamer small">Weiter: die Datenbank.</p>
+    <div class="nur-handout">
+      <p><strong>Warum der Stack fest ist:</strong> Next.js, Supabase und Vercel kommen aus der Vorlage. Das Setup-Skript, alle Prompts dieses Kurses und die Innolab-Regeln in <code>docs/INNOLAB.md</code> rechnen mit genau diesem Stack – eine freie Wahl gibt es darum nicht. Entschieden wird nur, was euer Produkt darüber hinaus braucht: etwa ein KI-Modell über eine API, E-Mail-Versand, einen QR-Code oder eine Karte. Braucht euer Slice 1 nichts davon, ist die Entscheidung ein Satz – auch der kommt ins Log.</p>
+      <p><strong>Warum vorher:</strong> Ein externer Dienst kostet ein Konto, manchmal Geld, und fast immer einen Schlüssel. Entscheidet ihr das bewusst, mit Grund, baut Claude nicht nebenbei einen Dienst ein, den ihr nicht kennt. Die Innolab-Regeln verbieten Claude genau das: Kein neuer externer Dienst, kein Paket dafür und kein Schlüssel ohne Eintrag in <code>docs/ENTSCHEIDUNGEN.md</code>. <strong>Schlüssel</strong> gehören nur in <code>.env.local</code> und in die Environment Variables bei Vercel – nie in den Code und nie mit <code>export</code> im Terminal. Fürs Entscheiden reicht Sonnet.</p>
+      <Prompt label="Technik-Entscheidung · Claude Code" note="Claude installiert und legt nichts an. Erst nach eurer Entscheidung schreibt es docs/ENTSCHEIDUNGEN.md.">{TECHNIK}</Prompt>
+    </div>
+  </Folie>
 
-Jede Richtung bekommt:
-– eine Idee in einem Satz und drei Stichworte zur Haltung
-– ein einfaches Logo, das auch klein als App-Symbol funktioniert
-– eine Farbpalette mit Haupt-, Akzent- und Statusfarben; Text mit mindestens 4,5:1 Kontrast
-– eine Schriftpaarung aus frei nutzbaren Schriften (Google Fonts)
-– den Ton der Texte, gezeigt an drei Beispielen: ein Button, eine leere Liste, eine Fehlermeldung
-– denselben wichtigsten Screen unserer App im neuen Look, auf dem Handy
+  <Folie>
+    <h2 id="datenbank">Datenbank: ein Supabase-Projekt für euer Produkt</h2>
+    <p class="folie-satz">Euer Mess-Ereignis ist eine Zeile in Supabase – darum braucht jedes Produkt heute eine Datenbank.</p>
+    <ol class="gross">
+      <li data-schritt><strong>Neues Projekt</strong> auf supabase.com: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>). <Timer minuten={10} /></li>
+      <li data-schritt><strong>Supabase-MCP</strong> für dieses Projekt, Claude neu starten (<a href="/neues-projekt#datenbank-mcp">7b</a>).</li>
+      <li data-schritt><strong><code>.env.local</code></strong> mit den neuen Werten (<a href="/neues-projekt#datenbank-env">7c</a>), dieselben bei Vercel (<a href="/neues-projekt#datenbank-vercel">7d</a>).</li>
+      <li data-schritt><strong>Prüffrage:</strong> Claude nennt euer neues Projekt, noch ohne Tabellen.</li>
+      <li data-schritt><strong><code>/ndu-commit</code>:</strong> die geänderte <code>.mcp.json</code> ins Repo.</li>
+    </ol>
+    <div class="nur-handout">
+      <p>Den Weg kennt ihr aus dem Coding-Kurs (Tag 2, Übung 3b); er steht auf <a href="/neues-projekt#datenbank">Neues Projekt, Schritt 7 a–d</a>. Neu ist nur: Euer neues Repo braucht ein <strong>neues</strong> Supabase-Projekt und eine <strong>neue</strong> MCP-Verbindung. Der Befehl aus dem <em>Connect</em>-Dialog des neuen Projekts gilt nur für diesen Ordner (er steht danach in <code>.mcp.json</code> des Repos): Claude beenden, Befehl einfügen, <code>claude</code> neu starten, <em>Use this MCP server</em>, dann <code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>.</p>
+      <Prompt label="Prüfen in Claude" note="Die Antwort muss euer neues Projekt nennen. Nennt Claude Tabellen aus Leihbar, ist es mit dem alten Projekt verbunden.">Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.</Prompt>
+      <ul>
+        <li><strong>Zwei aktive Projekte</strong> erlaubt der Gratis-Plan. Die Projekte aus dem Oktober sind vermutlich pausiert. Sind beide aktiv: eins pausieren, nicht löschen.</li>
+        <li><strong>Beim Anlegen:</strong> Name wie das Repo, Region Frankfurt, <em>Enable automatic RLS</em>. „Confirm email“ ist nur mit Login wichtig – heute baut ihr keinen.</li>
+        <li><strong>Nach dem Neustart</strong> von Claude läuft wieder das Standardmodell. Ab 13:15 also erneut <code>/model opus</code>.</li>
+        <li><strong>Braucht euer Produkt Fotos oder Dateien,</strong> legt Claude den Speicher (Supabase Storage) über den MCP an – erst nach eurem Okay, wie jede Änderung an der Datenbank. Laden Menschen ohne Login hoch, prüft Claude die Regeln dafür (Row Level Security und Storage-Regeln) mit euch.</li>
+        <li><strong>Schlüssel für einen externen Dienst</strong> (etwa ein KI-Modell) gehören nur in <code>.env.local</code> und in die Environment Variables bei Vercel – nie in den Code, nie mit <code>export</code> im Terminal.</li>
+        <li><strong>Zum Schluss <code>/ndu-commit</code>:</strong> Der neue MCP-Eintrag steht in <code>.mcp.json</code>, und die gehört ins Repo. Bleibt sie liegen, sieht Claude beim nächsten Issue eine Änderung, die nicht committet ist; die Innolab-Regeln lassen es dann nur diese Datei committen.</li>
+        <li><strong>Nicht fertig bis 12:15?</strong> Dann nach dem Mittag, spätestens vor dem ersten Issue, das etwas speichert. Die Innolab-Regeln lassen Claude vorher prüfen, ob der Supabase-MCP mit dem Projekt dieses Repos verbunden ist, und schicken euch sonst hierher.</li>
+      </ul>
+    </div>
+  </Folie>
 
-Stell die drei nebeneinander und sag zu jeder in einem Satz, zu wem sie passt und was sie riskiert. Wenn ich eine gewählt habe, bau unser Design-System danach um – mit Farben nach Zweck, allen Zuständen jeder Komponente und sichtbarem Tastatur-Fokus.</Prompt>
-  <p class="small">Zeigt die drei Richtungen eurem Team, bevor ihr wählt – die anderen bauen eure Issues mit. Die Wahl und ein Satz, warum, kommen ins erste Issue mit Oberfläche.</p>
+  {/* 13:15–14:25 Design mit Opus. Zwei Wege zum Design-System: Look aus Figma (Weg A) oder Branding (Weg B) – die Person
+      entscheidet. Dann ein Entwurf für den Weg bis zum Höhepunkt; sein privater Link geht ins erste Issue. */}
+  <Folie>
+    <h2 id="design-system">Design: zuerst euer Design-System</h2>
+    <p class="folie-satz">Ab jetzt mit Opus. Claude Design baut euer System – aus eurem Look in Figma oder als neues Branding.</p>
+    <ol class="gross">
+      <li data-schritt><strong>In Claude Code:</strong> <code>/model opus</code> – ab jetzt bei jedem Neustart.</li>
+      <li data-schritt><strong>Habt ihr in Figma schon einen Look → Weg A:</strong> Screenshots der Frames, Prompt „Design-System aus Figma“.</li>
+      <li data-schritt><strong>Sonst → Weg B:</strong> Prompt „Branding“ – den Look entscheidet ihr. <Timer minuten={30} /></li>
+      <li data-schritt><strong>Prüfen:</strong> Passt es zu eurem Produkt? Was nicht passt, sagt ihr im Chat.</li>
+    </ol>
+    <div class="nur-handout">
+      <p><strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Ab jetzt arbeitet ihr mit Opus: in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein.</p>
+      <p><strong>Weg A – ihr habt in Figma schon einen Look</strong> (Farben, Schrift, eigene Komponenten): In Figma die Frames eures Prototyps nacheinander groß anzeigen und Screenshots machen (am Mac <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>4</kbd>). In Claude Design → <em>Design System</em> → <em>Upload brand files</em> → die Screenshots, dann der Prompt. Figma liefert nur den Look: Welche Screens es gibt und wie man durch sie geht, kommt aus Usage Story und Papier-Prototyp – im nächsten Schritt.</p>
+      <Prompt label="Design-System aus Figma · Claude Design">{DESIGN_FIGMA}</Prompt>
+      <p><strong>Weg B – Branding:</strong> Habt ihr noch keinen eigenen Look (graue Wireframes, keine Farben), entwerft ihr ihn jetzt. In Claude Design → <em>Design System</em>: Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Der Prompt fragt nach einer Richtung; wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst.</p>
+      <Prompt label="Branding · Claude Design" note="Statt der Klammer euer Produkt in einem Satz aus dem Produkt-Brief, die Zielgruppe aus dem Kundenprofil und das Gefühl am Höhepunkt eurer Usage Story.">{BRANDING}</Prompt>
+      <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Design-System, ein Entwurf, Änderungen per Kommentar statt neuer Entwürfe.</p>
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="design-screen">Den Weg bis zum Höhepunkt entwerfen</h2>
+    <p class="folie-satz">Ein klickbarer Entwurf von Slice 1 – der Bauplan, den Claude Code nachher liest.</p>
+    <ol class="gross">
+      <li data-schritt><strong>Neues Design</strong> mit eurem System, Prompt „Weg bis zum Höhepunkt“, darunter die Bilder von Miro. <Timer minuten={35} /></li>
+      <li data-schritt><strong>Annahmen lesen,</strong> Änderungen per Kommentar am Entwurf.</li>
+      <li data-schritt><strong>Share → Copy private link</strong> – der Link geht ins erste Issue.</li>
+      <li data-schritt><strong>Prompt „Issue Design-Tokens“</strong> in Claude Code: das erste Issue, gleich gebaut.</li>
+    </ol>
+    <div class="nur-handout">
+      <p><strong>Neues Design:</strong> in Claude Design <em>Design</em> → <em>Start with a prompt</em>; unter dem Eingabefeld euer Design-System wählen – sonst entwirft Claude mit einer eigenen Optik (wie in <a href="/tag-3#uebung-9-b">Übung 9b</a>). <strong>Bilder:</strong> Screenshots von Miro hineinziehen – eure Usage Story (<MiroLink name="T4 · 5 · Usage Story · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 5 · Usage Story · Produkt 3">3</MiroLink>), von der Story Map nur Backbone und Slice 1 (<MiroLink name="T5 · 1 · Story Map · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 2">2</MiroLink> · <MiroLink name="T5 · 1 · Story Map · Produkt 3">3</MiroLink>) und die korrigierten Blätter eures Papier-Prototyps mit den cyan Markierungen (<MiroLink name="T4 · 6 · Prototyp · Produkt 1">Produkt 1</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 2">2</MiroLink> · <MiroLink name="T4 · 6 · Prototyp · Produkt 3">3</MiroLink>). Den Text des Issues mit eurem Höhepunkt kopiert ihr in Linear im Browser und fügt ihn in den Prompt ein.</p>
+      <Prompt label="Weg bis zum Höhepunkt · Claude Design" note="Erst schicken, wenn die Bilder und der Issue-Text drin sind.">{DESIGN_SCREEN}</Prompt>
+      <p><strong>Ändern:</strong> Lest, was Claude angenommen hat – das sind die Stellen, die eure Story und euer Issue offenlassen. Kleine Änderungen per Kommentar am Entwurf (<em>Send to Claude</em>) oder mit dem Eigenschaften-Feld (<a href="/tag-3#uebung-9-d">Übung 9d</a>), keinen neuen Entwurf.</p>
+      <p><strong>Link und erstes Issue:</strong> oben rechts <em>Share</em> → <em>Copy private link</em>. Der Link bleibt privat; Claude Code kann ihn mit eurem Konto lesen (<a href="/tag-3#uebung-9-e">Übung 9e</a>). Dann in Claude Code den Prompt unten, Link statt der Klammer: Claude legt das Issue „Design-Tokens übernehmen“ an und setzt es an den Anfang eurer Reihenfolge. Es ist klein und wird als Erstes gebaut und gleich gemergt; danach haben alle weiteren Issues euren Look.</p>
+      <Prompt label="Issue Design-Tokens · Claude Code, mit Opus">{TOKENS_ISSUE}</Prompt>
+    </div>
+  </Folie>
+
+  <Folie>
+    <h2 id="sprint">Sprint-Ziel: ein Satz in Linear</h2>
+    <p class="folie-satz">Was kann jemand am Ende von Tag 6 mit eurem Produkt am Handy tun?</p>
+    <ol class="gross">
+      <li data-schritt><strong>Ein Satz,</strong> kein Stapel Issues: wer danach was kann. <Timer minuten={5} /></li>
+      <li data-schritt><strong>Prompt „Sprint-Ziel“:</strong> Claude schreibt ihn in die Beschreibung eures Projekts.</li>
+    </ol>
+    <p class="small">Der Sprint läuft von heute bis zu Review und Retro an Tag 6, am 19. Dezember.</p>
+    <div class="nur-handout">
+      <p>Das Sprint-Ziel ist ein Satz, der sagt, was danach jemand kann – keine Liste von Issues (<a href="/innolab/methoden/sprint#planning">Sprint Planning</a>). Es steht in Linear, in der Beschreibung eures Projekts, neben Definition of Done und Reihenfolge; eine eigene Datei gibt es nicht. Welches Issue als Nächstes dran ist, sagt die Zeile „Reihenfolge:“.</p>
+      <Prompt label="Sprint-Ziel · Claude Code" note="Statt der Klammer euer Satz.">{SPRINT_ZIEL}</Prompt>
+      <h3 id="stoerfall">Optional: ein Störfall</h3>
+      <p>Wer schneller fertig ist, zieht eine Störfall-Karte. Solche Karten gibt es in jedem echten Projekt:</p>
+      <ul>
+        <li>Ein Stakeholder will eine Funktion, die ihr im Produkt-Brief unter „Was macht es NICHT?“ ausgeschlossen habt.</li>
+        <li>Eine Person aus dem Team fällt für die Hälfte des Sprints aus.</li>
+        <li>Vor dem ersten Speichern von Daten muss ein Datenschutzhinweis stehen – ab sofort.</li>
+      </ul>
+      <p>Als Product Owner entscheidet ihr: annehmen und etwas anderes dafür herausnehmen, eine kleinere Variante, oder begründet ablehnen. Was nicht geht: alles zusätzlich machen. Die Entscheidung kommt mit Grund in <code>docs/ENTSCHEIDUNGEN.md</code>; das Sprint-Ziel bleibt ein Satz.</p>
+      <Callout type="info" title="Wofür die Störung gut ist">
+        <p>Störungen mit Absicht einzubauen, stammt von Alexey Krivitsky: Er nennt es „Design for Failure“; Misserfolge seien „große Katalysatoren des Lernens“ (Krivitsky, „lego4scrum“, deutsche Ausgabe 2023, S. 41, 95). Die Karten sind ein Zusatz des Kurses. Im Sprint selbst gilt: keine Änderungen, die das Sprint-Ziel gefährden (Scrum Guide, S. 7). Genau das ist eure Rolle: Nein sagen können, mit einem Grund.</p>
+      </Callout>
+    </div>
+  </Folie>
+
+  {/* 14:40: Takt pro Issue mit den Befehlen der Innolab-Vorlage (/ndu-issue, /ndu-merge; 53ea6a9). Die Regeln stehen in
+      docs/INNOLAB.md; die kurzen Prompts bleiben im Handout als Rückfall. id „bauen-skizzen“ bleibt (Links von tag-4,
+      prototyp-spike, scrum). */}
+  <Folie weiter="#abschluss" weiterTitel="Abschluss">
+    <h2 id="bauen-skizzen">Euer Takt pro Issue</h2>
+    <p class="folie-satz">Zwei Befehle, zwei Haltepunkte – den Rest kennt Claude.</p>
+    <IssueTakt schritte />
+    <p class="small takt-erstes">Erstes Issue mit Oberfläche: <code>/ndu-issue INN-n [Link]</code> mit dem privaten Link aus Claude Design. <code>/ndu-commit</code> und <code>/ndu-review</code> macht <code>/ndu-issue</code> jetzt selbst.</p>
+    <p class="small helfer"><strong>Helfer, die ihr kennt:</strong> <code>/ndu-explain</code> erklärt · <code>/ndu-beratung</code> frischer Blick, wenn ihr festhängt · <code>/ndu-check</code> prüft den Zwischenstand · alles auf dem <a href="/innolab/spickzettel">Spickzettel</a>.</p>
+    <p class="wo-fertig"><strong>Fertig, wenn:</strong> die Vorschau am Handy euren Höhepunkt-Screen im neuen Design zeigt – oder das Issue mit Belegen auf In Review steht.</p>
+    <p class="small">Kein Opus: <code>/model</code>, vorgeschlagenes Standardmodell. Pro-Kontingent aufgebraucht: <code>/usage</code> zeigt, wann es zurückkommt – Markus rufen.</p>
+    <div class="nur-handout">
+      <p><strong>Reihenfolge:</strong> zuerst „Design-Tokens übernehmen“ – klein, gleich gemergt. Dann das Issue mit eurem Höhepunkt oder dem größten Risiko; das Mess-Ereignis baut ihr mit dem ersten Issue, das seinen Schritt enthält. Kein Wegwerf-Branch: ein Branch je Issue, ein Pull Request. An Tag 4 habt ihr den Ablauf auf Papier gebaut; heute baut Claude Code die echte Version. Bland führt die beiden als Paar: Was ihr am Papier-Prototyp gelernt habt, nutzt ihr „to inform your clickable prototype design“ ({BLAND}, S. 185) – bei euch wird daraus Slice 1 selbst.</p>
+      <p><strong>Der Takt:</strong> <code>/ndu-issue INN-n</code> → Claude zeigt den Plan, ihr sagt „Okay“ → Claude baut bis zum Pull Request und nennt die Vorschau-Adresse → ihr prüft am Handy → <code>/ndu-merge</code> → <code>/usage</code>, <code>/clear</code> → nächstes Issue. <code>/ndu-merge</code> bedeutet dasselbe wie „Passt, merge“. Alle Befehle stehen auf dem <a href="/innolab/spickzettel">Spickzettel</a>.</p>
+      <p><strong>Die sieben Schritte im Einzelnen:</strong> 1. Ihr wählt in Linear im Browser die nächste Kennung aus der Zeile „Reihenfolge:“ in der Projektbeschreibung. 2. Nachmittags <code>/model opus</code>; mit <code>/usage</code> seht ihr, wie viel vom Kontingent schon verbraucht ist. 3. <code>/ndu-issue INN-n</code>, beim ersten Issue mit Oberfläche mit dem privaten Link aus Claude Design dahinter. Claude prüft, ob ihr auf <code>main</code> seid, liest Issue und Projektbeschreibung und zeigt in höchstens sechs Zeilen den Plan: Screens, Knöpfe, wie es jedes Kriterium belegt, offene Fragen. <strong>Halt.</strong> Stimmt der Plan nicht, sagt es – Claude baut erst nach „Okay“. 4. „Okay“: Claude baut auf einem Branch, prüft Lint und Build, macht bei Login, Datenbank oder Formular selbst die strenge Prüfung wie <code>/ndu-review</code>, öffnet den Pull Request, setzt das Issue auf In Review, schreibt die Belege als Kommentar und nennt die Vorschau-Adresse. <strong>Halt.</strong> 5. Ihr öffnet die Vorschau am Handy und geht die Kriterien einzeln durch. Was nicht stimmt, sagt ihr mit den Worten eurer Screens: „Der Knopf ‚Weiter‘ auf dem Screen ‚Auswahl‘ führt nicht zur Bestätigung – bitte so ändern, sonst nichts.“ 6. <code>/ndu-merge</code>: Claude mergt, wartet auf den Deploy, prüft die Live-Adresse, setzt Done und nennt das nächste Issue. 7. Ihr öffnet die Live-Adresse, seht <code>/usage</code> an, dann <code>/clear</code> – das nächste Issue beginnt in einem frischen Gespräch.</p>
+      <p><strong>Erlaubnis:</strong> In der Innolab-Vorlage pusht Claude, öffnet den Pull Request und mergt, ohne zu fragen. Kommt doch eine Frage – etwa wenn Claude über den Supabase-MCP etwas in der Datenbank ändern will –, antwortet <em>Yes</em>. Ein paar gefährliche Befehle sind absichtlich gesperrt (etwa <code>--force</code> oder etwas auf GitHub löschen); meldet Claude „Gesperrt in der Innolab-Vorlage“: Markus rufen. In einem Repo aus der älteren Vorlage fragt Claude bei Push, Pull Request und Merge – auch dort „Yes“. Dreht sich Claude zweimal am selben Fehler im Kreis: Markus rufen. <strong>Speichert ein Issue Daten</strong> und ist die Datenbank noch nicht verbunden: erst die Folie <a href="#datenbank">Datenbank</a>.</p>
+      <p><strong>Ohne die Befehle</strong> (etwa in einem Repo aus der älteren Vorlage) geht es mit drei kurzen Prompts – Claude kennt den Ablauf aus <code>docs/INNOLAB.md</code>:</p>
+      <Prompt label="1 · Claude Code, mit Opus" note="Statt INN-n die Kennung. Beim ersten Issue mit Oberfläche den privaten Link aus Claude Design dahinter.">Setz INN-n um.</Prompt>
+      <Prompt label="2 · nach dem Plan">Okay.</Prompt>
+      <Prompt label="3 · nach dem Prüfen am Handy">Passt, merge.</Prompt>
+      <p><strong>Ohne <code>docs/INNOLAB.md</code></strong> (Start-Check nicht durch): Dieser Prompt holt die Regeln nur für das eine Gespräch. Danach den Start-Check nachholen.</p>
+      <Prompt label="Ohne docs/INNOLAB.md · Claude Code, mit Opus" note="Statt [Kennung] die Kennung des Issues.">{OHNE_INNOLAB}</Prompt>
+      <p>Kann Claude den Link aus Claude Design nicht lesen: im Entwurf <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen und statt des Links den Dateinamen nennen: Claude liest die Datei aus dem Ordner Downloads – nicht ins Repo legen (Export wie in <a href="/tag-3#uebung-9-e">Übung 9e</a>).</p>
+    </div>
+  </Folie>
+
+  <h2 id="bauen">Weiterbauen: Gewohnheiten gegen das Limit</h2>
+  <p>Ab 15:45 dasselbe mit dem nächsten Issue. Euer Pro-Kontingent reicht für heute, wenn ihr sparsam arbeitet:</p>
+  <ul>
+    <li><strong>Ein Issue je Gespräch,</strong> danach <code>/clear</code>.</li>
+    <li><strong>Erst der Plan, dann bauen</strong> – ein falscher Plan kostet weniger als ein falscher Bau.</li>
+    <li><strong>Screenshots zuschneiden:</strong> nur den Ausschnitt, um den es geht.</li>
+    <li><strong><code>/usage</code></strong> in der Mittagspause und um 15:35. Steht es über etwa 70 %: nur noch das laufende Issue fertig machen.</li>
+  </ul>
 
   <h2 id="abschluss">Abschluss & bis Tag 6</h2>
-  {/* -v2: Häkchen je Position; seit 12.11.2026 mit docs/TEAM.md, ohne docs/PITCH.md. */}
-  <Checklist id="il-tag5-sprint-v2" items={[
-    'Was ihr nach dem Debrief ändert, als Zeile unter der Karte E1 (und auf der Lernkarte E2, falls ihr getestet habt)',
-    '<code>docs/TEAM.md</code> in allen drei Repos, mit Produktzielen, Rollen, Sprint, Abweichungen vom Scrum Guide und Definition of Done samt Mess-Ereignis',
-    'Linear: Label <code>Sprint</code> an den gewählten Issues',
-    '<code>docs/SPRINTS.md</code> mit Sprint-Ziel und Auswahl',
-    'Störfall-Entscheidung mit Begründung in <code>docs/SPRINTS.md</code>',
-    'Daily an jedem Arbeitstag als Kommentar in Linear – unsere Abweichung vom Guide, wie in <code>docs/TEAM.md</code>',
-    'Jedes Issue nach der Definition of Done; Pull Requests der anderen geprüft',
-    'Zwei Testpersonen für Tag 6 verabredet – per Videoanruf zwischen 14:00 und 14:45, denn Tag 6 ist online',
+  {/* -v3 seit dem Umbau 12.12.2026: ohne docs/TEAM.md, docs/SPRINTS.md, Störfall-Pflicht und Testpersonen. */}
+  <Checklist id="il-tag5-sprint-v3" items={[
+    'Gespräch „Wie würdet ihr testen?“ geführt; eine Schwelle, falls ihr eine festgelegt habt, als Zeile unter der Karte E1',
+    'Linear: Issues mit Akzeptanzkriterien; in der Projektbeschreibung Reihenfolge, Definition of Done mit eurem Mess-Ereignis und Sprint-Ziel',
+    'Technik-Entscheidung in <code>docs/ENTSCHEIDUNGEN.md</code>',
+    'Design-System und ein Entwurf bis zum Höhepunkt in Claude Design',
+    '„Design-Tokens übernehmen“ gemergt; das nächste Issue als Pull Request mit Vorschau-Link',
+    'Daily bis Tag 6: an jedem Arbeitstag ein Kommentar in Linear – was euch dem Sprint-Ziel nähergebracht hat, was als Nächstes kommt, was blockiert',
   ]} />
-  <p><a href="/innolab/tag-6">Tag 6</a> am 19. Dezember ist ein ganzer Tag online, 9:00–18:00: am Vormittag fertig bauen, am Nachmittag mit Menschen testen, dann Review und Retro. Was um 13 Uhr läuft, ist euer Prototyp. Danach legt ihr das Gerüst für euren Pitch und probt ihn zum ersten Mal.</p>
+  <p><a href="/innolab/tag-6">Tag 6</a> am 19. Dezember ist ein ganzer Tag online: am Vormittag weiterbauen, dann Review und Retro. Danach legt ihr das Gerüst für euren Pitch und probt ihn zum ersten Mal.</p>
 
-  <FooterNav prev={{ href: '/innolab/tag-4', t: 'Tag 4 · Prototyp & Scrum' }} next={{ href: '/innolab/methoden/scrum#team', t: 'Teamaufstellung & Definition of Done' }} />
+  <FooterNav prev={{ href: '/innolab/tag-4', t: 'Tag 4 · Prototyp & Scrum' }} next={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }} />
 </Layout>
 
 <style>
   .schon-pro { margin: .25rem 0 .5rem; }
   .wo-fertig { margin: .6rem 0 0; padding-top: .5rem; border-top: 1px solid var(--border); font-size: .95rem; color: var(--muted); }
   .wo-fertig strong { color: var(--fg); }
-  /* bauen-skizzen bei 1280 × 720: fünf Schritte und die Leiste passen nur mit etwas kleinerer Liste. */
-  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen) ol.gross > li) { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
+  .gross-satz { margin: .5rem 0 0; }
+  .takt-erstes, .helfer { margin: .4rem 0 0; }
+  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .takt-erstes,
+  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .helfer,
+  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .wo-fertig,
+  :global(html[data-beamer] .folie:has(> h2#bauen-skizzen)) .small { max-width: none; }
+  /* Bei 1280 × 720: Folien mit fünf Schritten und Leiste passen nur mit etwas kleinerer Liste. */
+  :global(html[data-beamer] .folie:has(> h2#repo) ol.gross > li) { font-size: .95rem; line-height: 1.4; margin-bottom: .3rem; }
 </style>

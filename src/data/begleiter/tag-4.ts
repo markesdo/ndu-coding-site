@@ -87,7 +87,7 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
       },
       {
         text: 'Warum „Hätte … gehalten“: E1 läuft in diesem Kurs nicht. Im Debrief an Tag 5 wird die Karte E1 als Gedankenexperiment besprochen: Welches Band hättet ihr erwartet, und was hättet ihr dann getan? Im Baum wird E1 als „nicht gelaufen“ markiert. Was aus jedem Band folgt, steht schon auf der Karte, in der Zeile „Wir entscheiden vorher“. Ab 10 von 30 wäre A5 gestützt: Slice 1 bleibt, der nächste Test wäre ein Concierge. Bei 5 bis 9 ist es unklar: derselbe Test mit einer Änderung, Slice 1 bleibt vorerst. Unter 5 wäre A5 widerlegt: zurück in den Baum zur Geschwister-Idee Wartezeit-Anzeige an der Tür (sie hängt an A6), so steht es in „Wir entscheiden vorher“. Der Kaffeewagen am Bahnsteig ist erst der weitere Ausweg aus der Zeile „Falls E1 scheitert“ unter der Karte. Torres fasst die Wege so zusammen: „Failing faster is what allows us to quickly move on to the next assumption, idea, or opportunity.“ Stärkerer Test oder nächste Annahme heißt, der Slice bleibt. Nächste Idee heißt, eine Geschwister-Lösung unter derselben Ziel-Chance. Nächste Chance heißt, ein anderer Ast.',
-        quelle: `Kursseiten: experiment (Karte E1, „Wir entscheiden vorher“, „Falls E1 scheitert“), tag-5#debrief und #debrief-ablauf; ${TORRES}, S. 139`,
+        quelle: `Kursseiten: experiment (Karte E1, „Wir entscheiden vorher“, „Falls E1 scheitert“), tag-5#debrief; ${TORRES}, S. 139`,
       },
       {
         text: 'Vorsicht beim Erzählen: Torres hängt keine Slices in ihren Baum, und ihre Story Map hat eine andere Aufgabe. Sie mappt jede Idee „assuming the solution already exists“, um Annahmen zu finden („From a simple 5-step story map, we generated 20 assumptions“), und zwar für alle drei Ideen: „You’ll want to story map, generate assumptions, and assumption map for each of your three ideas.“ Pattons Slices kommen bei ihr nicht vor. Dass jede Zeile des Baums ein Gegenstück auf der Story Map hat, ist eine Verbindung, die der Kurs zieht.',
@@ -186,13 +186,13 @@ export const NOTIZEN_TAG_4: Record<string, Notiz> = {
       'Alles auf Miro oder in der Werkstatt – keine Dateien schreiben.',
       'Fragen: Steht bei allen „Wir entscheiden vorher“ auf der Karte E1?',
     ],
-    ueberleitung: 'Tag 5 beginnt mit eurer Karte E1 – und mit euren Tests, falls ihr getestet habt.',
+    ueberleitung: 'Tag 5 beginnt mit einem Gespräch über eure Karte E1: Wie würdet ihr es testen?',
   },
 
   // Letzte Folie des Tages: → bleibt stehen (Folie ende).
   'ende-tag-4': {
     live: [
-      '„Tag 5 beginnt mit dem Test-Debrief: Was hätte E1 gezeigt – und was eure Tests?“',
+      '„Tag 5 beginnt mit einem Gespräch: Wie würdet ihr eure Karte E1 testen?“',
       'Offene Fragen sammeln, dann Besprechung beenden.',
       'Pfeil → bleibt hier stehen.',
     ],

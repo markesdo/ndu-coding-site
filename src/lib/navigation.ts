@@ -108,6 +108,8 @@ export const NAV: Record<Bereich, NavGruppe[]> = {
       { href: MAPPE_PFAD, t: MAPPE_STUDIERENDE }, // Lehrende: „Mappen der Kohorte“ (lib/nav-rolle.ts)
       { href: '/innolab/werkstatt/claude', t: 'Claude verbinden' },
       { href: '/innolab/werkstatt/interview-datenschutz', t: 'Datenschutz für Interviewte' },
+      // Ab Tag 5; am Ende, damit das Blättern durch die Kurstage (nachbarn) gleich bleibt.
+      { href: '/innolab/spickzettel', t: 'Spickzettel: Bauen' },
     ]},
   ],
 };

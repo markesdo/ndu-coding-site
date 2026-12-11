@@ -277,7 +277,7 @@ describe('methoden', () => {
   it('neu geschriebene Prüflisten bekommen eine neue Checklisten-ID – alte Häkchen hängen sonst an neuen Punkten', () => {
     const id = (slug: string) => pruefChecklisteId(METHODEN.find((m) => m.slug === slug)!);
     expect(['experiment', 'prototyp-spike', 'scrum', 'sprint', 'backlog', 'akzeptanzkriterien', 'schneiden', 'pitch'].map(id)).toStrictEqual(
-      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-2', 'il-backlog-2', 'il-akzeptanzkriterien-2', 'il-schneiden-2', 'il-pitch-2'],
+      ['il-experiment-2', 'il-prototyp-spike-3', 'il-scrum-2', 'il-sprint-3', 'il-backlog-4', 'il-akzeptanzkriterien-3', 'il-schneiden-2', 'il-pitch-2'],
     );
     const ids = METHODEN.map(pruefChecklisteId);
     expect(new Set(ids).size).toBe(ids.length);
@@ -564,7 +564,8 @@ describe('methoden', () => {
     // Rahmen der Tage nach dem Plan vom 12.11.2026 (Beginn, Ende in Minuten): Tag 6 ganztägig, Tag 7 am 16.01. von 9 bis 12.
     expect(kopfzeit(3)).toStrictEqual([9 * 60, 17 * 60 + 30]);
     expect(kopfzeit(4)).toStrictEqual([9 * 60, 17 * 60 + 30]);
-    expect(kopfzeit(5)).toStrictEqual([9 * 60, 17 * 60]);
+    // Tag 5 beginnt seit dem Umbau (12.12.2026) um 09:15.
+    expect(kopfzeit(5)).toStrictEqual([9 * 60 + 15, 17 * 60]);
     expect(kopfzeit(6)).toStrictEqual([9 * 60, 18 * 60]);
     expect(kopfzeit(7)).toStrictEqual([9 * 60, 12 * 60]);
     expect(bloecke(6).find((x) => x.titel === 'Mittagspause')).toMatchObject({ von: 13 * 60, bis: 14 * 60 });
@@ -580,7 +581,11 @@ describe('methoden', () => {
       ['/innolab/tag-3', '/innolab/tag-3/experience-map', m('baum'), m('ziel-chance'), m('kundenprofil'), m('hmw'), m('ideation'), m('value-map'), m('concept-story')],
       // Seit 25.11.2026 (NDU-66): Tag 4 beginnt mit dem Nachholen von Value Map & Fit und der Concept Story.
       ['/innolab/tag-4', m('value-map#vorgehen'), m('concept-story'), m('geschaeftsmodell'), m('experiment'), m('story-map'), m('usage-story'), m('prototyp-spike'), m('scrum')],
-      ['/innolab/tag-5', m('scrum#team'), m('backlog'), m('akzeptanzkriterien'), m('schneiden'), m('sprint'), '/innolab/tag-5#stoerfall'],
+      // Seit dem Umbau von Tag 5 (12.12.2026): Tagesseite → Backlog → Akzeptanzkriterien → zurück zur Tagesseite (#technik, Puffer
+      // um 11:50). Teamaufstellung, Schneiden und Planning sind nicht mehr im Tag; Schneiden und Sprint bleiben über das Menü
+      // erreichbar und behalten ihre Kette.
+      ['/innolab/tag-5', m('backlog'), m('akzeptanzkriterien'), '/innolab/tag-5#technik'],
+      [m('schneiden'), m('sprint'), '/innolab/tag-5#stoerfall'],
       ['/innolab/tag-6', '/innolab/tag-7', '/innolab'],
       [m('pitch'), '/innolab/tag-6#pitch-probe'],
     ];
@@ -588,12 +593,12 @@ describe('methoden', () => {
       for (let i = 0; i + 1 < kette.length; i++) expect(ziel(kette[i], 'next'), `Weiter von ${kette[i]}`).toBe(kette[i + 1]);
     }
     // Zurück: jede Station zeigt auf die davor (Anker der Tagesseite zählen als die Tagesseite).
-    const ohneAnker = (p?: string) => p?.replace(/#(debrief|review-retro)$/, '');
+    const ohneAnker = (p?: string) => p?.replace(/#(debrief|review-retro|dod)$/, '');
     for (const [hier, davor] of [
       [m('journey-map'), m('synthese')], ['/innolab/tag-2/abschluss', m('journey-map')],
       ['/innolab/tag-3/experience-map', '/innolab/tag-3'], [m('baum'), '/innolab/tag-3/experience-map'], [m('ziel-chance'), m('baum')], [m('concept-story'), m('value-map')],
       [m('geschaeftsmodell'), m('concept-story')], [m('experiment'), m('geschaeftsmodell')], [m('story-map'), m('experiment')],
-      [m('scrum'), '/innolab/tag-5'], [m('backlog'), m('scrum#team')], [m('sprint'), m('schneiden')],
+      [m('scrum'), m('prototyp-spike')], [m('backlog'), '/innolab/tag-5'], [m('akzeptanzkriterien'), m('backlog')], [m('sprint'), m('schneiden')],
       [m('pitch'), '/innolab/tag-6'],
     ]) expect(ohneAnker(ziel(hier, 'prev')), `Zurück von ${hier}`).toBe(davor);
     // Scrum steht an zwei Tagen: Der FooterNav am Seitenende gehört zu Tag 5; an Tag 4 führt der Hinweis vor #team zum Abschluss.
@@ -619,7 +624,19 @@ describe('methoden', () => {
     // Die Experiment-Karte beginnt direkt nach dem Geschäftsmodell um 11:00.
     expect(bloecke(4).find((x) => x.titel === 'Experiment-Karte')).toMatchObject({ von: 11 * 60, bis: 11 * 60 + 40 });
     expect(bloecke(4).some((x) => /claude/i.test(x.titel + x.href))).toBe(false);
-    expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 9 * 60 + 40 });
+    expect(bloecke(5).find((x) => x.href === '#claude-pro-jetzt')).toMatchObject({ von: 9 * 60 + 25, bis: 10 * 60 + 10 });
+    // Umbau Tag 5 (12.12.2026): Backlog und Akzeptanzkriterien dauern so lange wie ihre Blöcke im Ablauf von Tag 5, und die
+    // Übung auf der Folie „So geht ihr vor“ (Summe der Uhren) passt in den Block.
+    for (const [slug, block, uebung] of [['backlog', 40, 33], ['akzeptanzkriterien', 35, 25]] as const) {
+      const m = METHODEN.find((x) => x.slug === slug)!;
+      expect(minuten(5, slug), slug).toBe(block);
+      expect(m.dauer, slug).toBe(minuten(5, slug));
+      const q = readFileSync(new URL(`../pages/innolab/methoden/${slug}.astro`, import.meta.url), 'utf8');
+      const a = q.indexOf('<h2 id="vorgehen">');
+      const uhren = [...q.slice(a, q.indexOf('</Folie>', a)).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].reduce((s, x) => s + Number(x[1]), 0);
+      expect(uhren, slug).toBe(uebung);
+      expect(uhren, slug).toBeLessThanOrEqual(m.dauer);
+    }
     expect(minuten(4, 'experiment')).toBe(40);
     expect(METHODEN.find((x) => x.slug === 'experiment')!.dauer).toBe(minuten(4, 'experiment'));
     expect(minuten(3, 'experiment')).toBe(0);
@@ -642,8 +659,9 @@ describe('methoden', () => {
     // Scrum: Agil an Tag 4 (Lego4Scrum seit 25.11.2026 stillgelegt, NDU-72), Teamaufstellung und Definition of Done an Tag 5 – zusammen die Dauer der Methode.
     expect(minuten(4, 'scrum')).toBe(40);
     expect(bloecke(4).some((x) => x.href.includes('#lego'))).toBe(false);
-    // Seit Code-Review #459: Claude Pro, Claude Code und Linear (15 min) vor der Teamaufstellung, die darum um 9:40 beginnt.
-    expect(bloecke(5).find((x) => x.href === '/innolab/methoden/scrum#team')).toMatchObject({ von: 9 * 60 + 40, bis: 10 * 60 + 20 });
-    expect(minuten(4, 'scrum') + minuten(5, 'scrum')).toBe(METHODEN.find((x) => x.slug === 'scrum')!.dauer);
+    // Seit dem Umbau von Tag 5 (12.12.2026) ohne Teamaufstellung: Scrum steht nur noch an Tag 4 im Ablauf; die Definition of Done
+    // hat an Tag 5 eine eigene Folie (tag-5#dod, 15 min). Die Dauer der Methode (80) beschreibt weiter beide Teile der Seite.
+    expect(minuten(5, 'scrum')).toBe(0);
+    expect(bloecke(5).find((x) => x.href === '#dod')).toMatchObject({ von: 10 * 60 + 10, bis: 10 * 60 + 25 });
   });
 });

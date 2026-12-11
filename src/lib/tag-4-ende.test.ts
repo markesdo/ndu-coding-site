@@ -256,34 +256,49 @@ describe('Tag 4: Folien des Abschlusses', () => {
     expect(fs.at(-1)).toStrictEqual({ id: 'ende-tag-4', weiter: undefined, zurueck: undefined, ende: true });
     expect(fs.filter((f) => f.ende).map((f) => f.id)).toStrictEqual(['ende-tag-4']);
     const erster = bloeckeAus(seite('/innolab/tag-5'))[0];
-    expect(erster.titel).toBe('Test-Debrief');
+    // Seit dem Umbau von Tag 5 (12.12.2026): kein Debrief, sondern ein Gespräch über Karte E1.
+    expect(erster.titel).toBe('Wie würdet ihr testen?');
     const f = folie('/innolab/tag-4', 'ende-tag-4');
-    expect(f).toContain(`<p class="nur-beamer">Tag 5 beginnt am 12. Dezember mit dem <a href="/innolab/tag-5${erster.href}">${erster.titel}</a>: Was hätte E1 gezeigt – und was eure Tests?</p>`);
+    expect(f).toContain(`<p class="nur-beamer">Tag 5 beginnt am 12. Dezember mit der Frage <a href="/innolab/tag-5${erster.href}">${erster.titel}</a> – ein Gespräch über eure Karte E1.</p>`);
     expect(seite('/innolab/tag-5')).toContain('Samstag, 12. Dezember 2026');
   });
 });
 
-// Review #448: An Tag 5 zeigte ← von scrum#team die Tag-4-Folie „Ab hier: Tag 5“ („Heute: weiter am Prototyp bis 17:15“),
-// und → von dort sprang in den Abschluss von Tag 4.
-describe('Tag 5 im Beamer: rund um scrum#team keine Tag-4-Folie', () => {
-  it('→ von Tag 5 über den Debrief nach scrum#team und weiter bis zum Backlog – ohne #weiter-tag-4', () => {
+// Review #448: An Tag 5 zeigte ← von scrum#team die Tag-4-Folie „Ab hier: Tag 5“. Seit dem Umbau von Tag 5 (12.12.2026)
+// läuft Tag 5 gar nicht mehr über die Scrum-Seite: tag-5#dod führt direkt in den Backlog, die Akzeptanzkriterien zurück auf
+// tag-5#technik, und von dort durch Puffer, Design, Sprint-Ziel und Bauen bis zum Abschluss.
+describe('Tag 5 im Beamer: eine Kette ohne Scrum-Seite und ohne Tag-4-Folie', () => {
+  it('→ von Tag 5 über das Einrichten und die Definition of Done bis zum Backlog – ohne scrum, ohne Tag 4', () => {
     const weg = route('/innolab/tag-5', 60, '/innolab/methoden/backlog');
     expect(weg.at(-1)).toBe('/innolab/methoden/backlog');
-    expect(weg).toContain('/innolab/methoden/scrum#team');
-    expect(weg.filter((w) => w.startsWith('/innolab/methoden/scrum'))[0]).toBe('/innolab/methoden/scrum#team');
-    expect(weg.some((w) => w.endsWith('#weiter-tag-4') || w.startsWith('/innolab/tag-4'))).toBe(false);
+    expect(weg).toStrictEqual([
+      '/innolab/tag-5#debrief', '/innolab/tag-5#claude-pro-jetzt', '/innolab/tag-5#repo', '/innolab/tag-5#vercel', '/innolab/tag-5#linear-einrichten', '/innolab/tag-5#dod',
+      '/innolab/methoden/backlog',
+    ]);
+    expect(weg.some((w) => w.startsWith('/innolab/methoden/scrum') || w.startsWith('/innolab/tag-4'))).toBe(false);
   });
 
-  // Seit Code-Review #459 liegt zwischen Debrief und Teamaufstellung der Block mit Claude Pro, Claude Code und Linear.
-  it('← am Anfang von scrum#team führt zurück zur Linear-Folie von Tag 5, nicht auf #weiter-tag-4', () => {
-    expect(zurueckVon('/innolab/methoden/scrum', 'team')).toBe('/innolab/tag-5#linear-einrichten');
-    // Gegenprobe: Ohne zurueck wäre es die Tag-4-Folie darüber.
-    const fs = folienMit('/innolab/methoden/scrum');
-    const team = fs.findIndex((f) => f.id === 'team');
-    expect(team).toBeGreaterThanOrEqual(1);
-    expect(fs[team - 1].id).toBe('weiter-tag-4');
-    // Nach dem Debrief folgen auf tag-5 die drei Folien von 9:25 (Claude Pro, Opus, Linear); die letzte führt nach scrum#team.
-    expect(folienMit('/innolab/tag-5').find((f) => f.id === 'linear-einrichten')?.weiter).toBe('/innolab/methoden/scrum#team');
+  // Seit 11.12.2026 abends gehört Vercel ins Einrichten (vor Linear); der Puffer um 11:50 hat Technik und Datenbank.
+  it('→ von den Akzeptanzkriterien zurück auf tag-5: Technik, Datenbank, Design, Sprint-Ziel, Bauen, dann der Abschluss', () => {
+    // route folgt nur Pfaden mit Seite; das letzte weiter="#abschluss" (Anker auf derselben Seite, kein Folie) prüft die Zeile danach.
+    const weg = route('/innolab/methoden/akzeptanzkriterien#uebertrag', 60);
+    expect(weg.slice(0, -1)).toStrictEqual([
+      '/innolab/methoden/akzeptanzkriterien#uebertrag', '/innolab/tag-5#technik', '/innolab/tag-5#datenbank',
+      '/innolab/tag-5#design-system', '/innolab/tag-5#design-screen', '/innolab/tag-5#sprint', '/innolab/tag-5#bauen-skizzen',
+    ]);
+    expect(folienMit('/innolab/tag-5').at(-1)).toStrictEqual({ id: 'bauen-skizzen', weiter: '#abschluss', zurueck: undefined, ende: false });
+    expect(seite('/innolab/tag-5')).toContain('<h2 id="abschluss">');
+  });
+
+  it('← am Anfang von tag-5#technik führt zur letzten Folie der Akzeptanzkriterien, ← am Anfang des Backlogs zur DoD', () => {
+    expect(zurueckVon('/innolab/tag-5', 'technik')).toBe('/innolab/methoden/akzeptanzkriterien#uebertrag');
+    // Gegenprobe: Ohne zurueck wäre es die Folie davor auf tag-5, die DoD.
+    const fs = folienMit('/innolab/tag-5');
+    expect(fs[fs.findIndex((f) => f.id === 'technik') - 1].id).toBe('dod');
+    expect(zurueckVon('/innolab/methoden/backlog', 'drei-cs')).toBe('/innolab/tag-5#dod');
+    expect(folienMit('/innolab/tag-5').find((f) => f.id === 'dod')?.weiter).toBe('/innolab/methoden/backlog');
+    // scrum#team ist kein Ziel von Tag 5 mehr und hat kein zurueck nach Tag 5.
+    expect(folienMit('/innolab/methoden/scrum').find((f) => f.id === 'team')?.zurueck).toBeUndefined();
   });
 });
 
@@ -309,12 +324,12 @@ describe('Handout ohne Beamer-Sätze', () => {
   it('„Jetzt: Origin Story“, der Tag-5-Satz und die Hausaufgaben-Schritte nur im Beamer; das Handout behält Hinweis und Checkliste', () => {
     const weiter = folie('/innolab/methoden/scrum', 'weiter-tag-4');
     expect(weiter).toMatch(/<p class="nur-beamer">Jetzt: Origin Story und Hausaufgabe/);
-    expect(weiter).toMatch(/<p class="nur-handout">Teamaufstellung und Definition of Done folgen an <a href="\/innolab\/tag-5">Tag 5<\/a>/);
-    // „folgen an Tag 5“ steht genau einmal außerhalb von .nur-beamer.
+    expect(weiter).toMatch(/<p class="nur-handout">Die Definition of Done folgt an <a href="\/innolab\/tag-5#dod">Tag 5<\/a> und steht dann in der Beschreibung eures Projekts in Linear\./);
+    // „folgt an Tag 5“ steht genau einmal außerhalb von .nur-beamer.
     const ohneBeamer = weiter.replace(/<p class="[^"]*\bnur-beamer\b[^"]*">[\s\S]*?<\/p>/g, '');
-    expect(ohneBeamer.match(/folgen an/g)).toHaveLength(1);
+    expect(ohneBeamer.match(/folgt an/g)).toHaveLength(1);
     const ende = folie('/innolab/tag-4', 'ende-tag-4').replace(/<p class="[^"]*\bnur-beamer\b[^"]*">[\s\S]*?<\/p>/g, '');
-    expect(ende.match(/beginnt mit dem Test-Debrief/g)).toHaveLength(1);
+    expect(ende.match(/beginnt mit einem Gespräch/g)).toHaveLength(1);
     expect(folie('/innolab/tag-4', 'hausaufgabe')).toContain('<ol class="gross dicht nur-beamer">');
   });
 });

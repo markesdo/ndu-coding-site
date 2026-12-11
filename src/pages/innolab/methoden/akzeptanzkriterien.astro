@@ -20,7 +20,13 @@ const JEFFRIES = 'Ron Jeffries, „The Nature of Software Development“ (2015)'
 const COHN = 'Mike Cohn, „Agile Estimating and Planning“ (2005)';
 const DUARTE = 'Vasco Duarte, „NoEstimates“ (2016)';
 const EVALS = 'Anthropic, „Define success criteria and build evaluations“ (docs.claude.com)';
-const GRENZFAELLE = 'Lies Issue [Kennung] über den Linear-MCP. Wir haben zu dritt den Normalfall und unsere Was-wenn-Fälle als Akzeptanzkriterien geschrieben. Nenn höchstens drei Fehler- oder Grenzfälle, die fehlen, jeweils als „Gegeben … wenn … dann …“ mit konkreten Werten, ohne technische Umsetzung. Ändere das Issue nicht – ich entscheide, was hineinkommt.';
+// Seit 12.12.2026 (Umbau Tag 5): kein Story-Workshop zu dritt. Stichworte allein, „Was wäre, wenn?“ zu zweit, dann formuliert
+// Claude die Kriterien und schreibt sie nach dem Okay ins Issue (ersetzt den Prompt „Grenzfälle“).
+const KRITERIEN = `Lies Issue [Kennung] über den Linear-MCP. Unter dieser Nachricht stehen meine Stichworte zum Normalfall und zu den Was-wenn-Fällen aus dem Gespräch. Hatte ich niemanden, der mich gefragt hat, spiel zuerst die Testerin: Frag mich nacheinander „Was, wenn es leer ist, doppelt kommt, zu spät ist?“ und warte jeweils auf meine Antwort.
+
+Formuliere dann daraus die Akzeptanzkriterien: jedes als „Gegeben … wenn … dann …“ mit echten Werten, eine Regel nur mit mindestens einem Beispiel darunter, kein Wort zur technischen Umsetzung. Schlag höchstens drei weitere Fehler- oder Grenzfälle vor, als Vorschlag markiert – ich entscheide, was hineinkommt. Ergänz „Fertig, wenn“ um womit, auf welchem Gerät und mit welchen Daten ich es zeige.
+
+Zeig mir alles und warte auf mein Okay. Danach ersetzt du im Issue den Abschnitt „Akzeptanzkriterien“ (bisher „folgt“) und ergänzt „Fertig, wenn“; den Rest des Issues lässt du stehen.`;
 ---
 <Layout title="Akzeptanzkriterien">
   <span class="eyebrow">Innolab · Tag 5 · Methode</span>
@@ -42,9 +48,9 @@ const GRENZFAELLE = 'Lies Issue [Kennung] über den Linear-MCP. Wir haben zu dri
       </ul>
     </BildText>
     <div class="nur-handout">
-      <p>Beide Fragen stehen bei {PATTON}, Kap. 6, „3. Confirmation“. Die Antwort auf die erste ist „a short list of things to check. This list is often called acceptance criteria, or story tests.“ Die zweite „often reveals some holes. For example, you could make the software work, but to demonstrate it you’ll need to get your hands on some realistic data.“ Bei euch ist die Antwort auf die zweite Frage die Zeile <strong>Fertig, wenn</strong>: womit, mit welchen Daten, auf welchem Gerät ihr es im Review zeigt – das Review zeigt das Inkrement „am Handy, entlang der Usage Story“ (<a href="/innolab/methoden/sprint#review">Sprint Review</a>). Zur Abbildung: „Keep the acceptance criteria you decide on big and visible during the conversation“ (Kap. 6, „Words and Pictures“) – bei euch auf dem Miro-Frame.</p>
+      <p>Beide Fragen stehen bei {PATTON}, Kap. 6, „3. Confirmation“. Die Antwort auf die erste ist „a short list of things to check. This list is often called acceptance criteria, or story tests.“ Die zweite „often reveals some holes. For example, you could make the software work, but to demonstrate it you’ll need to get your hands on some realistic data.“ Bei euch ist die Antwort auf die zweite Frage die Zeile <strong>Fertig, wenn</strong>: womit, mit welchen Daten, auf welchem Gerät ihr es im Review zeigt – das Review zeigt das Inkrement „am Handy, entlang der Usage Story“ (<a href="/innolab/methoden/sprint#review">Sprint Review</a>). Zur Abbildung: „Keep the acceptance criteria you decide on big and visible during the conversation“ (Kap. 6, „Words and Pictures“) – bei euch in den Stichworten, die ihr beim Erzählen teilt.</p>
       <p>Vor dem Bauen: „In each cycle, we define the next few features to build and we say how they’ll be tested“ ({JEFFRIES}, S. 44). Wake: „Writing a story card carries an implicit promise: ‚I understand what I want well enough that I could write a test for it.‘“ ({WAKE}). Duarte: Testbare Stories „include, for example, a set of criteria that define when the story is done. These criteria are called Acceptance Criteria and expressed from the point of view of the end-user or customer“ ({DUARTE}, S. 71).</p>
-      <p>Akzeptanzkriterien gelten für <strong>ein</strong> Issue, die <strong>Definition of Done</strong> aus <code>docs/TEAM.md</code> für <strong>alle</strong>. Was dort steht – Beleg im Issue, Pull Request geprüft, live, das Mess-Ereignis kommt an –, wiederholt ihr nicht in jedem Issue.</p>
+      <p>Akzeptanzkriterien gelten für <strong>ein</strong> Issue, die <strong>Definition of Done</strong> in der Beschreibung eures Projekts in Linear für <strong>alle</strong> (<a href="/innolab/tag-5#dod">Tag 5</a>). Was dort steht – Beleg im Issue, Pull Request geprüft, live, das Mess-Ereignis kommt an –, wiederholt ihr nicht in jedem Issue.</p>
     </div>
   </Folie>
 
@@ -82,7 +88,7 @@ const GRENZFAELLE = 'Lies Issue [Kennung] über den Linear-MCP. Wir haben zu dri
     </BildText>
     <div class="nur-handout">
       <p>Patton nennt das Gespräch den Story-Workshop: „These are our ‚last best conversations‘—the conversations where we really need to agree on confirmation, or the acceptance criteria for the small parts of software we build“ (Kap. 11, „Dive into the Details of Each Story During Delivery“). Dabei sitzen drei Rollen: Developer, Tester und jemand aus dem Discovery-Team. „A tester—the first amigo—will often bring a critical eye into the discussion, spotting things that might go wrong sooner than most. The tester is often the best at playing the ‚What-About‘ game“ (Kap. 12, „The Three Amigos“). „Three to five people is a good size“; und es funktioniert nicht, wenn „one person describes what’s required and everyone else listens“ (Kap. 16, „Workshopping Stories“). Fragen dafür liefert Kap. 7, „A Checklist of What to Really Talk About“: „What happens when things go wrong?“</p>
-      <p>Bei euch ist der Product Owner die Discovery-Person, die anderen beiden bauen das Issue später. Die Rollen wechseln – eine Anpassung des Kurses an drei Personen. Online teilt der Product Owner das Issue in Linear auf dem Bildschirm; die anderen beiden fragen laut. Claude kommt erst nach dem Gespräch dazu, wie überall im Kurs: erst ihr, dann die KI.</p>
+      <p>Bei euch baut Claude Code das Issue. Im Gespräch zu zweit erzählt eine*r als Product Owner, die andere fragt als Testerin; dann wechselt ihr. Die Frage des Developers – „Was muss ich wissen?“ – stellt Claude, wenn es vor dem Bauen seinen Plan zeigt. Das ist eine Anpassung des Kurses. Online teilt, wer erzählt, das Issue in Linear auf dem Bildschirm. Claude kommt erst nach dem Gespräch dazu, wie überall im Kurs: erst ihr, dann die KI.</p>
     </div>
   </Folie>
 
@@ -114,16 +120,16 @@ Fertig, wenn: mit leerer und mit voller Warteschlange am Handy gezeigt – dafü
   </Folie>
 
   <Folie>
-    <h2 id="vorgehen">So geht ihr vor (32 min Übung)</h2>
-    <p class="folie-satz">Allein den Normalfall, dann der Workshop je Product Owner, dann Claude und Linear.</p>
+    <h2 id="vorgehen">So geht ihr vor (25 min Übung)</h2>
+    <p class="folie-satz">Allein der Normalfall, zu zweit „Was wäre, wenn?“, dann schreibt Claude die Kriterien ins Issue.</p>
     <ol class="gross">
-      <li data-schritt><strong>Normalfall, allein:</strong> je Issue für den Sprint ein Szenario mit echten Werten und „Fertig, wenn“. <Timer minuten={8} /></li>
-      <li data-schritt><strong>Story-Workshop:</strong> sechs Minuten je Product Owner, Rollen wechseln. <Timer minuten={18} /></li>
-      <li data-schritt><strong>Claude und Linear:</strong> höchstens drei weitere Grenzfälle; Kriterien ins Issue. <Timer minuten={6} /></li>
+      <li data-schritt><strong>Normalfall, allein:</strong> je Issue Stichworte mit echten Werten und „Fertig, wenn“ – die riskanten zuerst. <Timer minuten={7} /></li>
+      <li data-schritt><strong>Was wäre, wenn? Zu zweit:</strong> A erzählt, B fragt als Testerin „leer, doppelt, zu spät?“, dann Wechsel. <Timer minuten={10} /></li>
+      <li data-schritt><strong>Prompt „Kriterien ins Issue“:</strong> Claude formuliert, schlägt höchstens drei Grenzfälle vor, schreibt nach eurem Okay. <Timer minuten={8} /></li>
     </ol>
     <div class="nur-handout">
-      <p>Davor: Theorie 8 Minuten, Kaffeebar gemeinsam 5 – zusammen 45. Zu 1: für jedes Issue, das in den Sprint kommen könnte, ein „Gegeben … wenn … dann …“ mit echten Werten und die Zeile „Fertig, wenn“ als Antwort auf die Demo-Frage. Zu 2: A erzählt ein Issue (Titel, Ziel, Normalfall); B ist Developer, C Tester; A schreibt die Kriterien live auf den Frame. Dann erzählt B, C ist Developer, A Tester; dann C. Pro Runde so viele Issues, wie in sechs Minuten gehen – die riskanten zuerst. Was die anderen nicht verstehen, formuliert ihr um. Patton rechnet für so einen Workshop mehr Zeit; die sechs Minuten pro Person sind eine Kürzung des Kurses. Zu 3: für ein Issue, bei dem die Runde weniger als einen Grenzfall fand, der Prompt unten; dann die Kriterien in die Linear-Beschreibung, unter „Akzeptanzkriterien“.</p>
-      <Prompt label="Grenzfälle · Claude Code" note="Erst nach dem Workshop. Claude schlägt vor, ihr entscheidet, was ins Issue kommt.">{GRENZFAELLE}</Prompt>
+      <p>Davor: Theorie 8 Minuten – zusammen 33. <strong>Zu 1:</strong> für jedes Issue aus Slice 1 der Normalfall in Stichworten: Ausgangslage, Handlung, was man sieht – mit echten Werten, nicht „schnell“ oder „übersichtlich“. Dazu „Fertig, wenn“: womit, auf welchem Gerät, mit welchen Daten ihr es zeigt. Fangt mit den Issues oben in eurer Reihenfolge an. <strong>Zu 2:</strong> je fünf Minuten. A erzählt ein Issue (Titel, Ziel, Normalfall); B ist Testerin und fragt: Was, wenn das Feld leer ist? Wenn jemand zweimal tippt? Wenn es zu spät ist? A notiert die Antworten als Stichworte. Dann wechselt ihr. Was B nicht versteht, formuliert A um. Wer allein arbeitet, lässt Claude die Testerin spielen – der Prompt sieht das vor. <strong>Zu 3:</strong> je Issue einmal, Kennung und eure Stichworte darunter. Claude formuliert die Kriterien im Format der Vorlage unten, schlägt höchstens drei Grenzfälle vor und schreibt erst nach eurem Okay ins Issue. Was nicht in die Zeit passt, macht ihr im Puffer um 11:50.</p>
+      <Prompt label="Kriterien ins Issue · Claude Code" note="Statt [Kennung] die Kennung, darunter eure Stichworte. Claude schlägt vor, ihr entscheidet, was ins Issue kommt.">{KRITERIEN}</Prompt>
     </div>
   </Folie>
 
@@ -165,5 +171,5 @@ Eval: [Eingabe] → [erwartet] · ... · Schwelle: [x] von [y]; nie [harte Grenz
 
   <p class="small muted">Nach {PATTON}, Kap. 6, 7, 11, 12, 16; {NORTH}; {GHERKIN}; {WAKE}; {JEFFRIES}, S. 44; {COHN}, S. 222; {DUARTE}, S. 70–71; Evals als Ergänzung des Kurses nach {EVALS}.</p>
 
-  <FooterNav prev={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }} next={{ href: '/innolab/methoden/schneiden', t: 'Schneiden statt Schätzen' }} />
+  <FooterNav prev={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }} next={{ href: '/innolab/tag-5#technik', t: 'Tag 5 · Technik-Entscheidung' }} />
 </Layout>

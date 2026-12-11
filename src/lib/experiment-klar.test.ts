@@ -221,14 +221,14 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
     expect(v).not.toContain('Kohl’s');
   });
 
-  it('dieselbe Zeile „Wir entscheiden vorher“ auf #vorher-entscheiden, Karte E1 und im Tag-5-Beispiel', () => {
+  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Kaffeebar-Lernkarte auf tag-5: Das Gespräch verweist auf die Zeile der eigenen Karte.
+  it('dieselbe Zeile „Wir entscheiden vorher“ auf #vorher-entscheiden und Karte E1; Tag 5 verweist auf die Zeile', () => {
     const zeile = 'Wir entscheiden vorher: ab 10 → Concierge · 5–9 → wiederholen, eine Sache ändern · unter 5 → Wartezeit-Anzeige';
     expect(sichtbar('vorher-entscheiden')).toContain(`„${zeile}“`);
     expect(sichtbar('karte-e1')).toContain(`${zeile}\n`);
     const t5 = seite('/innolab/tag-5');
-    expect(t5).toContain('„Unklar“ ist der Befund, weil 8 im Band 5–9 liegt, das die Karte vor dem Test festgelegt hat');
-    expect(t5).toContain('Weicht ab von „Wir entscheiden vorher“? Nein – 8 liegt im Band 5–9: wiederholen, eine Sache ändern.');
-    expect(t5).not.toContain('Darum „unklar“.');
+    expect(t5).toContain('auf eurer Karte ist das die Zeile „Wir entscheiden vorher“');
+    expect(t5).not.toContain('Beispiel · Lernkarten der Kaffeebar');
   });
 
   it('Skala 0–30 in 30 gleichen Teilen: Bänder 5/5/20, Marken bei 5/30 und 10/30, 30 am Ende (Review #456)', () => {
@@ -242,13 +242,18 @@ describe('Vorher entscheiden, Ergebnis gilt, gegen den Beleg', () => {
   });
 
   // Dozent 27.11.2026: E1 läuft nicht. Tag 5 bespricht die Karte E1 als Gedankenexperiment; Lernkarte nur für E2, falls getestet.
-  it('Tag 5: Karte E1 als Gedankenexperiment, Lernkarte nur für E2, falls getestet', () => {
+  // Seit dem Umbau von Tag 5 (12.12.2026): kein Debrief, sondern ein Gespräch „Wie würdet ihr es testen?“ mit vier Fragen.
+  it('Tag 5: Karte E1 im Gespräch „Wie würdet ihr es testen?“ – vier Fragen, kein Debrief', () => {
     const t5 = seite('/innolab/tag-5');
-    const fragen = 'Was hätte euch umstimmen können? Welches Band hättet ihr erwartet – und was hättet ihr dann getan?';
-    expect(t5).toContain(`<li data-schritt><strong>Karte E1 vorstellen:</strong> ${fragen}</li>`);
-    expect(t5).toContain('Eure Karte E1 auf Miro, im Frame „T4 · 3 · Annahmen der Idee“ – E1 ist in diesem Kurs nicht gelaufen');
-    expect(t5).not.toMatch(/Lernkarte E1 habt ihr|Lernkarte vorlesen|Lernkarten zu Beginn vor/);
-    expect(t5).toContain('Wer mit dem Prototyp getestet hat (freiwillig), bringt die Lernkarte E2 mit');
+    const a = t5.indexOf('<h2 id="debrief">');
+    const f = t5.slice(a, t5.indexOf('</Folie>', a));
+    expect(f).toContain('<h2 id="debrief">Wie würdet ihr es testen?</h2>');
+    expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((x) => x[1])).toStrictEqual([
+      'Worauf wettet ihr?', 'Wie würdet ihr es herausfinden?', 'Was würde euch umstimmen?', 'Das Mess-Ereignis von Slice 1:',
+    ]);
+    expect(f).toContain('E1 und E2 laufen in diesem Kurs nicht.');
+    expect(f).toContain('<MiroLink name="T4 · 3 · Annahmen der Idee">');
+    expect(t5).not.toMatch(/Lernkarte E1 habt ihr|Lernkarte vorlesen|Lernkarten zu Beginn vor|Test-Debrief/);
   });
 
   it('experiment#so-liefe-e1: fünf Schritte mit Kaffeebar, Lernkarte als Theorie; Karte E1 ohne Laufzeit', () => {
@@ -506,16 +511,19 @@ describe('E1 nur Theorie: Spitzenreiter-Handout, Slice im Baum, Umschwenken', ()
   });
   it('tag-4 #slice-im-baum: Beamer-Zeile und Handout im Konjunktiv', () => {
     const t4 = seite('/innolab/tag-4');
-    expect(t4).toContain('<p class="nur-beamer">An Tag 5, im Debrief: Hätte die Annahme gehalten, bleibt der Slice. Sonst geht ihr zurück in den Baum.</p>');
+    expect(t4).toContain('<p class="nur-beamer">An Tag 5, im Gespräch über E1: Hätte die Annahme gehalten, bleibt der Slice. Sonst geht ihr zurück in den Baum.</p>');
     expect(t4).not.toContain('Nach den Tests');
-    expect(t4).toContain('An Tag 5 markiert ihr im Baum, was E1 gezeigt hätte (und E2, falls getestet)');
+    expect(t4).toContain('An Tag 5 sprecht ihr über eure Karte E1: Wie würdet ihr sie testen, und was würde euch umstimmen');
+    expect(t4).not.toMatch(/Test-Debrief|im Debrief/);
     // Seit Review #483: Die live-Zeile nennt die drei Bänder der Karte E1 statt zwei Ausgänge; der Konjunktiv steht in kern.
     expect(NOTIZEN['/innolab/tag-4']['slice-im-baum'].live).toContain('Tag 5: ab 10 Slice bleibt, 5–9 weiter testen, unter 5 Baum.');
   });
-  it('tag-5 #umschwenken: die geteilte Annahme ist A8, nicht „zuerst getestet“', () => {
+  // Seit dem Umbau von Tag 5 (12.12.2026) ohne Pivot-Folie: Umschwenken bleibt Theorie auf der Experiment-Seite.
+  it('tag-5 hat keine Folie #umschwenken mehr; die Experiment-Seite erklärt das Umschwenken weiter', () => {
     const t5 = seite('/innolab/tag-5');
-    expect(t5).toContain('und die geteilte Annahme (A8)');
+    expect(t5).not.toMatch(/id="umschwenken"|id="debrief-ablauf"/);
     expect(t5).not.toContain('die ihr zuerst getestet habt');
+    expect(seite(EX)).toContain('umschwenken');
   });
 });
 

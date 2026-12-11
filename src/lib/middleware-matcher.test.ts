@@ -20,6 +20,14 @@ describe('Kurspasswort-Matcher', () => {
   it('lässt version.json durch – sonst bekäme der Hinweis „Seite aktualisiert“ die Login-Seite', () => {
     expect(geschuetzt('/version.json')).toBe(false);
   });
+  // Tag 5 (12.12.2026): Der Start-Check holt die Regeln für Claude Code per curl – ohne Anmeldung, sonst käme die Login-Seite.
+  it('lässt /innolab/INNOLAB.md durch, aber nichts, was nur so ähnlich heißt', () => {
+    expect(geschuetzt('/innolab/INNOLAB.md')).toBe(false);
+    expect(geschuetzt('/innolab/INNOLAB.md.html')).toBe(true);
+    expect(geschuetzt('/innolab/innolab.md')).toBe(true);
+    expect(geschuetzt('/innolab/tag-5')).toBe(true);
+    expect(geschuetzt('/INNOLAB.md')).toBe(true);
+  });
   it('schützt weiterhin die Kursseiten', () => {
     expect(geschuetzt('/tag-1')).toBe(true);
     expect(geschuetzt('/')).toBe(true);

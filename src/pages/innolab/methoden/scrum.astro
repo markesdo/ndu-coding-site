@@ -263,7 +263,7 @@ const NACH_LEGO = LEGO_NICHT_DIESES_JAHR;
     <p class="folie-satz">Die drei Sprints an der Wand nachzeichnen – dann zwei Fragen.</p>
     <ul class="gross">
       <li data-schritt><strong>Was hat uns trotz allem geholfen,</strong> am Ende etwas zu bauen?</li>
-      <li data-schritt><strong>Was davon nehmt ihr in eure drei Produkte mit?</strong> Ein Zettel pro Person – hebt ihn auf, er kommt an Tag 5 in <code>docs/TEAM.md</code>. <Timer minuten={5} /></li>
+      <li data-schritt><strong>Was davon nehmt ihr in eure drei Produkte mit?</strong> Ein Zettel pro Person – hebt ihn auf für euer Sprint-Ziel an Tag 5. <Timer minuten={5} /></li>
     </ul>
     <Aufloesung ab={NACH_LEGO} hinweis="Was Markus absichtlich eingebaut hat, erscheint nach dem dritten Sprint." knopf="Zeigen (nach dem Spiel)">
       <p><strong>Was Markus absichtlich eingebaut hat</strong> – Krivitsky nennt es „Design for Failure“: „Wenn deine Teams im ersten lego4scrum Sprint nicht auf die Schnauze fallen, machst du etwas falsch“ ({KRIVITSKY}, S. 41).</p>
@@ -291,11 +291,12 @@ const NACH_LEGO = LEGO_NICHT_DIESES_JAHR;
     {/* 28.11.2026: Brücke zurück zum Vormittag (Karte E1, Concept Story) – der Sprung von Scrum zur Origin Story ist gewollt. */}
     <p class="nur-beamer">Für heute fehlt noch ein Stück vom Vormittag: der Text, mit dem E1 laufen würde.</p>
     <p class="nur-beamer">Jetzt: Origin Story und Hausaufgabe. Den Prototyp baut Claude Code an Tag 5 aus euren Skizzen.</p>
-    <p class="nur-handout">Teamaufstellung und Definition of Done folgen an <a href="/innolab/tag-5">Tag 5</a>, gleich nach dem Test-Debrief. An Tag 4 folgt jetzt der <a href="/innolab/tag-4#abschluss">Abschluss mit der Origin Story</a> (<a href="/innolab/tag-4#hausaufgabe">Hausaufgabe</a>). Gebaut wird der Prototyp an Tag 5: Claude Code baut Slice 1 aus euren Skizzen (<a href="/innolab/tag-5#bauen-skizzen">Tag 5, Bauen</a>).</p>
+    <p class="nur-handout">Die Definition of Done folgt an <a href="/innolab/tag-5#dod">Tag 5</a> und steht dann in der Beschreibung eures Projekts in Linear. An Tag 4 folgt jetzt der <a href="/innolab/tag-4#abschluss">Abschluss mit der Origin Story</a> (<a href="/innolab/tag-4#hausaufgabe">Hausaufgabe</a>). Gebaut wird der Prototyp an Tag 5: Claude Code baut Slice 1 aus euren Skizzen (<a href="/innolab/tag-5#bauen-skizzen">Tag 5, Bauen</a>).</p>
   </Folie>
 
-  {/* Tag 5 beginnt hier (von tag-5 per →): ← führt zurück zum Debrief, nicht in die Tag-4-Folie „Weiter heute“ darüber. */}
-  <Folie zurueck="/innolab/tag-5#linear-einrichten">
+  {/* Seit dem Umbau von Tag 5 (12.12.2026) ohne Teamaufstellung: Die Folie bleibt als Material der Methode; im Beamer von
+      Tag 5 kommt man nicht mehr hierher (tag-5#dod führt direkt in den Backlog). */}
+  <Folie>
     <h2 id="team">Euer Team aufstellen</h2>
     <p class="folie-satz">Je Produkt ein Product Owner und ein Produktziel – alle drei sind überall Developers.</p>
     <MiroFrame name="T5 · 0 · Teamaufstellung & DoD" />
@@ -336,7 +337,7 @@ const NACH_LEGO = LEGO_NICHT_DIESES_JAHR;
     <p class="folie-satz">Theorie mit der Kaffeebar an Tag 4, euer Team an Tag 5.</p>
     <ol class="gross">
       <li data-schritt><strong>Agil &amp; Scrum (Tag 4, 16:35–17:15):</strong> Theorie aus dem <a href={FOLIENSATZ_URL} target="_blank" rel="noopener noreferrer">Foliensatz</a>, wo wir abweichen, die Kaffeebar auf der Scrum-Karte.</li>
-      <li data-schritt><strong>Teamaufstellung &amp; Definition of Done (Tag 5, 09:40–10:20):</strong> <code>docs/TEAM.md</code> in jedem der drei Repos.</li>
+      <li data-schritt><strong>Definition of Done (<a href="/innolab/tag-5#dod">Tag 5</a>):</strong> in der Beschreibung eures Projekts in Linear.</li>
     </ol>
     <p class="nur-handout">Agil &amp; Scrum: 27 Minuten Theorie aus dem Foliensatz (20 Folien), 2 Minuten „Wo wir abweichen“, 7 Minuten Kaffeebar auf der Scrum-Karte (4 sortieren, 3 Auflösung), 4 Minuten Gleis-1-Express und Übergang. „Euer Produkt in einem Satz“ hat an Tag 4 keinen Platz mehr; das Produktziel schreibt ihr an Tag 5 in der Teamaufstellung (Schritt 2). Teamaufstellung &amp; Definition of Done: 40 Minuten nach den Schritten unter <a href="#team">Euer Team aufstellen</a>. <code>docs/TEAM.md</code> ist in allen drei Repos gleich.</p>
   </Folie>
@@ -479,6 +480,6 @@ Developers: alle drei in allen drei Produkten · Scrum Master: [Name]
 
   <p class="small muted">Nach {GUIDE}; {MANIFEST}; {JEFFRIES}, Kap. 3 und 5; {KRIVITSKY}.</p>
 
-  <FooterNav prev={{ href: '/innolab/tag-5#debrief', t: 'Tag 5 · Test-Debrief' }} next={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }} />
+  <FooterNav prev={{ href: '/innolab/methoden/prototyp-spike', t: 'Prototyp auf Papier & Usability-Test' }} next={{ href: '/innolab/tag-4#abschluss', t: 'Tag 4 · Abschluss' }} />
 </Layout>
 

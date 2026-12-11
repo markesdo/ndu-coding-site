@@ -28,26 +28,40 @@ describe('Backlog-Reihenfolge in Linear statt auf Miro', () => {
     expect(dateien.filter((p) => readFileSync(new URL(p, src), 'utf8').includes(alt))).toStrictEqual([]);
   });
 
-  it('die Folie „So geht ihr vor“ hat keine Pille, dafür fünf Schritte mit zusammen 40 Minuten', () => {
+  // Umbau Tag 5 (12.12.2026): drei Schritte, 33 Minuten – nummerieren auf Miro, Claude schreibt die Issues, Prüfen in Linear.
+  // Kein Erzählen zu dritt, keine Karten von Hand.
+  it('die Folie „So geht ihr vor“ hat keine Pille, dafür drei Schritte mit zusammen 33 Minuten', () => {
     const f = folie('vorgehen');
     expect(f.length).toBeGreaterThan(1000);
     expect(f).not.toContain('<MiroFrame');
-    expect(f).not.toMatch(/Raster/);
+    expect(f).not.toMatch(/Raster|Erzählen:|Karten schreiben/);
     expect([...f.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual([
-      'Karten schreiben, allein:', 'Ordnen, allein:', 'Erzählen:', 'Nach Linear:', 'In Linear nachsehen:',
+      'Slice 1 nummerieren, allein:', 'Issues aus Slice 1:', 'In Linear nachsehen:',
     ]);
     const minuten = [...f.matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
-    expect(minuten.reduce((a, b) => a + b, 0)).toBe(40);
+    expect(minuten).toStrictEqual([8, 20, 5]);
     expect(f).toContain('Wie viel bringt es fürs Outcome? Wie riskant ist es – was wissen wir noch nicht?');
+    expect(f).toContain('<Prompt label="Issues aus Slice 1 · Claude Code"');
+    expect(BACKLOG).not.toContain('docs/TEAM.md');
+    expect(BACKLOG).toContain("<FooterNav prev={{ href: '/innolab/tag-5#dod'");
   });
 
-  it('NACH_LINEAR: Reihenfolge, „Warum hier“ unter Kontext, High nur für Platz 1, Zeile in der Projektbeschreibung', () => {
+  it('NACH_LINEAR: erst lesen und kurz entwerfen, dann anlegen; Reihenfolge, „Warum hier“, High nur für Platz 1, Reihenfolge und DoD in der Projektbeschreibung', () => {
     expect(nachLinear.length).toBeGreaterThan(500);
+    expect(nachLinear).toContain('Backbone und Slice 1 aus meinem Frame „T5 · 1 · Story Map · Produkt n“');
+    expect(nachLinear).toContain('1. Zähl mir zuerst auf, welche Stickys du liest');
+    expect(nachLinear).toContain('Dann warte auf mein Okay; ich korrigiere in meinen Worten.');
+    expect(nachLinear).toContain('Das Mess-Ereignis bekommt kein eigenes Issue');
     expect(nachLinear).toContain('Leg sie erst nach meinem Okay in Linear an, in genau dieser Reihenfolge');
     expect(nachLinear).toContain('„Warum hier: …“ als erste Zeile unter Kontext');
     expect(nachLinear).toContain('Priorität High nur für Platz 1, für alle anderen Medium');
     expect(nachLinear).toContain('eine Zeile „Reihenfolge: INN-x → INN-y → …“');
     expect(nachLinear).toContain('die Fragen aus dem Gespräch als ersten Kommentar ins Issue');
+    // Die Definition of Done steht in Linear, Zeile 2 neutral: Claude prüft, Markus sieht danach.
+    expect(nachLinear).toContain('einen Block „Definition of Done“ mit genau diesen vier Zeilen:');
+    expect(nachLinear).toContain('2. Pull Request geprüft: Claude prüft ihn, Markus sieht ihn danach an.');
+    expect(nachLinear).toContain('4. Das Mess-Ereignis [Name] kommt nach dem Merge an – ohne Name, ohne E-Mail.');
+    expect(nachLinear).toContain('Steht dort schon eine Zeile „Reihenfolge:“ oder ein Block „Definition of Done“, ersetzt du sie; den Rest der Beschreibung lässt du stehen.');
   });
 
   it('Vorlage und Beispiel tragen „Warum hier“ unter Kontext; die Zeile in docs/BACKLOG.md passt zu docs/LINEAR.md', () => {
