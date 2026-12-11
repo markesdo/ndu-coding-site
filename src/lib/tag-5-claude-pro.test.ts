@@ -277,7 +277,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(v).toContain('<code>/mcp</code> → <em>plugin:vercel:vercel</em> → <em>Authenticate</em>, falls nötig; dann Prompt „Deploy durch Claude“ aus dem Handout.');
     expect(v).toContain('<Prompt label="Deploy durch Claude · Claude Code" note="Braucht die Vercel-CLI eine Anmeldung, sagt Claude es: im zweiten Terminal npx vercel login, im Browser bestätigen.">{DEPLOY_INNOLAB}</Prompt>');
     expect(beamer(T5)).not.toContain('Add New…');
-    expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf vercel.com <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
+    expect(v).toContain('<p class="small">Klappt der Deploy nicht: auf <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> <em>Add New… → Project</em> → euer neues Repo → <em>Import</em> → <em>Deploy</em>.</p>');
     expect(v).toContain('Die Adresse unter <em>Domains</em> ist öffentlich.');
     // Zeitplan des Einrichtens: 10 + 20 + 5 + 10 = 45 Minuten (09:25–10:10).
     const uhr = (id: string) => [...folie(T5, id).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]));
@@ -403,9 +403,10 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(takt).not.toMatch(/data-kopieren|kopierbar|gross/);
     expect(takt).not.toContain('--bg-soft');
     expect(takt).toContain('@media (max-width: 700px)');
-    expect(f).toContain('<p class="small helfer"><strong>Helfer, die ihr kennt:</strong> <code>/ndu-explain</code> erklärt · <code>/ndu-beratung</code> frischer Blick, wenn ihr festhängt · <code>/ndu-check</code> prüft den Zwischenstand');
-    expect(f).toContain('<code>/ndu-commit</code> und <code>/ndu-review</code> macht <code>/ndu-issue</code> jetzt selbst.');
-    expect(f).toContain('<code>/ndu-issue INN-n [Link]</code>');
+    // Helfer, Link aus Claude Design und „/ndu-commit, /ndu-review macht /ndu-issue“ stehen seit 11.12.2026 nur noch im Handout
+    // und auf dem Cheat Sheet (Befehle-Liste, Kasten „Nur beim ersten Issue mit Oberfläche“), nicht mehr im Beamer.
+    expect(f).toContain('<code>/ndu-commit</code> und <code>/ndu-review</code> braucht ihr dafür nicht – das macht <code>/ndu-issue</code> selbst. Alle Befehle stehen auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>, auch die Helfer <code>/ndu-explain</code>, <code>/ndu-beratung</code> und <code>/ndu-check</code>.</p>');
+    expect(seite('/innolab/cheatsheet')).toContain('<span class="beispiel">/ndu-issue INN-n https://claude.ai/design/…</span>');
     // /usage gehört nicht mehr zum Takt: nur noch die Zeile „Pro-Kontingent aufgebraucht“ auf der Folie.
     expect(f.match(/\/usage/g)).toHaveLength(1);
     expect(f).toContain('→ <code>/ndu-merge</code> → <code>/clear</code> → nächstes Issue.');
@@ -696,7 +697,7 @@ describe('Cheat Sheet: Adresse, Links und Menü', () => {
   });
   it('Tag 5 verlinkt das Cheat Sheet (#bauen-skizzen, Handout, „Habt ihr alles?“, #vercel); nirgends mehr „Spickzettel“', () => {
     const t5 = seite(T5);
-    expect(folie(T5, 'bauen-skizzen')).toContain('alles auf dem <a href="/innolab/cheatsheet">Cheat Sheet</a>.');
+    expect(folie(T5, 'bauen-skizzen')).toContain('<a class="btn primary mit-icon" href="/innolab/cheatsheet" target="_blank" rel="noopener"><NotebookText size={20} aria-hidden="true" /> Cheat Sheet öffnen</a>');
     expect(t5.slice(t5.indexOf('<h2 id="alles-da">'), t5.indexOf('<h2 id="faden">'))).toContain("'<strong>Cheat Sheet:</strong> Das <a href=\"/innolab/cheatsheet\">Cheat Sheet</a> fürs Bauen ist in einem zweiten Fenster offen.'");
     expect(folie(T5, 'vercel')).toContain('der Satz aus dem <a href="/innolab/cheatsheet#hakt">Cheat Sheet</a>.');
     expect(t5).not.toMatch(/spickzettel/i);
@@ -724,7 +725,8 @@ describe('Vorschau im Browser statt am Handy', () => {
     const f = folie(T5, 'bauen-skizzen');
     expect(f).toContain('→ ihr prüft die Vorschau im Browser (Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd> – oben ein iPhone wählen, 375 px) →');
     expect(f).toContain('5. Ihr öffnet die Vorschau im Browser – Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>, oben ein iPhone wählen (375 px) – und geht die Kriterien einzeln durch.');
-    expect(f).toContain('<p class="small takt-erstes">Handy-Ansicht: <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>.');
+    // Im Beamer seit 11.12.2026 nicht mehr: dort nur der Knopf zum Cheat Sheet, das die Handy-Ansicht nennt.
+    expect(seite('/innolab/cheatsheet')).toContain('<span class="handy">Handy-Ansicht: in Chrome <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>');
     expect(JSON.stringify(NOTIZEN[T5]['bauen-skizzen'])).toContain('Handy-Ansicht: Chrome ⌥⌘I, dann ⇧⌘M');
     // Ein Fenster lässt sich in Chrome nicht auf 375 px ziehen: Geräte-Ansicht statt „schmal ziehen“.
     for (const t of [seite(T5), seite('/innolab/cheatsheet'), takt(), JSON.stringify(NOTIZEN[T5])]) expect(t).not.toMatch(/schmal ziehen/);
@@ -751,7 +753,7 @@ describe('tag-5: Vorschau ohne Vercel-Anmeldung', () => {
     expect(INNOLAB).toContain('7. Gib die lokale Adresse und die Vorschau-Adresse von Vercel für diesen Branch. Verlangt die Vorschau eine Vercel-Anmeldung, sag das – stell von dir aus nichts um. Bittet die Person ausdrücklich darum, schaltest du die Deployment Protection (Vercel Authentication) für Previews in genau diesem Vercel-Projekt aus; klappt das nicht, nenn ihr den Weg im Dashboard: Settings → Deployment Protection → Vercel Authentication aus → Save.');
     expect(INNOLAB).not.toContain('stell selbst nichts um');
     // Rückfall von Hand, falls Claude es nicht schafft: auf #vercel und im Cheat Sheet.
-    const weg = 'Klappt das nicht: vercel.com → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.';
+    const weg = 'Klappt das nicht: <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">vercel.com</a> → euer Projekt → Settings → Deployment Protection → Vercel Authentication aus → Save.';
     expect(v).toContain(`<p class="small">Vorschau verlangt danach trotzdem eine Anmeldung? ${weg}</p>`);
     // Im Cheat Sheet steht statt des Wegs „Klappt nicht: Markus rufen.“ (Markus 12.12.2026).
     expect(seite('/innolab/cheatsheet')).toContain('{VORSCHAU_OHNE_LOGIN}</code> Klappt nicht: Markus rufen.</span></li>');
@@ -947,5 +949,24 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     const texte = Object.values(BILDER).map((b) => liste(b.liste)).join('\n').replace(/alt: '[^']*'/g, '');
     expect(texte).not.toMatch(/Codespace/i);
     for (const id of ['claude-pro-jetzt', 'linear-einrichten', 'datenbank', 'design-system', 'design-screen']) expect(NOTIZEN[T5][id]?.live.join(' '), id).toMatch(/Beamer|Bilder/);
+  });
+});
+
+// Markus 11.12.2026: „Keep it simple and the layout should have enough white space so it is easy to follow for them.“
+describe('tag-5#bauen-skizzen: Beamer nur Takt, Knopf zum Cheat Sheet, „Fertig, wenn“; Adressen klickbar', () => {
+  const beamerTeil = (id: string) => ohneKommentare(folie(T5, id)).replace(/<div class="nur-handout">[\s\S]*$/, '');
+  it('im Beamer ein Knopf zum Cheat Sheet, keine Helfer- und Commit-Befehle mehr', () => {
+    const b = beamerTeil('bauen-skizzen');
+    expect(b).toContain('<IssueTakt schritte />');
+    expect(b).toMatch(/<a class="btn primary mit-icon" href="\/innolab\/cheatsheet"[^>]*>[\s\S]*?Cheat Sheet öffnen<\/a>/);
+    expect(b).toContain('<p class="small">Im zweiten Fenster offen lassen – dort steht jeder Befehl zum Kopieren.</p>');
+    expect(b).not.toContain('/ndu-explain');
+    expect(b).not.toContain('/ndu-commit');
+    expect(b).not.toContain('Handy-Ansicht');
+    expect(b).toContain('<strong>Fertig, wenn:</strong>');
+  });
+  it('vercel.com und supabase.com sind Links aufs Dashboard', () => {
+    expect(folie(T5, 'vercel').match(/<a href="https:\/\/vercel\.com\/dashboard" target="_blank" rel="noopener">vercel\.com<\/a>/g)).toHaveLength(2);
+    expect(folie(T5, 'datenbank')).toContain('<strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name');
   });
 });
