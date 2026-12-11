@@ -124,7 +124,7 @@ describe('Tag 4 ohne Claude (Markus 26.11.2026 nachts)', () => {
 });
 
 describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)', () => {
-  // Code-Review #459: Linear braucht Claude Code (/ndu-linear), und die Teamaufstellung nennt schon Linear-Projekte – darum
+  // Code-Review #459: Linear braucht Claude Code (seit 11.12. der Start-Check), und die Teamaufstellung nennt schon Linear-Projekte – darum
   // steht der Block gleich nach dem Debrief, 15 min mit Linear. Die Minuten kommen aus dem ersten Bau-Block.
   it('eigener Block 9:25–9:40 gleich nach dem Debrief, mit Linear – vor der Teamaufstellung und der ersten Nutzung im Backlog', () => {
     const b = bloeckeAus(seite(T5));
@@ -132,7 +132,7 @@ describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)
     expect(b[pro]).toMatchObject({ titel: 'Claude Pro, Claude Code und Linear, gemeinsam', von: 9 * 60 + 25, bis: 9 * 60 + 40 });
     expect(b[pro - 1].titel).toBe('Test-Debrief');
     expect(b[pro + 1]).toMatchObject({ titel: 'Teamaufstellung & Definition of Done', href: '/innolab/methoden/scrum#team', von: 9 * 60 + 40 });
-    expect(seite(T5)).toContain('Dann Linear: <code>/ndu-linear</code>, ein Projekt je Produkt.</Block>');
+    expect(seite(T5)).toContain('Dann Linear: Claude Code verbinden, Start-Check im eigenen Repo.</Block>');
     expect(b.map((x) => `${hhmm(x.von)}–${hhmm(x.bis)} ${x.titel}`)).toStrictEqual([
       '09:00–09:25 Test-Debrief', '09:25–09:40 Claude Pro, Claude Code und Linear, gemeinsam', '09:40–10:20 Teamaufstellung & Definition of Done',
       '10:20–10:30 Pause', '10:30–11:30 Backlog aus Issues', '11:30–12:15 Akzeptanzkriterien', '12:15–13:15 Mittagspause',
@@ -146,17 +146,50 @@ describe('Tag 5: Claude Pro und Claude Code gemeinsam (Markus 26.11.2026 nachts)
     const f = folie(T5, 'debrief-ablauf');
     expect(f.length).toBeGreaterThan(200);
     expect(f.match(/Claude Code|Claude Pro/g) ?? []).toStrictEqual([]);
-    // Der Backlog-Prompt liest docs/LINEAR.md – das schreibt /ndu-linear im Block davor.
+    // Der Backlog-Prompt liest docs/LINEAR.md – die Datei und die Zeile in docs/BACKLOG.md sichert der Start-Check im Block davor.
     expect(seite('/innolab/methoden/backlog')).toContain('const NACH_LINEAR = `Lies docs/LINEAR.md.');
     const l = folie(T5, 'linear-einrichten');
-    expect([...l.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Team im Browser:', 'Claude mit Linear verbinden:', 'Jede*r im eigenen Repo:']);
+    expect([...l.matchAll(/<li data-schritt><strong>([^<]+)<\/strong>/g)].map((m) => m[1])).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im eigenen Repo:']);
     expect(l).toContain('<ol class="gross" start="7">');
     // Linear-Konten gibt es seit dem Coding-Kurs – kein neues Konto (Markus 27.11.).
     expect(l).toContain('Konten habt ihr aus dem Coding-Kurs.');
-    expect(l).toContain('<Prompt label="In Claude Code">/ndu-linear</Prompt>');
+    // Team INN und die Projekte hat Markus am 11.12. angelegt; /ndu-linear passt nicht mehr (sucht Projekte nach Produktnamen,
+    // bietet Oktober-Issues zum Umzug an). Der Start-Check liest nur und schreibt erst nach dem Okay.
+    expect(l).toContain('<Prompt label="Start-Check · Claude Code">');
+    expect(l).not.toContain('Eine*r legt in Linear ein Team');
+    expect(seite(T5)).not.toContain('Eine*r legt in Linear ein Team');
+    expect(l).not.toMatch(/\/ndu-linear/);
+    expect(seite(T5)).not.toMatch(/\/ndu-linear/);
+    const check = l.match(/<Prompt label="Start-Check · Claude Code">([\s\S]*?)<\/Prompt>/)?.[1] ?? '';
+    expect(check).toContain('Team INN');
+    expect(check).toContain('curl -fsSL https://raw.githubusercontent.com/markesdo/ndu-projekt/main/docs/LINEAR.md -o docs/LINEAR.md');
+    expect(check).toContain('Issues: Linear · Team INN · Projekt [Name meines Projekts, genau wie in Linear]');
+    expect(check).toContain('In Linear legst du nichts an.');
+    // Code-Review #498: nur auf main ändern; Sprint-Label erst in der Teamaufstellung; CLAUDE.md wie /ndu-linear angleichen;
+    // „Alles grün“ hängt nur an den sechs Pflichtzeilen.
+    expect(check).toContain('Bin ich nicht auf main, sag das; dann schlägst du in Schritt 5 keine Änderung vor, sondern sagst mir, wie ich auf main wechsle (git switch main)');
+    expect(check).not.toContain('Label „Sprint“');
+    expect(check).toContain('Team INN ist grün, wenn du das Team siehst und es dort den Status „In Review“ gibt.');
+    expect(check).toContain('„setzt du es im Backlog auf 🔧 in Arbeit“ wird „setzt du es auf in Arbeit (in docs/BACKLOG.md 🔧, in Linear In Progress)“');
+    expect(check).toContain('„Akzeptanzkriterien aus docs/BACKLOG.md sind die Definition of Done“ wird „Die Akzeptanzkriterien des Issues – aus docs/BACKLOG.md oder aus Linear (siehe docs/LINEAR.md) – sind die Definition of Done“');
+    expect(check).toContain('„Alles grün“ nur, wenn Repo, GitHub, Linear-Verbindung, Team INN, mein Projekt und docs/LINEAR.md grün sind');
+    expect(check).toContain('Supabase-Einträge und Werkstatt zeigst du in der Tabelle, sie halten den Check aber nicht auf');
+    // Dozent: der Commit geht gleich zu GitHub; scheitert der Push, hängt der Check bei GitHub.
+    expect(check).toContain('committe nur sie mit der Nachricht „Linear: Team INN, Projekt [Name]“ und push den Commit zu GitHub (git push). Klappt der Push nicht, sag in einem Satz, warum, und melde „Hängt bei: GitHub“.');
+    expect(l).toContain('Danach committet es nur diese Dateien und pusht sie zu GitHub.');
+    expect(l).toContain('href="https://linear.app/leihbar-team/team/INN/projects"');
+    expect(l).toContain('<p class="wo-fertig"><strong>Fertig, wenn:</strong> Claude „Alles grün“ meldet');
+    // Keine Projekt-Adressen auf der öffentlichen Seite – die Slugs enthalten Produktnamen.
+    expect(seite(T5)).not.toContain('linear.app/leihbar-team/project/');
+    // „Habt ihr alles?“ steht nach dem Ablauf, vor der ersten Folie – ohne eigene Folie.
+    const t5 = seite(T5);
+    expect(t5.indexOf('<h2 id="alles-da">Habt ihr alles?</h2>')).toBeGreaterThan(t5.indexOf('<h2 id="ablauf">'));
+    expect(t5.indexOf('<h2 id="alles-da">')).toBeLessThan(t5.indexOf('<Folie'));
+    expect(t5).toContain('<Checklist id="il-tag5-alles-da"');
     expect([...(folie(T5, 'claude-pro-jetzt') + folie(T5, 'claude-code-opus') + l).matchAll(/<Timer minuten=\{(\d+)\} \/>/g)].map((m) => Number(m[1]))).toStrictEqual([10, 5]);
     // Die Teamaufstellung sagt, dass Linear gerade eingerichtet wurde.
-    expect(seite('/innolab/methoden/scrum')).toContain('Team und Projekte habt ihr gerade mit <code>/ndu-linear</code> eingerichtet (<a href="/innolab/tag-5#linear-einrichten">Tag 5</a>');
+    expect(seite('/innolab/methoden/scrum')).toContain('Team und Projekte sind angelegt, euer Repo habt ihr gerade damit verbunden (<a href="/innolab/tag-5#linear-einrichten">Tag 5</a>');
+    expect(seite('/innolab/methoden/scrum')).not.toContain('habt ihr gerade mit <code>/ndu-linear</code>');
   });
 
   it('die drei Folien stehen auf tag-5, im Beamer zwischen Debrief und Teamaufstellung', () => {

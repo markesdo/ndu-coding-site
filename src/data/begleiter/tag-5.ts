@@ -86,17 +86,18 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   'linear-einrichten': {
     live: [
-      'Timer 5 min: eine*r legt das Team an, lädt die anderen ein.',
-      'Konten aus dem Coding-Kurs – niemand braucht ein neues.',
-      'Dann jede*r: /mcp, Linear anmelden, /ndu-linear im eigenen Repo.',
-      'Falle: als Gast eingeladen – im Team alle als Mitglied.',
-      'Fragen: Steht bei allen docs/LINEAR.md im Repo?',
+      'Team Innolab (INN) und drei Projekte stehen schon – niemand legt etwas an.',
+      'Link klicken: Seht ihr „Innolab“? Dann /mcp, Authenticate.',
+      'Start-Check einfügen, Tabelle lesen, „Okay“.',
+      'Jede*r sagt eine Zeile: „Alles grün“ oder „Hängt bei …“.',
     ],
-    uebung: { dauer: '5 min', form: 'eine*r im Browser, dann jede*r in Claude Code' },
+    uebung: { dauer: '5 min', form: 'jede*r allein in Claude Code, eine Zeile laut' },
     ablauf: {
       achten: [
-        'Falsches Google-Konto im Browser: in /mcp trennen und neu anmelden.',
-        'Kennt Claude /ndu-linear nicht: Prompt auf konzepte/linear#ndu-linear-fehlt.',
+        'Falsches Konto: Link im Browser zeigt nicht „Innolab“ – dort Konto wechseln, dann in /mcp trennen und neu anmelden.',
+        'Sieht nur LEI: im Team Innolab als Mitglied nachtragen.',
+        'Hängt jemand: nur das Fenster teilen lassen, nie die Bezahlseite; die anderen arbeiten weiter.',
+        'Supabase aus dem Oktober ist vermutlich pausiert – bis zur Mittagspause wiederherstellen.',
       ],
     },
     ueberleitung: 'Linear steht – jetzt stellt ihr euch als Team auf und schreibt eure Definition of Done.',
