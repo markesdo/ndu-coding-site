@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTIZEN_TAG_5 } from '../data/begleiter/tag-5';
+import { METHODEN } from '../components/methoden';
 
 // Seit 11.12.2026 abends (Markus: „Remove it. We want to simplify the process as much as possible for the students.“): An Tag 5
 // und 6 testet niemand mit Menschen, zwei Studierende bauen allein – ein Mess-Ereignis im Produkt zählte nie etwas. Die
@@ -51,5 +52,23 @@ describe('Tag 5 ohne Mess-Ereignis', () => {
     const erster = f.match(/<(?:li|p)\b[^>]*data-schritt[^>]*>([\s\S]*?)<\/(?:li|p)>/)?.[1] ?? '';
     expect(erster).toBe('<strong>Speichert Slice 1 nichts?</strong> Dann weiter zum Design.');
     expect(f).toContain('<BeamerBilder bilder={DATENBANK_BILDER} />');
+  });
+
+  // Review 11.12.2026: Auch Tag 6 und 7 verlangen keine Messung mehr – das Review zeigt, was gebaut ist, gegen das Sprint-Ziel.
+  it('Tag 6, Tag 7 und die Sprint-Seite (Review, Vorlage docs/SPRINTS.md) verlangen keine Messung', () => {
+    const SPRINT = lies('../pages/innolab/methoden/sprint.astro');
+    const vorlage = SPRINT.slice(SPRINT.indexOf('<h2 id="vorlage">'));
+    for (const [wo, text] of [['tag-6.astro', lies('../pages/innolab/tag-6.astro')], ['tag-7.astro', lies('../pages/innolab/tag-7.astro')], ['sprint.astro', SPRINT], ['sprint#review', folie(SPRINT, 'review')], ['sprint#vorlage', vorlage]] as const) {
+      expect(text.length, wo).toBeGreaterThan(300);
+      expect(text, wo).not.toMatch(/mess-?ereignis|mess-issue|messung|ereignisse/i);
+    }
+  });
+
+  it('kein Prüfpunkt verlangt ein Ereignis oder eine Messung im Produkt', () => {
+    const punkte = METHODEN.flatMap((m) => (m.pruefliste ?? []).map((p) => ({ slug: m.slug, ...p })));
+    expect(punkte.length).toBeGreaterThan(50);
+    expect(punkte.filter((p) => /mess-?ereignis|messung|mess-issue/i.test(p.text)).map((p) => p.id)).toStrictEqual([]);
+    expect(punkte.filter((p) => ['scrum', 'backlog', 'akzeptanzkriterien', 'schneiden', 'sprint', 'pitch'].includes(p.slug) && /ereignis/i.test(p.text)).map((p) => p.id)).toStrictEqual([]);
+    expect(punkte.map((p) => p.id)).not.toContain('scrum-dod-messung');
   });
 });

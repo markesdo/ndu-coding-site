@@ -182,7 +182,7 @@ describe('methoden', () => {
       'story-map-rahmen', 'story-map-schritte', 'story-map-erzaehlbar', 'story-map-alternativen', 'story-map-slice-ziel', 'story-map-slice-durchgehend', 'story-map-kein-software', 'story-map-pains',
       'usage-story-person', 'usage-story-ausloeser', 'usage-story-schritte', 'usage-story-krise', 'usage-story-hoehepunkt', 'usage-story-nach-gipfel', 'usage-story-ende',
       'prototyp-spike-skizzen', 'prototyp-spike-branch', 'prototyp-spike-kriterien', 'prototyp-spike-karte', 'prototyp-spike-aufgabe', 'prototyp-spike-trockenlauf', 'prototyp-spike-protokoll', 'prototyp-spike-lernkarte',
-      'scrum-produkte', 'scrum-rollen', 'scrum-termine', 'scrum-dod', 'scrum-dod-messung', 'scrum-abweichungen', 'scrum-lego',
+      'scrum-produkte', 'scrum-rollen', 'scrum-termine', 'scrum-dod', 'scrum-abweichungen', 'scrum-lego',
       'backlog-herkunft', 'backlog-titel-ziel', 'backlog-senkrecht', 'backlog-nicht-im-umfang', 'backlog-reihenfolge', 'backlog-erzaehlt',
       'akzeptanzkriterien-szenario', 'akzeptanzkriterien-gegeben-zustand', 'akzeptanzkriterien-grenzfall', 'akzeptanzkriterien-kein-bau', 'akzeptanzkriterien-zeigbar', 'akzeptanzkriterien-ki',
       'schneiden-plan-check', 'schneiden-ein-durchgang', 'schneiden-entscheidung', 'schneiden-spike', 'schneiden-gesehen',
