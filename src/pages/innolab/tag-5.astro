@@ -17,7 +17,7 @@ import BildText from '../../components/bild/BildText.astro';
 import { KAFFEEBAR_KARTE_E1 } from '../../components/innolab-beispiel';
 import { bild } from '../../components/anleitung-bilder';
 import BeamerBilder from '../../components/BeamerBilder.astro';
-import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, setupMacZeile } from '../../components/kurs-befehle';
+import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, SUPABASE_PRUEFFRAGE, setupMacZeile } from '../../components/kurs-befehle';
 import { INNOLAB_PRODUKTE, produktEinrichten } from '../../components/innolab-produkte';
 
 const BLAND = 'David J. Bland & Alexander Osterwalder, „Testing Business Ideas“ (2019)';
@@ -196,15 +196,30 @@ const LINEAR_BILDER = [
   { img: bild('tag3/lin-2-konto'), alt: 'Google-Kontoauswahl „Choose an account to continue to Linear“', text: 'Der Browser öffnet Linear. Fragt Linear nach der Anmeldung: <strong>dasselbe Google-Konto</strong> wie im Coding-Kurs (1) – das, mit dem ihr eben „Innolab“ gesehen habt. Workspace „Leihbar Team“, den Zugriff bestätigen, zurück zu Claude Code.', kurz: 'Im Browser: <strong>dasselbe Konto</strong> wie im Coding-Kurs', marks: [{ x: 772, y: 436, w: 488, h: 64, n: 1 }], beamer: { x: 740, y: 400, w: 540, h: 170 } },
 ];
 
-// Datenbank (#datenbank, Schritte 1–2): neues Supabase-Projekt und MCP-Verbindung, Bilder aus neues-projekt#datenbank und tag-2
-// (dort Leihbar). Ohne sb-5-region (Frankfurt steht im Formular) und mcp-2-einfuegen/mcp-3-angelegt (der Text reicht).
+// Datenbank (#datenbank) seit 12.12.2026 nur über den Supabase-MCP, ohne Dashboard: Die Vorlage trägt supabase
+// (https://mcp.supabase.com/mcp, kontoweit) in .mcp.json ein. Ihr meldet euch an, der Prompt „Supabase einrichten“ macht den
+// Rest. Bilder aus tag-2 (dort Leihbar); der Weg von Hand bleibt auf neues-projekt#datenbank (7a–d).
 const DATENBANK_BILDER = [
-  { img: bild('neu/sb-1-org'), alt: 'Supabase-Organisation mit dem Projekt leihbar und dem grünen Button „New project“', text: '<a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a> → eure Organisation. Dort liegt <code>leihbar</code> aus dem Coding-Kurs – nicht anfassen. <em>New project</em>.', kurz: '<em>New project</em> – <code>leihbar</code> bleibt, wie es ist', marks: [{ x: 823, y: 155, w: 100, h: 25 }], beamer: { x: 560, y: 80, w: 400, h: 200 } },
-  { img: bild('tag2/sb-6-projekt'), alt: 'Ausgefülltes Projektformular mit Name, Passwort, Region Frankfurt und Security-Optionen', text: 'Name wie euer Repo (1) – im Bild noch <code>leihbar</code>. <em>Generate a password</em>, dann <em>Copy</em> (2) und im Passwortmanager speichern. Region <em>Central EU (Frankfurt)</em> (3), <em>Enable automatic RLS</em> anhaken (4), <em>Create new project</em> (5).', kurz: 'Name wie euer Repo, Frankfurt, <em>Enable automatic RLS</em>', marks: [{ x: 638, y: 310, w: 356, h: 30, n: 1 }, { x: 929, y: 371, w: 64, h: 22, n: 2 }, { x: 638, y: 457, w: 356, h: 30, n: 3 }, { x: 637, y: 651, w: 150, h: 20, n: 4 }, { x: 885, y: 778, w: 109, h: 22, n: 5 }], beamer: { x: 450, y: 300, w: 555, h: 510 } },
-  { img: bild('tag2/mcp-1-connect'), alt: 'Connect-Dialog, Tab MCP, Client Claude Code, Schritt 1 mit dem Befehl claude mcp add', text: 'Im neuen Projekt oben <em>Connect</em>, dann der Tab <em>MCP</em> (1); Client <em>Claude Code</em> ist vorausgewählt. Bei Schritt 1 den ganzen Befehl mit dem Kopier-Knopf rechts im Kasten kopieren (2).', kurz: '<em>Connect</em> → <em>MCP</em> → Befehl kopieren', marks: [{ x: 1290, y: 105, w: 134, h: 78, n: 1 }, { x: 1052, y: 540, w: 372, h: 44, n: 2 }], beamer: { x: 900, y: 95, w: 545, h: 500 } },
-  { img: bild('tag2/mcp-4-gefunden'), alt: 'Claude meldet „New MCP server found in this project: supabase“, vorausgewählt ist „Continue without using this MCP server“', text: 'Im Terminal mit Claude: Claude beenden (<code>/exit</code>), den Befehl einfügen, <kbd>Enter</kbd>, <code>claude</code> neu starten. Claude meldet den neuen Server. <strong>Achtung:</strong> Vorausgewählt ist <em>Continue without using this MCP server</em> – zweimal <kbd>↑</kbd> auf <em>Use this MCP server</em>, <kbd>Enter</kbd>. Im Bild der Ordner Leihbar, bei euch euer neues Repo.', kurz: '<strong>Nicht Enter:</strong> zweimal <kbd>↑</kbd> auf <em>Use this MCP server</em>', marks: [{ x: 392, y: 648, w: 145, h: 18 }], beamer: { x: 370, y: 585, w: 540, h: 140 } },
-  { img: bild('tag2/mcp-6-authenticate'), alt: 'Menü des Supabase-MCP-Servers mit „1. Authenticate“', text: '<code data-kopieren>/mcp</code> → <em>supabase</em> („needs authentication“) → <em>1. Authenticate</em>, <kbd>Enter</kbd>. Im Browser <em>Authorize Claude Code (supabase)</em>; danach springt er zurück zu Claude.', kurz: '<code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>', marks: [{ x: 383, y: 747, w: 130, h: 17 }], beamer: { x: 370, y: 615, w: 520, h: 160 } },
+  { img: bild('tag2/mcp-6-authenticate'), alt: 'Menü des Supabase-MCP-Servers mit „1. Authenticate“', text: '<code data-kopieren>/mcp</code> → <em>supabase</em> („needs authentication“) → <em>1. Authenticate</em>, <kbd>Enter</kbd>. Im Browser eure Organisation wählen und bestätigen; danach geht es zurück zu Claude. Im Bild Leihbar aus dem Coding-Kurs – bei euch steht als URL nur <code>https://mcp.supabase.com/mcp</code>.', kurz: '<code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>', marks: [{ x: 383, y: 747, w: 130, h: 17 }], beamer: { x: 370, y: 615, w: 520, h: 160 } },
+  { img: bild('tag2/mcp-9-verbunden'), alt: 'Claude meldet „Authentication successful. Connected to supabase.“', text: 'Zurück in Claude Code: „Authentication successful. Connected to supabase.“ Im Bild der Ordner Leihbar, bei euch euer neues Repo. Dann der Prompt „Supabase einrichten“.', kurz: '„Connected to supabase“ – dann der Prompt', marks: [{ x: 398, y: 688, w: 395, h: 18 }], beamer: { x: 370, y: 600, w: 520, h: 150 } },
 ];
+
+// Der Prompt legt das Projekt über den MCP an (create_project fragt um Erlaubnis, kostet im Gratis-Plan nichts) und holt den
+// Publishable Key (sb_publishable_…, nicht den alten anon-Key). Der MCP kann nichts löschen; Pausieren nur nach Rückfrage.
+const SUPABASE_EINRICHTEN = `Richte Supabase für dieses Repo ein. Nutze den Supabase-MCP – ich öffne das Supabase-Dashboard nicht. Nenn nie Werte von Schlüsseln, nur ihre Namen.
+
+1. Lies zuerst nur: den Namen dieses Repos und über den Supabase-MCP meine Organisationen und Projekte mit ihrem Status. Gibt es schon ein Projekt, das wie das Repo heißt, nimm das und leg kein zweites an. Zeig mir die Liste und sag in drei Sätzen, was du vorhast. Dann warte auf mein Okay.
+2. Sind schon zwei Projekte aktiv, frag mich, welches du pausieren sollst. Pausieren, nie löschen. Ohne meine Antwort pausierst du nichts.
+3. Nach dem Okay: Leg ein Projekt an – Name wie das Repo, Region eu-central-1 (Frankfurt), in meiner Organisation (bei mehreren fragst du). Warte, bis es den Status ACTIVE_HEALTHY hat.
+4. Hol die Adresse und den Publishable Key des neuen Projekts – den, der mit sb_publishable_ beginnt, nicht den alten anon-Key. Schreib beide nach .env.local: NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Prüf, dass Git .env.local nicht erfasst.
+5. Setz dieselben zwei Einträge im Vercel-Projekt dieses Repos für Production, Preview und Development – über den Vercel-MCP, sonst mit npx vercel env add. Zeig danach nur die Namen der Einträge.
+6. Schreib in docs/ENTSCHEIDUNGEN.md eine Zeile mit dem heutigen Datum, dem Namen und der Projekt-ID des Supabase-Projekts und dem Satz „Claude arbeitet über den Supabase-MCP nur in diesem Projekt.“ Committe nur docs/ENTSCHEIDUNGEN.md auf main mit der Nachricht „Supabase verbunden“ und push.
+7. Leg noch keine Tabellen, Regeln und keinen Speicher an – das kommt mit dem Issue, nach meinem Okay. Andere Supabase-Projekte fasst du nie an.
+
+Zum Schluss eine Tabelle: Projekt, .env.local, Vercel, Commit – je „grün“ oder „rot“ mit einem Halbsatz.`;
+
+// Weg von Hand für Repos, deren .mcp.json noch kein supabase hat (vor dem 12.12.2026 aus der Vorlage angelegt).
+const SUPABASE_MCP_ADD = 'claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"';
 
 // Weg A (#design-system, nur im Handout): Figma-MCP verbinden. Eigene Bilder von Figma gibt es noch nicht; die Bilder zeigen
 // /mcp mit Supabase und Vercel aus dem Coding-Kurs (tag-2), der Ablauf ist derselbe.
@@ -548,29 +563,29 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <p data-schritt class="gross-satz"><strong>Speichert Slice 1 nichts?</strong> Dann weiter zum Design.</p>
     <div class="repo-folie">
       <ol class="gross">
-      <li data-schritt><strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name wie das Repo, Frankfurt (<a href="/neues-projekt#datenbank-projekt">7a</a>).</li>
-      <li data-schritt><strong>Supabase-MCP</strong> für dieses Projekt, Claude neu starten (<a href="/neues-projekt#datenbank-mcp">7b</a>).</li>
+      <li data-schritt><strong>Anmelden:</strong> <code data-kopieren>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>, im Browser eure Organisation wählen.</li>
+      <li data-schritt><strong>Prompt „Supabase einrichten“:</strong> Claude zeigt, was es vorhat – ihr sagt „Okay“.</li>
+      <li data-schritt><strong>Prüffrage:</strong> Claude nennt euer neues Projekt, noch ohne Tabellen.</li>
       </ol>
       <BeamerBilder bilder={DATENBANK_BILDER} />
-      <ol class="gross" start="3">
-      <li data-schritt><strong><code>.env.local</code></strong> mit den neuen Werten (<a href="/neues-projekt#datenbank-env">7c</a>), dieselben bei Vercel (<a href="/neues-projekt#datenbank-vercel">7d</a>).</li>
-      <li data-schritt><strong>Prüffrage:</strong> Claude nennt euer neues Projekt, noch ohne Tabellen.</li>
-      <li data-schritt><strong><code>/ndu-commit</code>:</strong> die geänderte <code>.mcp.json</code> ins Repo.</li>
-      </ol>
     </div>
     <div class="nur-handout">
-      <p>Den Weg kennt ihr aus dem Coding-Kurs (Tag 2, Übung 3b); er steht auf <a href="/neues-projekt#datenbank">Neues Projekt, Schritt 7 a–d</a>. Neu ist nur: Euer neues Repo braucht ein <strong>neues</strong> Supabase-Projekt und eine <strong>neue</strong> MCP-Verbindung. Der Befehl aus dem <em>Connect</em>-Dialog des neuen Projekts gilt nur für diesen Ordner (er steht danach in <code>.mcp.json</code> des Repos): Claude beenden, Befehl einfügen, <code>claude</code> neu starten, <em>Use this MCP server</em>, dann <code>/mcp</code> → <em>supabase</em> → <em>Authenticate</em>.</p>
+      <p>Supabase ist in eurem Repo schon eingetragen. Ihr meldet euch einmal an, dann richtet Claude alles ein – das Supabase-Dashboard braucht ihr nicht.</p>
       <Schritte id="innolab-datenbank" steps={DATENBANK_BILDER} />
-      <Prompt label="Prüfen in Claude" note="Die Antwort muss euer neues Projekt nennen. Nennt Claude Tabellen aus Leihbar, ist es mit dem alten Projekt verbunden.">Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.</Prompt>
+      <Prompt label="Supabase einrichten · Claude Code" note="Claude liest erst nur und wartet auf euer Okay. Danach legt es das Projekt an, trägt die Schlüssel ein und committet nur docs/ENTSCHEIDUNGEN.md.">{SUPABASE_EINRICHTEN}</Prompt>
+      <Prompt label="Prüfen in Claude" note="Die Antwort nennt ein Projekt, das wie euer Repo heißt, noch ohne Tabellen. Nennt Claude Leihbar: Markus rufen.">{SUPABASE_PRUEFFRAGE}</Prompt>
       <ul>
-        <li><strong>Zwei aktive Projekte</strong> erlaubt der Gratis-Plan. Die Projekte aus dem Oktober sind vermutlich pausiert. Sind beide aktiv: eins pausieren, nicht löschen.</li>
-        <li><strong>Beim Anlegen:</strong> Name wie das Repo, Region Frankfurt, <em>Enable automatic RLS</em>. „Confirm email“ ist nur mit Login wichtig – heute baut ihr keinen.</li>
-        <li><strong>Nach dem Neustart</strong> von Claude läuft wieder das Standardmodell. Ab 13:15 also erneut <code>/model opus</code>.</li>
-        <li><strong>Braucht euer Produkt Fotos oder Dateien,</strong> legt Claude den Speicher (Supabase Storage) über den MCP an – erst nach eurem Okay, wie jede Änderung an der Datenbank. Laden Menschen ohne Login hoch, prüft Claude die Regeln dafür (Row Level Security und Storage-Regeln) mit euch.</li>
+        <li><strong>Claude fragt mehrmals um Erlaubnis</strong> (Projekt anlegen, Schlüssel holen, Datei schreiben): jedes Mal <em>Yes</em> – nicht „don’t ask again“.</li>
+        <li><strong>Zwei aktive Projekte</strong> erlaubt der Gratis-Plan. Sind beide alten aktiv, fragt Claude, welches es pausieren soll: eins pausieren, nicht löschen.</li>
+        <li><strong>Tabellen und Speicher für Fotos</strong> legt Claude erst mit dem Issue an, nach eurem Okay. Laden Menschen ohne Login hoch, prüft Claude die Regeln dafür mit euch.</li>
         <li><strong>Schlüssel für einen externen Dienst</strong> (etwa ein KI-Modell) gehören nur in <code>.env.local</code> und in die Environment Variables bei Vercel – nie in den Code, nie mit <code>export</code> im Terminal.</li>
-        <li><strong>Zum Schluss <code>/ndu-commit</code>:</strong> Der neue MCP-Eintrag steht in <code>.mcp.json</code>, und die gehört ins Repo. Bleibt sie liegen, sieht Claude beim nächsten Issue eine Änderung, die nicht committet ist; die Innolab-Regeln lassen es dann nur diese Datei committen.</li>
-        <li><strong>Nicht fertig bis 12:15?</strong> Dann nach dem Mittag, spätestens vor dem ersten Issue, das etwas speichert. Die Innolab-Regeln lassen Claude vorher prüfen, ob der Supabase-MCP mit dem Projekt dieses Repos verbunden ist, und schicken euch sonst hierher.</li>
+        <li><strong>Nicht fertig bis 12:15?</strong> Dann nach dem Mittag, spätestens vor dem ersten Issue, das etwas speichert. Die Innolab-Regeln lassen Claude vorher prüfen, ob das Supabase-Projekt dieses Repos verbunden ist, und schicken euch sonst hierher.</li>
       </ul>
+      <details class="fallback">
+        <summary>Klappt es über Claude nicht: der Weg von Hand</summary>
+        <p>Der Weg aus dem Coding-Kurs: <a href="/neues-projekt#datenbank-projekt">7a Projekt anlegen</a>, <a href="/neues-projekt#datenbank-mcp">7b MCP verbinden</a>, <a href="/neues-projekt#datenbank-env">7c <code>.env.local</code></a>, <a href="/neues-projekt#datenbank-vercel">7d Vercel</a>.</p>
+        <p>Steht <em>supabase</em> nicht in der Liste von <code>/mcp</code> (Repo aus einer älteren Vorlage): Claude beenden (<code>/exit</code>), im Terminal <code data-kopieren>{SUPABASE_MCP_ADD}</code>, <code>claude</code> neu starten, <em>Use this MCP server</em> wählen – dann weiter mit Schritt 1 oben.</p>
+      </details>
     </div>
   </Folie>
 

@@ -20,3 +20,7 @@ export const DEPLOY_DURCH_CLAUDE = 'Deploye dieses Projekt auf Vercel – Projek
 // Weg A (Innolab Tag 5, Figma-MCP plugin:figma:figma): Claude prüft, mit welchem Figma-Konto es verbunden ist – im Handout
 // von tag-5#design-system und im Cheat Sheet unter „Wenn etwas hakt“.
 export const FIGMA_CHECK = 'Prüf über den Figma-MCP, mit welchem Konto, Plan und Seat du verbunden bist. Ändere nichts.';
+
+// Innolab Tag 5 (#datenbank): Claude prüft über den kontoweiten Supabase-MCP, welches Projekt zu diesem Repo gehört – im
+// Handout von tag-5#datenbank und im Cheat Sheet unter „Wenn etwas hakt“.
+export const SUPABASE_PRUEFFRAGE = 'Welches Supabase-Projekt gehört zu diesem Repo, und welche Tabellen hat es? Nutze den Supabase-MCP und vergleich die Adresse mit .env.local – ohne Werte zu nennen.';

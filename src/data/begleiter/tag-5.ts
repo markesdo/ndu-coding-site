@@ -170,20 +170,21 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   datenbank: {
     live: [
-      'Neues Supabase-Projekt, Name wie das Repo, Frankfurt.',
-      'Neue MCP-Verbindung, Claude neu starten, Prüffrage.',
-      'Zwei aktive Projekte: altes pausieren, nicht löschen.',
-      'Speichert Slice 1 nichts: Folie überspringen, weiter zum Design.',
+      'Supabase steckt schon im Repo: /mcp → Authenticate, Organisation wählen.',
+      'Prompt ‚Supabase einrichten‘: Claude listet, wartet auf Okay, legt an.',
+      'Zwei aktive Projekte: Claude fragt, altes pausieren, nicht löschen.',
+      'Speichert Slice 1 nichts: Folie überspringen.',
       'Nicht fertig: nach dem Mittag, vor dem ersten speichernden Issue.',
-      'Bilder zeigen leihbar: Name wie das Repo, Use this MCP server.',
+      'Beamer: zwei Bilder – Authenticate, dann „Connected to supabase“.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein' },
     ablauf: {
       achten: [
-        'Prüffrage nennt Leihbar-Tabellen: falsches Projekt im MCP.',
-        'Am Ende /ndu-commit: .mcp.json gehört ins Repo.',
-        'Nach dem Neustart läuft wieder das Standardmodell – nachmittags /model opus.',
-        'Speicher für Fotos: Claude legt ihn erst nach Okay an; Regeln für Uploads ohne Login prüfen.',
+        'Erlaubnisfragen: Yes, nicht ‚don’t ask again‘ – vor allem bei execute_sql und apply_migration.',
+        'Verbindung gilt fürs ganze Konto: Leihbar ist erreichbar. Schutz: Zeile in ENTSCHEIDUNGEN.md und das Okay.',
+        'Kein ‚automatic RLS‘ über den MCP: bei der ersten Tabelle RLS prüfen (get_advisors).',
+        'Kein Löschen über den MCP – ein Testprojekt nur pausieren.',
+        'Klappt es nicht: Aufklapper „von Hand“ (7a–d).',
       ],
     },
     ueberleitung: 'Nach dem Mittag: Design, ab dann mit Opus.',
