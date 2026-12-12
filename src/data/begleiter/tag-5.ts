@@ -180,11 +180,11 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     uebung: { dauer: '10 min', form: 'jede*r allein' },
     ablauf: {
       achten: [
-        'Erlaubnisfragen: Yes, nicht ‚don’t ask again‘ – vor allem bei execute_sql und apply_migration.',
+        'Erlaubnisfragen: Yes, nie ‚don’t ask again‘ bei Supabase – vor allem bei execute_sql und apply_migration.',
         'Bis zum Umstellen gilt die Verbindung fürs ganze Konto: Leihbar ist erreichbar. Danach nur dieses Projekt.',
         'Ab dem nächsten Start erreicht der MCP nur noch dieses Projekt. Fragt /mcp nach Authenticate: einmal neu anmelden.',
         'Jede Tabelle mit RLS in derselben Migration, danach get_advisors.',
-        'Kein Löschen über den MCP – ein Testprojekt nur pausieren.',
+        'Kein Werkzeug löscht Projekte – execute_sql und apply_migration können Tabellen löschen.',
         'Klappt es nicht: Aufklapper „von Hand“ (7a–d).',
       ],
     },

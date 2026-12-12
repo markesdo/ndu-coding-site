@@ -1339,14 +1339,21 @@ describe('Tag 5 #claude-starten: Produkt einrichten je Produkt', () => {
 });
 
 // Markus 12.12.2026: Supabase nur über den Supabase-MCP, ohne Dashboard. Die Vorlage trägt supabase (kontoweit) in .mcp.json
-// ein; der Prompt „Supabase einrichten“ liest erst, wartet auf das Okay, legt dann an. Der MCP kann nicht löschen, kann aber
-// jedes Projekt im Konto erreichen – darum die Regeln: nur das eigene Projekt, pausieren nur nach Rückfrage, nie löschen.
+// ein; der Prompt „Supabase einrichten“ liest erst, wartet auf das Okay, legt dann an. Kein Werkzeug löscht ein Projekt, execute_sql und
+// apply_migration können aber Tabellen löschen, und bis zum Umstellen erreicht der MCP jedes Projekt im Konto – darum die Regeln: nur das eigene Projekt, pausieren nur nach Rückfrage, nie löschen.
 describe('tag-5#datenbank: Supabase über den MCP', () => {
   const einrichten = konst(T5, 'SUPABASE_EINRICHTEN');
   it('Prompt „Supabase einrichten“: erst lesen und Okay, nie löschen, Publishable Key, nur dieses Projekt', () => {
     for (const t of ['Dann warte auf mein Okay.', 'Pausieren, nie löschen.', 'sb_publishable_', 'nicht den alten anon-Key', 'Andere Supabase-Projekte fasst du nie an.', 'ich öffne das Supabase-Dashboard nicht', 'Nenn nie Werte von Schlüsseln', 'Region eu-central-1 (Frankfurt)', 'Committe nur .mcp.json und docs/ENTSCHEIDUNGEN.md auf main', 'https://mcp.supabase.com/mcp?project_ref= und direkt dahinter die Projekt-ID', 'Fragt /mcp dann nach Authenticate, einmal neu anmelden.', 'jede Tabelle gleich mit Row Level Security', 'MCP nur dieses Projekt, Commit']) expect(einrichten, t).toContain(t);
     // Erst lesen, dann warten – Anlegen steht hinter dem Okay.
     expect(einrichten.indexOf('Dann warte auf mein Okay.')).toBeLessThan(einrichten.indexOf('Leg ein Projekt an'));
+    // Schon festgenagelt (manueller Weg): nichts listen, nichts anlegen, nichts pausieren – weiter mit Schritt 4.
+    expect(einrichten).toContain('Zeigt .mcp.json schon mit project_ref auf ein Projekt: Listen, anlegen und pausieren entfällt – hol über get_project_url und get_publishable_keys die Werte dieses Projekts und mach mit Schritt 4 weiter.');
+    expect(einrichten).toContain('Gibt es genau ein Projekt, dessen Name genau dem Repo-Namen entspricht, nimm das und leg kein zweites an. Gibt es mehrere oder nur ähnliche Namen, nenn sie und frag mich.');
+    expect(einrichten).toContain('3. Nach dem Okay, wenn es noch keins gibt: Leg ein Projekt an');
+    expect(einrichten).toContain('4. Hol die Adresse und den Publishable Key des Projekts');
+    expect(einrichten).not.toContain('des neuen Projekts');
+    expect(folie(T5, 'datenbank')).toContain('jedes Mal <em>Yes</em> – nie „don’t ask again“ bei Supabase.');
     // Festnageln erst, wenn die Zeile in ENTSCHEIDUNGEN.md steht; der Hinweis zum Neu-Anmelden steht auch im Handout.
     expect(einrichten.indexOf('docs/ENTSCHEIDUNGEN.md eine Zeile')).toBeLessThan(einrichten.indexOf('?project_ref='));
     expect(folie(T5, 'datenbank')).toContain('Fragt <code>/mcp</code> dann nach <em>Authenticate</em>: einmal neu anmelden.');
@@ -1367,7 +1374,7 @@ describe('tag-5#datenbank: Supabase über den MCP', () => {
     for (const a of ['datenbank-projekt', 'datenbank-mcp', 'datenbank-env', 'datenbank-vercel']) expect(auf, a).toContain(`href="/neues-projekt#${a}"`);
     expect(d.slice(0, d.indexOf('<details class="fallback">'))).not.toContain('/neues-projekt#');
     expect(auf).toContain('<code data-kopieren>{SUPABASE_MCP_ADD}</code>');
-    expect(auf).toContain('dann den Prompt „Supabase einrichten“: Claude erkennt das Projekt, trägt es ein und stellt den MCP um.');
+    expect(auf).toContain('Macht 7a, 7c und 7d; 7b überspringt ihr, wenn <em>supabase</em> schon in <code>/mcp</code> steht. Dann den Prompt „Supabase einrichten“: Claude erkennt das Projekt, trägt es ein und stellt den MCP um.');
     const add = seite(T5).match(/const SUPABASE_MCP_ADD = '([^']+)';/)?.[1] ?? '';
     expect(add).toBe('claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"');
     expect(darfKopierbarSein(add)).toBe(true);
@@ -1377,6 +1384,11 @@ describe('tag-5#datenbank: Supabase über den MCP', () => {
     expect(INNOLAB).toContain('Zeigt `supabase` in `.mcp.json` mit `project_ref=` auf ein Projekt, muss die Adresse aus `get_project_url` dieselbe sein wie in `.env.local`, und `docs/ENTSCHEIDUNGEN.md` nennt dieses Projekt.');
     expect(INNOLAB).toContain('Fehlt nur diese Zeile, schlag sie vor und schreib sie nach Okay.');
     expect(INNOLAB).toContain('Hat `.mcp.json` noch kein `project_ref`');
+    // Nur bei genau einem Projekt mit genau dem Repo-Namen festnageln.
+    expect(INNOLAB).toContain('nimm über den Supabase-MCP das eine Projekt, dessen Name genau dem Repo-Namen entspricht');
+    expect(INNOLAB).toContain('Gibt es mehrere oder nur ähnliche Namen: nenn die Namen, frag und stell nichts um.');
+    // Start-Check: nach „Supabase einrichten“ dürfen genau .mcp.json und docs/ENTSCHEIDUNGEN.md offen sein.
+    expect(INNOLAB).toContain('Sind genau `.mcp.json` und `docs/ENTSCHEIDUNGEN.md` geändert (Supabase eingerichtet), committe nur diese beiden mit der Nachricht „Supabase verbunden“ und push sie.');
     expect(INNOLAB).toContain('Andere Supabase-Projekte fasst du nie an.');
     expect(INNOLAB).toContain('Jede neue Tabelle bekommt Row Level Security in derselben Migration. Nach jeder Migration prüfst du mit `get_advisors` die Sicherheit');
   });
