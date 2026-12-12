@@ -83,21 +83,43 @@ Die Richtung bekommt:
 
 Bau unser Design-System danach – mit Farben nach Zweck, allen Zuständen jeder Komponente, sichtbarem Tastatur-Fokus und Tippflächen von mindestens 44 px.`;
 
-// Ein Prompt für beide Wege (Markus 12.12.2026): nur der Link zum Look, kein Bild des Papier-Prototyps – was gebaut wird
-// und welche Screens es gibt, steht in den Issues (Ziel, Akzeptanzkriterien). Claude zeigt das Issue „Design-Tokens
-// übernehmen“, die Tokens und welche Issues mit Screen die Zeile „Entwurf:“ bekommen (Review #524: das Okay sieht die
-// Liste); nach dem Okay legt es das Issue an, setzt es an den Anfang der Reihenfolge und hängt „Entwurf:“ genau an diese
-// Issues. Gebaut wird mit /ndu-issue.
-const DESIGN_UEBERNEHMEN = `Übernimm mein Design: [Link]
-
-Lies den Link – Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug. Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen. Kannst du den Link nicht lesen, sag es und warte.
-
-Zeig mir dann, ohne etwas zu ändern:
-1. das neue Issue „Design-Tokens übernehmen“ für mein Linear-Projekt (Zeile „Issues: Linear ·“ in docs/BACKLOG.md). Ziel: Farben, Schriften, Abstände und Radien aus dem Design stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx. Nicht im Umfang: neue Screens, dunkler Modus. Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design. Kein Farbwert steht direkt in einer Komponente. Letzte Zeile: „Entwurf:“ mit dem Link. Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.
+// Zwei Prompts „Design übernehmen“, einer je Weg (Markus 12.12.2026): nur der Link zum Look, kein Bild des Papier-Prototyps –
+// was gebaut wird und welche Screens es gibt, steht in den Issues (Ziel, Akzeptanzkriterien). Der Kopf je Weg sagt, wie Claude
+// den Link liest und was hinter „Entwurf:“ steht; der gemeinsame Teil (UEBERNEHMEN_GEMEINSAM, muss davor stehen) zeigt das
+// Issue „Design-Tokens übernehmen“, die Tokens und welche Issues mit Screen die Zeile „Entwurf:“ bekommen (Review #524: das
+// Okay sieht die Liste); nach dem Okay legt Claude das Issue an (oder ändert es, nie ein zweites), setzt es an den Anfang der
+// Reihenfolge und hängt „Entwurf:“ genau an diese Issues. Gebaut wird mit /ndu-issue.
+const UEBERNEHMEN_GEMEINSAM = `Zeig mir dann, ohne etwas zu ändern:
+1. das neue Issue „Design-Tokens übernehmen“ für mein Linear-Projekt (Zeile „Issues: Linear ·“ in docs/BACKLOG.md). Ziel: Farben, Schriften, Abstände und Radien aus dem Design stehen als Tokens in src/app/globals.css, die Schriften in src/app/layout.tsx. Kontext: die Tabelle aus 2. Nicht im Umfang: neue Screens, dunkler Modus. Akzeptanzkriterien: Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design. Kein Farbwert steht direkt in einer Komponente. Letzte Zeile: „Entwurf:“.
 2. die Tokens als Tabelle: Name → Wert.
-3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen und die Zeile „Entwurf:“ bekommen, je mit ihrem Link: der Frame aus Figma, wenn einer zu diesem Screen passt, sonst der Link oben – ohne Link „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues.
+3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen – je mit der Zeile „Entwurf:“, die sie bekommen.
 
-Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
+Gibt es das Issue „Design-Tokens übernehmen“ schon, zeig stattdessen, was sich daran ändert. Leg kein zweites an.
+
+Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste; steht dort schon eine, ersetzt du sie. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
+
+const UEBERNEHMEN_FIGMA = `Übernimm mein Design aus Figma: [Link]
+
+Lies es über den Figma-MCP. In Figma änderst du nichts.
+– Zuerst Variablen und Styles.
+– Gibt es keine: Lies einen Frame, höchstens zwei, und leite die Tokens daraus ab. Sag mir, dass sie abgeleitet sind.
+– Frames suchst du nur über ihre Namen. Bild oder Design-Kontext nur von einzelnen Frames, nie von einer ganzen Seite.
+– So wenige Abrufe wie möglich: Ich habe 200 am Tag.
+Lehnt der Figma-MCP ab oder fehlt im Link die node-id, sag es und warte.
+
+Hinter „Entwurf:“ steht: im neuen Issue der Link oben. In einem Issue mit Screen der Link zum Frame, der zu diesem Screen passt – gibt es keinen, der Link oben.
+
+${UEBERNEHMEN_GEMEINSAM}`;
+
+const UEBERNEHMEN_CLAUDE_DESIGN = `Übernimm mein Design aus Claude Design: [Link]
+
+Lies den privaten Link mit deinem Artifact-Werkzeug. Kannst du ihn nicht lesen, sag es und warte – such nicht im Web und rate keine Werte.
+
+Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo. Stehen oben CSS-Variablen, nimm sie.
+
+Hinter „Entwurf:“ steht: der Link oben – im neuen Issue und in jedem Issue mit Screen. Ohne Link: im neuen Issue „Tokens im Issue (kein Link)“, in den Issues mit Screen „Tokens im Issue“ und die Kennung des neuen Issues, sobald es sie gibt.
+
+${UEBERNEHMEN_GEMEINSAM}`;
 
 // Weg B, wenn Claude Code den privaten Link nicht lesen kann: die Werte direkt aus Claude Design holen.
 const CSS_VARIABLEN = `Gib mir Farben, Schriften, Abstände und Radien als CSS-Variablen in einem Codeblock.`;
@@ -197,7 +219,7 @@ const FIGMA_BILDER = [
 const DESIGN_SYSTEM_BILDER = [
   { img: bild('tag3/cd-1-system'), alt: 'Claude mit neuem Design-System: Auswahl „Sync from GitHub“, „Build from connectors“, „Upload brand files“', text: 'Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann die Kachel <em>Design System</em>. Claude fragt, woraus es entstehen soll. Gibt es schon Logo oder Bilder, <em>Upload brand files</em> (2); sonst <em>Sync from GitHub</em> (1) mit der Adresse eures neuen Repos. Dann der Prompt „Branding“.', kurz: 'Weg B: Marke hochladen (2) oder <em>Sync from GitHub</em> (1)', marks: [{ x: 316, y: 316, w: 377, h: 84, n: 1 }, { x: 316, y: 508, w: 377, h: 84, n: 2 }], beamer: { x: 300, y: 90, w: 410, h: 520 } },
   { img: bild('tag3/cd-3-ergebnis'), alt: 'Fertiges Design-System: links die Zusammenfassung, rechts das Markenbuch mit Logo und Farben', text: 'Fertig, wenn links die Zusammenfassung steht (1) und rechts das Markenbuch. Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt. Passen Farben, Schrift und Buttons zu eurem Produkt? Was nicht passt, schreibt ihr in den Chat.', kurz: 'Prüfen: die Zusammenfassung – im Bild Leihbar', marks: [{ x: 316, y: 300, w: 377, h: 350, n: 1 }], beamer: { x: 300, y: 280, w: 410, h: 390 } },
-  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Passt das System: oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2). Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in den Prompt „Design übernehmen“. Im Bild ein Entwurf aus Leihbar.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
+  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Passt das System: oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2). Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
 ];
 
 // Tag 5 (Entscheidung Markus 12.12.2026): Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen. Claude schaltet die
@@ -568,30 +590,32 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       </ol>
       <BeamerBilder bilder={DESIGN_SYSTEM_BILDER} />
       <ol class="gross" start="4">
-      <li data-schritt><strong>Prompt „Design übernehmen“</strong> in Claude Code – Link hinein, Tabelle lesen, „Okay“.</li>
+      <li data-schritt><strong>Prompt „Design übernehmen“</strong> eures Wegs in Claude Code – Link hinein, Tabelle lesen, „Okay“.</li>
       </ol>
       <p class="wo-fertig repo-weiter"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>
     </div>
     <div class="nur-handout">
       <p><strong>Ab jetzt mit Opus:</strong> in Claude Code <code>/model opus</code>, in Claude Design im Modellmenü. Nach jedem Neustart von <code>claude</code> stellt ihr es wieder ein.</p>
       <p>Aus dem Design kommt der Look. Was gebaut wird und welche Screens es gibt, steht in euren Issues in Linear – Ziel und Akzeptanzkriterien. Wir wollen mehr bauen als den Prototyp.</p>
+      <p><strong>Auf beiden Wegen gleich:</strong> Am Ende eures Wegs steht der Prompt „Design übernehmen“. Claude zeigt drei Dinge: das neue Issue, die Tokens als Tabelle und welche Issues die Zeile „Entwurf:“ bekommen.</p>
+      <p>Lest alles. Passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an und setzt es an den Anfang der Reihenfolge. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code>.</p>
       <h3 id="weg-a">Weg A – euer Design aus UI/UX-Design steht in Figma</h3>
       <p>Aus dem Kurs UI/UX-Design habt ihr eure eigene Figma-Datei: Farben, Schrift, Komponenten, vielleicht schon Screens. Das ist euer Look. Claude Code liest sie direkt über den Figma-MCP; Claude Design braucht ihr dann nicht. Das Figma-Plugin hat das Setup-Skript schon installiert. Die Prototyp-Dateien von Tag 4 sind nicht das Design.</p>
       <p><strong>Verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>. Im Browser meldet ihr euch mit eurem Figma-Konto der Hochschule an (Education) und klickt <em>Allow Access</em>.</p>
       <Schritte id="innolab-figma" steps={FIGMA_BILDER} />
-      <p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Oben rechts <em>Share</em> → <em>Copy link</em>. Der Link kommt in den Prompt „Design übernehmen“.</p>
+      <p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Oben rechts <em>Share</em> → <em>Copy link</em>. In der Adresse steht dann <code>node-id=</code>. Der Link kommt in den Prompt gleich darunter.</p>
+      <Prompt label="Design übernehmen aus Figma · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma.">{UEBERNEHMEN_FIGMA}</Prompt>
       <p><strong>Lehnt der Figma-MCP ab</strong> (kein Zugriff, Limit erreicht): Lasst Claude das Konto prüfen. Steht dort Education: weiter. Sonst Markus rufen. Mit Education habt ihr 200 Abrufe am Tag über den MCP.</p>
       <Prompt label="Figma-Konto prüfen · Claude Code, mit Opus">{FIGMA_CHECK}</Prompt>
       <h3 id="weg-b">Weg B – Branding in Claude Design</h3>
       <p>Habt ihr noch kein eigenes Design, entwerft ihr es jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Er zeigt euren Höhepunkt-Screen im neuen Look – nur diesen einen. Wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst. Passt er: <em>Share</em> → <em>Copy private link</em>.</p>
       <Schritte id="innolab-design-system" steps={DESIGN_SYSTEM_BILDER} />
       <Prompt label="Branding · Claude Design" note="Statt der Klammer euer Produkt in einem Satz aus dem Produkt-Brief, die Zielgruppe aus dem Kundenprofil und von Station 5 eurer Usage Story, was am Höhepunkt am Bildschirm steht.">{BRANDING}</Prompt>
-      <p><strong>Kann Claude Code den privaten Link nicht lesen:</strong> im Design-System <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen und statt des Links den Dateinamen nennen – Claude liest die Datei aus dem Ordner Downloads, nicht ins Repo legen. Oder ihr fragt Claude Design mit dem Satz unten und fügt den Codeblock statt des Links in den Prompt „Design übernehmen“ ein. Ohne Link schreibt Claude die Tokens als Tabelle ins Issue „Design-Tokens übernehmen“; in den Issues mit Screen verweist die Zeile „Entwurf:“ dann auf dieses Issue.</p>
-      <Prompt label="Falls der Link nicht geht · Claude Design">{CSS_VARIABLEN}</Prompt>
       <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Entwurf in einer Richtung, Änderungen per Kommentar statt neuer Entwürfe.</p>
-      <h3 id="design-uebernehmen">Design übernehmen – beide Wege</h3>
-      <p>Claude zeigt drei Dinge: das neue Issue, die Tokens als Tabelle und welche Issues die Zeile „Entwurf:“ bekommen. Lest alles; passt etwas nicht, sagt es. Erst nach eurem „Okay“ legt Claude das Issue an, setzt es an den Anfang der Reihenfolge und hängt an genau diese Issues die Zeile „Entwurf:“. Es baut nichts: Das Issue baut ihr gleich mit <code>/ndu-issue INN-n</code> – der erste Durchlauf des Takts.</p>
-      <Prompt label="Design übernehmen · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma oder der private Link aus Claude Design – oder der Codeblock mit den CSS-Variablen.">{DESIGN_UEBERNEHMEN}</Prompt>
+      <Prompt label="Design übernehmen aus Claude Design · Claude Code, mit Opus" note="Statt [Link] der private Link aus Claude Design.">{UEBERNEHMEN_CLAUDE_DESIGN}</Prompt>
+      <p><strong>Kann Claude Code den privaten Link nicht lesen:</strong> im Design-System <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen. Dann denselben Prompt noch einmal, statt des Links der Dateiname. Claude liest die Datei aus dem Ordner Downloads – nicht ins Repo legen.</p>
+      <p>Oder ihr fragt Claude Design mit dem Satz unten und fügt den Codeblock statt des Links ein. In den Issues mit Screen verweist die Zeile „Entwurf:“ dann auf das Issue „Design-Tokens übernehmen“.</p>
+      <Prompt label="Falls der Link nicht geht · Claude Design">{CSS_VARIABLEN}</Prompt>
     </div>
   </Folie>
 

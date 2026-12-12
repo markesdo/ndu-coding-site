@@ -141,6 +141,8 @@ const liste = (name: string) => {
   return a < 0 ? '' : q.slice(a, q.indexOf('];', a));
 };
 const konst = (p: string, name: string) => seite(p).match(new RegExp(`const ${name} = \`([^\`]+)\`;`))?.[1] ?? '';
+// Die zwei Prompts „Design übernehmen“ setzen den gemeinsamen Teil ein; konst() liest den Quelltext wörtlich.
+const voll = (n: string) => konst(T5, n).replace('${UEBERNEHMEN_GEMEINSAM}', konst(T5, 'UEBERNEHMEN_GEMEINSAM'));
 
 describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
   // Seit 11.12.2026 spät (Markus): Die Theorie zur Karte E1 steht nur im Handout, der Tag beginnt um 09:15 mit dem Einrichten;
@@ -398,14 +400,15 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(ds).toContain('<p class="small hoehepunkt">Euer Höhepunkt: das Sticky bei Station 5 eurer Usage Story – den Satz braucht ihr im Prompt.</p>');
     expect(ds).toContain('<MiroLink name="T4 · 5 · Usage Story · Produkt 1">');
     expect(konst(T5, 'BRANDING')).toContain('[Produkt in einem Satz, für wen. Am Höhepunkt steht am Bildschirm: … Das Gefühl dabei: …]');
-    expect(ds).toContain('<strong>Prompt „Design übernehmen“</strong> in Claude Code – Link hinein, Tabelle lesen, „Okay“.');
+    expect(ds).toContain('<strong>Prompt „Design übernehmen“</strong> eures Wegs in Claude Code – Link hinein, Tabelle lesen, „Okay“.');
     expect(ds).toContain('<p class="wo-fertig repo-weiter"><strong>Fertig, wenn:</strong> das Issue „Design-Tokens übernehmen“ in eurer Reihenfolge ganz oben steht.</p>');
     expect(konst(T5, 'BRANDING')).toContain('ein Branding in einer Richtung');
     expect(konst(T5, 'BRANDING')).toContain('– den Höhepunkt-Screen unserer App, wie oben beschrieben, im neuen Look, auf dem Handy (375 px) – nur diesen einen Screen');
     expect(ds).toContain('rechnet damit, dass es vom selben Pro-Kontingent zehrt');
     expect(ds).toContain('Darum: ein Entwurf in einer Richtung');
     // Jeder Nachmittags-Prompt in Claude Code nennt Opus.
-    expect(ds).toContain('<Prompt label="Design übernehmen · Claude Code, mit Opus" ');
+    expect(ds).toContain('<Prompt label="Design übernehmen aus Figma · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma.">{UEBERNEHMEN_FIGMA}</Prompt>');
+    expect(ds).toContain('<Prompt label="Design übernehmen aus Claude Design · Claude Code, mit Opus" note="Statt [Link] der private Link aus Claude Design.">{UEBERNEHMEN_CLAUDE_DESIGN}</Prompt>');
     // Link aus Claude Design nicht lesbar: HTML-Export oder CSS-Variablen statt des Links.
     expect(konst(T5, 'CSS_VARIABLEN')).toBe('Gib mir Farben, Schriften, Abstände und Radien als CSS-Variablen in einem Codeblock.');
     expect(ds).toContain('<em>Share</em> → <em>Export</em> → <em>HTML</em>');
@@ -775,7 +778,7 @@ describe('Vorschau im Browser statt am Handy', () => {
     // Ein Fenster lässt sich in Chrome nicht auf 375 px ziehen: Geräte-Ansicht statt „schmal ziehen“.
     for (const t of [seite(T5), seite('/innolab/cheatsheet'), takt(), JSON.stringify(NOTIZEN[T5])]) expect(t).not.toMatch(/schmal ziehen/);
     expect(t5).toContain('Plan, Bau bis zur Vorschau, Prüfen in der Vorschau, Merge.');
-    expect(konst(T5, 'DESIGN_UEBERNEHMEN')).toContain('Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design.');
+    expect(konst(T5, 'UEBERNEHMEN_GEMEINSAM')).toContain('Gegeben die Startseite, wenn ich sie am Handy öffne, dann sehe ich Farben und Schrift aus dem Design.');
     expect(JSON.stringify(NOTIZEN[T5]['bauen-skizzen'])).toContain('Habt ihr jedes Kriterium in der Vorschau gesehen?');
     // Bleibt: Design fürs Handy und das Sprint-Ziel (seit 11.12.2026 spät im Backlog-Prompt).
     expect(t5).toContain('auf dem Handy (375 px)');
@@ -1104,7 +1107,7 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(db).toContain('Name wie euer Repo (1) – im Bild noch <code>leihbar</code>.');
     expect(db).toContain('Im Bild der Ordner Leihbar, bei euch euer neues Repo.');
     expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt.');
-    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Er kommt in den Prompt „Design übernehmen“. Im Bild ein Entwurf aus Leihbar.');
+    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar.');
     // Kein Codespace in den neuen Bildtexten (Alt-Texte ausgenommen).
     const texte = Object.values(BILDER).map((b) => liste(b.liste)).join('\n').replace(/alt: '[^']*'/g, '');
     expect(texte).not.toMatch(/Codespace/i);
@@ -1140,7 +1143,8 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     const t5 = seite(T5);
     expect(folienAus(T5, t5).map((f) => f.id).filter((id) => id.startsWith('design'))).toStrictEqual(['design-system']);
     expect(t5).not.toMatch(/id="design-screen"|id="sprint"/);
-    expect(t5).not.toMatch(/DESIGN_FIGMA|DESIGN_SCREEN|TOKENS_ISSUE|ENTWUERFE_VERLINKEN|SPRINT_ZIEL/);
+    expect(t5).not.toMatch(/DESIGN_FIGMA|DESIGN_SCREEN|TOKENS_ISSUE|ENTWUERFE_VERLINKEN|SPRINT_ZIEL|DESIGN_UEBERNEHMEN\b/);
+    expect(t5).not.toContain('id="design-uebernehmen"');
     expect(Object.keys(NOTIZEN[T5])).not.toContain('design-screen');
     expect(Object.keys(NOTIZEN[T5])).not.toContain('sprint');
   });
@@ -1155,31 +1159,68 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
   });
 
   it('„Design übernehmen“: erst zeigen, auf Okay warten, dann Issue anlegen und „Entwurf:“ anhängen; Claude baut nichts', () => {
-    const d = konst(T5, 'DESIGN_UEBERNEHMEN');
-    expect(d.startsWith('Übernimm mein Design: [Link]\n\nLies den Link')).toBe(true);
+    const d = konst(T5, 'UEBERNEHMEN_GEMEINSAM');
     // Keine Bindung an den Papier-Prototyp: kein Bild von Miro, keine Zeile „Skizze:“, keine Tabelle Issue → Blatt.
     expect(d).not.toMatch(/Skizze|Papier|Prototyp|Miro|Blatt|Unter dieser Nachricht/);
     expect(d).not.toContain('4. ');
-    expect(d).toContain('Figma über den Figma-MCP (in Figma änderst du nichts), Claude Design mit deinem Artifact-Werkzeug');
-    expect(d).toContain('Zeig mir dann, ohne etwas zu ändern:');
+    expect(d.startsWith('Zeig mir dann, ohne etwas zu ändern:')).toBe(true);
     expect(d).toContain('2. die Tokens als Tabelle: Name → Wert.');
+    const zwei = d.indexOf('2. die Tokens als Tabelle');
+    // Review #524: Vor dem Okay sieht man, welche Issues „Entwurf:“ bekommen und mit welcher Zeile; danach genau diese.
+    const drei = d.indexOf('3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen – je mit der Zeile „Entwurf:“, die sie bekommen.');
+    expect(drei).toBeGreaterThan(zwei);
     const okay = d.indexOf('Warte auf mein Okay.');
-    expect(okay).toBeGreaterThan(d.indexOf('2. die Tokens als Tabelle'));
-    // Angelegt und angehängt wird erst nach dem Okay; danach nichts bauen.
-    expect(d.indexOf('Danach legst du das Issue an')).toBeGreaterThan(okay);
-    // Review #524: Vor dem Okay sieht man, welche Issues „Entwurf:“ bekommen und mit welchem Link; danach genau diese.
-    const drei = d.indexOf('3. eine kurze Liste der offenen Issues meines Projekts, die einen Screen bauen und die Zeile „Entwurf:“ bekommen, je mit ihrem Link: der Frame aus Figma, wenn einer zu diesem Screen passt, sonst der Link oben – ohne Link „Entwurf: Tokens im Issue“ mit der Kennung des neuen Issues.');
-    expect(drei).toBeGreaterThan(d.indexOf('2. die Tokens als Tabelle'));
     expect(okay).toBeGreaterThan(drei);
-    expect(d.indexOf('Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste.')).toBeGreaterThan(okay);
+    // Angelegt und angehängt wird erst nach dem Okay; danach nichts bauen.
+    const danach = d.indexOf('Danach legst du das Issue an');
+    expect(danach).toBeGreaterThan(okay);
+    expect(d.indexOf('Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste; steht dort schon eine, ersetzt du sie.')).toBeGreaterThan(danach);
     expect(d).toContain('Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.');
-    expect(d).toContain('Letzte Zeile: „Entwurf:“ mit dem Link.');
-    // Ohne Link (CSS-Variablen oder HTML-Export): Tokens als Tabelle im neuen Issue, „Entwurf:“ verweist darauf.
-    expect(d).toContain('Statt eines Links können auch CSS-Variablen oder der Name eines HTML-Exports im Ordner Downloads hier stehen.');
-    expect(d).toContain('Ohne Link (CSS-Variablen oder HTML-Export) kommt die Tabelle aus 2 unter Kontext ins Issue, und die letzte Zeile heißt „Entwurf: Tokens im Issue (kein Link)“.');
-    expect(folie(T5, 'design-system')).toContain('Ohne Link schreibt Claude die Tokens als Tabelle ins Issue „Design-Tokens übernehmen“');
-    // Nur eine Lücke zum Ausfüllen: der Link oben.
-    expect(d.match(/\[[^\]]+\]/g)).toStrictEqual(['[Link]']);
+    expect(d).toContain('Kontext: die Tabelle aus 2.');
+    // Zweimal oder nach einem Wegwechsel: kein zweites Issue.
+    expect(d).toContain('Leg kein zweites an.');
+    expect(d).toContain('steht dort schon eine, ersetzt du sie');
+    // Der gemeinsame Teil kennt keinen Weg; Kriterien schreibt er selbst, nie „folgt“.
+    expect(d).not.toContain('folgt');
+    expect(d).not.toMatch(/Figma|Claude Design|Artifact/);
+    expect(folie(T5, 'design-system')).not.toContain('Ohne Link schreibt Claude die Tokens als Tabelle ins Issue');
+  });
+
+  it('zwei Prompts „Design übernehmen“: je ein Kopf für Figma und Claude Design, danach der gemeinsame Teil', () => {
+    for (const n of ['UEBERNEHMEN_FIGMA', 'UEBERNEHMEN_CLAUDE_DESIGN']) {
+      const q = konst(T5, n);
+      expect(q.split('${UEBERNEHMEN_GEMEINSAM}'), n).toHaveLength(2);
+      expect(q.endsWith('\n\n${UEBERNEHMEN_GEMEINSAM}'), n).toBe(true);
+      // Nur eine Lücke zum Ausfüllen: der Link oben.
+      expect(voll(n).match(/\[[^\]]+\]/g), n).toStrictEqual(['[Link]']);
+      expect(voll(n), n).not.toMatch(/Skizze|Papier|Prototyp|Miro/);
+    }
+    const figma = voll('UEBERNEHMEN_FIGMA');
+    expect(figma.startsWith('Übernimm mein Design aus Figma: [Link]\n\nLies es über den Figma-MCP. In Figma änderst du nichts.')).toBe(true);
+    expect(figma).toContain('Gibt es keine: Lies einen Frame, höchstens zwei');
+    expect(figma).toContain('Frames suchst du nur über ihre Namen');
+    expect(figma).toContain('So wenige Abrufe wie möglich: Ich habe 200 am Tag.');
+    expect(figma).toContain('Lehnt der Figma-MCP ab oder fehlt im Link die node-id, sag es und warte.');
+    expect(figma).not.toMatch(/Artifact|Downloads|CSS-Variablen|HTML/);
+    const cd = voll('UEBERNEHMEN_CLAUDE_DESIGN');
+    expect(cd.startsWith('Übernimm mein Design aus Claude Design: [Link]')).toBe(true);
+    expect(cd).toContain('mit deinem Artifact-Werkzeug');
+    expect(cd).toContain('such nicht im Web und rate keine Werte');
+    expect(cd).toContain('Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo.');
+    expect(cd).toContain('Ohne Link: im neuen Issue „Tokens im Issue (kein Link)“');
+    expect(cd).not.toMatch(/Figma|Frame|Abrufe/);
+    // Platz im Handout: Figma unter Weg A, Claude Design unter Weg B; beide gleich lautende Einleitung davor.
+    const ds = folie(T5, 'design-system');
+    const a = ds.indexOf('<h3 id="weg-a">');
+    const b = ds.indexOf('<h3 id="weg-b">');
+    const f = ds.indexOf('{UEBERNEHMEN_FIGMA}');
+    expect(f).toBeGreaterThan(a);
+    expect(b).toBeGreaterThan(f);
+    expect(ds.indexOf('{UEBERNEHMEN_CLAUDE_DESIGN}')).toBeGreaterThan(b);
+    expect(ds.indexOf('{UEBERNEHMEN_CLAUDE_DESIGN}')).toBeGreaterThan(ds.indexOf('<strong>Vorsicht Kontingent:</strong>'));
+    expect(ds.indexOf('<strong>Kann Claude Code den privaten Link nicht lesen:</strong>')).toBeGreaterThan(ds.indexOf('{UEBERNEHMEN_CLAUDE_DESIGN}'));
+    expect(ds.indexOf('<p><strong>Auf beiden Wegen gleich:</strong>')).toBeLessThan(a);
+    expect(ds).toContain('In der Adresse steht dann <code>node-id=</code>. Der Link kommt in den Prompt gleich darunter.');
   });
 
   it('Weg A: /mcp im Beamer; Konto-Prüfung nur im Handout, wenn der Figma-MCP ablehnt; Bilder von /mcp aus Tag 2', () => {

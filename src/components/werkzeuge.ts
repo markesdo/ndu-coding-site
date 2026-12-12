@@ -277,14 +277,14 @@ const INNOLAB_WERKZEUGE: Werkzeug[] = [
   {
     id: 'figma', name: 'Figma', icon: 'PenTool', zone: 'netz', reihe: 'design',
     rolle: 'Look und Frames, Claude liest per MCP (Weg A).',
-    wann: 'Am Nachmittag, wenn euer Design aus UI/UX-Design in Figma steht. Der Link geht in den Prompt „Design übernehmen“.',
+    wann: 'Am Nachmittag, wenn euer Design aus UI/UX-Design in Figma steht. Der Link geht in den Prompt „Design übernehmen aus Figma“.',
     konto: 'Euer Figma-Education-Konto.',
     link: { t: 'Folie Design', href: '/innolab/tag-5#design-system' },
   },
   {
     id: 'claude-design', name: 'Claude Design', icon: 'Palette', zone: 'netz', reihe: 'design',
     rolle: 'Euer Look: Farben und Schrift (Weg B).',
-    wann: 'Am Nachmittag, wenn ihr noch keinen Look habt. Der private Link geht in den Prompt „Design übernehmen“.',
+    wann: 'Am Nachmittag, wenn ihr noch keinen Look habt. Der private Link geht in den Prompt „Design übernehmen aus Claude Design“.',
     konto: 'Euer Claude-Pro-Konto, auf claude.ai unter Design.',
     link: { t: 'Folie Design', href: '/innolab/tag-5#design-system' },
   },
