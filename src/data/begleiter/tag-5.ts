@@ -181,8 +181,9 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Erlaubnisfragen: Yes, nicht ‚don’t ask again‘ – vor allem bei execute_sql und apply_migration.',
-        'Verbindung gilt fürs ganze Konto: Leihbar ist erreichbar. Schutz: Zeile in ENTSCHEIDUNGEN.md und das Okay.',
-        'Kein ‚automatic RLS‘ über den MCP: bei der ersten Tabelle RLS prüfen (get_advisors).',
+        'Bis zum Umstellen gilt die Verbindung fürs ganze Konto: Leihbar ist erreichbar. Danach nur dieses Projekt.',
+        'Ab dem nächsten Start erreicht der MCP nur noch dieses Projekt. Fragt /mcp nach Authenticate: einmal neu anmelden.',
+        'Jede Tabelle mit RLS in derselben Migration, danach get_advisors.',
         'Kein Löschen über den MCP – ein Testprojekt nur pausieren.',
         'Klappt es nicht: Aufklapper „von Hand“ (7a–d).',
       ],
