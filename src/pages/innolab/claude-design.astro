@@ -14,10 +14,10 @@ import { INNOLAB_REPOS } from '../../components/kurs-befehle';
 
 const name = (n: number) => INNOLAB_REPOS.find((r) => r.produkt === n)!.produktName;
 
-const ENTWURF_ZEILE = `Setz in Linear im Issue INN-[n] die Zeile „Entwurf:“ so:
-Entwurf: [Link] – mein Entwurf aus Claude Design für diesen Screen.
+const ENTWURF_ZEILE = `Setz in Linear im Issue INN-[n] meinen Entwurf an den Anfang der Zeile „Entwurf:“:
+Entwurf: [Link] – mein Entwurf aus Claude Design für diesen Screen. Er gilt für Layout und Zustände.
 
-Links zu Figma, die dort schon stehen, bleiben dahinter als Vorlagen stehen. Sonst änderst du am Issue nichts. Du baust nichts.`;
+Alles, was dort schon steht (Link zum Design-System, „Tokens im Issue …“, Links zu Figma), bleibt dahinter stehen. Hinter jeden Link zu Figma schreibst du „nur Vorlage für den Look“. Sonst änderst du am Issue nichts. Du baust nichts.`;
 
 const SCHLUSS = `Texte auf Deutsch, genau wie oben. Erfinde keine weiteren Funktionen. Schreib am Ende auf, was du angenommen hast.`;
 
@@ -138,7 +138,7 @@ ${SCHLUSS}`;
   <section class="blatt">
     <h2 id="ablauf">Der Ablauf</h2>
     <ol class="steps">
-      <li><strong>Design-System – einmal</strong> Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>: Bilder eurer Marke mit <em>Upload brand files</em> oder euer Repo mit <em>Sync from GitHub</em>. Schritte und Bilder: <a href="/innolab/tag-5#weg-b">Tag 5, Weg B</a> und <a href="/tag-3#uebung-9-a">Übung 9a</a>.</li>
+      <li><strong>Design-System – einmal</strong> Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>: Bilder eurer Marke mit <em>Upload brand files</em> oder euer Repo mit <em>Sync from GitHub</em>. Schritte und Bilder: <a href="/innolab/tag-5#weg-b">Tag 5, Weg B</a> und <a href="/tag-3#uebung-9-a">Übung 9a</a>. Gibt es das Issue „Design-Tokens übernehmen“ noch nicht: jetzt, vor dem ersten Entwurf, der Prompt „Design übernehmen“ von <a href="/innolab/tag-5#design-system">Tag 5</a>. Später würde er eure Entwurf-Links überschreiben.</li>
       <li><strong>Ein Screen pro Issue</strong> Links <em>Design</em>, Kachel <em>Design</em> → <em>Start with a prompt</em>. Unter dem Eingabefeld euer Design-System wählen, im Modellmenü Opus. Dann der Prompt eures Screens von unten.</li>
       <li><strong>Link ins Issue</strong> Im Entwurf oben rechts <em>Share</em> → <em>Copy private link</em>. Der Link kommt in die Zeile „Entwurf:“ des Issues – mit dem Prompt unten.</li>
       <li><strong>Bauen</strong> In Claude Code <code data-kopieren data-wert="/ndu-issue INN-">/ndu-issue INN-n</code>. Claude liest den Entwurf selbst aus der Zeile „Entwurf:“. Weiter im Takt vom <a href="/innolab/cheatsheet">Cheat Sheet</a>.</li>
@@ -147,7 +147,7 @@ ${SCHLUSS}`;
 
     <Prompt label="Link ins Issue · Claude Code" note="Statt [n] die Nummer des Issues, statt [Link] der private Link des Entwurfs.">{ENTWURF_ZEILE}</Prompt>
 
-    <p class="small">Die Tokens bleiben, wo sie sind: im Issue „Design-Tokens übernehmen“. Fehlt dieses Issue noch, legt es der Prompt „Design übernehmen“ auf <a href="/innolab/tag-5#design-system">Tag 5</a> an. Kann Claude Code einen Link aus Claude Design nicht lesen: im Entwurf <em>Share</em> → <em>Export</em> → <em>HTML</em> und statt des Links den Dateinamen nennen.</p>
+    <p class="small">Die Tokens bleiben, wo sie sind: im Issue „Design-Tokens übernehmen“. Kann Claude Code einen Link aus Claude Design nicht lesen: im Entwurf <em>Share</em> → <em>Export</em> → <em>HTML</em> herunterladen und Claude Code beim Bauen den Dateinamen nennen. Claude liest die Datei aus dem Ordner Downloads – nicht ins Repo legen. Ein Dateiname kommt nie in die Zeile „Entwurf:“.</p>
   </section>
 
   <section class="blatt">
