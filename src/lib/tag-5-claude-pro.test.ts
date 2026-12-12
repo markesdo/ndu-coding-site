@@ -1205,6 +1205,8 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     const cd = voll('UEBERNEHMEN_CLAUDE_DESIGN');
     expect(cd.startsWith('Übernimm mein Design aus Claude Design: [Link]')).toBe(true);
     expect(cd).toContain('mit deinem Artifact-Werkzeug');
+    // Live-Test 12.12.2026: Der private Link eines Design-Systems liefert beim einfachen Lesen nichts; die Werte stehen in seinen Dateien.
+    expect(cd).toContain('Lies den privaten Link mit deinem Artifact-Werkzeug. Es ist ein Design-System: Lies seine Dateien project/README.md und project/tokens.json, nicht die Seite.');
     expect(cd).toContain('such nicht im Web und rate keine Werte');
     expect(cd).toContain('Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo.');
     expect(cd).toContain('Ohne Link: im neuen Issue „Tokens im Issue (kein Link)“');
