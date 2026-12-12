@@ -25,7 +25,7 @@ import FooterNav from '../../components/FooterNav.astro';
 import NeuLaden from '../../components/NeuLaden.astro';
 import { BUILD } from '../../lib/build';
 import { BEREICHE } from '../../lib/navigation';
-import { FIGMA_CHECK } from '../../components/kurs-befehle';
+import { FIGMA_CHECK, SUPABASE_PRUEFFRAGE } from '../../components/kurs-befehle';
 
 type Zeile = { befehl: string; wann: string };
 const HELFER: Zeile[] = [
@@ -37,7 +37,7 @@ const HELFER: Zeile[] = [
 // Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen (Tag 5, Prompt „Deploy durch Claude“); hakt es trotzdem, sagt ihr es Claude.
 const VORSCHAU_OHNE_LOGIN = 'Schalte im Vercel-Projekt dieses Repos die Deployment Protection (Vercel Authentication) für Previews aus, damit Vorschau-Links ohne Anmeldung aufgehen – nur in diesem Projekt.';
 const KREIS = 'Stopp. Sag mir in zwei Sätzen, was nicht klappt und was du schon versucht hast. Ändere nichts.';
-const PRUEFFRAGE = 'Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.';
+const PRUEFFRAGE = SUPABASE_PRUEFFRAGE;
 ---
 <!doctype html>
 <html lang="de" data-bereich="innolab">

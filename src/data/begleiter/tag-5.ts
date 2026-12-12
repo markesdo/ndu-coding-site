@@ -170,20 +170,22 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
 
   datenbank: {
     live: [
-      'Neues Supabase-Projekt, Name wie das Repo, Frankfurt.',
-      'Neue MCP-Verbindung, Claude neu starten, Prüffrage.',
-      'Zwei aktive Projekte: altes pausieren, nicht löschen.',
-      'Speichert Slice 1 nichts: Folie überspringen, weiter zum Design.',
+      'Supabase steckt schon im Repo: /mcp → Authenticate, Organisation wählen.',
+      'Prompt ‚Supabase einrichten‘: Claude listet, wartet auf Okay, legt an.',
+      'Zwei aktive Projekte: Claude fragt, altes pausieren, nicht löschen.',
+      'Speichert Slice 1 nichts: Folie überspringen.',
       'Nicht fertig: nach dem Mittag, vor dem ersten speichernden Issue.',
-      'Bilder zeigen leihbar: Name wie das Repo, Use this MCP server.',
+      'Beamer: zwei Bilder – Authenticate, dann „Connected to supabase“.',
     ],
     uebung: { dauer: '10 min', form: 'jede*r allein' },
     ablauf: {
       achten: [
-        'Prüffrage nennt Leihbar-Tabellen: falsches Projekt im MCP.',
-        'Am Ende /ndu-commit: .mcp.json gehört ins Repo.',
-        'Nach dem Neustart läuft wieder das Standardmodell – nachmittags /model opus.',
-        'Speicher für Fotos: Claude legt ihn erst nach Okay an; Regeln für Uploads ohne Login prüfen.',
+        'Erlaubnisfragen: Yes, nie ‚don’t ask again‘ bei Supabase – vor allem bei execute_sql und apply_migration.',
+        'Bis zum Umstellen gilt die Verbindung fürs ganze Konto: Leihbar ist erreichbar. Danach nur dieses Projekt.',
+        'Ab dem nächsten Start erreicht der MCP nur noch dieses Projekt. Fragt /mcp nach Authenticate: einmal neu anmelden.',
+        'Jede Tabelle mit RLS in derselben Migration, danach get_advisors.',
+        'Kein Werkzeug löscht Projekte – execute_sql und apply_migration können Tabellen löschen.',
+        'Klappt es nicht: Aufklapper „von Hand“ (7a–d).',
       ],
     },
     ueberleitung: 'Nach dem Mittag: Design, ab dann mit Opus.',

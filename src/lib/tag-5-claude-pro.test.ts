@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { bloeckeAus, folienAus, hhmm, quellenAusGlob } from './begleiter';
 import { METHODEN } from '../components/methoden';
 import { NOTIZEN } from '../data/begleiter';
-import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, SETUP_MAC_ZEILE, setupMacZeile } from '../components/kurs-befehle';
+import { DEPLOY_DURCH_CLAUDE, FIGMA_CHECK, INNOLAB_REPOS, SETUP_MAC_ZEILE, SUPABASE_PRUEFFRAGE, setupMacZeile } from '../components/kurs-befehle';
 import { TAKT_STATIONEN } from '../components/issue-takt';
 import { INNOLAB_PRODUKTE, produktEinrichten } from '../components/innolab-produkte';
 
@@ -305,9 +305,10 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(folie(T5, 'technik')).toContain('<p class="nur-beamer small">Weiter: die Datenbank.</p>');
   });
 
-  it('Datenbank endet mit /ndu-commit (.mcp.json); HTML-Export aus Downloads, nicht ins Repo; Push und Merge ohne Rückfrage', () => {
+  // Seit 12.12.2026 steht supabase in der .mcp.json der Vorlage: #datenbank hat kein /ndu-commit mehr.
+  it('Datenbank ohne /ndu-commit (.mcp.json kommt aus der Vorlage); HTML-Export aus Downloads, nicht ins Repo; Push und Merge ohne Rückfrage', () => {
     const d = folie(T5, 'datenbank');
-    expect(d).toContain('<li data-schritt><strong><code>/ndu-commit</code>:</strong> die geänderte <code>.mcp.json</code> ins Repo.</li>');
+    expect(d).not.toContain('/ndu-commit');
     const b = folie(T5, 'bauen-skizzen');
     expect(b).toContain('Claude liest die Datei aus dem Ordner Downloads – nicht ins Repo legen');
     expect(b).not.toContain('in den Projektordner ziehen');
@@ -382,7 +383,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(technik).toContain('Du liest nur: nichts installieren, nichts anlegen');
     const d = folie(T5, 'datenbank');
     for (const a of ['datenbank-projekt', 'datenbank-mcp', 'datenbank-env', 'datenbank-vercel']) expect(d, a).toContain(`href="/neues-projekt#${a}"`);
-    expect(d).toContain('Mit welchem Supabase-Projekt bist du verbunden, und welche Tabellen hat es? Nutze den Supabase-MCP.');
+    expect(d).toContain('{SUPABASE_PRUEFFRAGE}</Prompt>');
     expect(d).toContain('eins pausieren, nicht löschen');
     expect(d).toContain('nie mit <code>export</code> im Terminal');
     expect(seite(T5)).not.toContain('nicht pausiert (Gratis-Projekte');
@@ -957,7 +958,7 @@ describe('tag-5: Einrichten in Folien mit Bildern', () => {
         }
       }
     }
-    expect(n).toBe(4 + 3 + 1 + 3 + 5 + 2 + 3 + 5 + 3);
+    expect(n).toBe(4 + 3 + 1 + 3 + 5 + 2 + 3 + 2 + 3);
     // Die Komponente deckt jedes Bild einzeln auf und bricht den Build ab, wenn eine Markierung außerhalb liegt.
     const k = readFileSync(new URL('../components/BeamerBilder.astro', import.meta.url), 'utf8');
     expect(k).toContain('<figure class="beamer-bild" data-schritt>');
@@ -1069,7 +1070,7 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     'claude-pro-jetzt': { liste: 'PRO_BILDER', bilder: ['setup/pro-1-login', 'setup/pro-4-yearly', 'setup/pro-5-monthly', 'setup/pro-6-checkout'], beamer: true },
     vercel: { liste: 'VERCEL_BILDER', bilder: ['tag2/vc-mcp-1-team', 'tag2/vc-mcp-2-authorize', 'tag2/vc-mcp-3-allow'], beamer: false },
     'linear-einrichten': { liste: 'LINEAR_BILDER', bilder: ['tag2/mcp-5-liste', 'tag2/mcp-6-authenticate', 'tag3/lin-2-konto'], beamer: true },
-    datenbank: { liste: 'DATENBANK_BILDER', bilder: ['neu/sb-1-org', 'tag2/sb-6-projekt', 'tag2/mcp-1-connect', 'tag2/mcp-4-gefunden', 'tag2/mcp-6-authenticate'], beamer: true },
+    datenbank: { liste: 'DATENBANK_BILDER', bilder: ['tag2/mcp-6-authenticate', 'tag2/mcp-9-verbunden'], beamer: true },
     'design-system': { liste: 'DESIGN_SYSTEM_BILDER', bilder: ['tag3/cd-1-system', 'tag3/cd-3-ergebnis', 'tag3/cd-10-link'], beamer: true },
   };
   const handout = (f: string) => f.slice(f.indexOf('<div class="nur-handout">'));
@@ -1095,8 +1096,9 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     }
     expect(schritte(folie(T5, 'linear-einrichten'))).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im neuen Repo:']);
     expect(folie(T5, 'linear-einrichten')).toContain('<ol class="gross" start="13">');
-    expect(schritte(folie(T5, 'datenbank'))).toStrictEqual(['Neues Projekt', 'Supabase-MCP', 'Prüffrage:']);
-    expect(folie(T5, 'datenbank')).toContain('<ol class="gross" start="3">');
+    expect(schritte(folie(T5, 'datenbank'))).toStrictEqual(['Anmelden:', 'Prompt „Supabase einrichten“:', 'Prüffrage:']);
+    // Die Bilder zeigen die Anmeldung: Sie gehen nach Schritt 1 auf, vor dem Prompt.
+    expect(folie(T5, 'datenbank')).toContain('<BeamerBilder bilder={DATENBANK_BILDER} />\n      <ol class="gross" start="2">');
     expect(schritte(folie(T5, 'design-system'))).toStrictEqual(['In Claude Code:', 'Euer Design aus UI/UX-Design steht in Figma → Weg A:', 'Noch kein eigenes Design → Weg B:', 'Prompt „Design übernehmen“']);
     expect(folie(T5, 'vercel')).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
     expect(folie(T5, 'vercel')).not.toContain('href="/tag-2#vercel-plugin"');
@@ -1111,8 +1113,7 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(liste('LINEAR_BILDER')).toContain('Im Bild stehen nur context7 und supabase aus Leihbar; bei euch steht dort auch <em>plugin:linear:linear</em>.');
     expect(liste('LINEAR_BILDER')).toContain('Im Bild das Menü von Supabase – bei Linear sieht es gleich aus.');
     const db = liste('DATENBANK_BILDER');
-    expect(db).toContain('Dort liegt <code>leihbar</code> aus dem Coding-Kurs – nicht anfassen.');
-    expect(db).toContain('Name wie euer Repo (1) – im Bild noch <code>leihbar</code>.');
+    expect(db).toContain('Im Bild Leihbar aus dem Coding-Kurs – bei euch steht als URL nur <code>https://mcp.supabase.com/mcp</code>.');
     expect(db).toContain('Im Bild der Ordner Leihbar, bei euch euer neues Repo.');
     expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt.');
     expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar – beim Design-System sieht das Feld gleich aus.');
@@ -1138,9 +1139,11 @@ describe('tag-5#bauen-skizzen: Beamer nur Takt, Knopf zum Cheat Sheet, „Fertig
     expect(b).not.toContain('Handy-Ansicht');
     expect(b).toContain('<strong>Fertig, wenn:</strong>');
   });
-  it('vercel.com und supabase.com sind Links aufs Dashboard', () => {
+  // Seit 12.12.2026 läuft Supabase nur über den MCP: #datenbank verlinkt das Supabase-Dashboard nicht mehr.
+  it('vercel.com ist ein Link aufs Dashboard; #datenbank hat keinen Link aufs Supabase-Dashboard', () => {
     expect(folie(T5, 'vercel').match(/<a href="https:\/\/vercel\.com\/dashboard" target="_blank" rel="noopener">vercel\.com<\/a>/g)).toHaveLength(1);
-    expect(folie(T5, 'datenbank')).toContain('<strong>Neues Projekt</strong> auf <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>: Name');
+    expect(folie(T5, 'datenbank')).not.toMatch(/supabase\.com\/dashboard/);
+    expect(liste('DATENBANK_BILDER')).not.toMatch(/supabase\.com\/dashboard/);
   });
 });
 
@@ -1332,5 +1335,69 @@ describe('Tag 5 #claude-starten: Produkt einrichten je Produkt', () => {
     expect(f).not.toContain('den Text des Produkt-Briefs kopieren');
     expect(seite(T5)).not.toContain('PRODUKT_EINRICHTEN');
     expect(JSON.stringify(NOTIZEN[T5]['claude-starten'])).not.toContain('aus der Mappe kopieren');
+  });
+});
+
+// Markus 12.12.2026: Supabase nur über den Supabase-MCP, ohne Dashboard. Die Vorlage trägt supabase (kontoweit) in .mcp.json
+// ein; der Prompt „Supabase einrichten“ liest erst, wartet auf das Okay, legt dann an. Kein Werkzeug löscht ein Projekt, execute_sql und
+// apply_migration können aber Tabellen löschen, und bis zum Umstellen erreicht der MCP jedes Projekt im Konto – darum die Regeln: nur das eigene Projekt, pausieren nur nach Rückfrage, nie löschen.
+describe('tag-5#datenbank: Supabase über den MCP', () => {
+  const einrichten = konst(T5, 'SUPABASE_EINRICHTEN');
+  it('Prompt „Supabase einrichten“: erst lesen und Okay, nie löschen, Publishable Key, nur dieses Projekt', () => {
+    for (const t of ['Dann warte auf mein Okay.', 'Pausieren, nie löschen.', 'sb_publishable_', 'nicht den alten anon-Key', 'Andere Supabase-Projekte fasst du nie an.', 'ich öffne das Supabase-Dashboard nicht', 'Nenn nie Werte von Schlüsseln', 'Region eu-central-1 (Frankfurt)', 'Committe nur .mcp.json und docs/ENTSCHEIDUNGEN.md auf main', 'https://mcp.supabase.com/mcp?project_ref= und direkt dahinter die Projekt-ID', 'Fragt /mcp dann nach Authenticate, einmal neu anmelden.', 'jede Tabelle gleich mit Row Level Security', 'MCP nur dieses Projekt, Commit']) expect(einrichten, t).toContain(t);
+    // Erst lesen, dann warten – Anlegen steht hinter dem Okay.
+    expect(einrichten.indexOf('Dann warte auf mein Okay.')).toBeLessThan(einrichten.indexOf('Leg ein Projekt an'));
+    // Schon festgenagelt (manueller Weg): nichts listen, nichts anlegen, nichts pausieren – weiter mit Schritt 4.
+    expect(einrichten).toContain('Zeigt .mcp.json schon mit project_ref auf ein Projekt: Listen, anlegen und pausieren entfällt. Prüf mit get_project, dass sein Name genau dem Repo-Namen entspricht – sonst halt an, nenn mir den Namen und schreib nichts in docs/ENTSCHEIDUNGEN.md.');
+    expect(einrichten).toContain('Passt er, hol über get_project_url und get_publishable_keys die Werte dieses Projekts und mach mit Schritt 4 weiter.');
+    // Pausieren nur, wenn ein Projekt neu angelegt oder wieder gestartet werden muss; ein pausiertes passendes Projekt wird wieder gestartet.
+    expect(einrichten).toContain('2. Musst du ein neues anlegen oder ein pausiertes wieder starten und sind schon zwei aktiv, frag mich, welches du pausieren sollst.');
+    expect(einrichten).toContain('Hat das passende Projekt nicht den Status ACTIVE_HEALTHY (etwa INACTIVE), sag, dass du es wieder starten würdest.');
+    expect(einrichten).toContain('Gibt es genau ein Projekt, dessen Name genau dem Repo-Namen entspricht, nimm das und leg kein zweites an. Gibt es mehrere oder nur ähnliche Namen, nenn sie und frag mich.');
+    expect(einrichten).toContain('3. Nach dem Okay: Ist das passende Projekt pausiert, starte es wieder. Gibt es noch keins: Leg ein Projekt an');
+    expect(einrichten).toContain('eine Zeile mit dem heutigen Datum, dem Namen und der Projekt-ID');
+    expect(einrichten).toContain('4. Hol die Adresse und den Publishable Key des Projekts');
+    expect(einrichten).not.toContain('des neuen Projekts');
+    expect(folie(T5, 'datenbank')).toContain('jedes Mal <em>Yes</em> – nie „don’t ask again“ bei Supabase.');
+    // Festnageln erst, wenn die Zeile in ENTSCHEIDUNGEN.md steht; der Hinweis zum Neu-Anmelden steht auch im Handout.
+    expect(einrichten.indexOf('docs/ENTSCHEIDUNGEN.md eine Zeile')).toBeLessThan(einrichten.indexOf('?project_ref='));
+    expect(folie(T5, 'datenbank')).toContain('Fragt <code>/mcp</code> dann nach <em>Authenticate</em>: einmal neu anmelden.');
+    expect(folie(T5, 'datenbank')).toContain('<span class="small">Fehlt supabase in der Liste: Aufklapper „von Hand“ unten.</span>');
+    expect(einrichten).not.toMatch(/\[[^\]]*\]/);
+    expect(folie(T5, 'datenbank')).toContain('<Prompt label="Supabase einrichten · Claude Code"');
+    expect(folie(T5, 'datenbank')).toContain('>{SUPABASE_EINRICHTEN}</Prompt>');
+  });
+  it('Prüffrage aus kurs-befehle.ts, gleich im Cheat Sheet; vergleicht mit .env.local ohne Werte', () => {
+    expect(SUPABASE_PRUEFFRAGE).toBe('Welches Supabase-Projekt gehört zu diesem Repo, und welche Tabellen hat es? Nutze den Supabase-MCP und vergleich die Adresse mit .env.local – ohne Werte zu nennen.');
+    expect(seite('/innolab/cheatsheet')).toContain('const PRUEFFRAGE = SUPABASE_PRUEFFRAGE;');
+    expect(folie(T5, 'datenbank')).toContain('note="Die Antwort nennt ein Projekt, das wie euer Repo heißt, noch ohne Tabellen. Nennt Claude Leihbar: Markus rufen.">{SUPABASE_PRUEFFRAGE}</Prompt>');
+  });
+  it('Weg von Hand nur im Aufklapper: 7a–d und claude mcp add für ältere Repos', () => {
+    const d = folie(T5, 'datenbank');
+    const auf = d.slice(d.indexOf('<details class="fallback">'), d.indexOf('</details>'));
+    expect(auf).toContain('<summary>Klappt es über Claude nicht: der Weg von Hand</summary>');
+    for (const a of ['datenbank-projekt', 'datenbank-mcp', 'datenbank-env', 'datenbank-vercel']) expect(auf, a).toContain(`href="/neues-projekt#${a}"`);
+    expect(d.slice(0, d.indexOf('<details class="fallback">'))).not.toContain('/neues-projekt#');
+    expect(auf).toContain('<code data-kopieren>{SUPABASE_MCP_ADD}</code>');
+    expect(auf).toContain('Macht 7a, 7c und 7d; 7b überspringt ihr, wenn <em>supabase</em> schon in <code>/mcp</code> steht. Dann den Prompt „Supabase einrichten“: Claude erkennt das Projekt, trägt es ein und stellt den MCP um.');
+    const add = seite(T5).match(/const SUPABASE_MCP_ADD = '([^']+)';/)?.[1] ?? '';
+    expect(add).toBe('claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"');
+    expect(darfKopierbarSein(add)).toBe(true);
+  });
+  it('INNOLAB.md: Projekt aus docs/ENTSCHEIDUNGEN.md, andere nie anfassen', () => {
+    // Festgenagelt (project_ref) gibt es kein list_projects: geprüft wird get_project_url gegen .env.local.
+    expect(INNOLAB).toContain('Zeigt `supabase` in `.mcp.json` mit `project_ref=` auf ein Projekt, prüf mit `get_project`, dass sein Name genau dem Repo-Namen entspricht – sonst anhalten, den Namen nennen und nichts in `docs/ENTSCHEIDUNGEN.md` schreiben.');
+    expect(INNOLAB).toContain('Dann muss die Adresse aus `get_project_url` dieselbe sein wie in `.env.local`, und `docs/ENTSCHEIDUNGEN.md` nennt dieses Projekt.');
+    expect(INNOLAB).toContain('seine Zeile in `docs/ENTSCHEIDUNGEN.md` nennt Name und Projekt-ID');
+    // Fehlt nur die Zeile: schreiben, nur sie auf main committen und pushen, bevor der Branch fürs Issue entsteht.
+    expect(INNOLAB).toContain('Fehlt nur diese Zeile, schlag sie vor, schreib sie nach Okay, committe nur `docs/ENTSCHEIDUNGEN.md` auf `main` („Supabase verbunden“) und push – vor dem Branch für das Issue.');
+    expect(INNOLAB).toContain('Hat `.mcp.json` noch kein `project_ref`');
+    // Nur bei genau einem Projekt mit genau dem Repo-Namen festnageln.
+    expect(INNOLAB).toContain('nimm über den Supabase-MCP das eine Projekt, dessen Name genau dem Repo-Namen entspricht');
+    expect(INNOLAB).toContain('Gibt es mehrere oder nur ähnliche Namen: nenn die Namen, frag und stell nichts um.');
+    // Start-Check: nach „Supabase einrichten“ dürfen genau .mcp.json und docs/ENTSCHEIDUNGEN.md offen sein.
+    expect(INNOLAB).toContain('Sind genau `.mcp.json` und `docs/ENTSCHEIDUNGEN.md` geändert oder nur `docs/ENTSCHEIDUNGEN.md` (Supabase eingerichtet), committe nur diese Dateien mit der Nachricht „Supabase verbunden“ und push sie.');
+    expect(INNOLAB).toContain('Andere Supabase-Projekte fasst du nie an.');
+    expect(INNOLAB).toContain('Jede neue Tabelle bekommt Row Level Security in derselben Migration. Nach jeder Migration prüfst du mit `get_advisors` die Sicherheit');
   });
 });
