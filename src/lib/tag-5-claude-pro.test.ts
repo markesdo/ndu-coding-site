@@ -485,8 +485,14 @@ describe('public/innolab/INNOLAB.md', () => {
   it('kennt /ndu-issue und /ndu-merge wie die Vorlage (Zeile 7 gleich wie docs/INNOLAB.md in ndu-innolab-projekt)', () => {
     expect(INNOLAB).toContain('- Du setzt nur ein Issue um, dessen Kennung die Person nennt, etwa mit `/ndu-issue INN-12` oder „Setz INN-12 um“. „Passt, merge“ und `/ndu-merge` bedeuten dasselbe. Du wählst nie selbst das nächste Issue und beginnst nie das nächste Issue von dir aus.');
   });
-  it('„Entwurf: Tokens im Issue INN-x“ zählt als Entwurf (Vorlage ede6b33)', () => {
-    expect(readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8')).toContain('– oder „Tokens im Issue INN-x“: Dann stehen die Tokens als Tabelle unter Kontext in jenem Issue; das zählt als Entwurf. Fehlt beim ersten Issue mit Oberfläche ein Entwurf, frag');
+  // Seit 12.12.2026 wie in den zwei Prompts „Design übernehmen“: „(kein Link)“ im Tokens-Issue, sonst dessen Kennung.
+  it('„Entwurf: Tokens im Issue“ zählt als Entwurf; ein Design-System aus Claude Design über seine Dateien', () => {
+    const md = readFileSync(new URL('../../public/innolab/INNOLAB.md', import.meta.url), 'utf8');
+    expect(md).toContain('– oder „Tokens im Issue“: Im Issue „Design-Tokens übernehmen“ selbst heißt die Zeile „Entwurf: Tokens im Issue (kein Link)“, in einem Issue mit Screen steht dahinter dessen Kennung. Dann stehen die Tokens als Tabelle unter Kontext im Issue „Design-Tokens übernehmen“; das zählt als Entwurf. Fehlt beim ersten Issue mit Oberfläche ein Entwurf, frag');
+    expect(md).not.toContain('INN-x');
+    expect(md).toContain('ist es ein Design-System, lies seine Dateien project/README.md und project/tokens.json, nicht die Seite');
+    // Kriterien mit „folgt“: wie in /ndu-issue, über dem Plan, ein Okay, danach nur dieser Abschnitt zurück.
+    expect(md).toContain('Stehen unter „Akzeptanzkriterien“ noch „folgt“ oder nichts, schreibst du sie wie in `/ndu-issue` (Schritt 2) und zeigst sie über dem Plan; das eine „Okay“ gilt für beides, und nach In Progress schreibst du nur diesen Abschnitt ins Issue zurück.');
   });
 
   it('nennt die Beispieldaten der Vorlage (0038721) vor „Design“', () => {
@@ -1209,7 +1215,8 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(cd).toContain('Lies den privaten Link mit deinem Artifact-Werkzeug. Es ist ein Design-System: Lies seine Dateien project/README.md und project/tokens.json, nicht die Seite.');
     expect(cd).toContain('such nicht im Web und rate keine Werte');
     expect(cd).toContain('Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo.');
-    expect(cd).toContain('Ohne Link: im neuen Issue „Tokens im Issue (kein Link)“');
+    expect(cd).toContain('Ohne Link (HTML-Datei oder CSS-Variablen): im neuen Issue „Tokens im Issue (kein Link)“');
+    expect(cd).toContain('Ein Dateiname kommt nie in eine Zeile „Entwurf:“.');
     expect(cd).not.toMatch(/Figma|Frame|Abrufe/);
     // Platz im Handout: Figma unter Weg A, Claude Design unter Weg B; beide gleich lautende Einleitung davor.
     const ds = folie(T5, 'design-system');
