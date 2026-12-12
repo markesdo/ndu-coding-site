@@ -1097,6 +1097,8 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(schritte(folie(T5, 'linear-einrichten'))).toStrictEqual(['Linear im Browser:', 'Claude mit Linear verbinden:', 'Start-Check im neuen Repo:']);
     expect(folie(T5, 'linear-einrichten')).toContain('<ol class="gross" start="13">');
     expect(schritte(folie(T5, 'datenbank'))).toStrictEqual(['Anmelden:', 'Prompt „Supabase einrichten“:', 'Prüffrage:']);
+    // Die Bilder zeigen die Anmeldung: Sie gehen nach Schritt 1 auf, vor dem Prompt.
+    expect(folie(T5, 'datenbank')).toContain('<BeamerBilder bilder={DATENBANK_BILDER} />\n      <ol class="gross" start="2">');
     expect(schritte(folie(T5, 'design-system'))).toStrictEqual(['In Claude Code:', 'Euer Design aus UI/UX-Design steht in Figma → Weg A:', 'Noch kein eigenes Design → Weg B:', 'Prompt „Design übernehmen“']);
     expect(folie(T5, 'vercel')).toContain('<Schritte id="innolab-vercel" nummer="9" steps={VERCEL_BILDER} />');
     expect(folie(T5, 'vercel')).not.toContain('href="/tag-2#vercel-plugin"');
