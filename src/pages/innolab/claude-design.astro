@@ -1,0 +1,210 @@
+---
+// Cheat Sheet ab Tag 5 (12.12.2026): Screens, die es in Figma noch nicht gibt, zuerst in Claude Design entwerfen – ein
+// Entwurf je Issue, Link in die Zeile „Entwurf:“, gebaut wird im Takt mit /ndu-issue (docs/INNOLAB.md der Innolab-Vorlage:
+// Claude liest den Entwurf aus der Zeile „Entwurf:“). Der Ablauf steht einmal oben, darunter je Produkt ein kurzer Block
+// mit fertigen Prompts. Fakten zu Claude Design nur aus tag-3#uebung-9 und tag-5#design-system (Menüwege, Share, Export).
+// Jeder Prompt trägt Maße, Zustände und Tokens selbst (RAHMEN_*), damit er ohne weiteren Text kopiert werden kann.
+// Texte in Anführungszeichen und Zustände stammen aus den Akzeptanzkriterien der Issues in Linear (Stand 12.12.2026).
+// Repo ist öffentlich: keine Namen, keine Links auf Dateien von Studierenden.
+import Layout from '../../layouts/Layout.astro';
+import Prompt from '../../components/Prompt.astro';
+import Callout from '../../components/Callout.astro';
+import FooterNav from '../../components/FooterNav.astro';
+import { INNOLAB_REPOS } from '../../components/kurs-befehle';
+
+const name = (n: number) => INNOLAB_REPOS.find((r) => r.produkt === n)!.produktName;
+
+const ENTWURF_ZEILE = `Setz in Linear im Issue INN-[n] die Zeile „Entwurf:“ so:
+Entwurf: [Link] – mein Entwurf aus Claude Design für diesen Screen.
+
+Links zu Figma, die dort schon stehen, bleiben dahinter als Vorlagen stehen. Sonst änderst du am Issue nichts. Du baust nichts.`;
+
+const SCHLUSS = `Texte auf Deutsch, genau wie oben. Erfinde keine weiteren Funktionen. Schreib am Ende auf, was du angenommen hast.`;
+
+// Produkt 1 · Grundriss & Einrichtungsberatung
+const RAHMEN_1 = `Handy, 375 px. Nur dieser eine Screen, kein Laptop.
+Look aus unserem Design-System: Hintergrund #FBF9F6; Flächen #EAE7E2; Text #171717; Nebentext #777671; Linien #B8B5AC; Akzent Rot #A63B2B, sparsam. Schrift überall Montserrat Light (300): Überschriften 30 und 20 px, Text 18 px, nichts unter 12 px.
+Kopf: heller Balken mit unserem Logo und dem Titel. Fuß: Balken in #EAE7E2 mit abgerundeten Ecken.
+Jede Tippfläche mindestens 44 px.`;
+
+const P1_GRUNDRISS = `Entwirf mit unserem Design-System den Screen „Grundriss“ für die Wohnung „Top 7 · 2 Zimmer · 60 m²“.
+
+Der ganze Grundriss ist ohne seitliches Scrollen sichtbar: 5 Räume mit Name und m², 11 nummerierte Pins, jeder an der Stelle seines Möbelstücks. Zeichne den Grundriss als Platzhalter – das echte Bild kommt später aus unseren Beispieldaten.
+
+Zeig zwei Zustände nebeneinander:
+1. Grundriss mit allen 11 Pins.
+2. Pin Nr. 1 angetippt, der Pin in Rot. Die Anzeige dazu zeigt Name „Sofa ‚Lund‘, dreisitzig“, Platz „an der langen Wand“, Maße 240 × 95 × 82 cm und ein Foto. Man kann sie schließen.
+
+${RAHMEN_1}
+Weglassen: Preise, Kauf-Links, Merkliste, AR, Anmelden, Möbel verschieben.
+${SCHLUSS}`;
+
+const P1_BERATUNG = `Entwirf mit unserem Design-System den Screen „Beratung ausmachen“.
+
+Vier Termine zur Auswahl: Mo 11.01., 10:00 · Mo 11.01., 15:00 · Mi 13.01., 11:00 · Fr 15.01., 16:00. Darunter zwei Eingabefelder in Pill-Form, Name und Telefonnummer, und zum Abschicken ein dunkler runder Knopf mit Pfeil.
+
+Zeig drei Zustände nebeneinander:
+1. Termin wählen: Mi 13.01., 11:00 ist gewählt.
+2. Angabe fehlt: Termin gewählt, Telefonnummer leer – am Feld steht, was fehlt.
+3. Bestätigung: „Danke! Ihre Anfrage für Mi 13.01., 11:00 ist angekommen. Wir rufen Sie an, um den Termin zu bestätigen.“ Mit einem Tippen geht es zurück zum Grundriss.
+
+${RAHMEN_1}
+Weglassen: weitere Felder, Kalender, E-Mail, Anmelden, Admin-Ansicht.
+${SCHLUSS}`;
+
+const P1_3D = `Entwirf mit unserem Design-System den Umschalter „2D / 3D“ auf dem Screen „Grundriss“ der Wohnung „Top 7 · 2 Zimmer · 60 m²“.
+
+Zeig drei Zustände nebeneinander:
+1. 2D gewählt: der Grundriss mit 11 nummerierten Pins.
+2. 3D gewählt: die Wohnung schräg von oben, Wände niedrig angeschnitten, die 11 Möbel als einfache Körper in unseren Farben, jedes mit seiner Nummer. Das angetippte Möbelstück ist rot.
+3. 3D lädt noch oder geht auf dem Handy nicht: ein kurzer Hinweis, mit einem Tippen zurück zu 2D.
+
+${RAHMEN_1}
+Weglassen: fotorealistische Darstellung, AR, Raum scannen, Möbelbibliothek, Möbel verschieben, Preise.
+${SCHLUSS}`;
+
+// Produkt 3 · Outfit aus dem eigenen Schrank
+const RAHMEN_3 = `Handy, 375 × 667 px. Nur dieser eine Screen, kein Laptop.
+Look „Archive Studio“ aus unserem Design-System: Hintergrund Ivory #F5F3EE; Text und Knöpfe Navy #2E3856, Knopfschrift weiß; Nebentext Greige #B0ADA5; Linien #CDCCC7; Hinweisflächen Sky #CCD5EA; Akzent Kobalt #2F56DA, sparsam. Überschriften DM Serif Display, Text Albert Sans. Ecken eckig (Radius 0).
+Weglassen: alles aus dem Shop – Preise, Größen, Warenkorb, Tasche, Merken, „Zur Kasse“.`;
+
+const RASTER = `Zeile 1: Jacke/Strick · Oberteil · Unterteil · Schuhe
+Zeile 2: Unterteil · Schuhe · Jacke/Strick · Oberteil
+Zeile 3: Schuhe · Unterteil · Oberteil · Jacke/Strick
+Zeile 4: Oberteil · Jacke/Strick · Schuhe · Unterteil`;
+
+const P3_SCHRANK = `Entwirf mit unserem Design-System den Screen „Schrank“ mit Hochladen.
+
+Oben „x von 16“. Darunter ein Raster aus vier mal vier Feldern im Format 4:5. Ein leeres Feld zeigt seine Art in Albert Sans 14, Greige. Ein volles Feld zeigt nur das Foto. Die Art je Feld:
+${RASTER}
+
+Darunter das Formular: Knopf „Foto wählen“ mit Vorschau, Hinweis „Hochformat, heller Hintergrund, nur das eine Teil.“, die Art als vier Kästchen (Jacke/Strick · Oberteil · Unterteil · Schuhe, keines vorausgewählt), Feld „Kurzname“, Farbe zum Weglassen, Knopf „Speichern“.
+
+Zeig diese Zustände nebeneinander:
+1. Schrank leer: „0 von 16“, 16 leere Felder.
+2. Foto gewählt: Vorschau sichtbar, noch nicht gespeichert.
+3. Gespeichert: „1 von 16“, das Foto liegt in Zeile 1, Spalte 2. Das Formular ist wieder leer.
+4. Angabe fehlt: „Gib dem Teil einen Kurznamen.“ und „Wähle die Art des Teils.“
+5. Fünftes Oberteil: „Du hast schon vier Oberteile. Lösche eines, um ein anderes hochzuladen.“
+6. Löschen: Knopf „Löschen“ an einem Teil, mit Rückfrage.
+
+${RAHMEN_3}
+${SCHLUSS}`;
+
+const P3_LOOK = `Entwirf mit unserem Design-System den Screen „Look des Tages“.
+
+Vier Fotos im Format 4:5 in einer Reihe, unter jedem der Kurzname in Albert Sans 14. Darunter in DM Serif Display 29 der Satz: „Heute: blauer Blazer, schwarze Hose, weiße Bluse, schwarze Pumps. So hast du das noch nie getragen.“ Fotos und Satz sind ohne Scrollen sichtbar.
+
+Zeig drei Zustände nebeneinander:
+1. Der Look wie oben.
+2. Ein Teil fehlt: kein Look, nur „Noch 1 Teil bis zu deinen zehn Looks: 1 × Schuhe.“ mit einem Link zum Hochladen.
+3. Schrank leer: „Lade zuerst deine Teile hoch.“ mit einem Link zum Hochladen.
+
+Nicht auf diesem Screen: der Knopf „Ziehe ich an“ und der Fortschritt.
+
+${RAHMEN_3}
+${SCHLUSS}`;
+
+const P3_FORTSCHRITT = `Entwirf mit unserem Design-System den Screen „Look des Tages“ mit Fortschritt und Bestätigung.
+
+Oben klein in Großbuchstaben „TAG 1 VON 10“, darunter zehn Kreise in einer Reihe: getragen gefüllt in Navy, offen nur mit Linie #CDCCC7. Dann der Look: vier Fotos im Format 4:5 in einer Reihe mit Kurznamen, darunter ein Satz in DM Serif Display. Darunter der Knopf „Ziehe ich an“, ohne Scrollen erreichbar. Die Bestätigung ist eine Fläche in Sky mit dem Satz in Großbuchstaben.
+
+Zeig vier Zustände nebeneinander:
+1. „TAG 1 VON 10“, alle zehn Kreise leer.
+2. Nach dem Tippen: „Fertig angezogen – viel Erfolg beim Termin!“, der erste Kreis ist gefüllt, der Knopf ist nicht mehr antippbar.
+3. „TAG 2 VON 10“ mit einem anderen Look, ein Kreis gefüllt.
+4. Tag 10 geschafft: alle zehn Kreise gefüllt, „Zehn Tage, zehn Looks – aus deinen 16 Teilen.“ mit dem Knopf „Neue Runde starten“.
+
+${RAHMEN_3}
+${SCHLUSS}`;
+
+const P3_START = `Entwirf mit unserem Design-System die Startseite fürs Handy.
+
+Von oben nach unten: Kopfzeile (56 px) mit dem Logo „ARCHIVE STUDIO“ in der Mitte, ein schmaler Streifen (28 px) in Sky, die Überschrift „One capsule. Countless looks.“ in DM Serif Display mit kursivem zweitem Teil, der Satz „Sechzehn Teile, zehn Tage, zehn verschiedene Looks.“, darunter „Tag 2 von 10“ und ein einziger Knopf „Look des Tages“. Alles ist ohne Scrollen sichtbar.
+
+Zeig zwei Zustände nebeneinander:
+1. Schrank voll: wie oben.
+2. Schrank noch nicht voll: statt „Tag 2 von 10“ steht „5 von 16 Teilen“, der Knopf heißt „Teile hochladen“.
+
+${RAHMEN_3}
+Auch weglassen: „Neuheiten shoppen“, Kategorien.
+${SCHLUSS}`;
+---
+<Layout title="Cheat Sheet: Screens in Claude Design" beamer={false}>
+  <h1>Cheat Sheet: Screens in Claude Design</h1>
+  <p class="lead">Fehlt ein Screen in Figma? Dann entwerft ihr ihn zuerst in Claude Design – und baut ihn erst danach.</p>
+  <p class="sprung"><a href="#produkt-1">Produkt 1</a> · <a href="#produkt-3">Produkt 3</a> · <a href="/innolab/cheatsheet">Cheat Sheet: Bauen</a></p>
+
+  <section class="blatt">
+    <h2 id="ablauf">Der Ablauf</h2>
+    <ol class="steps">
+      <li><strong>Design-System – einmal</strong> Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>: Bilder eurer Marke mit <em>Upload brand files</em> oder euer Repo mit <em>Sync from GitHub</em>. Schritte und Bilder: <a href="/innolab/tag-5#weg-b">Tag 5, Weg B</a> und <a href="/tag-3#uebung-9-a">Übung 9a</a>.</li>
+      <li><strong>Ein Screen pro Issue</strong> Links <em>Design</em>, Kachel <em>Design</em> → <em>Start with a prompt</em>. Unter dem Eingabefeld euer Design-System wählen, im Modellmenü Opus. Dann der Prompt eures Screens von unten.</li>
+      <li><strong>Link ins Issue</strong> Im Entwurf oben rechts <em>Share</em> → <em>Copy private link</em>. Der Link kommt in die Zeile „Entwurf:“ des Issues – mit dem Prompt unten.</li>
+      <li><strong>Bauen</strong> In Claude Code <code data-kopieren data-wert="/ndu-issue INN-">/ndu-issue INN-n</code>. Claude liest den Entwurf selbst aus der Zeile „Entwurf:“. Weiter im Takt vom <a href="/innolab/cheatsheet">Cheat Sheet</a>.</li>
+      <li><strong>In der Handy-Ansicht prüfen</strong> Vorschau in Chrome öffnen, <kbd>⌥⌘I</kbd>, dann <kbd>⇧⌘M</kbd>, oben ein iPhone wählen (375 px). Entwurf daneben legen und die Kriterien einzeln durchgehen.</li>
+    </ol>
+
+    <Prompt label="Link ins Issue · Claude Code" note="Statt [n] die Nummer des Issues, statt [Link] der private Link des Entwurfs.">{ENTWURF_ZEILE}</Prompt>
+
+    <p class="small">Die Tokens bleiben, wo sie sind: im Issue „Design-Tokens übernehmen“. Fehlt dieses Issue noch, legt es der Prompt „Design übernehmen“ auf <a href="/innolab/tag-5#design-system">Tag 5</a> an. Kann Claude Code einen Link aus Claude Design nicht lesen: im Entwurf <em>Share</em> → <em>Export</em> → <em>HTML</em> und statt des Links den Dateinamen nennen.</p>
+  </section>
+
+  <section class="blatt">
+    <Callout type="warn" title="Achtung">
+      <ul class="achtung">
+        <li><strong>Ein Screen pro Issue.</strong> Ein Entwurf, ein Link.</li>
+        <li><strong>Zustände mitzeichnen.</strong> Leer, Fehler, Bestätigung: Was der Entwurf nicht zeigt, muss Claude Code raten.</li>
+        <li><strong>Nichts dazuerfinden lassen.</strong> Was im Issue unter „Nicht im Umfang“ steht, gehört nicht in den Entwurf.</li>
+        <li><strong>Erst der Link im Issue, dann bauen.</strong></li>
+      </ul>
+    </Callout>
+    <p class="small">Claude Design zehrt vermutlich vom selben Pro-Kontingent wie Claude Code: ein Entwurf je Screen, Änderungen per Kommentar statt neuer Entwürfe.</p>
+  </section>
+
+  <section class="blatt">
+    <h2 id="produkt-1">Produkt 1 · {name(1)}</h2>
+    <p>Zwei Screens entwerft ihr in Claude Design, einen dritten nur, wenn die Zeit reicht. Für INN-2 gibt es den Handy-Screen schon in Figma – dort braucht ihr Claude Design nicht.</p>
+
+    <h3 id="p1-grundriss">INN-1 · Grundriss mit Pins</h3>
+    <Prompt label="Grundriss · Claude Design, mit Opus">{P1_GRUNDRISS}</Prompt>
+
+    <h3 id="p1-beratung">INN-3 · Beratung ausmachen</h3>
+    <Prompt label="Beratung ausmachen · Claude Design, mit Opus">{P1_BERATUNG}</Prompt>
+
+    <h3 id="p1-3d">INN-12 · 2D / 3D – nur wenn Zeit bleibt</h3>
+    <Prompt label="Umschalter 2D / 3D · Claude Design, mit Opus">{P1_3D}</Prompt>
+  </section>
+
+  <section class="blatt">
+    <h2 id="produkt-3">Produkt 3 · {name(3)}</h2>
+    <p>Vier Screens, in der Reihenfolge eurer Issues. Die Vorlagen aus Figma stehen in der Zeile „Entwurf:“ des jeweiligen Issues.</p>
+
+    <h3 id="p3-schrank">INN-5 · Schrank und Hochladen</h3>
+    <Prompt label="Schrank · Claude Design, mit Opus">{P3_SCHRANK}</Prompt>
+
+    <h3 id="p3-look">INN-11 · Look des Tages</h3>
+    <Prompt label="Look des Tages · Claude Design, mit Opus">{P3_LOOK}</Prompt>
+
+    <h3 id="p3-fortschritt">INN-8 · Fortschritt und „Ziehe ich an“</h3>
+    <Prompt label="Fortschritt · Claude Design, mit Opus">{P3_FORTSCHRITT}</Prompt>
+
+    <h3 id="p3-start">INN-7 · Startseite mobil</h3>
+    <Prompt label="Startseite · Claude Design, mit Opus">{P3_START}</Prompt>
+  </section>
+
+  <FooterNav prev={{ href: '/innolab/tag-5#design-system', t: 'Tag 5 · Design' }} next={{ href: '/innolab/cheatsheet', t: 'Cheat Sheet: Bauen' }} />
+</Layout>
+
+<style>
+  /* Viel Luft: Abschnitte klar getrennt, jede Prompt-Karte steht für sich. */
+  .sprung { margin-top: 1.5rem; }
+  .blatt { margin-top: 4.5rem; }
+  .blatt :global(h2) { margin-top: 0; margin-bottom: 1.25rem; }
+  .blatt :global(h3) { margin-top: 3rem; margin-bottom: .75rem; }
+  .blatt :global(.steps li) { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+  .blatt :global(.prompt) { margin-top: 1.5rem; }
+  .blatt > .small { margin-top: 1.5rem; color: var(--muted); }
+  .achtung { margin: .5rem 0 0; padding-left: 1.2rem; }
+  .achtung li + li { margin-top: .6rem; }
+</style>
