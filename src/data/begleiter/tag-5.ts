@@ -201,7 +201,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
     ablauf: {
       achten: [
         'Prototyp-Dateien von Tag 4 sind nicht das Design: Link zur UI/UX-Datei.',
-        'Figma-MCP lehnt ab: Konto prüfen lassen – Education = 200 Abrufe am Tag. Geht es gar nicht: Farben und Schrift von Hand in den Prompt für Claude Design, statt des Links.',
+        'Figma-MCP lehnt ab: Konto prüfen lassen – Education = 200 Abrufe am Tag. Geht es gar nicht: Farben und Schrift als Text statt des Links in „Design übernehmen aus Claude Design“.',
         'Link aus Claude Design nicht lesbar: HTML-Export oder CSS-Variablen aus Claude Design.',
         'Kontingent: ein Entwurf in einer Richtung, Änderungen per Kommentar.',
         'Weg gewechselt oder Prompt zweimal: Claude ändert das Issue, legt kein zweites an.',

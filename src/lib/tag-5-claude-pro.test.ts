@@ -395,7 +395,7 @@ describe('Tag 5: Ablauf nach dem Umbau (12.12.2026)', () => {
     expect(ds).toContain('<code>/model opus</code>');
     // Seit 12.12.2026 (Markus): Weg A = euer Design aus UI/UX-Design in Figma; keine Bindung an den Papier-Prototyp.
     expect(ds).toContain('<p class="folie-satz">Ab jetzt mit Opus. Ihr bringt euren Look mit – was gebaut wird, steht in euren Issues.</p>');
-    expect(ds).toContain('<strong>Euer Design aus UI/UX-Design steht in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.');
+    expect(ds).toContain('<strong>Euer Design aus UI/UX-Design steht in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma Rechtsklick auf den Frame → <em>Copy link to selection</em>.');
     expect(ds).toContain('<strong>Noch kein eigenes Design → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.');
     expect(ds).toContain('<p class="small hoehepunkt">Euer Höhepunkt: das Sticky bei Station 5 eurer Usage Story – den Satz braucht ihr im Prompt.</p>');
     expect(ds).toContain('<MiroLink name="T4 · 5 · Usage Story · Produkt 1">');
@@ -1113,7 +1113,9 @@ describe('tag-5: Bilder für Pro, Vercel, Linear, Datenbank und Claude Design', 
     expect(db).toContain('Name wie euer Repo (1) – im Bild noch <code>leihbar</code>.');
     expect(db).toContain('Im Bild der Ordner Leihbar, bei euch euer neues Repo.');
     expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt.');
-    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar.');
+    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar – beim Design-System sieht das Feld gleich aus.');
+    // Review #527: der Link des Design-Systems, nicht der des Entwurfs mit dem Höhepunkt-Screen.
+    expect(liste('DESIGN_SYSTEM_BILDER')).toContain('– der Link des Design-Systems selbst, nicht der des Entwurfs mit eurem Höhepunkt-Screen.');
     // Kein Codespace in den neuen Bildtexten (Alt-Texte ausgenommen).
     const texte = Object.values(BILDER).map((b) => liste(b.liste)).join('\n').replace(/alt: '[^']*'/g, '');
     expect(texte).not.toMatch(/Codespace/i);
@@ -1206,7 +1208,8 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(figma).toContain('Gibt es keine: Lies einen Frame, höchstens zwei');
     expect(figma).toContain('Frames suchst du nur über ihre Namen');
     expect(figma).toContain('So wenige Abrufe wie möglich: Ich habe 200 am Tag.');
-    expect(figma).toContain('Lehnt der Figma-MCP ab oder fehlt im Link die node-id, sag es und warte.');
+    // Review #527: ohne node-id nicht einfach anhalten – Seitennamen nennen und fragen.
+    expect(figma).toContain('Lehnt der Figma-MCP ab, sag es und warte. Fehlt im Link die node-id, nenn mir die Seiten der Datei (nur ihre Namen) und frag, auf welcher das Design steht.');
     expect(figma).not.toMatch(/Artifact|Downloads|CSS-Variablen|HTML/);
     const cd = voll('UEBERNEHMEN_CLAUDE_DESIGN');
     expect(cd.startsWith('Übernimm mein Design aus Claude Design: [Link]')).toBe(true);
@@ -1215,7 +1218,11 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(cd).toContain('Lies den privaten Link mit deinem Artifact-Werkzeug. Es ist ein Design-System: Lies seine Dateien project/README.md und project/tokens.json, nicht die Seite.');
     expect(cd).toContain('such nicht im Web und rate keine Werte');
     expect(cd).toContain('Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo.');
-    expect(cd).toContain('Ohne Link (HTML-Datei oder CSS-Variablen): im neuen Issue „Tokens im Issue (kein Link)“');
+    expect(cd).toContain('Ohne Link (HTML-Datei, CSS-Variablen oder Farben und Schrift als Text): im neuen Issue „Tokens im Issue (kein Link)“');
+    expect(cd).toContain('Stehen oben CSS-Variablen oder Farben und Schrift als Text, nimm sie.');
+    // Review #527: Link ohne project/tokens.json (etwa ein Entwurf statt des Systems) – dann die Seite, sonst anhalten.
+    expect(cd).toContain('Gibt es dort keine project/tokens.json, lies die Seite selbst; steht auch dort nichts, sag es und warte.');
+    expect(folie(T5, 'design-system')).toContain('den Link des Design-Systems selbst, nicht den des Entwurfs mit eurem Höhepunkt-Screen');
     expect(cd).toContain('Ein Dateiname kommt nie in eine Zeile „Entwurf:“.');
     expect(cd).not.toMatch(/Figma|Frame|Abrufe/);
     // Platz im Handout: Figma unter Weg A, Claude Design unter Weg B; beide gleich lautende Einleitung davor.
@@ -1253,10 +1260,12 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(ds).toContain('Die Prototyp-Dateien von Tag 4 sind nicht das Design.');
     expect(ds).not.toContain('Graue Frames von Tag 4');
     expect(ds).toContain('Was gebaut wird und welche Screens es gibt, steht in euren Issues in Linear – Ziel und Akzeptanzkriterien. Wir wollen mehr bauen als den Prototyp.');
-    expect(ds).toContain('<p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Oben rechts <em>Share</em> → <em>Copy link</em>.');
+    expect(ds).toContain('<p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Rechtsklick auf den Frame mit Farben und Schrift → <em>Copy link to selection</em> (je nach Version unter <em>Copy/Paste as</em>).');
     const notiz = JSON.stringify(NOTIZEN[T5]['design-system']);
     expect(notiz).not.toMatch(/Papier|Graue Frames/);
     expect(notiz).toContain('UI/UX');
+    // Rückweg, wenn Figma gar nicht geht: der Claude-Design-Prompt nimmt Farben und Schrift als Text.
+    expect(notiz).toContain('Farben und Schrift als Text statt des Links in „Design übernehmen aus Claude Design“.');
   });
 
   it('INNOLAB.md: Entwurf-Zeile im Issue; Look und passende Figma-Screens als Vorlage, gebaut wird nach dem Issue – keine Zeile „Skizze:“', () => {

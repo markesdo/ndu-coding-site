@@ -105,7 +105,7 @@ Lies es über den Figma-MCP. In Figma änderst du nichts.
 – Gibt es keine: Lies einen Frame, höchstens zwei, und leite die Tokens daraus ab. Sag mir, dass sie abgeleitet sind.
 – Frames suchst du nur über ihre Namen. Bild oder Design-Kontext nur von einzelnen Frames, nie von einer ganzen Seite.
 – So wenige Abrufe wie möglich: Ich habe 200 am Tag.
-Lehnt der Figma-MCP ab oder fehlt im Link die node-id, sag es und warte.
+Lehnt der Figma-MCP ab, sag es und warte. Fehlt im Link die node-id, nenn mir die Seiten der Datei (nur ihre Namen) und frag, auf welcher das Design steht.
 
 Hinter „Entwurf:“ steht: im neuen Issue der Link oben. In einem Issue mit Screen der Link zum Frame, der zu diesem Screen passt – gibt es keinen, der Link oben.
 
@@ -113,11 +113,11 @@ ${UEBERNEHMEN_GEMEINSAM}`;
 
 const UEBERNEHMEN_CLAUDE_DESIGN = `Übernimm mein Design aus Claude Design: [Link]
 
-Lies den privaten Link mit deinem Artifact-Werkzeug. Es ist ein Design-System: Lies seine Dateien project/README.md und project/tokens.json, nicht die Seite. Kannst du ihn nicht lesen, sag es und warte – such nicht im Web und rate keine Werte.
+Lies den privaten Link mit deinem Artifact-Werkzeug. Es ist ein Design-System: Lies seine Dateien project/README.md und project/tokens.json, nicht die Seite. Gibt es dort keine project/tokens.json, lies die Seite selbst; steht auch dort nichts, sag es und warte. Kannst du ihn nicht lesen, sag es und warte – such nicht im Web und rate keine Werte.
 
-Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo. Stehen oben CSS-Variablen, nimm sie.
+Steht oben statt des Links der Name einer HTML-Datei, lies sie aus dem Ordner Downloads und leg sie nicht ins Repo. Stehen oben CSS-Variablen oder Farben und Schrift als Text, nimm sie.
 
-Hinter „Entwurf:“ steht: der Link oben – im neuen Issue und in jedem Issue mit Screen. Ohne Link (HTML-Datei oder CSS-Variablen): im neuen Issue „Tokens im Issue (kein Link)“, in den Issues mit Screen „Tokens im Issue“ und die Kennung des neuen Issues, sobald es sie gibt. Ein Dateiname kommt nie in eine Zeile „Entwurf:“.
+Hinter „Entwurf:“ steht: der Link oben – im neuen Issue und in jedem Issue mit Screen. Ohne Link (HTML-Datei, CSS-Variablen oder Farben und Schrift als Text): im neuen Issue „Tokens im Issue (kein Link)“, in den Issues mit Screen „Tokens im Issue“ und die Kennung des neuen Issues, sobald es sie gibt. Ein Dateiname kommt nie in eine Zeile „Entwurf:“.
 
 ${UEBERNEHMEN_GEMEINSAM}`;
 
@@ -219,7 +219,7 @@ const FIGMA_BILDER = [
 const DESIGN_SYSTEM_BILDER = [
   { img: bild('tag3/cd-1-system'), alt: 'Claude mit neuem Design-System: Auswahl „Sync from GitHub“, „Build from connectors“, „Upload brand files“', text: 'Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann die Kachel <em>Design System</em>. Claude fragt, woraus es entstehen soll. Gibt es schon Logo oder Bilder, <em>Upload brand files</em> (2); sonst <em>Sync from GitHub</em> (1) mit der Adresse eures neuen Repos. Dann der Prompt „Branding“.', kurz: 'Weg B: Marke hochladen (2) oder <em>Sync from GitHub</em> (1)', marks: [{ x: 316, y: 316, w: 377, h: 84, n: 1 }, { x: 316, y: 508, w: 377, h: 84, n: 2 }], beamer: { x: 300, y: 90, w: 410, h: 520 } },
   { img: bild('tag3/cd-3-ergebnis'), alt: 'Fertiges Design-System: links die Zusammenfassung, rechts das Markenbuch mit Logo und Farben', text: 'Fertig, wenn links die Zusammenfassung steht (1) und rechts das Markenbuch. Im Bild das System „Leihbar“ aus dem Coding-Kurs – bei euch steht dort euer Produkt. Passen Farben, Schrift und Buttons zu eurem Produkt? Was nicht passt, schreibt ihr in den Chat.', kurz: 'Prüfen: die Zusammenfassung – im Bild Leihbar', marks: [{ x: 316, y: 300, w: 377, h: 350, n: 1 }], beamer: { x: 300, y: 280, w: 410, h: 390 } },
-  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Passt das System: oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2). Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
+  { img: bild('tag3/cd-10-link'), alt: 'Teilen-Feld des Entwurfs mit „Only you“ und „Copy private link“', text: 'Passt das System: Lasst das Design-System geöffnet, oben rechts <em>Share</em> (1), dann <em>Copy private link</em> (2) – der Link des Design-Systems selbst, nicht der des Entwurfs mit eurem Höhepunkt-Screen. Der Link bleibt privat; Claude Code liest ihn mit eurem Konto. Er kommt in den Prompt „Design übernehmen aus Claude Design“. Im Bild ein Entwurf aus Leihbar – beim Design-System sieht das Feld gleich aus.', kurz: '<em>Share</em> → <em>Copy private link</em>', marks: [{ x: 1384, y: 8, w: 78, h: 32, n: 1 }, { x: 1304, y: 402, w: 158, h: 36, n: 2 }], beamer: { x: 1040, y: 0, w: 456, h: 470 } },
 ];
 
 // Tag 5 (Entscheidung Markus 12.12.2026): Vorschau-Links sollen ohne Vercel-Anmeldung aufgehen. Claude schaltet die
@@ -585,7 +585,7 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
     <div class="repo-folie">
       <ol class="gross">
       <li data-schritt><strong>In Claude Code:</strong> <code>/model opus</code> – ab jetzt bei jedem Neustart.</li>
-      <li data-schritt><strong>Euer Design aus UI/UX-Design steht in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma <em>Share</em> → <em>Copy link</em>.</li>
+      <li data-schritt><strong>Euer Design aus UI/UX-Design steht in Figma → Weg A:</strong> <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>; in Figma Rechtsklick auf den Frame → <em>Copy link to selection</em>.</li>
       <li data-schritt><strong>Noch kein eigenes Design → Weg B:</strong> Claude Design, Prompt „Branding“. Passt es? Dann <em>Share</em> → <em>Copy private link</em>.</li>
       </ol>
       <BeamerBilder bilder={DESIGN_SYSTEM_BILDER} />
@@ -603,12 +603,12 @@ const OHNE_INNOLAB = `Hol dir mit curl -fsSL ${INNOLAB_URL} die Innolab-Regeln, 
       <p>Aus dem Kurs UI/UX-Design habt ihr eure eigene Figma-Datei: Farben, Schrift, Komponenten, vielleicht schon Screens. Das ist euer Look. Claude Code liest sie direkt über den Figma-MCP; Claude Design braucht ihr dann nicht. Das Figma-Plugin hat das Setup-Skript schon installiert. Die Prototyp-Dateien von Tag 4 sind nicht das Design.</p>
       <p><strong>Verbinden:</strong> in Claude Code <code>/mcp</code> → <em>plugin:figma:figma</em> → <em>Authenticate</em>. Im Browser meldet ihr euch mit eurem Figma-Konto der Hochschule an (Education) und klickt <em>Allow Access</em>.</p>
       <Schritte id="innolab-figma" steps={FIGMA_BILDER} />
-      <p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Oben rechts <em>Share</em> → <em>Copy link</em>. In der Adresse steht dann <code>node-id=</code>. Der Link kommt in den Prompt gleich darunter.</p>
+      <p><strong>Link:</strong> In Figma die Datei mit eurem Design aus UI/UX-Design öffnen, auf der Seite mit Farben, Schrift und Komponenten. Rechtsklick auf den Frame mit Farben und Schrift → <em>Copy link to selection</em> (je nach Version unter <em>Copy/Paste as</em>). Geht das nicht: Frame anklicken, oben rechts <em>Share</em> → <em>Copy link</em>. In der Adresse steht dann <code>node-id=</code>. Der Link kommt in den Prompt gleich darunter.</p>
       <Prompt label="Design übernehmen aus Figma · Claude Code, mit Opus" note="Statt [Link] der Link aus Figma.">{UEBERNEHMEN_FIGMA}</Prompt>
-      <p><strong>Lehnt der Figma-MCP ab</strong> (kein Zugriff, Limit erreicht): Lasst Claude das Konto prüfen. Steht dort Education: weiter. Sonst Markus rufen. Mit Education habt ihr 200 Abrufe am Tag über den MCP.</p>
+      <p><strong>Lehnt der Figma-MCP ab</strong> (kein Zugriff, Limit erreicht): Lasst Claude das Konto prüfen. Steht dort Education: weiter. Sonst Markus rufen. Mit Education habt ihr 200 Abrufe am Tag über den MCP. Geht es gar nicht: Farben und Schrift als Text statt des Links in den Prompt „Design übernehmen aus Claude Design“ unter Weg B.</p>
       <Prompt label="Figma-Konto prüfen · Claude Code, mit Opus">{FIGMA_CHECK}</Prompt>
       <h3 id="weg-b">Weg B – Branding in Claude Design</h3>
-      <p>Habt ihr noch kein eigenes Design, entwerft ihr es jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Er zeigt euren Höhepunkt-Screen im neuen Look – nur diesen einen. Wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst. Passt er: <em>Share</em> → <em>Copy private link</em>.</p>
+      <p>Habt ihr noch kein eigenes Design, entwerft ihr es jetzt. <strong>Claude Design</strong> kennt ihr aus <a href="/tag-3#uebung-9">Coding-Tag 3, Übung 9</a>: auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> links <em>Design</em>, dann <em>Design System</em>. Gibt es schon etwas von der Marke – Logo, Bilder, eine Website –, ladet es mit <em>Upload brand files</em> hoch; sonst <em>Sync from GitHub</em> mit eurem neuen Repo (wie in <a href="/tag-3#uebung-9-a">Übung 9a</a>). Dann der Prompt. Er zeigt euren Höhepunkt-Screen im neuen Look – nur diesen einen. Wollt ihr vergleichen, schreibt „in drei Richtungen“ und wählt eine – das kostet mehr Zeit. Welchen Look ihr nehmt, entscheidet ihr selbst. Passt er: im geöffneten Design-System <em>Share</em> → <em>Copy private link</em> – den Link des Design-Systems selbst, nicht den des Entwurfs mit eurem Höhepunkt-Screen.</p>
       <Schritte id="innolab-design-system" steps={DESIGN_SYSTEM_BILDER} />
       <Prompt label="Branding · Claude Design" note="Statt der Klammer euer Produkt in einem Satz aus dem Produkt-Brief, die Zielgruppe aus dem Kundenprofil und von Station 5 eurer Usage Story, was am Höhepunkt am Bildschirm steht.">{BRANDING}</Prompt>
       <p><strong>Vorsicht Kontingent:</strong> Claude Design läuft mit eurem Claude-Konto; rechnet damit, dass es vom selben Pro-Kontingent zehrt wie Claude Code. Darum: ein Entwurf in einer Richtung, Änderungen per Kommentar statt neuer Entwürfe.</p>
