@@ -21,12 +21,16 @@ const DUARTE = 'Vasco Duarte, „NoEstimates“ (2016)';
 const EVALS = 'Anthropic, „Define success criteria and build evaluations“ (docs.claude.com)';
 // Seit 12.12.2026 (Umbau Tag 5): kein Story-Workshop zu dritt. Seit 11.12.2026 nachts (zwei Studierende, jede*r allein am
 // eigenen Produkt) auch kein Gespräch zu zweit: Claude schreibt Normalfall und mindestens einen, höchstens drei Was-wenn-Fälle aus dem Issue,
-// die Studierenden prüfen jedes Kriterium und schreiben es erst nach dem Okay ins Issue.
+// die Studierenden prüfen jedes Kriterium und schreiben es erst nach dem Okay ins Issue. Seit 12.12.2026 (Markus): offene
+// Werte markiert Claude mit „Annahme:“; um 11:00 nur die ersten zwei Issues der Reihenfolge, die übrigen schreibt Claude
+// mit /ndu-issue über dem Plan (Vorlage ndu-innolab-projekt), wenn das Issue gebaut wird – Patton Kap. 17, „just in time“.
 const KRITERIEN = `Lies Issue [Kennung] über den Linear-MCP. Schreib daraus selbst die Akzeptanzkriterien – Stichworte von mir brauchst du nicht:
 - den Normalfall als „Gegeben … wenn … dann …“ mit echten Werten (Uhrzeit, Nummer, Getränk – was in deinem Issue vorkommt),
 - mindestens einen, höchstens drei „Was wäre, wenn“: leer, doppelt, zu spät – nur die, die zu diesem Issue passen.
 
 Jedes Kriterium so, dass ich es in der Vorschau nachmachen kann: Ausgangslage herstellen, einmal tippen, vergleichen. „Gegeben“ ist ein Zustand, kein Klick; eine Regel nur mit mindestens einem Beispiel darunter; kein Wort zur technischen Umsetzung. Ergänz „Fertig, wenn“ um womit, auf welchem Gerät und mit welchen Daten ich es zeige.
+
+Wo das Issue einen Wert offen lässt – eine Uhrzeit, eine Anzahl, einen Text am Bildschirm –, wähl einen passenden und markier ihn mit „Annahme:“. Genau diese Stellen prüfe ich.
 
 Zeig mir alles und warte auf mein Okay oder meine Korrektur. Danach ersetzt du im Issue den Abschnitt „Akzeptanzkriterien“ (bisher „folgt“) und ergänzt „Fertig, wenn“; den Rest des Issues lässt du stehen.`;
 ---
@@ -50,7 +54,7 @@ Zeig mir alles und warte auf mein Okay oder meine Korrektur. Danach ersetzt du i
       </ul>
     </BildText>
     <div class="nur-handout">
-      <p>Beide Fragen stehen bei {PATTON}, Kap. 6, „3. Confirmation“. Die Antwort auf die erste ist „a short list of things to check. This list is often called acceptance criteria, or story tests.“ Die zweite „often reveals some holes. For example, you could make the software work, but to demonstrate it you’ll need to get your hands on some realistic data.“ Bei euch ist die Antwort auf die zweite Frage die Zeile <strong>Fertig, wenn</strong>: womit, mit welchen Daten, auf welchem Gerät ihr es im Review zeigt – das Review zeigt das Inkrement „am Handy, entlang der Usage Story“ (<a href="/innolab/methoden/sprint#review">Sprint Review</a>). Zur Abbildung: „Keep the acceptance criteria you decide on big and visible during the conversation“ (Kap. 6, „Words and Pictures“) – bei euch steht die Liste im Issue in Linear, das ihr beim Prüfen offen habt. Bei Patton legt das Team die Kriterien gemeinsam im Gespräch fest; bei euch schreibt Claude den Entwurf, und ihr prüft jedes Kriterium, bevor es ins Issue kommt. Das ist eine Anpassung des Kurses.</p>
+      <p>Beide Fragen stehen bei {PATTON}, Kap. 6, „3. Confirmation“. Die Antwort auf die erste ist „a short list of things to check. This list is often called acceptance criteria, or story tests.“ Die zweite „often reveals some holes. For example, you could make the software work, but to demonstrate it you’ll need to get your hands on some realistic data.“ Bei euch ist die Antwort auf die zweite Frage die Zeile <strong>Fertig, wenn</strong>: womit, mit welchen Daten, auf welchem Gerät ihr es im Review zeigt – das Review zeigt das Inkrement „am Handy, entlang der Usage Story“ (<a href="/innolab/methoden/sprint#review">Sprint Review</a>). Zur Abbildung: „Keep the acceptance criteria you decide on big and visible during the conversation“ (Kap. 6, „Words and Pictures“) – bei euch steht die Liste im Issue in Linear, das ihr beim Prüfen offen habt. Bei Patton legt das Team die Kriterien gemeinsam im Gespräch fest; bei euch schreibt Claude den Entwurf und markiert offene Werte als „Annahme:“, ihr prüft jedes Kriterium, bevor es ins Issue kommt. Das ist eine Anpassung des Kurses.</p>
       <p>Vor dem Bauen: „In each cycle, we define the next few features to build and we say how they’ll be tested“ ({JEFFRIES}, S. 44). Wake: „Writing a story card carries an implicit promise: ‚I understand what I want well enough that I could write a test for it.‘“ ({WAKE}). Duarte: Testbare Stories „include, for example, a set of criteria that define when the story is done. These criteria are called Acceptance Criteria and expressed from the point of view of the end-user or customer“ ({DUARTE}, S. 71).</p>
       <p>Akzeptanzkriterien gelten für <strong>ein</strong> Issue, die <strong>Definition of Done</strong> in der Beschreibung eures Projekts in Linear für <strong>alle</strong> (<a href="/innolab/tag-5#dod">Tag 5</a>). Was dort steht – Beleg im Issue, Pull Request geprüft, live –, wiederholt ihr nicht in jedem Issue.</p>
     </div>
@@ -124,10 +128,13 @@ Fertig, wenn: mit leerer und mit voller Warteschlange am Handy gezeigt – dafü
     <h2 id="vorgehen">So geht ihr vor (10 min Übung)</h2>
     <p class="folie-satz">Claude schreibt die Kriterien, ihr prüft jedes: Kann ich das in der Vorschau nachmachen?</p>
     <ul class="gross">
-      <li data-schritt><strong>Prompt „Kriterien ins Issue“:</strong> Claude schreibt je Issue den Normalfall mit echten Werten und mindestens einen, höchstens drei „Was wäre, wenn“ (leer, doppelt, zu spät); ihr lest jedes Kriterium und sagt Okay oder korrigiert in euren Worten.</li>
+      <li data-schritt><strong>Prompt „Kriterien ins Issue“:</strong> nur für die ersten zwei Issues eurer Reihenfolge.</li>
+      <li data-schritt><strong>Claude schreibt</strong> den Normalfall und mindestens einen, höchstens drei „Was wäre, wenn“ (leer, doppelt, zu spät) – was es annimmt, steht als „Annahme:“ da.</li>
+      <li data-schritt><strong>Ihr prüft</strong> jedes Kriterium und jede Annahme: Okay oder in euren Worten korrigieren.</li>
     </ul>
     <div class="nur-handout">
-      <p>Davor: Theorie 8 Minuten – zusammen 18. Je Issue aus Slice 1 einmal den Prompt, mit der Kennung; Stichworte von euch braucht Claude nicht, es liest das Issue selbst. Fangt mit den Issues oben in eurer Reihenfolge an. Claude zeigt euch den Normalfall und mindestens einen, höchstens drei „Was wäre, wenn“ im Format der Vorlage unten. Ihr lest jedes Kriterium und fragt: Kann ich das in der Vorschau nachmachen – Ausgangslage herstellen, einmal tippen, vergleichen? Passt es, sagt ihr Okay; sonst korrigiert ihr es in euren Worten, etwa eine echte Uhrzeit statt „schnell“. Erst nach eurem Okay schreibt Claude ins Issue. Was nicht in die Zeit passt, macht ihr im Puffer um 11:20.</p>
+      <p>Davor: Theorie 8 Minuten – zusammen 18. Ihr bleibt im selben Gespräch wie beim Backlog. Den Prompt gebt ihr zweimal ein: für das erste und das zweite Issue eurer Reihenfolge, je mit der Kennung. Claude zeigt den Normalfall und mindestens einen, höchstens drei „Was wäre, wenn“ im Format der Vorlage unten; wo das Issue einen Wert offen lässt, steht „Annahme:“. Ihr lest jedes Kriterium und fragt: Kann ich das in der Vorschau nachmachen – Ausgangslage herstellen, einmal tippen, vergleichen? Stimmt eine Annahme nicht, sagt ihr den richtigen Wert. Erst nach eurem Okay schreibt Claude ins Issue. Was nicht in die Zeit passt, macht ihr im Puffer um 11:20.</p>
+      <p>Die anderen Issues behalten „folgt“. Ihre Kriterien schreibt Claude, wenn ihr das Issue mit <code>/ndu-issue</code> baut: Es zeigt sie über dem Plan, euer „Okay“ gilt für beides. Dann wisst ihr mehr als heute um 11. So steht es bei Patton: „Break stories down progressively, and just in time“; erst „when planning for the next development cycle“ trifft man die „agreements on how you’ll check the software to confirm it’s complete“ ({PATTON}, Kap. 17).</p>
       <Prompt label="Kriterien ins Issue · Claude Code" note="Statt [Kennung] die Kennung des Issues. Claude schlägt vor, ihr entscheidet, was ins Issue kommt.">{KRITERIEN}</Prompt>
     </div>
   </Folie>
@@ -159,10 +166,10 @@ Regel (falls nötig):
 Eval: [Eingabe] → [erwartet] · ... · Schwelle: [x] von [y]; nie [harte Grenze]</Prompt>
 
   <h2 id="pruefen">Prüfen</h2>
-  <ClaudePruefung slug="akzeptanzkriterien" pfad="über den Linear-MCP die Issues, die in den Sprint kommen könnten (Team und Projekt aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md)" />
+  <ClaudePruefung slug="akzeptanzkriterien" pfad="über den Linear-MCP die Issues, deren Akzeptanzkriterien schon geschrieben sind – nicht die mit „folgt“ (Team und Projekt aus der Zeile „Issues: Linear ·“ in docs/BACKLOG.md)" />
   </div>
 
-  <p class="small muted">Nach {PATTON}, Kap. 6, 7, 11, 12, 16; {NORTH}; {GHERKIN}; {WAKE}; {JEFFRIES}, S. 44; {COHN}, S. 222; {DUARTE}, S. 70–71; Evals als Ergänzung des Kurses nach {EVALS}.</p>
+  <p class="small muted">Nach {PATTON}, Kap. 6, 7, 11, 12, 16, 17; {NORTH}; {GHERKIN}; {WAKE}; {JEFFRIES}, S. 44; {COHN}, S. 222; {DUARTE}, S. 70–71; Evals als Ergänzung des Kurses nach {EVALS}.</p>
 
   <FooterNav prev={{ href: '/innolab/methoden/backlog', t: 'Backlog aus Issues' }} next={{ href: '/innolab/tag-5#technik', t: 'Tag 5 · Technik-Entscheidung' }} />
 </Layout>

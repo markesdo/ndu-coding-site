@@ -19,12 +19,13 @@ const folie = (id: string) => {
 const ohneHandout = (f: string) => f.replace(/<div class="nur-handout">[\s\S]*?<\/div>\s*$/, '');
 
 describe('Akzeptanzkriterien einfach (11.12.2026 nachts)', () => {
-  it('#vorgehen: genau ein Schritt, 10 min, ohne Paar- oder Alleinarbeit – auch nicht im Prompt', () => {
+  it('#vorgehen: drei Schritte, 10 min, ohne Paar- oder Alleinarbeit – auch nicht im Prompt', () => {
     const f = folie('vorgehen');
     expect(f).toContain('<h2 id="vorgehen">So geht ihr vor (10 min Übung)</h2>');
     expect(f).toContain('<p class="folie-satz">Claude schreibt die Kriterien, ihr prüft jedes: Kann ich das in der Vorschau nachmachen?</p>');
-    expect(f.match(/data-schritt/g)?.length).toBe(1);
-    expect(f).toContain('<strong>Prompt „Kriterien ins Issue“:</strong>');
+    expect(f.match(/data-schritt/g)?.length).toBe(3);
+    expect(f).toContain('<li data-schritt><strong>Prompt „Kriterien ins Issue“:</strong> nur für die ersten zwei Issues eurer Reihenfolge.</li>');
+    expect(f).toContain('<li data-schritt><strong>Ihr prüft</strong> jedes Kriterium und jede Annahme: Okay oder in euren Worten korrigieren.</li>');
     const prompt = q().match(/const KRITERIEN = `([\s\S]*?)`;/)?.[1] ?? '';
     expect(prompt).toContain('Schreib daraus selbst die Akzeptanzkriterien');
     // Mindestens ein Was-wenn je Issue, wie der Prüfpunkt akzeptanzkriterien-grenzfall verlangt; höchstens drei.
@@ -102,7 +103,36 @@ describe('Akzeptanzkriterien einfach (11.12.2026 nachts)', () => {
     // Begleiter: nur die eine Zeile zur Übung, ohne Paararbeit.
     const n = NOTIZEN[AK];
     expect(Object.keys(n)).toStrictEqual(['vorgehen']);
-    expect(n.vorgehen.live).toStrictEqual(['„Fragt bei jedem Kriterium: Kann ich das in der Vorschau nachmachen?“']);
+    expect(n.vorgehen.live).toStrictEqual([
+      'Nur die ersten zwei Issues – den Rest schreibt Claude beim Bauen.',
+      'Annahmen laut vorlesen lassen: Stimmt der Wert?',
+      '„Fragt bei jedem Kriterium: Kann ich das in der Vorschau nachmachen?“',
+    ]);
     expect(JSON.stringify(n)).not.toMatch(/zu zweit|Testerin/);
+  });
+
+  // Seit 12.12.2026 (Markus): Kriterien just in time. Um 11:00 nur die ersten zwei Issues; offene Werte markiert Claude mit
+  // „Annahme:“, die Studierenden prüfen genau diese. Den Rest schreibt Claude mit /ndu-issue über dem Plan (Vorlage).
+  it('just in time: zwei Issues um 11, Annahmen markiert, der Rest beim Bauen (Patton Kap. 17)', () => {
+    const prompt = q().match(/const KRITERIEN = `([\s\S]*?)`;/)?.[1] ?? '';
+    const annahme = prompt.indexOf('wähl einen passenden und markier ihn mit „Annahme:“. Genau diese Stellen prüfe ich.');
+    expect(annahme).toBeGreaterThan(prompt.indexOf('Jedes Kriterium so, dass ich es in der Vorschau nachmachen kann'));
+    expect(prompt.indexOf('Zeig mir alles')).toBeGreaterThan(annahme);
+    const f = folie('vorgehen');
+    expect(ohneHandout(f)).toContain('nur für die ersten zwei Issues');
+    expect(ohneHandout(f)).toContain('was es annimmt, steht als „Annahme:“ da.');
+    expect(f).toContain('Den Prompt gebt ihr zweimal ein: für das erste und das zweite Issue eurer Reihenfolge, je mit der Kennung.');
+    expect(f).toContain('Die anderen Issues behalten „folgt“. Ihre Kriterien schreibt Claude, wenn ihr das Issue mit <code>/ndu-issue</code> baut');
+    expect(f).toContain('„Break stories down progressively, and just in time“');
+    expect(f).toContain('({PATTON}, Kap. 17)');
+    expect(q()).toContain('Nach {PATTON}, Kap. 6, 7, 11, 12, 16, 17;');
+    expect(METHODEN.find((m) => m.slug === 'akzeptanzkriterien')!.quelle).toContain('Kap. 6, 7, 11, 12, 16, 17;');
+    // Die Prüfung liest nur Issues mit Kriterien – „folgt“ ist kein Fehler.
+    expect(q()).toContain('pfad="über den Linear-MCP die Issues, deren Akzeptanzkriterien schon geschrieben sind – nicht die mit „folgt“');
+    expect(q()).not.toContain('die in den Sprint kommen könnten');
+    const block = bloeckeAus(quellen[T5]).find((x) => x.href === AK)!;
+    expect(quellen[T5]).toContain('>Für die ersten zwei Issues: Claude schreibt die Kriterien, ihr prüft jedes – nach eurem Okay stehen sie im Issue. Den Rest schreibt Claude, wenn ihr das Issue baut.</Block>');
+    expect(block.von).toBe(11 * 60);
+    expect(quellen['/innolab/methoden/schneiden']).not.toContain('um 11:30 geschrieben');
   });
 });

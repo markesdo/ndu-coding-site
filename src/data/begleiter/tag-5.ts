@@ -223,6 +223,7 @@ export const NOTIZEN_TAG_5: Record<string, Notiz> = {
       achten: [
         'Dreht sich Claude zweimal am selben Fehler: hingehen, nicht weiter probieren lassen.',
         'Vorschau verlangt Vercel-Anmeldung: Satz aus dem Cheat Sheet an Claude.',
+        'Issue noch mit „folgt“: Claude zeigt Kriterien über dem Plan – erst lesen, dann Okay.',
         'Push, PR und Merge ohne Rückfrage; „Gesperrt in der Innolab-Vorlage“ → hingehen.',
         'Kein Opus oder Limit: /model, vorgeschlagenes Standardmodell.',
       ],
