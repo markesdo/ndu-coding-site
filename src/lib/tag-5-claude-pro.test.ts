@@ -492,7 +492,9 @@ describe('public/innolab/INNOLAB.md', () => {
     expect(md).not.toContain('INN-x');
     expect(md).toContain('ist es ein Design-System, lies seine Dateien project/README.md und project/tokens.json, nicht die Seite');
     // Kriterien mit „folgt“: wie in /ndu-issue, über dem Plan, ein Okay, danach nur dieser Abschnitt zurück.
-    expect(md).toContain('Stehen unter „Akzeptanzkriterien“ noch „folgt“ oder nichts, schreibst du sie wie in `/ndu-issue` (Schritt 2) und zeigst sie über dem Plan; das eine „Okay“ gilt für beides, und nach In Progress schreibst du nur diesen Abschnitt ins Issue zurück.');
+    expect(md).toContain('Stehen unter „Akzeptanzkriterien“ noch „folgt“ oder nichts, schreibst du sie vorher: den Normalfall als „Gegeben … wenn … dann …“ und mindestens einen, höchstens drei „Was wäre, wenn“');
+    expect(md).toContain('Ist das Issue jemand anderem zugewiesen, schreibst du keine Kriterien und weist nicht um');
+    expect(md).toContain('Nach In Progress schreibst du nur diesen Abschnitt zurück – mit den Korrekturen aus dem „Okay“, ohne „Annahme:“ – und prüfst, dass der Rest der Beschreibung noch steht; sonst stellst du sie wieder her und hältst an.');
   });
 
   it('nennt die Beispieldaten der Vorlage (0038721) vor „Design“', () => {
@@ -1183,7 +1185,10 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     const danach = d.indexOf('Danach legst du das Issue an');
     expect(danach).toBeGreaterThan(okay);
     expect(d.indexOf('Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste; steht dort schon eine, ersetzt du sie.')).toBeGreaterThan(danach);
-    expect(d).toContain('Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.');
+    expect(d).toContain('Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des Issues.');
+    // Zweiter Lauf: das bestehende Issue ändern, nicht „das neue“ nennen.
+    expect(d).toContain('Danach legst du das Issue an oder änderst das bestehende und setzt es');
+    expect(d.slice(okay)).not.toContain('neuen');
     expect(d).toContain('Kontext: die Tabelle aus 2.');
     // Zweimal oder nach einem Wegwechsel: kein zweites Issue.
     expect(d).toContain('Leg kein zweites an.');
@@ -1211,6 +1216,9 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     // Review #527: ohne node-id nicht einfach anhalten – Seitennamen nennen und fragen.
     expect(figma).toContain('Lehnt der Figma-MCP ab, sag es und warte. Fehlt im Link die node-id, nenn mir die Seiten der Datei (nur ihre Namen) und frag, auf welcher das Design steht.');
     expect(figma).not.toMatch(/Artifact|Downloads|CSS-Variablen|HTML/);
+    // Review #527 (2): kein passender Frame → Link zur Datei ohne node-id; fehlende Werte über search_design_system, nicht erfinden.
+    expect(figma).toContain('gibt es keinen, der Link zur Datei ohne node-id.');
+    expect(figma).toContain('– Hol fehlende Abstände und Radien über search_design_system; fehlt dann noch etwas, sag es, statt es zu erfinden.');
     const cd = voll('UEBERNEHMEN_CLAUDE_DESIGN');
     expect(cd.startsWith('Übernimm mein Design aus Claude Design: [Link]')).toBe(true);
     expect(cd).toContain('mit deinem Artifact-Werkzeug');
@@ -1276,7 +1284,7 @@ describe('tag-5: eine Design-Folie, „Design übernehmen“, Zeile „Entwurf:�
     expect(INNOLAB).not.toContain('Papier-Prototyp');
     // Weg A: der Link zur Figma-Datei oder -Seite (wie im Handout), erst Variablen und Styles, Screenshots nur von Frames.
     expect(INNOLAB).not.toContain('ein Link zu einem Figma-Frame');
-    expect(INNOLAB).toContain('ein Link zur Figma-Datei oder -Seite mit dem Design (über den Figma-MCP: erst Variablen und Styles mit get_variable_defs und search_design_system; Screenshot oder Design-Kontext nur von einzelnen Frames, nie von einer ganzen Seite – Limit 200 Abrufe am Tag; ein Link auf einen einzelnen Frame steht für einen Screen; in Figma änderst du nichts)');
+    expect(INNOLAB).toContain('ein Link zur Figma-Datei oder -Seite mit dem Design (über den Figma-MCP: erst Variablen und Styles mit get_variable_defs und search_design_system; Screenshot oder Design-Kontext nur von einzelnen Frames, nie von einer ganzen Seite – Limit 200 Abrufe am Tag; ein Link auf einen einzelnen Frame steht für einen Screen, außer im Issue „Design-Tokens übernehmen“: dort ist er nur die Quelle für den Look; in Figma änderst du nichts)');
   });
 });
 
