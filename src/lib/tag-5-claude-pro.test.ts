@@ -1348,9 +1348,14 @@ describe('tag-5#datenbank: Supabase über den MCP', () => {
     // Erst lesen, dann warten – Anlegen steht hinter dem Okay.
     expect(einrichten.indexOf('Dann warte auf mein Okay.')).toBeLessThan(einrichten.indexOf('Leg ein Projekt an'));
     // Schon festgenagelt (manueller Weg): nichts listen, nichts anlegen, nichts pausieren – weiter mit Schritt 4.
-    expect(einrichten).toContain('Zeigt .mcp.json schon mit project_ref auf ein Projekt: Listen, anlegen und pausieren entfällt – hol über get_project_url und get_publishable_keys die Werte dieses Projekts und mach mit Schritt 4 weiter.');
+    expect(einrichten).toContain('Zeigt .mcp.json schon mit project_ref auf ein Projekt: Listen, anlegen und pausieren entfällt. Prüf mit get_project, dass sein Name genau dem Repo-Namen entspricht – sonst halt an, nenn mir den Namen und schreib nichts in docs/ENTSCHEIDUNGEN.md.');
+    expect(einrichten).toContain('Passt er, hol über get_project_url und get_publishable_keys die Werte dieses Projekts und mach mit Schritt 4 weiter.');
+    // Pausieren nur, wenn ein Projekt neu angelegt oder wieder gestartet werden muss; ein pausiertes passendes Projekt wird wieder gestartet.
+    expect(einrichten).toContain('2. Musst du ein neues anlegen oder ein pausiertes wieder starten und sind schon zwei aktiv, frag mich, welches du pausieren sollst.');
+    expect(einrichten).toContain('Hat das passende Projekt nicht den Status ACTIVE_HEALTHY (etwa INACTIVE), sag, dass du es wieder starten würdest.');
     expect(einrichten).toContain('Gibt es genau ein Projekt, dessen Name genau dem Repo-Namen entspricht, nimm das und leg kein zweites an. Gibt es mehrere oder nur ähnliche Namen, nenn sie und frag mich.');
-    expect(einrichten).toContain('3. Nach dem Okay, wenn es noch keins gibt: Leg ein Projekt an');
+    expect(einrichten).toContain('3. Nach dem Okay: Ist das passende Projekt pausiert, starte es wieder. Gibt es noch keins: Leg ein Projekt an');
+    expect(einrichten).toContain('eine Zeile mit dem heutigen Datum, dem Namen und der Projekt-ID');
     expect(einrichten).toContain('4. Hol die Adresse und den Publishable Key des Projekts');
     expect(einrichten).not.toContain('des neuen Projekts');
     expect(folie(T5, 'datenbank')).toContain('jedes Mal <em>Yes</em> – nie „don’t ask again“ bei Supabase.');
@@ -1381,14 +1386,17 @@ describe('tag-5#datenbank: Supabase über den MCP', () => {
   });
   it('INNOLAB.md: Projekt aus docs/ENTSCHEIDUNGEN.md, andere nie anfassen', () => {
     // Festgenagelt (project_ref) gibt es kein list_projects: geprüft wird get_project_url gegen .env.local.
-    expect(INNOLAB).toContain('Zeigt `supabase` in `.mcp.json` mit `project_ref=` auf ein Projekt, muss die Adresse aus `get_project_url` dieselbe sein wie in `.env.local`, und `docs/ENTSCHEIDUNGEN.md` nennt dieses Projekt.');
-    expect(INNOLAB).toContain('Fehlt nur diese Zeile, schlag sie vor und schreib sie nach Okay.');
+    expect(INNOLAB).toContain('Zeigt `supabase` in `.mcp.json` mit `project_ref=` auf ein Projekt, prüf mit `get_project`, dass sein Name genau dem Repo-Namen entspricht – sonst anhalten, den Namen nennen und nichts in `docs/ENTSCHEIDUNGEN.md` schreiben.');
+    expect(INNOLAB).toContain('Dann muss die Adresse aus `get_project_url` dieselbe sein wie in `.env.local`, und `docs/ENTSCHEIDUNGEN.md` nennt dieses Projekt.');
+    expect(INNOLAB).toContain('seine Zeile in `docs/ENTSCHEIDUNGEN.md` nennt Name und Projekt-ID');
+    // Fehlt nur die Zeile: schreiben, nur sie auf main committen und pushen, bevor der Branch fürs Issue entsteht.
+    expect(INNOLAB).toContain('Fehlt nur diese Zeile, schlag sie vor, schreib sie nach Okay, committe nur `docs/ENTSCHEIDUNGEN.md` auf `main` („Supabase verbunden“) und push – vor dem Branch für das Issue.');
     expect(INNOLAB).toContain('Hat `.mcp.json` noch kein `project_ref`');
     // Nur bei genau einem Projekt mit genau dem Repo-Namen festnageln.
     expect(INNOLAB).toContain('nimm über den Supabase-MCP das eine Projekt, dessen Name genau dem Repo-Namen entspricht');
     expect(INNOLAB).toContain('Gibt es mehrere oder nur ähnliche Namen: nenn die Namen, frag und stell nichts um.');
     // Start-Check: nach „Supabase einrichten“ dürfen genau .mcp.json und docs/ENTSCHEIDUNGEN.md offen sein.
-    expect(INNOLAB).toContain('Sind genau `.mcp.json` und `docs/ENTSCHEIDUNGEN.md` geändert (Supabase eingerichtet), committe nur diese beiden mit der Nachricht „Supabase verbunden“ und push sie.');
+    expect(INNOLAB).toContain('Sind genau `.mcp.json` und `docs/ENTSCHEIDUNGEN.md` geändert oder nur `docs/ENTSCHEIDUNGEN.md` (Supabase eingerichtet), committe nur diese Dateien mit der Nachricht „Supabase verbunden“ und push sie.');
     expect(INNOLAB).toContain('Andere Supabase-Projekte fasst du nie an.');
     expect(INNOLAB).toContain('Jede neue Tabelle bekommt Row Level Security in derselben Migration. Nach jeder Migration prüfst du mit `get_advisors` die Sicherheit');
   });
