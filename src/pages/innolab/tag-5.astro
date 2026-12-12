@@ -96,18 +96,19 @@ const UEBERNEHMEN_GEMEINSAM = `Zeig mir dann, ohne etwas zu ändern:
 
 Gibt es das Issue „Design-Tokens übernehmen“ schon, zeig stattdessen, was sich daran ändert. Leg kein zweites an.
 
-Warte auf mein Okay. Danach legst du das Issue an und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste; steht dort schon eine, ersetzt du sie. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des neuen Issues.`;
+Warte auf mein Okay. Danach legst du das Issue an oder änderst das bestehende und setzt es in der Zeile „Reihenfolge:“ der Projektbeschreibung an den Anfang. Genau an die Issues aus 3 hängst du ans Ende die Zeile „Entwurf:“ wie in der Liste; steht dort schon eine, ersetzt du sie. Den Rest lässt du stehen. Du baust nichts. Nenn mir die Kennung des Issues.`;
 
 const UEBERNEHMEN_FIGMA = `Übernimm mein Design aus Figma: [Link]
 
 Lies es über den Figma-MCP. In Figma änderst du nichts.
 – Zuerst Variablen und Styles.
 – Gibt es keine: Lies einen Frame, höchstens zwei, und leite die Tokens daraus ab. Sag mir, dass sie abgeleitet sind.
+– Hol fehlende Abstände und Radien über search_design_system; fehlt dann noch etwas, sag es, statt es zu erfinden.
 – Frames suchst du nur über ihre Namen. Bild oder Design-Kontext nur von einzelnen Frames, nie von einer ganzen Seite.
 – So wenige Abrufe wie möglich: Ich habe 200 am Tag.
 Lehnt der Figma-MCP ab, sag es und warte. Fehlt im Link die node-id, nenn mir die Seiten der Datei (nur ihre Namen) und frag, auf welcher das Design steht.
 
-Hinter „Entwurf:“ steht: im neuen Issue der Link oben. In einem Issue mit Screen der Link zum Frame, der zu diesem Screen passt – gibt es keinen, der Link oben.
+Hinter „Entwurf:“ steht: im neuen Issue der Link oben. In einem Issue mit Screen der Link zum Frame, der zu diesem Screen passt – gibt es keinen, der Link zur Datei ohne node-id.
 
 ${UEBERNEHMEN_GEMEINSAM}`;
 
